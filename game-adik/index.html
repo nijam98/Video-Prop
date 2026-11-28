@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Amiri:wght@400;700&display=swap">
 <style>
 /* Layout: satu skrin penuh, butang gergasi, tiada skrol. Langit cerah sebagai latar dunia main. */
 :root {
@@ -15,7 +15,10 @@
   --ink: #2b2a4c;
   --paper: #fffaf2;
   --cloud: #ffffff;
+  --teal: #14a085;
+  --night: #2e3a78;
   --font-play: "Baloo 2", "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif;
+  --font-ar: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -98,9 +101,10 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
 }
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 4/3) {
   .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 640px); }
+  .choice.doa { grid-column: 1 / -1; }
 }
 @media (min-aspect-ratio: 4/3) {
-  .choices { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 1040px); }
+  .choices { grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 1200px); }
 }
 .choice {
   border: 0;
@@ -124,9 +128,11 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
 .abc-logo b:nth-child(1) { color: var(--sun); display: inline-block; transform: rotate(-8deg); }
 .abc-logo b:nth-child(2) { color: var(--cloud); display: inline-block; transform: translateY(-.06em); }
 .abc-logo b:nth-child(3) { color: #8ff0b5; display: inline-block; transform: rotate(8deg); }
+.choice.doa { background: var(--teal); color: var(--cloud); }
 @media (max-aspect-ratio: 4/5) {
-  .choice .pic { font-size: clamp(2.4rem, 8.5vh, 4.4rem); width: 1.6em; text-align: center; }
-  .choice .pic.abc-logo { font-size: clamp(1.7rem, 6vh, 3rem); width: 2.25em; }
+  .choice { padding-block: clamp(6px, 1.3vh, 14px); }
+  .choice .pic { font-size: clamp(2rem, 7vh, 3.8rem); width: 1.6em; text-align: center; }
+  .choice .pic.abc-logo { font-size: clamp(1.4rem, 4.9vh, 2.6rem); width: 2.25em; }
 }
 
 .menu-foot {
@@ -314,6 +320,101 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
   .abc-hear { height: 56px; }
 }
 
+/* ---------- Doa ---------- */
+#game-doa {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: 88px;
+  padding-bottom: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background:
+    radial-gradient(circle at 20px 20px, rgba(255, 255, 255, .55) 2.5px, transparent 3.5px) 0 0 / 40px 40px,
+    linear-gradient(180deg, #e3f7ef 0%, #bfeadb 100%);
+}
+.doa-list {
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vmin, 18px);
+}
+@media (min-aspect-ratio: 1/1) {
+  .doa-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+.doa-pick {
+  container-type: size;
+  min-height: 0;
+  border: 0; border-radius: 32px;
+  display: flex; align-items: center; justify-content: flex-start; gap: 5cqw;
+  padding: 0 7cqw;
+  box-shadow: 0 6px 0 rgba(43, 42, 76, .22);
+  text-align: left;
+}
+.doa-pick:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(43, 42, 76, .22); }
+.doa-pick .e { font-size: min(55cqh, 26cqw); line-height: 1; }
+.doa-pick .t { display: flex; flex-direction: column; gap: .2em; line-height: 1.05; min-width: 0; }
+.doa-pick .t small { font-weight: 600; font-size: min(12cqh, 6cqw); opacity: .8; }
+.doa-pick .t b { font-weight: 800; font-size: min(21cqh, 10cqw); text-wrap: balance; }
+.doa-pick.malam { color: var(--cloud); background: var(--night) !important; }
+
+.doa-detail { display: flex; flex-direction: column; gap: 14px; max-width: 680px; margin-inline: auto; }
+#doaBack {
+  position: fixed; z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  border: 0; border-radius: 999px; padding: 10px 20px;
+  background: var(--cloud); font-weight: 800; font-size: 1.15rem;
+  box-shadow: 0 4px 0 rgba(43, 42, 76, .3);
+}
+.doa-card {
+  position: relative;
+  border-radius: 32px;
+  padding: 18px clamp(14px, 4vw, 28px) 22px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  box-shadow: 0 6px 0 rgba(43, 42, 76, .2);
+}
+.doa-card.malam { background: var(--night) !important; color: var(--cloud); }
+.doa-card .head { display: flex; align-items: center; gap: 12px; }
+.doa-card .head .e { font-size: 3rem; line-height: 1; }
+.doa-card h2 { margin: 0; font-weight: 800; font-size: clamp(1.5rem, 6vw, 2.1rem); line-height: 1.05; text-wrap: balance; }
+.doa-phrases { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.doa-phrase {
+  width: 100%;
+  border: 0; border-radius: 20px;
+  padding: 6px 14px 10px;
+  background: rgba(255, 255, 255, .7);
+  display: flex; flex-direction: column; align-items: center;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.malam .doa-phrase { background: rgba(255, 255, 255, .12); color: var(--cloud); }
+.doa-phrase .ar { font-family: var(--font-ar); font-weight: 700; font-size: clamp(1.7rem, 6.8vw, 2.6rem); line-height: 1.9; direction: rtl; }
+.doa-phrase .rm { font-weight: 600; font-size: 1.05rem; line-height: 1.2; font-style: italic; opacity: .85; }
+.doa-phrase.now { background: var(--sun); color: var(--ink); transform: scale(1.03); box-shadow: 0 5px 0 rgba(43, 42, 76, .25); }
+.doa-turn {
+  position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%);
+  background: var(--berry); color: var(--cloud); font-weight: 800; font-size: 1.25rem;
+  padding: 6px 20px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(43, 42, 76, .25);
+  animation: turnPulse 1s ease-in-out infinite;
+}
+@keyframes turnPulse { 50% { transform: translateX(-50%) scale(1.08); } }
+.doa-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+.doa-actions button {
+  border: 0; border-radius: 999px; height: 62px; padding: 0 24px;
+  font-weight: 800; font-size: 1.3rem; color: var(--cloud);
+  box-shadow: 0 6px 0 rgba(43, 42, 76, .3);
+}
+.doa-actions button:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(43, 42, 76, .3); }
+#doaListen { background: var(--teal); }
+#doaFollow { background: var(--grape); }
+.doa-actions button.on { background: var(--ink); }
+.doa-meaning {
+  background: rgba(255, 255, 255, .75); border-radius: 22px; padding: 12px 18px;
+}
+.doa-meaning h3 { margin: 0 0 4px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.doa-meaning p { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.doa-note { margin: 0; text-align: center; font-size: .9rem; font-weight: 600; opacity: .75; }
+
 @keyframes letterPop {
   0% { transform: scale(.3) rotate(-20deg); opacity: .2; }
   60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
@@ -355,6 +456,9 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
     <button class="choice abc" id="go-abc" data-say="Jom belajar A B C!">
       <span class="pic abc-logo" aria-hidden="true"><b>A</b><b>B</b><b>C</b></span><span class="word">ABC</span>
     </button>
+    <button class="choice doa" id="go-doa" data-say="Jom baca doa!">
+      <span class="pic" aria-hidden="true">🤲</span><span class="word">Doa</span>
+    </button>
   </div>
 
   <div class="menu-foot">
@@ -391,6 +495,24 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
   </div>
   <div class="abc-strip" id="abcStrip" aria-label="Pilih huruf"></div>
   <button id="song">🎵 Lagu ABC</button>
+</section>
+
+<section id="game-doa" class="screen" hidden>
+  <div class="doa-list" id="doaList"></div>
+  <div class="doa-detail" id="doaDetail" hidden>
+    <div class="doa-card" id="doaCard">
+      <div class="head"><span class="e" id="doaEmoji" aria-hidden="true"></span><h2 id="doaTitle"></h2></div>
+      <div class="doa-phrases" id="doaPhrases"></div>
+      <div class="doa-turn" id="doaTurn" hidden>Giliran adik! 👄</div>
+    </div>
+    <div class="doa-actions">
+      <button id="doaListen">🔊 Dengar</button>
+      <button id="doaFollow">🗣️ Ikut sebut</button>
+    </div>
+    <div class="doa-meaning"><h3>Maksud</h3><p id="doaMeaning"></p></div>
+    <p class="doa-note" id="doaNote" hidden>Peranti ini tiada suara Arab, jadi bacaan guna tulisan rumi. Ibu bapa digalakkan membaca bersama.</p>
+  </div>
+  <button id="doaBack" hidden>‹ Senarai doa</button>
 </section>
 
 <button id="home" hidden aria-label="Tekan lama untuk balik ke menu">
@@ -450,13 +572,31 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
   const PENTA = [523, 587, 659, 784, 880, 1047, 1175];
 
   /* ================= Suara (pertuturan) ================= */
-  let voice = null;
+  let voice = null, arVoice = null;
   function pickVoice() {
     try {
       const vs = speechSynthesis.getVoices();
       voice = vs.find((v) => /^ms/i.test(v.lang)) || vs.find((v) => /^id/i.test(v.lang)) || null;
+      arVoice = vs.find((v) => /^ar/i.test(v.lang)) || null;
     } catch (e) {}
   }
+  // Bacaan yang menunggu sehingga habis (untuk doa frasa demi frasa)
+  function speakWait(text, lang, v, rate) {
+    return new Promise((res) => {
+      if (!soundOn || !("speechSynthesis" in window)) { setTimeout(res, 700 + text.length * 70); return; }
+      let done = false;
+      const fin = () => { if (!done) { done = true; clearTimeout(guard); res(); } };
+      const guard = setTimeout(fin, 2000 + text.length * 200);
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = lang; }
+        u.rate = rate; u.pitch = 1.05;
+        u.onend = fin; u.onerror = fin;
+        speechSynthesis.speak(u);
+      } catch (e) { fin(); }
+    });
+  }
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   if ("speechSynthesis" in window) {
     pickVoice();
     try { speechSynthesis.addEventListener("voiceschanged", pickVoice); } catch (e) {}
@@ -473,7 +613,7 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
   }
 
   /* ================= Navigasi ================= */
-  const screens = ["menu", "game-balon", "game-haiwan", "game-lukis", "game-abc"];
+  const screens = ["menu", "game-balon", "game-haiwan", "game-lukis", "game-abc", "game-doa"];
   let current = "menu";
   let wakeLock = null;
   function show(id) {
@@ -484,7 +624,9 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
     $("homeTip").hidden = !inGame;
     if (id === "game-balon") Balon.start(); else Balon.stop();
     if (id === "game-lukis") Lukis.start();
+    if (id === "game-haiwan") Bunyi.preload(); else { Bunyi.stop(); clearTimeout(nameTimer); }
     if (id === "game-abc") Abc.enter(); else Abc.stopSong();
+    if (id === "game-doa") Doa.enter(); else Doa.stop();
     if (inGame && navigator.wakeLock && !wakeLock) {
       navigator.wakeLock.request("screen").then((w) => { wakeLock = w; w.addEventListener("release", () => { wakeLock = null; }); }).catch(() => {});
     }
@@ -672,17 +814,62 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
   })();
 
   /* ================= Permainan 2: Haiwan ================= */
+  // Bunyi sebenar: rakaman CC0 dalam folder bunyi/ (lihat bunyi/KREDIT.txt).
+  // Bunyi sintetik (snd) hanya sebagai sandaran jika fail gagal dimuatkan.
   const ANIMALS = [
-    { e: "🐱", n: "Kucing", s: "Meow, meow!", bg: "#ffd6e5", snd: () => { tone(900, 0.35, "triangle", 0.12, 600); } },
-    { e: "🐶", n: "Anjing", s: "Gong, gong!", bg: "#ffe9a8", snd: () => { tone(300, 0.12, "square", 0.08, 200); tone(300, 0.12, "square", 0.08, 200, 0.2); } },
-    { e: "🐮", n: "Lembu", s: "Moooo!", bg: "#d6f5c9", snd: () => { tone(160, 0.8, "sawtooth", 0.07, 120); } },
-    { e: "🐔", n: "Ayam", s: "Kukuruyuk!", bg: "#ffd9b8", snd: () => { [600, 800, 1000, 700].forEach((f, i) => tone(f, 0.12, "triangle", 0.09, null, i * 0.11)); } },
-    { e: "🦆", n: "Itik", s: "Kuek, kuek!", bg: "#cfeaff", snd: () => { tone(500, 0.12, "sawtooth", 0.06, 350); tone(500, 0.12, "sawtooth", 0.06, 350, 0.18); } },
-    { e: "🐐", n: "Kambing", s: "Mbeeek!", bg: "#ece0ff", snd: () => { tone(420, 0.6, "sawtooth", 0.06, 380); } },
-    { e: "🐸", n: "Katak", s: "Kuak, kuak!", bg: "#c9f5e0", snd: () => { tone(220, 0.1, "square", 0.08, 400); tone(220, 0.1, "square", 0.08, 400, 0.18); } },
-    { e: "🦁", n: "Singa", s: "Aummm!", bg: "#ffe0a3", snd: () => { tone(120, 0.7, "sawtooth", 0.09, 80); } },
+    { k: "kucing", e: "🐱", n: "Kucing", s: "Meow, meow!", bg: "#ffd6e5", snd: () => { tone(900, 0.35, "triangle", 0.12, 600); } },
+    { k: "anjing", e: "🐶", n: "Anjing", s: "Gong, gong!", bg: "#ffe9a8", snd: () => { tone(300, 0.12, "square", 0.08, 200); tone(300, 0.12, "square", 0.08, 200, 0.2); } },
+    { k: "lembu", e: "🐮", n: "Lembu", s: "Moooo!", bg: "#d6f5c9", snd: () => { tone(160, 0.8, "sawtooth", 0.07, 120); } },
+    { k: "ayam", e: "🐔", n: "Ayam", s: "Kukuruyuk!", bg: "#ffd9b8", snd: () => { [600, 800, 1000, 700].forEach((f, i) => tone(f, 0.12, "triangle", 0.09, null, i * 0.11)); } },
+    { k: "itik", e: "🦆", n: "Itik", s: "Kuek, kuek!", bg: "#cfeaff", snd: () => { tone(500, 0.12, "sawtooth", 0.06, 350); tone(500, 0.12, "sawtooth", 0.06, 350, 0.18); } },
+    { k: "kambing", e: "🐐", n: "Kambing", s: "Mbeeek!", bg: "#ece0ff", snd: () => { tone(420, 0.6, "sawtooth", 0.06, 380); } },
+    { k: "katak", e: "🐸", n: "Katak", s: "Kuak, kuak!", bg: "#c9f5e0", snd: () => { tone(220, 0.1, "square", 0.08, 400); tone(220, 0.1, "square", 0.08, 400, 0.18); } },
+    { k: "singa", e: "🦁", n: "Singa", s: "Aummm!", bg: "#ffe0a3", snd: () => { tone(120, 0.7, "sawtooth", 0.09, 80); } },
   ];
+  const Bunyi = (() => {
+    const buffers = {};
+    let playing = null;
+    function load(key) {
+      if (buffers[key]) return buffers[key];
+      const p = fetch("bunyi/" + key + ".mp3")
+        .then((r) => { if (!r.ok) throw new Error("http " + r.status); return r.arrayBuffer(); })
+        .then((data) => new Promise((res, rej) => {
+          const a = audio(); if (!a) { rej(new Error("no audio")); return; }
+          a.decodeAudioData(data, res, rej);
+        }));
+      p.catch(() => { delete buffers[key]; });
+      buffers[key] = p;
+      return p;
+    }
+    function stop() {
+      if (!playing) return;
+      try { playing.stop ? playing.stop() : playing.pause(); } catch (e) {}
+      playing = null;
+    }
+    // Mainkan rakaman; pulangkan tempoh (saat), atau -1 jika gagal
+    async function play(key) {
+      if (!soundOn) return 0;
+      stop();
+      try {
+        const buf = await load(key);
+        const a = audio(); if (!a) return -1;
+        const src = a.createBufferSource(); src.buffer = buf;
+        src.connect(a.destination); src.start();
+        playing = src;
+        return buf.duration;
+      } catch (e) {
+        try {
+          const el = new Audio("bunyi/" + key + ".mp3");
+          playing = el;
+          await el.play();
+          return isFinite(el.duration) && el.duration > 0 ? el.duration : 1.5;
+        } catch (e2) { return -1; }
+      }
+    }
+    return { play, stop, preload: () => ANIMALS.forEach((a) => load(a.k)) };
+  })();
   const grid = $("game-haiwan");
+  let nameTimer = null;
   ANIMALS.forEach((a) => {
     const b = document.createElement("button");
     b.className = "animal";
@@ -690,13 +877,17 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
     b.setAttribute("aria-label", a.n);
     b.innerHTML = '<span class="bubble">' + a.s + '</span><span class="e" aria-hidden="true">' + a.e + '</span><span class="n">' + a.n + "</span>";
     let t = null;
-    b.addEventListener("pointerdown", (e) => {
+    b.addEventListener("pointerdown", async (e) => {
       e.preventDefault();
       b.classList.remove("bounce"); void b.offsetWidth; b.classList.add("bounce", "talk");
-      a.snd();
-      say(a.n + "! " + a.s);
       clearTimeout(t);
-      t = setTimeout(() => b.classList.remove("talk", "bounce"), 1800);
+      clearTimeout(nameTimer);
+      try { speechSynthesis.cancel(); } catch (err) {}
+      let dur = await Bunyi.play(a.k);
+      if (dur < 0) { a.snd(); dur = 0.8; }
+      // Sebut nama haiwan selepas bunyinya habis
+      nameTimer = setTimeout(() => say(a.n + "!"), dur * 1000 + 150);
+      t = setTimeout(() => b.classList.remove("talk", "bounce"), Math.max(1800, dur * 1000 + 1200));
     });
     b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.dispatchEvent(new PointerEvent("pointerdown")); } });
     grid.appendChild(b);
@@ -902,6 +1093,144 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
         return false;
       },
     };
+  })();
+
+  /* ================= Doa harian ================= */
+  const DOA = [
+    {
+      id: "makan", e: "🍚", small: "Sebelum makan", title: "Doa Makan", bg: "#ffe7b8",
+      lines: [
+        ["اَللّٰهُمَّ بَارِكْ لَنَا", "Allahumma barik lana"],
+        ["فِيْمَا رَزَقْتَنَا", "fima razaqtana"],
+        ["وَقِنَا عَذَابَ النَّارِ", "waqina 'azaban nar"],
+      ],
+      meaning: "Ya Allah, berkatilah rezeki yang Engkau kurniakan kepada kami, dan peliharalah kami daripada azab api neraka.",
+    },
+    {
+      id: "kenderaan", e: "🚗", small: "Naik kereta, bas, kapal terbang", title: "Doa Naik Kenderaan", bg: "#cfe8ff",
+      lines: [
+        ["سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا", "Subhanallazi sakhkhara lana haza"],
+        ["وَمَا كُنَّا لَهُ مُقْرِنِيْنَ", "wa ma kunna lahu muqrinin"],
+        ["وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُوْنَ", "wa inna ila rabbina lamunqalibun"],
+      ],
+      meaning: "Maha Suci Allah yang telah memudahkan kenderaan ini untuk kami, sedangkan kami tidak mampu menguasainya. Dan sesungguhnya kepada Tuhan kamilah kami akan kembali.",
+    },
+    {
+      id: "ibubapa", e: "💞", small: "Sayang ibu dan ayah", title: "Doa Ibu Bapa", bg: "#ffd6e5",
+      lines: [
+        ["رَبِّ اغْفِرْ لِيْ", "Rabbighfir li"],
+        ["وَلِوَالِدَيَّ", "wa liwalidayya"],
+        ["وَارْحَمْهُمَا", "warhamhuma"],
+        ["كَمَا رَبَّيَانِيْ صَغِيْرًا", "kama rabbayani saghira"],
+      ],
+      meaning: "Ya Tuhanku, ampunkanlah dosaku dan dosa kedua ibu bapaku, dan kasihanilah mereka sebagaimana mereka memelihara aku semasa kecil.",
+    },
+    {
+      id: "tidur", e: "🌙", small: "Sebelum tidur", title: "Doa Tidur", bg: "#2e3a78", night: true,
+      lines: [
+        ["بِاسْمِكَ اللّٰهُمَّ أَحْيَا", "Bismika Allahumma ahya"],
+        ["وَبِاسْمِكَ أَمُوْتُ", "wa bismika amut"],
+      ],
+      meaning: "Dengan nama-Mu ya Allah, aku hidup dan aku mati.",
+    },
+  ];
+  const Doa = (() => {
+    const list = $("doaList"), detail = $("doaDetail"), card = $("doaCard");
+    const phrasesEl = $("doaPhrases"), turn = $("doaTurn"), back = $("doaBack");
+    const listenBtn = $("doaListen"), followBtn = $("doaFollow");
+    let cur = null, runId = 0, phraseEls = [];
+    DOA.forEach((d) => {
+      const b = document.createElement("button");
+      b.className = "doa-pick" + (d.night ? " malam" : "");
+      b.style.background = d.bg;
+      b.innerHTML = '<span class="e" aria-hidden="true">' + d.e + '</span><span class="t"><b>' + d.title + "</b><small>" + d.small + "</small></span>";
+      b.addEventListener("click", () => open(d));
+      list.appendChild(b);
+    });
+    function highlight(i) { phraseEls.forEach((el, k) => el.classList.toggle("now", k === i)); }
+    function speakLine(i) {
+      const [ar, rm] = cur.lines[i];
+      return arVoice ? speakWait(ar, "ar-SA", arVoice, 0.7) : speakWait(rm, "ms-MY", voice, 0.75);
+    }
+    function stop() {
+      runId++;
+      try { speechSynthesis.cancel(); } catch (e) {}
+      highlight(-1);
+      turn.hidden = true;
+      listenBtn.classList.remove("on"); followBtn.classList.remove("on");
+    }
+    async function play(follow) {
+      stop();
+      const my = runId;
+      (follow ? followBtn : listenBtn).classList.add("on");
+      tone(659, 0.4, "sine", 0.08);
+      await wait(400);
+      for (let i = 0; i < cur.lines.length; i++) {
+        if (my !== runId) return;
+        highlight(i);
+        await speakLine(i);
+        if (my !== runId) return;
+        if (follow) {
+          turn.textContent = "Giliran adik! 👄";
+          turn.hidden = false;
+          await wait(Math.max(2500, cur.lines[i][1].length * 150));
+          turn.hidden = true;
+        } else {
+          await wait(300);
+        }
+      }
+      if (my !== runId) return;
+      highlight(-1);
+      turn.textContent = "Aamiin 🤲";
+      turn.hidden = false;
+      chime();
+      say("Aamiin");
+      await wait(2200);
+      if (my === runId) stop();
+    }
+    function open(d) {
+      stop();
+      cur = d;
+      card.className = "doa-card" + (d.night ? " malam" : "");
+      card.style.background = d.bg;
+      $("doaEmoji").textContent = d.e;
+      $("doaTitle").textContent = d.title;
+      $("doaMeaning").textContent = d.meaning;
+      $("doaNote").hidden = !!arVoice;
+      phrasesEl.innerHTML = "";
+      phraseEls = d.lines.map(([ar, rm], i) => {
+        const b = document.createElement("button");
+        b.className = "doa-phrase";
+        b.innerHTML = '<span class="ar" lang="ar" dir="rtl"></span><span class="rm"></span>';
+        b.querySelector(".ar").textContent = ar;
+        b.querySelector(".rm").textContent = rm;
+        b.addEventListener("click", async () => {
+          stop();
+          const my = runId;
+          highlight(i);
+          await speakLine(i);
+          if (my === runId) highlight(-1);
+        });
+        phrasesEl.appendChild(b);
+        return b;
+      });
+      list.hidden = true;
+      detail.hidden = false;
+      back.hidden = false;
+      $("game-doa").scrollTop = 0;
+      say($("doaTitle").textContent);
+    }
+    function showList() {
+      stop();
+      detail.hidden = true;
+      back.hidden = true;
+      list.hidden = false;
+      $("game-doa").scrollTop = 0;
+    }
+    listenBtn.addEventListener("click", () => { if (listenBtn.classList.contains("on")) stop(); else play(false); });
+    followBtn.addEventListener("click", () => { if (followBtn.classList.contains("on")) stop(); else play(true); });
+    back.addEventListener("click", () => { tone(392, 0.2, "sine", 0.1); showList(); });
+    return { enter: showList, stop, open: (i) => open(DOA[i]) };
   })();
 
   // Papan kekunci: si kecil suka ketuk papan kekunci laptop
