@@ -1,0 +1,647 @@
+<title>Main Bersama Adik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+/* Layout: satu skrin penuh, butang gergasi, tiada skrol. Langit cerah sebagai latar dunia main. */
+:root {
+  --sky: #8fd8ff;
+  --sky-deep: #5cc2f5;
+  --sun: #ffd23f;
+  --berry: #ff5d8f;
+  --leaf: #3ccf7a;
+  --grape: #9b6bff;
+  --ink: #2b2a4c;
+  --paper: #fffaf2;
+  --cloud: #ffffff;
+  --font-play: "Baloo 2", "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { height: 100%; }
+body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 100%);
+  color: var(--ink);
+  font-family: var(--font-play);
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font-family: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 5px solid var(--ink); outline-offset: 4px; }
+
+.screen { position: relative; height: 100%; width: 100%; }
+
+/* ---------- Menu ---------- */
+#menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vh, 40px);
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow: hidden;
+}
+.sun {
+  position: absolute; top: 4vh; right: 6vw;
+  width: clamp(70px, 16vmin, 140px); aspect-ratio: 1; max-width: 100%;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 14px rgba(255, 210, 63, .35), 0 0 0 30px rgba(255, 210, 63, .15);
+  animation: glow 4s ease-in-out infinite;
+}
+.cloud {
+  position: absolute; background: var(--cloud); border-radius: 999px; opacity: .9;
+  animation: drift linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: ""; position: absolute; background: var(--cloud); border-radius: 50%;
+}
+.cloud::before { width: 50%; height: 160%; left: 15%; bottom: 20%; }
+.cloud::after { width: 40%; height: 130%; left: 48%; bottom: 25%; }
+.c1 { width: 140px; height: 40px; top: 14vh; left: -160px; animation-duration: 38s; }
+.c2 { width: 100px; height: 30px; top: 72vh; left: -120px; animation-duration: 52s; animation-delay: -20s; }
+.c3 { width: 170px; height: 46px; top: 40vh; left: -190px; animation-duration: 64s; animation-delay: -40s; }
+
+h1 {
+  position: relative;
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 9vmin, 4.5rem);
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--cloud);
+  text-shadow: 0 4px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink), 3px 4px 0 var(--ink), -3px 4px 0 var(--ink);
+  letter-spacing: .01em;
+}
+h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em; }
+
+.choices {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 3vmin, 28px);
+  width: min(100%, 900px);
+}
+@media (max-aspect-ratio: 4/5) {
+  .choices { grid-template-columns: 1fr; width: min(100%, 420px); }
+}
+.choice {
+  border: 0;
+  border-radius: 36px;
+  padding: clamp(10px, 2.5vmin, 22px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: 0 8px 0 rgba(43, 42, 76, .35);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+@media (max-aspect-ratio: 4/5) {
+  .choice { flex-direction: row; justify-content: flex-start; gap: 18px; padding-inline: 24px; }
+}
+.choice:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(43, 42, 76, .35); }
+.choice .pic { font-size: clamp(3rem, 14vmin, 7rem); line-height: 1.1; }
+.choice .word { font-weight: 800; font-size: clamp(1.4rem, 5vmin, 2.4rem); }
+.choice.balon { background: var(--berry); color: var(--cloud); }
+.choice.haiwan { background: var(--sun); }
+.choice.lukis { background: var(--leaf); color: var(--cloud); }
+@media (max-aspect-ratio: 4/5) {
+  .choice .pic { font-size: clamp(2.8rem, 11vh, 5rem); }
+}
+
+.menu-foot {
+  position: relative;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+  font-size: .95rem; font-weight: 600; color: var(--ink);
+}
+.pill {
+  border: 0; border-radius: 999px; padding: 8px 18px;
+  background: rgba(255, 255, 255, .75); font-weight: 800; font-size: 1rem;
+}
+.hint { background: rgba(255, 255, 255, .45); border-radius: 999px; padding: 6px 14px; }
+
+/* ---------- Butang balik (tekan lama) ---------- */
+#home {
+  position: fixed; z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: calc(env(safe-area-inset-left, 0px) + 12px);
+  width: 64px; height: 64px; border-radius: 50%; border: 0; padding: 0;
+  background: rgba(255, 255, 255, .85);
+  box-shadow: 0 4px 0 rgba(43, 42, 76, .3);
+  display: grid; place-items: center;
+}
+#home svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+#home .ring { fill: none; stroke: var(--berry); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 182; stroke-dashoffset: 182; }
+#home.holding .ring { stroke-dashoffset: 0; transition: stroke-dashoffset .9s linear; }
+#home .house { font-size: 28px; line-height: 1; }
+#homeTip {
+  position: fixed; z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 30px);
+  left: calc(env(safe-area-inset-left, 0px) + 86px);
+  background: var(--ink); color: var(--cloud); font-weight: 600; font-size: .9rem;
+  padding: 4px 12px; border-radius: 999px; pointer-events: none;
+  opacity: 0; transition: opacity .25s;
+}
+#homeTip.show { opacity: 1; }
+
+/* ---------- Belon ---------- */
+#game-balon canvas, #game-lukis canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* ---------- Haiwan ---------- */
+#game-haiwan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vmin, 18px);
+  padding-top: 88px;
+  padding-bottom: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(180deg, var(--sky) 0%, #b8f0b0 70%, var(--leaf) 100%);
+}
+@media (min-aspect-ratio: 1/1) {
+  #game-haiwan { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); padding-top: 88px; }
+}
+.animal {
+  position: relative;
+  container-type: size;
+  border: 0; border-radius: 32px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 6px 0 rgba(43, 42, 76, .25);
+  min-width: 0; min-height: 0;
+  overflow: visible;
+}
+.animal .e { font-size: min(58cqmin, 120px); line-height: 1.05; transition: transform .15s; }
+.animal .n { font-weight: 800; font-size: min(14cqmin, 2rem); line-height: 1; }
+.animal.bounce .e { animation: boing .7s cubic-bezier(.3, 1.6, .5, 1); }
+.animal .bubble {
+  position: absolute; left: 50%; top: 4%;
+  transform: translate(-50%, -40%) scale(.4);
+  background: var(--cloud); border-radius: 20px; padding: 4px 14px;
+  font-weight: 800; font-size: min(13cqmin, 1.8rem); white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(43, 42, 76, .25);
+  opacity: 0; pointer-events: none; z-index: 2;
+  transition: opacity .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+.animal.talk .bubble { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+
+/* ---------- Lukis ---------- */
+#game-lukis { background: var(--paper); }
+#clear {
+  position: fixed; z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  border: 0; border-radius: 999px; padding: 10px 22px;
+  background: var(--sun); font-weight: 800; font-size: 1.3rem;
+  box-shadow: 0 4px 0 rgba(43, 42, 76, .3);
+}
+#clear:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(43, 42, 76, .3); }
+
+@keyframes boing {
+  0% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.35) rotate(-10deg); }
+  55% { transform: scale(.9) rotate(8deg); }
+  80% { transform: scale(1.08) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes drift { to { transform: translateX(calc(100vw + 400px)); } }
+@keyframes glow { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .sun { animation: none; }
+  .animal.bounce .e { animation-duration: .01s; }
+}
+</style>
+
+<section id="menu" class="screen">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud c1" aria-hidden="true"></div>
+  <div class="cloud c2" aria-hidden="true"></div>
+  <div class="cloud c3" aria-hidden="true"></div>
+
+  <h1>Main Bersama Adik<span>Jom main!</span></h1>
+
+  <div class="choices">
+    <button class="choice balon" id="go-balon" data-say="Pecah belon!">
+      <span class="pic" aria-hidden="true">🎈</span><span class="word">Belon</span>
+    </button>
+    <button class="choice haiwan" id="go-haiwan" data-say="Jom kenal haiwan!">
+      <span class="pic" aria-hidden="true">🐮</span><span class="word">Haiwan</span>
+    </button>
+    <button class="choice lukis" id="go-lukis" data-say="Jom melukis!">
+      <span class="pic" aria-hidden="true">🖍️</span><span class="word">Lukis</span>
+    </button>
+  </div>
+
+  <div class="menu-foot">
+    <button class="pill" id="sound">🔊 Bunyi: Hidup</button>
+    <span class="hint">Untuk ibu bapa: tekan lama 🏠 untuk balik ke menu</span>
+  </div>
+</section>
+
+<section id="game-balon" class="screen" hidden>
+  <canvas id="balonCanvas" aria-label="Belon terapung. Sentuh belon untuk pecahkan."></canvas>
+</section>
+
+<section id="game-haiwan" class="screen" hidden aria-label="Sentuh haiwan untuk dengar bunyinya"></section>
+
+<section id="game-lukis" class="screen" hidden>
+  <canvas id="lukisCanvas" aria-label="Kertas lukisan. Gerakkan jari untuk melukis pelangi."></canvas>
+  <button id="clear">🧽 Padam</button>
+</section>
+
+<button id="home" hidden aria-label="Tekan lama untuk balik ke menu">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="29"></circle></svg>
+  <span class="house" aria-hidden="true">🏠</span>
+</button>
+<div id="homeTip" hidden>Tekan lama ya</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+
+  /* ================= Bunyi ================= */
+  let soundOn = true;
+  let ac = null;
+  function audio() {
+    if (!soundOn) return null;
+    if (!ac) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { ac = new C(); } catch (e) { return null; }
+    }
+    if (ac.state === "suspended") ac.resume().catch(() => {});
+    return ac;
+  }
+  function tone(freq, dur = 0.25, type = "sine", vol = 0.18, slideTo = null, delay = 0) {
+    const a = audio(); if (!a) return;
+    const t = a.currentTime + delay;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function popSound() {
+    const a = audio(); if (!a) return;
+    const t = a.currentTime;
+    const len = Math.floor(a.sampleRate * 0.12);
+    const buf = a.createBuffer(1, len, a.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 0.8;
+    const g = a.createGain(); g.gain.value = 0.5;
+    src.connect(f).connect(g).connect(a.destination);
+    src.start(t);
+    tone(700, 0.18, "triangle", 0.15, 180);
+  }
+  function chime() {
+    [523, 659, 784].forEach((f, i) => tone(f, 0.3, "sine", 0.12, null, i * 0.07));
+  }
+  const PENTA = [523, 587, 659, 784, 880, 1047, 1175];
+
+  /* ================= Suara (pertuturan) ================= */
+  let voice = null;
+  function pickVoice() {
+    try {
+      const vs = speechSynthesis.getVoices();
+      voice = vs.find((v) => /^ms/i.test(v.lang)) || vs.find((v) => /^id/i.test(v.lang)) || null;
+    } catch (e) {}
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    try { speechSynthesis.addEventListener("voiceschanged", pickVoice); } catch (e) {}
+  }
+  function say(text) {
+    if (!soundOn || !("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "ms-MY"; }
+      u.rate = 0.85; u.pitch = 1.35; u.volume = 1;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  /* ================= Navigasi ================= */
+  const screens = ["menu", "game-balon", "game-haiwan", "game-lukis"];
+  let current = "menu";
+  let wakeLock = null;
+  function show(id) {
+    current = id;
+    screens.forEach((s) => { $(s).hidden = s !== id; });
+    const inGame = id !== "menu";
+    $("home").hidden = !inGame;
+    $("homeTip").hidden = !inGame;
+    if (id === "game-balon") Balon.start(); else Balon.stop();
+    if (id === "game-lukis") Lukis.start();
+    if (inGame && navigator.wakeLock && !wakeLock) {
+      navigator.wakeLock.request("screen").then((w) => { wakeLock = w; w.addEventListener("release", () => { wakeLock = null; }); }).catch(() => {});
+    }
+  }
+  document.querySelectorAll(".choice").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chime();
+      say(btn.dataset.say);
+      show("game-" + btn.id.replace("go-", ""));
+    });
+  });
+  $("sound").addEventListener("click", () => {
+    soundOn = !soundOn;
+    $("sound").textContent = soundOn ? "🔊 Bunyi: Hidup" : "🔇 Bunyi: Tutup";
+    if (!soundOn) { try { speechSynthesis.cancel(); } catch (e) {} }
+    else chime();
+  });
+
+  // Butang rumah: mesti ditekan lama supaya si kecil tak keluar secara tak sengaja
+  const home = $("home"), tip = $("homeTip");
+  let holdTimer = null, tipTimer = null;
+  function cancelHold() { clearTimeout(holdTimer); home.classList.remove("holding"); }
+  home.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    home.classList.add("holding");
+    tip.classList.add("show");
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => tip.classList.remove("show"), 1500);
+    holdTimer = setTimeout(() => { cancelHold(); tip.classList.remove("show"); tone(392, 0.2, "sine", 0.12); show("menu"); }, 900);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => home.addEventListener(ev, cancelHold));
+  home.addEventListener("contextmenu", (e) => e.preventDefault());
+  home.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show("menu"); } });
+  document.addEventListener("contextmenu", (e) => { if (current !== "menu") e.preventDefault(); });
+
+  /* ================= Kanvas bantu ================= */
+  function fitCanvas(cv, keep) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const r = cv.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (cv.width === w && cv.height === h) return dpr;
+    let copy = null;
+    if (keep && cv.width > 1) {
+      copy = document.createElement("canvas");
+      copy.width = cv.width; copy.height = cv.height;
+      copy.getContext("2d").drawImage(cv, 0, 0);
+    }
+    cv.width = w; cv.height = h;
+    if (copy) cv.getContext("2d").drawImage(copy, 0, 0);
+    return dpr;
+  }
+  function localPoint(cv, e) {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  /* ================= Permainan 1: Belon ================= */
+  const COLORS = [
+    { c: "#ff4d4d", n: "Merah" },
+    { c: "#3d8bff", n: "Biru" },
+    { c: "#ffc93c", n: "Kuning" },
+    { c: "#2fc46a", n: "Hijau" },
+    { c: "#ff9500", n: "Oren" },
+    { c: "#a259ff", n: "Ungu" },
+    { c: "#ff6fb5", n: "Merah jambu" },
+  ];
+  const Balon = (() => {
+    const cv = $("balonCanvas"), ctx = cv.getContext("2d");
+    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, spawnT = 0;
+    const balloons = [], bits = [];
+    function size() {
+      dpr = fitCanvas(cv, false);
+      W = cv.width / dpr; H = cv.height / dpr;
+    }
+    function radius() { return Math.max(38, Math.min(78, Math.min(W, H) * 0.1)); }
+    function spawn(atBottom = true) {
+      const r = radius() * (0.85 + Math.random() * 0.3);
+      const col = COLORS[Math.floor(Math.random() * COLORS.length)];
+      balloons.push({
+        x: r + Math.random() * Math.max(1, W - 2 * r),
+        y: atBottom ? H + r * 1.4 : r * 1.5 + Math.random() * (H - r * 3),
+        r, col, vy: 45 + Math.random() * 45, ph: Math.random() * 6.28, t: 0,
+      });
+    }
+    function burst(x, y, color, n = 16, speed = 260) {
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.3;
+        const s = speed * (0.5 + Math.random() * 0.7);
+        bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 5 + Math.random() * 7, color, life: 1, star: Math.random() < 0.4 });
+      }
+    }
+    function drawStar(x, y, r) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rr = i % 2 ? r * 0.45 : r;
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    function drawBalloon(b) {
+      const x = b.x + Math.sin(b.t * 1.4 + b.ph) * 8, y = b.y, r = b.r;
+      b.dx = x;
+      // tali
+      ctx.strokeStyle = "rgba(43,42,76,.45)"; ctx.lineWidth = 2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x, y + r * 1.25);
+      for (let i = 1; i <= 8; i++) ctx.lineTo(x + Math.sin(b.t * 3 + i * 0.9) * 5, y + r * 1.25 + i * r * 0.18);
+      ctx.stroke();
+      // simpul
+      ctx.fillStyle = b.col.c;
+      ctx.beginPath(); ctx.moveTo(x, y + r * 1.15); ctx.lineTo(x - r * 0.14, y + r * 1.32); ctx.lineTo(x + r * 0.14, y + r * 1.32); ctx.closePath(); ctx.fill();
+      // badan
+      ctx.beginPath(); ctx.ellipse(x, y, r, r * 1.2, 0, 0, Math.PI * 2); ctx.fill();
+      // kilat
+      ctx.fillStyle = "rgba(255,255,255,.5)";
+      ctx.beginPath(); ctx.ellipse(x - r * 0.38, y - r * 0.5, r * 0.16, r * 0.3, -0.5, 0, Math.PI * 2); ctx.fill();
+      // muka comel
+      ctx.fillStyle = "#2b2a4c";
+      ctx.beginPath(); ctx.arc(x - r * 0.28, y - r * 0.05, r * 0.09, 0, Math.PI * 2); ctx.arc(x + r * 0.28, y - r * 0.05, r * 0.09, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#2b2a4c"; ctx.lineWidth = Math.max(2, r * 0.07);
+      ctx.beginPath(); ctx.arc(x, y + r * 0.15, r * 0.25, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      ctx.fillStyle = "rgba(255,120,150,.45)";
+      ctx.beginPath(); ctx.arc(x - r * 0.48, y + r * 0.18, r * 0.11, 0, Math.PI * 2); ctx.arc(x + r * 0.48, y + r * 0.18, r * 0.11, 0, Math.PI * 2); ctx.fill();
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+      if (cv.width !== Math.round(cv.getBoundingClientRect().width * dpr)) size();
+      spawnT -= dt;
+      if (spawnT <= 0 && balloons.length < 9) { spawn(); spawnT = 0.7 + Math.random() * 0.6; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (let i = balloons.length - 1; i >= 0; i--) {
+        const b = balloons[i];
+        b.t += dt; b.y -= b.vy * dt;
+        if (b.y < -b.r * 3) balloons.splice(i, 1);
+      }
+      balloons.forEach(drawBalloon);
+      for (let i = bits.length - 1; i >= 0; i--) {
+        const p = bits[i];
+        p.vy += 500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.2;
+        if (p.life <= 0) { bits.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
+        if (p.star) drawStar(p.x, p.y, p.r * 1.3);
+        else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    }
+    function popAt(x, y) {
+      // cari belon paling hampir dalam kawasan sentuhan yang murah hati
+      let hit = -1, best = Infinity;
+      balloons.forEach((b, i) => {
+        const bx = b.dx ?? b.x;
+        const dx = (x - bx) / (b.r * 1.35), dy = (y - b.y) / (b.r * 1.6);
+        const d = dx * dx + dy * dy;
+        if (d < 1 && d < best) { best = d; hit = i; }
+      });
+      if (hit >= 0) {
+        const b = balloons.splice(hit, 1)[0];
+        burst(b.dx ?? b.x, b.y, b.col.c);
+        popSound();
+        say(b.col.n + "!");
+        return true;
+      }
+      burst(x, y, COLORS[Math.floor(Math.random() * COLORS.length)].c, 7, 140);
+      tone(PENTA[Math.floor(Math.random() * PENTA.length)], 0.2, "sine", 0.08);
+      return false;
+    }
+    cv.addEventListener("pointerdown", (e) => { e.preventDefault(); const p = localPoint(cv, e); popAt(p.x, p.y); });
+    return {
+      start() {
+        if (raf) return;
+        size();
+        if (!balloons.length) for (let i = 0; i < 4; i++) spawn(false);
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      },
+      stop() { cancelAnimationFrame(raf); raf = 0; },
+      popRandom() {
+        if (!balloons.length) return;
+        const b = balloons[Math.floor(Math.random() * balloons.length)];
+        popAt(b.dx ?? b.x, b.y);
+      },
+    };
+  })();
+
+  /* ================= Permainan 2: Haiwan ================= */
+  const ANIMALS = [
+    { e: "🐱", n: "Kucing", s: "Meow, meow!", bg: "#ffd6e5", snd: () => { tone(900, 0.35, "triangle", 0.12, 600); } },
+    { e: "🐶", n: "Anjing", s: "Gong, gong!", bg: "#ffe9a8", snd: () => { tone(300, 0.12, "square", 0.08, 200); tone(300, 0.12, "square", 0.08, 200, 0.2); } },
+    { e: "🐮", n: "Lembu", s: "Moooo!", bg: "#d6f5c9", snd: () => { tone(160, 0.8, "sawtooth", 0.07, 120); } },
+    { e: "🐔", n: "Ayam", s: "Kukuruyuk!", bg: "#ffd9b8", snd: () => { [600, 800, 1000, 700].forEach((f, i) => tone(f, 0.12, "triangle", 0.09, null, i * 0.11)); } },
+    { e: "🦆", n: "Itik", s: "Kuek, kuek!", bg: "#cfeaff", snd: () => { tone(500, 0.12, "sawtooth", 0.06, 350); tone(500, 0.12, "sawtooth", 0.06, 350, 0.18); } },
+    { e: "🐐", n: "Kambing", s: "Mbeeek!", bg: "#ece0ff", snd: () => { tone(420, 0.6, "sawtooth", 0.06, 380); } },
+    { e: "🐸", n: "Katak", s: "Kuak, kuak!", bg: "#c9f5e0", snd: () => { tone(220, 0.1, "square", 0.08, 400); tone(220, 0.1, "square", 0.08, 400, 0.18); } },
+    { e: "🦁", n: "Singa", s: "Aummm!", bg: "#ffe0a3", snd: () => { tone(120, 0.7, "sawtooth", 0.09, 80); } },
+  ];
+  const grid = $("game-haiwan");
+  ANIMALS.forEach((a) => {
+    const b = document.createElement("button");
+    b.className = "animal";
+    b.style.background = a.bg;
+    b.setAttribute("aria-label", a.n);
+    b.innerHTML = '<span class="bubble">' + a.s + '</span><span class="e" aria-hidden="true">' + a.e + '</span><span class="n">' + a.n + "</span>";
+    let t = null;
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      b.classList.remove("bounce"); void b.offsetWidth; b.classList.add("bounce", "talk");
+      a.snd();
+      say(a.n + "! " + a.s);
+      clearTimeout(t);
+      t = setTimeout(() => b.classList.remove("talk", "bounce"), 1800);
+    });
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.dispatchEvent(new PointerEvent("pointerdown")); } });
+    grid.appendChild(b);
+  });
+
+  /* ================= Permainan 3: Lukis ================= */
+  const Lukis = (() => {
+    const cv = $("lukisCanvas"), ctx = cv.getContext("2d");
+    let dpr = 1, hue = Math.random() * 360, lastSnd = 0;
+    const pens = new Map();
+    function size() { dpr = fitCanvas(cv, true); }
+    function width() { return Math.max(16, Math.min(34, Math.min(cv.width, cv.height) / dpr * 0.045)); }
+    function star(x, y, r, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rr = i % 2 ? r * 0.45 : r;
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    function note(y) {
+      const now = performance.now();
+      if (now - lastSnd < 110) return;
+      lastSnd = now;
+      const h = cv.height / dpr;
+      const idx = Math.max(0, Math.min(PENTA.length - 1, Math.floor((1 - y / h) * PENTA.length)));
+      tone(PENTA[idx], 0.18, "sine", 0.07);
+    }
+    cv.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      const p = localPoint(cv, e);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      star(p.x, p.y, width() * 1.1, "hsl(" + hue + ",90%,60%)");
+      pens.set(e.pointerId, p);
+      lastSnd = 0; note(p.y);
+    });
+    cv.addEventListener("pointermove", (e) => {
+      const prev = pens.get(e.pointerId);
+      if (!prev) return;
+      const p = localPoint(cv, e);
+      hue = (hue + 3) % 360;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.strokeStyle = "hsl(" + hue + ",90%,58%)";
+      ctx.lineWidth = width(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      pens.set(e.pointerId, p);
+      note(p.y);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => cv.addEventListener(ev, (e) => pens.delete(e.pointerId)));
+    $("clear").addEventListener("click", () => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      tone(1200, 0.35, "sine", 0.1, 300);
+      say("Hilang! Lukis lagi!");
+    });
+    window.addEventListener("resize", () => { if (current === "game-lukis") size(); });
+    return {
+      start() { requestAnimationFrame(size); },
+      stampRandom() {
+        const w = cv.width / dpr, h = cv.height / dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        hue = (hue + 40) % 360;
+        star(30 + Math.random() * (w - 60), 80 + Math.random() * (h - 110), width() * (1 + Math.random()), "hsl(" + hue + ",90%,60%)");
+        tone(PENTA[Math.floor(Math.random() * PENTA.length)], 0.2, "sine", 0.08);
+      },
+    };
+  })();
+
+  // Papan kekunci: si kecil suka ketuk papan kekunci laptop
+  document.addEventListener("keydown", (e) => {
+    if (e.target && e.target.closest && e.target.closest("button") && (e.key === "Enter" || e.key === " ")) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (current === "game-balon") { e.preventDefault(); Balon.popRandom(); }
+    else if (current === "game-lukis") { e.preventDefault(); Lukis.stampRandom(); }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) Balon.stop();
+    else if (current === "game-balon") Balon.start();
+  });
+})();
+</script>
