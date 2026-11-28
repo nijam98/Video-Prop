@@ -96,6 +96,12 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
 @media (max-aspect-ratio: 4/5) {
   .choices { grid-template-columns: 1fr; width: min(100%, 420px); }
 }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 4/3) {
+  .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 640px); }
+}
+@media (min-aspect-ratio: 4/3) {
+  .choices { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 1040px); }
+}
 .choice {
   border: 0;
   border-radius: 36px;
@@ -113,8 +119,14 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
 .choice.balon { background: var(--berry); color: var(--cloud); }
 .choice.haiwan { background: var(--sun); }
 .choice.lukis { background: var(--leaf); color: var(--cloud); }
+.choice.abc { background: var(--grape); color: var(--cloud); }
+.choice .abc-logo { font-weight: 800; letter-spacing: -.02em; text-shadow: 0 .06em 0 var(--ink); }
+.abc-logo b:nth-child(1) { color: var(--sun); display: inline-block; transform: rotate(-8deg); }
+.abc-logo b:nth-child(2) { color: var(--cloud); display: inline-block; transform: translateY(-.06em); }
+.abc-logo b:nth-child(3) { color: #8ff0b5; display: inline-block; transform: rotate(8deg); }
 @media (max-aspect-ratio: 4/5) {
-  .choice .pic { font-size: clamp(2.8rem, 11vh, 5rem); }
+  .choice .pic { font-size: clamp(2.4rem, 8.5vh, 4.4rem); width: 1.6em; text-align: center; }
+  .choice .pic.abc-logo { font-size: clamp(1.7rem, 6vh, 3rem); width: 2.25em; }
 }
 
 .menu-foot {
@@ -205,6 +217,108 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
 }
 #clear:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(43, 42, 76, .3); }
 
+/* ---------- ABC ---------- */
+#game-abc {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  padding-top: 88px;
+  padding-bottom: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(180deg, #fff4c9 0%, var(--sun) 100%);
+}
+.abc-stage {
+  --c: #ff4d4d;
+  position: relative;
+  container-type: size;
+  min-height: 0;
+  border-radius: 40px;
+  background: color-mix(in srgb, var(--c) 14%, #ffffff);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 60%, #2b2a4c);
+  cursor: pointer;
+  touch-action: none;
+  overflow: hidden;
+  transition: background .3s, box-shadow .3s;
+}
+.abc-stage:focus-visible { outline: 5px solid var(--ink); outline-offset: 4px; }
+.abc-inner {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2cqh;
+  pointer-events: none;
+}
+.abc-letter {
+  display: flex; align-items: baseline; gap: .05em;
+  font-weight: 800; line-height: .85;
+  font-size: min(36cqh, 50cqw);
+  color: var(--c);
+  text-shadow: 0 .05em 0 rgba(43, 42, 76, .22);
+}
+.abc-letter .lo { font-size: .6em; opacity: .8; }
+.abc-pic { display: flex; flex-direction: column; align-items: center; gap: 1cqh; }
+.abc-emoji { font-size: min(24cqh, 42cqw); line-height: 1; }
+.abc-word { font-weight: 800; line-height: 1; font-size: min(9cqh, 13cqw); color: var(--ink); }
+.abc-word b { color: var(--c); }
+@container (min-aspect-ratio: 4/3) {
+  .abc-inner { flex-direction: row; gap: 7cqw; }
+  .abc-letter { font-size: min(58cqh, 30cqw); }
+  .abc-emoji { font-size: min(42cqh, 24cqw); }
+  .abc-word { font-size: min(13cqh, 8cqw); }
+}
+.abc-inner.pop .abc-letter { animation: letterPop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.abc-inner.pop .abc-emoji { animation: boing .8s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
+.abc-spark {
+  position: absolute; left: 50%; top: 50%;
+  font-size: 30px; line-height: 1; pointer-events: none;
+  text-shadow: 0 2px 0 rgba(43, 42, 76, .2);
+}
+.abc-controls { display: flex; justify-content: center; align-items: center; gap: clamp(14px, 5vw, 36px); }
+.abc-nav {
+  width: 76px; height: 76px; border-radius: 50%; border: 0; padding: 0;
+  background: var(--cloud); box-shadow: 0 6px 0 rgba(43, 42, 76, .3);
+  display: grid; place-items: center;
+}
+.abc-nav svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.abc-hear {
+  height: 66px; padding: 0 26px; border: 0; border-radius: 999px;
+  background: var(--berry); color: var(--cloud); font-weight: 800; font-size: 1.4rem;
+  box-shadow: 0 6px 0 rgba(43, 42, 76, .3);
+}
+.abc-nav:active, .abc-hear:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(43, 42, 76, .3); }
+.abc-strip {
+  display: flex; gap: 6px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  padding: 4px 2px 8px;
+  touch-action: pan-x;
+  scrollbar-width: thin;
+}
+.abc-strip button {
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px; border: 0;
+  background: rgba(255, 255, 255, .7); font-weight: 800; font-size: 1.35rem;
+}
+.abc-strip button.on { background: var(--ink); color: var(--cloud); }
+#song {
+  position: fixed; z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  border: 0; border-radius: 999px; padding: 10px 22px;
+  background: var(--grape); color: var(--cloud); font-weight: 800; font-size: 1.3rem;
+  box-shadow: 0 4px 0 rgba(43, 42, 76, .3);
+}
+#song.playing { background: var(--ink); }
+@media (max-height: 540px) {
+  #game-abc { padding-top: 14px; }
+  .abc-strip { display: none; }
+  .abc-nav { width: 64px; height: 64px; }
+  .abc-hear { height: 56px; }
+}
+
+@keyframes letterPop {
+  0% { transform: scale(.3) rotate(-20deg); opacity: .2; }
+  60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
 @keyframes boing {
   0% { transform: scale(1) rotate(0); }
   30% { transform: scale(1.35) rotate(-10deg); }
@@ -216,7 +330,7 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
 @keyframes glow { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) {
   .cloud, .sun { animation: none; }
-  .animal.bounce .e { animation-duration: .01s; }
+  .animal.bounce .e, .abc-inner.pop .abc-letter, .abc-inner.pop .abc-emoji { animation-duration: .01s; }
 }
 </style>
 
@@ -238,6 +352,9 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
     <button class="choice lukis" id="go-lukis" data-say="Jom melukis!">
       <span class="pic" aria-hidden="true">🖍️</span><span class="word">Lukis</span>
     </button>
+    <button class="choice abc" id="go-abc" data-say="Jom belajar A B C!">
+      <span class="pic abc-logo" aria-hidden="true"><b>A</b><b>B</b><b>C</b></span><span class="word">ABC</span>
+    </button>
   </div>
 
   <div class="menu-foot">
@@ -255,6 +372,25 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
 <section id="game-lukis" class="screen" hidden>
   <canvas id="lukisCanvas" aria-label="Kertas lukisan. Gerakkan jari untuk melukis pelangi."></canvas>
   <button id="clear">🧽 Padam</button>
+</section>
+
+<section id="game-abc" class="screen" hidden>
+  <div class="abc-stage" id="abcStage" role="button" tabindex="0" aria-label="Sentuh untuk dengar huruf. Leret ke kiri atau kanan untuk tukar huruf.">
+    <div class="abc-inner" id="abcInner">
+      <div class="abc-letter" id="abcLetter"><span class="up">A</span><span class="lo">a</span></div>
+      <div class="abc-pic">
+        <div class="abc-emoji" id="abcEmoji" aria-hidden="true">🐔</div>
+        <div class="abc-word" id="abcWord"><b>A</b>yam</div>
+      </div>
+    </div>
+  </div>
+  <div class="abc-controls">
+    <button class="abc-nav" id="abcPrev" aria-label="Huruf sebelum"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 8 13 20l12 12"></path></svg></button>
+    <button class="abc-hear" id="abcHear">🔊 Dengar</button>
+    <button class="abc-nav" id="abcNext" aria-label="Huruf seterusnya"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m15 8 12 12-12 12"></path></svg></button>
+  </div>
+  <div class="abc-strip" id="abcStrip" aria-label="Pilih huruf"></div>
+  <button id="song">🎵 Lagu ABC</button>
 </section>
 
 <button id="home" hidden aria-label="Tekan lama untuk balik ke menu">
@@ -337,7 +473,7 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
   }
 
   /* ================= Navigasi ================= */
-  const screens = ["menu", "game-balon", "game-haiwan", "game-lukis"];
+  const screens = ["menu", "game-balon", "game-haiwan", "game-lukis", "game-abc"];
   let current = "menu";
   let wakeLock = null;
   function show(id) {
@@ -348,6 +484,7 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
     $("homeTip").hidden = !inGame;
     if (id === "game-balon") Balon.start(); else Balon.stop();
     if (id === "game-lukis") Lukis.start();
+    if (id === "game-abc") Abc.enter(); else Abc.stopSong();
     if (inGame && navigator.wakeLock && !wakeLock) {
       navigator.wakeLock.request("screen").then((w) => { wakeLock = w; w.addEventListener("release", () => { wakeLock = null; }); }).catch(() => {});
     }
@@ -631,11 +768,148 @@ h1 span { display: block; font-size: .5em; color: var(--sun); margin-top: .25em;
     };
   })();
 
+  /* ================= Permainan 4: ABC ================= */
+  const ABC = [
+    ["A", "Ayam", "🐔"], ["B", "Bola", "⚽"], ["C", "Cawan", "☕"], ["D", "Dinosaur", "🦕"],
+    ["E", "Epal", "🍎"], ["F", "Flamingo", "🦩"], ["G", "Gajah", "🐘"], ["H", "Harimau", "🐯"],
+    ["I", "Ikan", "🐟"], ["J", "Jerung", "🦈"], ["K", "Kucing", "🐱"], ["L", "Lebah", "🐝"],
+    ["M", "Monyet", "🐒"], ["N", "Nanas", "🍍"], ["O", "Oren", "🍊"], ["P", "Pisang", "🍌"],
+    ["Q", "Quran", "📖"], ["R", "Rama-rama", "🦋"], ["S", "Sotong", "🦑"], ["T", "Tembikai", "🍉"],
+    ["U", "Ular", "🐍"], ["V", "Van", "🚐"], ["W", "Wau", "🪁"], ["X", "Xilofon", "🎼"],
+    ["Y", "Yoyo", "🪀"], ["Z", "Zirafah", "🦒"],
+  ];
+  const ABC_COLORS = ["#ff4d4d", "#3d8bff", "#f2a900", "#24b25e", "#ff8a00", "#9b5cff", "#ff4fa3"];
+  // Melodi lagu ABC tradisional: [semiton dari C4, panjang ketukan] untuk setiap huruf A–Z
+  const SONG = [
+    [0, 1], [0, 1], [7, 1], [7, 1], [9, 1], [9, 1], [7, 2],
+    [5, 1], [5, 1], [4, 1], [4, 1], [2, .5], [2, .5], [2, .5], [2, .5], [0, 2],
+    [7, 1], [7, 1], [5, 2], [4, 1], [4, 1], [2, 2],
+    [7, 1], [7, 1], [5, 1], [4, 2],
+  ];
+  const Abc = (() => {
+    const stage = $("abcStage"), inner = $("abcInner");
+    const strip = $("abcStrip"), songBtn = $("song");
+    let idx = 0, songTimer = null, songPos = 0;
+    const tiles = ABC.map(([L], i) => {
+      const b = document.createElement("button");
+      b.textContent = L;
+      b.setAttribute("aria-label", "Huruf " + L);
+      b.addEventListener("click", () => { stopSong(); go(i); });
+      strip.appendChild(b);
+      return b;
+    });
+    function noteFreq(semi) { return 261.63 * Math.pow(2, semi / 12); }
+    function render(animate) {
+      const [L, word, emo] = ABC[idx];
+      const c = ABC_COLORS[idx % ABC_COLORS.length];
+      stage.style.setProperty("--c", c);
+      $("abcLetter").innerHTML = '<span class="up">' + L + '</span><span class="lo">' + L.toLowerCase() + "</span>";
+      $("abcEmoji").textContent = emo;
+      $("abcWord").innerHTML = "<b>" + word[0] + "</b>" + word.slice(1);
+      tiles.forEach((t, i) => t.classList.toggle("on", i === idx));
+      try { tiles[idx].scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (e) {}
+      if (animate) { inner.classList.remove("pop"); void inner.offsetWidth; inner.classList.add("pop"); }
+    }
+    function sparkle(n = 10) {
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = ABC_COLORS[idx % ABC_COLORS.length];
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement("span");
+        s.className = "abc-spark";
+        s.textContent = "★";
+        s.style.color = i % 2 ? c : ABC_COLORS[(idx + 3) % ABC_COLORS.length];
+        stage.appendChild(s);
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+        const d = 120 + Math.random() * 120;
+        const anim = s.animate([
+          { transform: "translate(-50%,-50%) scale(.4) rotate(0deg)", opacity: 1 },
+          { transform: "translate(calc(-50% + " + Math.cos(a) * d + "px), calc(-50% + " + Math.sin(a) * d + "px)) scale(1.2) rotate(200deg)", opacity: 0 },
+        ], { duration: 900, easing: "cubic-bezier(.2,.7,.3,1)" });
+        anim.onfinish = () => s.remove();
+      }
+    }
+    function speak() {
+      const [L, word] = ABC[idx];
+      say(L + "! " + L + ", " + word + "!");
+    }
+    function go(i, quiet) {
+      idx = (i + ABC.length) % ABC.length;
+      render(true);
+      sparkle(quiet ? 6 : 10);
+      if (!quiet) {
+        tone(noteFreq(SONG[idx][0] + 12), 0.25, "triangle", 0.12);
+        speak();
+      }
+    }
+    function tap() {
+      inner.classList.remove("pop"); void inner.offsetWidth; inner.classList.add("pop");
+      sparkle();
+      chime();
+      speak();
+    }
+    function step() {
+      if (songPos >= SONG.length) {
+        stopSong();
+        setTimeout(() => { chime(); say("Hore! Pandainya!"); }, 150);
+        return;
+      }
+      const [semi, beats] = SONG[songPos];
+      const dur = 0.42 * beats;
+      tone(noteFreq(semi + 12), dur * 0.9, "triangle", 0.14);
+      tone(noteFreq(semi), dur * 0.9, "sine", 0.08);
+      go(songPos, true);
+      songPos++;
+      songTimer = setTimeout(step, dur * 1000);
+    }
+    function startSong() {
+      stopSong();
+      try { speechSynthesis.cancel(); } catch (e) {}
+      songPos = 0;
+      songBtn.textContent = "⏹ Berhenti";
+      songBtn.classList.add("playing");
+      step();
+    }
+    function stopSong() {
+      clearTimeout(songTimer); songTimer = null;
+      songBtn.textContent = "🎵 Lagu ABC";
+      songBtn.classList.remove("playing");
+    }
+    songBtn.addEventListener("click", () => { if (songTimer) stopSong(); else startSong(); });
+    $("abcPrev").addEventListener("click", () => { stopSong(); go(idx - 1); });
+    $("abcNext").addEventListener("click", () => { stopSong(); go(idx + 1); });
+    $("abcHear").addEventListener("click", () => { stopSong(); tap(); });
+    // Sentuh = dengar; leret kiri/kanan = tukar huruf
+    let sx = null, sy = 0;
+    stage.addEventListener("pointerdown", (e) => { e.preventDefault(); sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener("pointercancel", () => { sx = null; });
+    stage.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      stopSong();
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
+      else tap();
+    });
+    stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); tap(); } });
+    render(false);
+    return {
+      enter() { render(true); setTimeout(speak, 900); },
+      stopSong,
+      key(e) {
+        if (/^[a-z]$/i.test(e.key)) { stopSong(); go(e.key.toUpperCase().charCodeAt(0) - 65); return true; }
+        if (e.key === "ArrowRight") { stopSong(); go(idx + 1); return true; }
+        if (e.key === "ArrowLeft") { stopSong(); go(idx - 1); return true; }
+        return false;
+      },
+    };
+  })();
+
   // Papan kekunci: si kecil suka ketuk papan kekunci laptop
   document.addEventListener("keydown", (e) => {
     if (e.target && e.target.closest && e.target.closest("button") && (e.key === "Enter" || e.key === " ")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (current === "game-balon") { e.preventDefault(); Balon.popRandom(); }
+    if (current === "game-abc") { if (Abc.key(e)) e.preventDefault(); }
+    else if (current === "game-balon") { e.preventDefault(); Balon.popRandom(); }
     else if (current === "game-lukis") { e.preventDefault(); Lukis.stampRandom(); }
   });
 
