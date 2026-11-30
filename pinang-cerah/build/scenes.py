@@ -414,7 +414,7 @@ def cta(sid, dur, rows, end_at, estate, area, end_kicker="ANDA LAYAK MEMOHON"):
     #{sid}-ek {{ font: 700 28px/1 Inter; letter-spacing: .22em; color: {GOLD}; }}
     #{sid}-et {{ font: 900 96px/1 Inter; color: {INK}; letter-spacing: -.03em; margin-top: 22px; }}
     #{sid}-es {{ font: 700 30px/1.25 Inter; color: {MUTED}; margin-top: 22px; }}
-    #{sid}-area {{ display: inline-flex; align-items: center; gap: 10px; font: 900 40px/1 Inter; color: {GOLD}; margin-bottom: 14px; }}
+    #{sid}-area {{ display: flex; justify-content: center; align-items: center; gap: 10px; font: 900 40px/1 Inter; color: {GOLD}; margin-bottom: 14px; }}
     #{sid}-line {{ width: 180px; height: 4px; margin: 26px auto 0; background: {GOLD}; border-radius: 2px; transform-origin: 50% 50%; }}
     #{sid}-shine {{ position: absolute; top: -30%; left: 0; width: 30%; height: 160%;
       background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0)); }}"""
