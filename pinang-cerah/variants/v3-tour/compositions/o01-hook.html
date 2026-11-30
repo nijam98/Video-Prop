@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o01-hook-stage { position: absolute; left: 120px; top: 300px; width: 768px; perspective: 1400px; }
+    #o01-hook-card { position: relative; padding: 34px 40px 42px; border-radius: 30px; overflow: hidden; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    .o01-hook-kick { font: 700 28px/1 Inter; letter-spacing: .2em; color: #F2C14E; text-transform: uppercase; margin-bottom: 20px; }
+    .o01-hook-title { font: 900 80px/1.04 Inter; letter-spacing: -.025em; color: #FFFFFF; perspective: 900px; }
+    .o01-hook-w { display: inline-block; }
+    .o01-hook-w.gold { color: #F2C14E; }
+    #o01-hook-shine { position: absolute; top: -30%; left: 0; width: 34%; height: 160%;
+      background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0)); }
+    #o01-hook-rule { height: 4px; width: 120px; background: #F2C14E; border-radius: 2px; margin-top: 26px; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="o01-hook" data-width="1080" data-height="1920">
+    <div id="o01-hook-stage">
+      <div id="o01-hook-card">
+        <div id="o01-hook-shine"></div>
+        <div class="o01-hook-kick" id="o01-hook-kick">HOUSE TOUR · TERES</div>
+        <div class="o01-hook-title"><span class="o01-hook-w">Master</span> <span class="o01-hook-w">bedroom</span> <span class="o01-hook-w gold">sangat</span> <span class="o01-hook-w gold">luas</span></div>
+        <div id="o01-hook-rule"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o01-hook-card", { rotationX: 16, scale: 1.05, y: -14, transformOrigin: "50% 0%" },
+                { rotationX: 0, scale: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0);
+      tl.fromTo("#o01-hook-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.25);
+      tl.fromTo("#o01-hook-shine", { x: -300 }, { x: 1050, duration: 1.0, ease: "power2.inOut" }, 0.5);
+      tl.to("#o01-hook-card", { rotationX: 55, opacity: 0, y: -24, duration: 0.3, ease: "power3.in" }, 3.293);
+      window.__timelines["o01-hook"] = tl;
+    })();
+  </script>
+</template>

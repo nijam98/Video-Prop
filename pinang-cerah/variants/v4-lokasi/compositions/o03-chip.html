@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o03-chip-stage { position: absolute; left: 120px; top: 320px; width: 768px; perspective: 1200px; }
+    #o03-chip-card { display: inline-flex; align-items: center; gap: 28px; max-width: 768px; padding: 28px 40px 30px 30px;
+      border-radius: 28px; overflow: hidden; position: relative; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    #o03-chip-ico { flex: none; width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(242,193,78,.6);
+      display: flex; align-items: center; justify-content: center; background: rgba(242,193,78,.08); }
+    .o03-chip-kick { font: 700 28px/1 Inter; letter-spacing: .18em; color: #F2C14E; margin-bottom: 12px; }
+    .o03-chip-title { font: 900 52px/1.08 Inter; color: #FFFFFF; letter-spacing: -.02em; }
+    .o03-chip-w { display: inline-block; }
+    .o03-chip-w.gold { color: #F2C14E; }
+    #o03-chip-shine { position: absolute; top: -30%; left: 0; width: 30%; height: 160%;
+      background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.14), rgba(255,255,255,0)); }
+  </style>
+  <div id="root" data-composition-id="o03-chip" data-width="1080" data-height="1920">
+    <div id="o03-chip-stage">
+      <div id="o03-chip-card">
+        <div id="o03-chip-shine"></div>
+        <div id="o03-chip-ico"><svg viewBox="0 0 48 48" width="54" height="54"><path d="M24 43 C24 43 10 29 10 19 a14 14 0 0 1 28 0 C38 29 24 43 24 43 Z M19 19 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" fill="none" stroke="#F2C14E" stroke-width="3" stroke-linejoin="round"/></svg></div>
+        <div><div class="o03-chip-kick">PILIHAN UNIT</div><div class="o03-chip-title"><span class="o03-chip-w">Menghadap</span> <span class="o03-chip-w gold">taman</span> <span class="o03-chip-w gold">permainan</span> <span class="o03-chip-w">atau</span> <span class="o03-chip-w gold">jalan</span> <span class="o03-chip-w gold">utama</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o03-chip-card", { rotationY: -78, opacity: 0, x: -30, filter: "blur(8px)", transformOrigin: "0% 50%" },
+                { rotationY: 0, opacity: 1, x: 0, filter: "blur(0px)", duration: 0.65, ease: "expo.out" }, 0.04);
+      tl.fromTo("#o03-chip-ico", { rotationY: 180, scale: 0.6 }, { rotationY: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.14);
+      tl.fromTo(".o03-chip-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.067 }, 0.24);
+      tl.fromTo("#o03-chip-shine", { x: -300 }, { x: 900, duration: 0.9, ease: "power2.inOut" }, 0.55);
+      tl.to("#o03-chip-card", { rotationY: 38, opacity: 0, x: 20, duration: 0.26, ease: "power3.in" }, 4.467);
+      window.__timelines["o03-chip"] = tl;
+    })();
+  </script>
+</template>

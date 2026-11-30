@@ -1,0 +1,61 @@
+v2-loan: 38.47s
+   0.00-   3.23  video   src  99.08-102.31  [T]
+   0.00-   5.13  overlay hook     Cuma perlu *SSM* + penyata bank *6 bulan*
+   3.23-   5.13  video   src 102.30-104.20  [U]
+   5.13-   6.87  overlay chip     *LPPSA* & loan bank boleh
+   5.13-   6.87  video   src  97.36- 99.09  [S]
+   6.87-   8.93  overlay specs    
+   6.87-   8.93  video   src   8.36- 10.43  [C]
+   7.19          sfx     thump vol 0.38
+   7.35          sfx     thump vol 0.38
+   7.51          sfx     thump vol 0.38
+   8.79          sfx     riser vol 0.22
+   8.93-  11.83  overlay progress Hampir *siap*
+   8.93-  11.83  video   src  10.48- 13.38  [D]
+  10.77          sfx     thump vol 0.5
+  11.83-  15.33  overlay ccc      
+  11.83-  15.33  video   src  13.90- 17.40  [G]
+  11.92          sfx     whoosh_short vol 0.4
+  13.17          sfx     thump vol 0.42
+  15.33-  20.73  overlay map      Depan *jalan utama*
+  15.33-  20.73  video   src   2.74-  8.14  [A]
+  15.43          sfx     whoosh_low vol 0.5
+  17.45          sfx     click vol 0.55
+  19.05          sfx     click vol 0.55
+  20.73-  24.37  overlay chip     *Sangat luas*, siling tinggi
+  20.73-  24.37  video   src  34.30- 37.93  [I]
+  24.37-  26.20  overlay chip     *Fully tiled* sampai atas
+  24.37-  26.20  video   src  42.92- 44.75  [J2]
+  26.20-  28.43  overlay chip     Ini *bilik ketiga*
+  26.20-  28.43  video   src  68.48- 70.71  [M]
+  28.43-  30.53  video   src  86.94- 89.04  [R1]
+  28.43-  34.50  overlay chip     Dekat *segala kemudahan*
+  30.53-  34.50  video   src  89.92- 93.89  [R2]
+  32.61          sfx     riser vol 0.25
+  34.33          sfx     impact vol 0.42
+  34.50-  37.47  video   src  94.04- 97.01  [R3]
+  34.50-  38.47  overlay cta      
+  37.47-  38.47  video   src 104.20-105.20  [TAIL]
+
+CAPTIONS
+   0.12-   1.38  Yang berniaga perlukan *SSM*
+   1.38-   3.23  & statement bank *6 bulan* sahaja
+   3.39-   5.13  Anda *layak memohon*
+   5.13-   6.87  Loan *LPPSA*, loan *bank* boleh
+   6.89-   8.93  Teres, *3 bilik 2 tandas*
+   8.95-   9.97  Progres sekarang
+   9.97-  11.83  lebih kurang *70%*
+  11.83-  13.29  Anggaran *CCC*
+  13.29-  15.33  *suku pertama* tahun depan
+  15.33-  16.83  Depan *jalan utama*
+  16.89-  18.39  Nak pergi *Kepala Batas*
+  18.43-  19.85  ke *Hospital Seberang Jaya*
+  19.85-  20.73  pun dekat
+  20.75-  22.73  Master bedroom *sangat luas*
+  22.77-  24.37  Tinggi je dekat atas
+  24.37-  26.20  *Fully tiled* sampai atas
+  26.20-  28.43  *Bilik ketiga*
+  28.43-  30.53  Yang mencari teres
+  30.53-  32.11  yang dah *nak siap*
+  32.11-  34.50  Dekat dengan *segala kemudahan*
+  34.50-  37.47  *Taman Pinang Cerah*

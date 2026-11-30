@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: Inter, sans-serif; }
+      #ground { position: absolute; inset: 0; background: #0b0c0f; }
+      .vwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .vwrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #scrim { position: absolute; inset: 0; z-index: 50; pointer-events: none;
+        background: linear-gradient(180deg, rgba(0,0,0,.42) 0px, rgba(0,0,0,.16) 760px, rgba(0,0,0,0) 900px,
+                                    rgba(0,0,0,0) 1000px, rgba(0,0,0,.30) 1250px, rgba(0,0,0,.18) 1920px); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.6333" data-width="1080" data-height="1920">
+      <div id="ground"></div>
+      <div class="vwrap" id="w0" style="z-index:1"><video id="v0" class="clip" src="assets/video/source_sdr.mp4" data-start="0.0" data-duration="2.9" data-media-start="10.48" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w1" style="z-index:2"><video id="v1" class="clip" src="assets/video/source_sdr.mp4" data-start="2.9" data-duration="3.5" data-media-start="13.9" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w2" style="z-index:3"><video id="v2" class="clip" src="assets/video/source_sdr.mp4" data-start="6.4" data-duration="2.5333" data-media-start="0.0" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w3" style="z-index:4"><video id="v3" class="clip" src="assets/video/source_sdr.mp4" data-start="8.9333" data-duration="5.4" data-media-start="2.74" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w4" style="z-index:5"><video id="v4" class="clip" src="assets/video/source_sdr.mp4" data-start="14.3333" data-duration="2.0667" data-media-start="8.36" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w5" style="z-index:6"><video id="v5" class="clip" src="assets/video/source_sdr.mp4" data-start="16.4" data-duration="3.4667" data-media-start="19.56" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w6" style="z-index:7"><video id="v6" class="clip" src="assets/video/source_sdr.mp4" data-start="19.8667" data-duration="3.6333" data-media-start="34.3" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w7" style="z-index:8"><video id="v7" class="clip" src="assets/video/source_sdr.mp4" data-start="23.5" data-duration="2.6667" data-media-start="39.66" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w8" style="z-index:9"><video id="v8" class="clip" src="assets/video/source_sdr.mp4" data-start="26.1667" data-duration="1.8333" data-media-start="42.92" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w9" style="z-index:10"><video id="v9" class="clip" src="assets/video/source_sdr.mp4" data-start="28.0" data-duration="4.7667" data-media-start="81.36" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w10" style="z-index:11"><video id="v10" class="clip" src="assets/video/source_sdr.mp4" data-start="32.7667" data-duration="1.7333" data-media-start="97.36" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w11" style="z-index:12"><video id="v11" class="clip" src="assets/video/source_sdr.mp4" data-start="34.5" data-duration="3.2333" data-media-start="99.08" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w12" style="z-index:13"><video id="v12" class="clip" src="assets/video/source_sdr.mp4" data-start="37.7333" data-duration="1.9" data-media-start="102.3" data-track-index="0" playsinline data-has-audio="true" data-fade-in="0.03" data-fade-out="0.05"></video></div>
+      <div class="vwrap" id="w13" style="z-index:14"><video id="v13" class="clip" src="assets/video/source_sdr.mp4" data-start="39.6333" data-duration="1.0" data-media-start="104.2" data-track-index="0" playsinline muted></video></div>
+      <div id="scrim"></div>
+      <div id="o01-progress" data-composition-id="o01-progress" data-composition-src="compositions/o01-progress.html" data-start="0.0" data-duration="2.9" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o02-ccc" data-composition-id="o02-ccc" data-composition-src="compositions/o02-ccc.html" data-start="2.9" data-duration="3.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o03-hook" data-composition-id="o03-hook" data-composition-src="compositions/o03-hook.html" data-start="6.4" data-duration="2.533" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o04-map" data-composition-id="o04-map" data-composition-src="compositions/o04-map.html" data-start="8.9333" data-duration="5.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o05-specs" data-composition-id="o05-specs" data-composition-src="compositions/o05-specs.html" data-start="14.3333" data-duration="2.067" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o06-chip" data-composition-id="o06-chip" data-composition-src="compositions/o06-chip.html" data-start="16.54" data-duration="3.327" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o07-chip" data-composition-id="o07-chip" data-composition-src="compositions/o07-chip.html" data-start="19.8667" data-duration="3.633" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o08-chip" data-composition-id="o08-chip" data-composition-src="compositions/o08-chip.html" data-start="23.5" data-duration="4.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o09-chip" data-composition-id="o09-chip" data-composition-src="compositions/o09-chip.html" data-start="28.0" data-duration="4.767" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="o10-cta" data-composition-id="o10-cta" data-composition-src="compositions/o10-cta.html" data-start="32.7667" data-duration="7.866" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="40.6333" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:70"></div>
+      <audio id="sfx01" class="clip" src="assets/sfx/riser.wav" data-start="0.008" data-duration="2.04" data-media-start="0.0" data-volume="0.22" data-track-index="5"></audio>
+      <audio id="sfx02" class="clip" src="assets/sfx/thump.wav" data-start="1.989" data-duration="0.18" data-media-start="0.0" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="sfx03" class="clip" src="assets/sfx/whoosh_short.wav" data-start="2.991" data-duration="0.6" data-media-start="0.0" data-volume="0.4" data-track-index="5"></audio>
+      <audio id="sfx04" class="clip" src="assets/sfx/thump.wav" data-start="4.239" data-duration="0.18" data-media-start="0.0" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx05" class="clip" src="assets/sfx/whoosh_deep.wav" data-start="6.284" data-duration="1.75" data-media-start="0.0" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx06" class="clip" src="assets/sfx/whoosh_low.wav" data-start="9.029" data-duration="1.5" data-media-start="0.0" data-volume="0.5" data-track-index="5"></audio>
+      <audio id="sfx07" class="clip" src="assets/sfx/click.wav" data-start="11.046" data-duration="0.45" data-media-start="0.0" data-volume="0.55" data-track-index="5"></audio>
+      <audio id="sfx08" class="clip" src="assets/sfx/click.wav" data-start="12.646" data-duration="0.45" data-media-start="0.0" data-volume="0.55" data-track-index="5"></audio>
+      <audio id="sfx09" class="clip" src="assets/sfx/thump.wav" data-start="14.653" data-duration="0.18" data-media-start="0.0" data-volume="0.38" data-track-index="5"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/thump.wav" data-start="14.813" data-duration="0.18" data-media-start="0.0" data-volume="0.38" data-track-index="6"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/thump.wav" data-start="14.973" data-duration="0.18" data-media-start="0.0" data-volume="0.38" data-track-index="5"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/thump.wav" data-start="33.026" data-duration="0.18" data-media-start="0.0" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx13" class="clip" src="assets/sfx/thump.wav" data-start="34.066" data-duration="0.18" data-media-start="0.0" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx14" class="clip" src="assets/sfx/thump.wav" data-start="35.419" data-duration="0.18" data-media-start="0.0" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx15" class="clip" src="assets/sfx/riser.wav" data-start="35.842" data-duration="2.04" data-media-start="0.0" data-volume="0.25" data-track-index="5"></audio>
+      <audio id="sfx16" class="clip" src="assets/sfx/impact.wav" data-start="37.562" data-duration="2.1" data-media-start="0.0" data-volume="0.42" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#w0", { scale: 1.0, transformOrigin: "50% 50%" }, 0);
+      tl.fromTo("#w0", { scale: 1.0 }, { scale: 1.08, duration: 0.35, ease: "power3.out" }, 1.36);
+      tl.set("#w1", { scale: 1.1, transformOrigin: "50% 42%" }, 0);
+      tl.fromTo("#w1", { scale: 1.1 }, { scale: 1.18, duration: 0.35, ease: "power3.out" }, 3.2);
+      tl.set("#w2", { scale: 1.0, transformOrigin: "50% 50%" }, 0);
+      tl.set("#w3", { scale: 1.1, transformOrigin: "50% 42%" }, 0);
+      tl.fromTo("#w3", { scale: 1.1 }, { scale: 1.18, duration: 0.35, ease: "power3.out" }, 11.033);
+      tl.set("#w4", { scale: 1.0, transformOrigin: "50% 50%" }, 0);
+      tl.fromTo("#w4", { scale: 1.0 }, { scale: 1.08, duration: 0.35, ease: "power3.out" }, 14.913);
+      tl.set("#w5", { scale: 1.1, transformOrigin: "50% 42%" }, 0);
+      tl.set("#w6", { scale: 1.0, transformOrigin: "50% 50%" }, 0);
+      tl.fromTo("#w6", { scale: 1.0 }, { scale: 1.08, duration: 0.35, ease: "power3.out" }, 20.767);
+      tl.set("#w7", { scale: 1.1, transformOrigin: "50% 42%" }, 0);
+      tl.set("#w8", { scale: 1.0, transformOrigin: "50% 50%" }, 0);
+      tl.set("#w9", { scale: 1.1, transformOrigin: "50% 42%" }, 0);
+      tl.fromTo("#w9", { scale: 1.1 }, { scale: 1.18, duration: 0.35, ease: "power3.out" }, 31.12);
+      tl.set("#w10", { scale: 1.0, transformOrigin: "50% 50%" }, 0);
+      tl.set("#w11", { scale: 1.1, transformOrigin: "50% 42%" }, 0);
+      tl.fromTo("#w11", { scale: 1.1 }, { scale: 1.18, duration: 0.35, ease: "power3.out" }, 35.94);
+      tl.set("#w12", { scale: 1.0, transformOrigin: "50% 50%" }, 0);
+      tl.set("#w13", { scale: 1.1, transformOrigin: "50% 42%" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

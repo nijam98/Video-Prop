@@ -1,0 +1,9 @@
+{
+  "name": "pinang-cerah-v1-progress",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.2 check",
+    "render": "npx --yes hyperframes@0.10.2 render"
+  }
+}

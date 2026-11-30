@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o10-cta-list { position: absolute; left: 120px; top: 300px; width: 768px; perspective: 1200px; }
+    .o10-cta-kick { font: 700 28px/1 Inter; letter-spacing: .2em; color: #F2C14E; margin: 0 0 20px 6px; }
+    .o10-cta-row { display: flex; align-items: center; gap: 22px; padding: 22px 30px; margin-bottom: 16px; border-radius: 24px; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    .o10-cta-row .t { font: 900 44px/1.1 Inter; color: #FFFFFF; letter-spacing: -.015em; }
+    .o10-cta-row .t em { font-style: normal; color: #F2C14E; }
+    .o10-cta-ck { flex: none; width: 64px; height: 64px; border-radius: 50%; background: rgba(242,193,78,.12); border: 2px solid rgba(242,193,78,.6);
+      display: flex; align-items: center; justify-content: center; }
+    #o10-cta-end { position: absolute; left: 120px; top: 360px; width: 768px; text-align: center; perspective: 1400px; }
+    #o10-cta-endcard { padding: 46px 36px 50px; border-radius: 34px; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); position: relative; overflow: hidden; }
+    #o10-cta-ek { font: 700 28px/1 Inter; letter-spacing: .22em; color: #F2C14E; }
+    #o10-cta-et { font: 900 96px/1 Inter; color: #FFFFFF; letter-spacing: -.03em; margin-top: 22px; }
+    #o10-cta-es { font: 700 30px/1.25 Inter; color: #C3CAD4; margin-top: 22px; }
+    #o10-cta-line { width: 180px; height: 4px; margin: 26px auto 0; background: #F2C14E; border-radius: 2px; transform-origin: 50% 50%; }
+    #o10-cta-shine { position: absolute; top: -30%; left: 0; width: 30%; height: 160%;
+      background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0)); }
+  </style>
+  <div id="root" data-composition-id="o10-cta" data-width="1080" data-height="1920">
+    <div id="o10-cta-list">
+      <div class="o10-cta-kick" id="o10-cta-kick">PEMBIAYAAN</div>
+      <div class="o10-cta-row" id="o10-cta-r0"><div class="o10-cta-ck"><svg viewBox="0 0 48 48" width="40" height="40"><path d="M12 25 l8 8 l16 -18" fill="none" stroke="#F2C14E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="t">Loan <em class="g">LPPSA</em></div></div><div class="o10-cta-row" id="o10-cta-r1"><div class="o10-cta-ck"><svg viewBox="0 0 48 48" width="40" height="40"><path d="M12 25 l8 8 l16 -18" fill="none" stroke="#F2C14E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="t">Loan <em class="g">bank</em></div></div><div class="o10-cta-row" id="o10-cta-r2"><div class="o10-cta-ck"><svg viewBox="0 0 48 48" width="40" height="40"><path d="M12 25 l8 8 l16 -18" fill="none" stroke="#F2C14E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="t">Berniaga: <em class="g">SSM</em> + penyata bank <em class="g">6 bulan</em></div></div>
+    </div>
+    <div id="o10-cta-end"><div id="o10-cta-endcard">
+      <div id="o10-cta-shine"></div>
+      <div id="o10-cta-ek">ANDA LAYAK MEMOHON</div>
+      <div id="o10-cta-et">Taman<br>Pinang Cerah</div>
+      <div id="o10-cta-line"></div>
+      <div id="o10-cta-es">Teres 3 bilik · 2 tandas</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o10-cta-kick", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.020);
+      tl.fromTo("#o10-cta-r0", { rotationX: -95, opacity: 0, transformOrigin: "50% 0%" }, { rotationX: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.060);
+      tl.fromTo("#o10-cta-r1", { rotationX: -95, opacity: 0, transformOrigin: "50% 0%" }, { rotationX: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 1.100);
+      tl.fromTo("#o10-cta-r2", { rotationX: -95, opacity: 0, transformOrigin: "50% 0%" }, { rotationX: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 2.453);
+      tl.to("#o10-cta-list", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 4.517);
+      tl.fromTo("#o10-cta-endcard", { rotationX: -70, rotationY: 18, opacity: 0, scale: 0.92, z: -200, transformOrigin: "50% 50%" },
+                { rotationX: 0, rotationY: 0, opacity: 1, scale: 1, z: 0, duration: 0.9, ease: "expo.out" }, 4.767);
+      tl.fromTo("#o10-cta-line", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 5.267);
+      tl.fromTo("#o10-cta-es", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 5.417);
+      tl.fromTo("#o10-cta-shine", { x: -300 }, { x: 900, duration: 1.0, ease: "power2.inOut" }, 5.367);
+      window.__timelines["o10-cta"] = tl;
+    })();
+  </script>
+</template>

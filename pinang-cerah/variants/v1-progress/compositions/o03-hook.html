@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o03-hook-stage { position: absolute; left: 120px; top: 300px; width: 768px; perspective: 1400px; }
+    #o03-hook-card { position: relative; padding: 34px 40px 42px; border-radius: 30px; overflow: hidden; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    .o03-hook-kick { font: 700 28px/1 Inter; letter-spacing: .2em; color: #F2C14E; text-transform: uppercase; margin-bottom: 20px; }
+    .o03-hook-title { font: 900 80px/1.04 Inter; letter-spacing: -.025em; color: #FFFFFF; perspective: 900px; }
+    .o03-hook-w { display: inline-block; }
+    .o03-hook-w.gold { color: #F2C14E; }
+    #o03-hook-shine { position: absolute; top: -30%; left: 0; width: 34%; height: 160%;
+      background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0)); }
+    #o03-hook-rule { height: 4px; width: 120px; background: #F2C14E; border-radius: 2px; margin-top: 26px; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="o03-hook" data-width="1080" data-height="1920">
+    <div id="o03-hook-stage">
+      <div id="o03-hook-card">
+        <div id="o03-hook-shine"></div>
+        <div class="o03-hook-kick" id="o03-hook-kick">PROGRES TERKINI</div>
+        <div class="o03-hook-title"><span class="o03-hook-w gold">Taman</span> <span class="o03-hook-w gold">Pinang</span> <span class="o03-hook-w gold">Cerah</span></div>
+        <div id="o03-hook-rule"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o03-hook-card", { rotationX: -82, opacity: 0, y: -40, filter: "blur(10px)", transformOrigin: "50% 0%" },
+                { rotationX: 0, opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.04);
+      tl.fromTo(".o03-hook-w", { rotationX: -90, opacity: 0, transformOrigin: "50% 100%" },
+                { rotationX: 0, opacity: 1, duration: 0.5, ease: "expo.out", stagger: 0.06 }, 0.18);
+      tl.fromTo("#o03-hook-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.45);
+      tl.fromTo("#o03-hook-shine", { x: -300 }, { x: 1050, duration: 1.0, ease: "power2.inOut" }, 0.5);
+      tl.to("#o03-hook-card", { rotationX: 55, opacity: 0, y: -24, duration: 0.3, ease: "power3.in" }, 2.193);
+      window.__timelines["o03-hook"] = tl;
+    })();
+  </script>
+</template>

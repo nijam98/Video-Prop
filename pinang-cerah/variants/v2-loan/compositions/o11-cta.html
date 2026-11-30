@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o11-cta-list { position: absolute; left: 120px; top: 300px; width: 768px; perspective: 1200px; }
+    .o11-cta-kick { font: 700 28px/1 Inter; letter-spacing: .2em; color: #F2C14E; margin: 0 0 20px 6px; }
+    .o11-cta-row { display: flex; align-items: center; gap: 22px; padding: 22px 30px; margin-bottom: 16px; border-radius: 24px; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    .o11-cta-row .t { font: 900 44px/1.1 Inter; color: #FFFFFF; letter-spacing: -.015em; }
+    .o11-cta-row .t em { font-style: normal; color: #F2C14E; }
+    .o11-cta-ck { flex: none; width: 64px; height: 64px; border-radius: 50%; background: rgba(242,193,78,.12); border: 2px solid rgba(242,193,78,.6);
+      display: flex; align-items: center; justify-content: center; }
+    #o11-cta-end { position: absolute; left: 120px; top: 360px; width: 768px; text-align: center; perspective: 1400px; }
+    #o11-cta-endcard { padding: 46px 36px 50px; border-radius: 34px; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); position: relative; overflow: hidden; }
+    #o11-cta-ek { font: 700 28px/1 Inter; letter-spacing: .22em; color: #F2C14E; }
+    #o11-cta-et { font: 900 96px/1 Inter; color: #FFFFFF; letter-spacing: -.03em; margin-top: 22px; }
+    #o11-cta-es { font: 700 30px/1.25 Inter; color: #C3CAD4; margin-top: 22px; }
+    #o11-cta-line { width: 180px; height: 4px; margin: 26px auto 0; background: #F2C14E; border-radius: 2px; transform-origin: 50% 50%; }
+    #o11-cta-shine { position: absolute; top: -30%; left: 0; width: 30%; height: 160%;
+      background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0)); }
+  </style>
+  <div id="root" data-composition-id="o11-cta" data-width="1080" data-height="1920">
+    <div id="o11-cta-list">
+      
+      
+    </div>
+    <div id="o11-cta-end"><div id="o11-cta-endcard">
+      <div id="o11-cta-shine"></div>
+      <div id="o11-cta-ek">TERES DAH NAK SIAP</div>
+      <div id="o11-cta-et">Taman<br>Pinang Cerah</div>
+      <div id="o11-cta-line"></div>
+      <div id="o11-cta-es">Teres 3 bilik · 2 tandas</div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o11-cta-endcard", { rotationX: -70, rotationY: 18, opacity: 0, scale: 0.92, z: -200, transformOrigin: "50% 50%" },
+                { rotationX: 0, rotationY: 0, opacity: 1, scale: 1, z: 0, duration: 0.9, ease: "expo.out" }, -0.200);
+      tl.fromTo("#o11-cta-line", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.300);
+      tl.fromTo("#o11-cta-es", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 0.450);
+      tl.fromTo("#o11-cta-shine", { x: -300 }, { x: 900, duration: 1.0, ease: "power2.inOut" }, 0.400);
+      window.__timelines["o11-cta"] = tl;
+    })();
+  </script>
+</template>

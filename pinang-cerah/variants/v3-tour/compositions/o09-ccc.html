@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o09-ccc-card { position: absolute; left: 120px; top: 310px; width: 768px; height: 300px; border-radius: 30px; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    #o09-ccc-view { position: absolute; left: 36px; top: 40px; width: 220px; height: 220px; perspective: 900px; }
+    #o09-ccc-tile { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .o09-ccc-face { position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; overflow: hidden; }
+    #o09-ccc-front { background: #F7F4EC; }
+    #o09-ccc-back { background: linear-gradient(160deg,#2b2f38,#15171c); border: 1px solid rgba(255,255,255,.18); transform: rotateY(180deg); }
+    #o09-ccc-band { height: 62px; background: #F2C14E; font: 900 30px/62px Inter; letter-spacing: .18em; color: #15171c; text-align: center; }
+    #o09-ccc-q { font: 900 112px/150px Inter; color: #15171c; text-align: center; letter-spacing: -.03em; }
+    #o09-ccc-col { position: absolute; left: 292px; top: 48px; width: 440px; }
+    .o09-ccc-kick { font: 700 28px/1 Inter; letter-spacing: .2em; color: #F2C14E; }
+    #o09-ccc-title { font: 900 92px/1.05 Inter; color: #FFFFFF; letter-spacing: -.03em; margin-top: 18px; }
+    #o09-ccc-sub { font: 700 28px/1.2 Inter; color: #C3CAD4; margin-top: 10px; }
+  </style>
+  <div id="root" data-composition-id="o09-ccc" data-width="1080" data-height="1920">
+    <div id="o09-ccc-card">
+      <div id="o09-ccc-view"><div id="o09-ccc-tile">
+        <div class="o09-ccc-face" id="o09-ccc-front"><div id="o09-ccc-band">CCC</div><div id="o09-ccc-q">Q1</div></div>
+        <div class="o09-ccc-face" id="o09-ccc-back"></div>
+      </div></div>
+      <div id="o09-ccc-col">
+        <div class="o09-ccc-kick" id="o09-ccc-kick">ANGGARAN CCC</div>
+        <div id="o09-ccc-title">Q1<span style="margin-left:22px">2027</span></div>
+        <div id="o09-ccc-sub">Suku pertama tahun depan</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o09-ccc-card", { rotationY: -70, opacity: 0, transformOrigin: "0% 50%", transformPerspective: 1400 },
+                { rotationY: 0, opacity: 1, duration: 0.65, ease: "expo.out" }, 0.04);
+      tl.fromTo("#o09-ccc-tile", { rotationY: 180, rotationX: 10 }, { rotationY: 0, rotationX: 0, duration: 1.1, ease: "power3.inOut" }, 0.25);
+      tl.fromTo(["#o09-ccc-kick", "#o09-ccc-title", "#o09-ccc-sub"], { opacity: 0, filter: "blur(8px)" },
+                { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.09 }, 0.55);
+      tl.to("#o09-ccc-card", { rotationY: 40, opacity: 0, duration: 0.28, ease: "power3.in" }, 3.180);
+      window.__timelines["o09-ccc"] = tl;
+    })();
+  </script>
+</template>

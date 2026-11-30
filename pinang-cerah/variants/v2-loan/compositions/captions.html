@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #captions-wrap { position: absolute; left: 120px; width: 660px; bottom: 672px; height: 0; perspective: 800px; }
+    .captions-g { position: absolute; left: 0; bottom: 0; width: 660px; text-align: center; opacity: 0; }
+    .captions-g span.box { display: inline-block; padding: 12px 24px 14px; border-radius: 18px; background: rgba(8,10,14,.46);
+      font: 900 54px/1.16 Inter; letter-spacing: -.01em; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.45); }
+    .captions-g em { font-style: normal; color: #F2C14E; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="captions-wrap">
+      <div class="captions-g" id="captions-g0"><span class="box">Yang berniaga perlukan <em class="g">SSM</em></span></div>
+      <div class="captions-g" id="captions-g1"><span class="box">& statement bank <em class="g">6 bulan</em> sahaja</span></div>
+      <div class="captions-g" id="captions-g2"><span class="box">Anda <em class="g">layak memohon</em></span></div>
+      <div class="captions-g" id="captions-g3"><span class="box">Loan <em class="g">LPPSA</em>, loan <em class="g">bank</em> boleh</span></div>
+      <div class="captions-g" id="captions-g4"><span class="box">Teres, <em class="g">3 bilik 2 tandas</em></span></div>
+      <div class="captions-g" id="captions-g5"><span class="box">Progres sekarang</span></div>
+      <div class="captions-g" id="captions-g6"><span class="box">lebih kurang <em class="g">70%</em></span></div>
+      <div class="captions-g" id="captions-g7"><span class="box">Anggaran <em class="g">CCC</em></span></div>
+      <div class="captions-g" id="captions-g8"><span class="box"><em class="g">suku pertama</em> tahun depan</span></div>
+      <div class="captions-g" id="captions-g9"><span class="box">Depan <em class="g">jalan utama</em></span></div>
+      <div class="captions-g" id="captions-g10"><span class="box">Nak pergi <em class="g">Kepala Batas</em></span></div>
+      <div class="captions-g" id="captions-g11"><span class="box">ke <em class="g">Hospital Seberang Jaya</em></span></div>
+      <div class="captions-g" id="captions-g12"><span class="box">pun dekat</span></div>
+      <div class="captions-g" id="captions-g13"><span class="box">Master bedroom <em class="g">sangat luas</em></span></div>
+      <div class="captions-g" id="captions-g14"><span class="box">Tinggi je dekat atas</span></div>
+      <div class="captions-g" id="captions-g15"><span class="box"><em class="g">Fully tiled</em> sampai atas</span></div>
+      <div class="captions-g" id="captions-g16"><span class="box"><em class="g">Bilik ketiga</em></span></div>
+      <div class="captions-g" id="captions-g17"><span class="box">Yang mencari teres</span></div>
+      <div class="captions-g" id="captions-g18"><span class="box">yang dah <em class="g">nak siap</em></span></div>
+      <div class="captions-g" id="captions-g19"><span class="box">Dekat dengan <em class="g">segala kemudahan</em></span></div>
+      <div class="captions-g" id="captions-g20"><span class="box"><em class="g">Taman Pinang Cerah</em></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#captions-g0", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 0.120);
+      tl.to("#captions-g0", { opacity: 0, duration: 0.1, ease: "power2.in" }, 1.280);
+      tl.set("#captions-g0", { opacity: 0, visibility: "hidden" }, 1.380);
+      tl.fromTo("#captions-g1", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 1.380);
+      tl.to("#captions-g1", { opacity: 0, duration: 0.1, ease: "power2.in" }, 3.133);
+      tl.set("#captions-g1", { opacity: 0, visibility: "hidden" }, 3.233);
+      tl.fromTo("#captions-g2", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 3.393);
+      tl.to("#captions-g2", { opacity: 0, duration: 0.1, ease: "power2.in" }, 5.033);
+      tl.set("#captions-g2", { opacity: 0, visibility: "hidden" }, 5.133);
+      tl.fromTo("#captions-g3", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 5.133);
+      tl.to("#captions-g3", { opacity: 0, duration: 0.1, ease: "power2.in" }, 6.767);
+      tl.set("#captions-g3", { opacity: 0, visibility: "hidden" }, 6.867);
+      tl.fromTo("#captions-g4", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 6.887);
+      tl.to("#captions-g4", { opacity: 0, duration: 0.1, ease: "power2.in" }, 8.833);
+      tl.set("#captions-g4", { opacity: 0, visibility: "hidden" }, 8.933);
+      tl.fromTo("#captions-g5", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 8.953);
+      tl.to("#captions-g5", { opacity: 0, duration: 0.1, ease: "power2.in" }, 9.873);
+      tl.set("#captions-g5", { opacity: 0, visibility: "hidden" }, 9.973);
+      tl.fromTo("#captions-g6", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 9.973);
+      tl.to("#captions-g6", { opacity: 0, duration: 0.1, ease: "power2.in" }, 11.733);
+      tl.set("#captions-g6", { opacity: 0, visibility: "hidden" }, 11.833);
+      tl.fromTo("#captions-g7", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 11.833);
+      tl.to("#captions-g7", { opacity: 0, duration: 0.1, ease: "power2.in" }, 13.193);
+      tl.set("#captions-g7", { opacity: 0, visibility: "hidden" }, 13.293);
+      tl.fromTo("#captions-g8", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 13.293);
+      tl.to("#captions-g8", { opacity: 0, duration: 0.1, ease: "power2.in" }, 15.233);
+      tl.set("#captions-g8", { opacity: 0, visibility: "hidden" }, 15.333);
+      tl.fromTo("#captions-g9", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 15.333);
+      tl.to("#captions-g9", { opacity: 0, duration: 0.1, ease: "power2.in" }, 16.733);
+      tl.set("#captions-g9", { opacity: 0, visibility: "hidden" }, 16.833);
+      tl.fromTo("#captions-g10", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 16.893);
+      tl.to("#captions-g10", { opacity: 0, duration: 0.1, ease: "power2.in" }, 18.293);
+      tl.set("#captions-g10", { opacity: 0, visibility: "hidden" }, 18.393);
+      tl.fromTo("#captions-g11", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 18.433);
+      tl.to("#captions-g11", { opacity: 0, duration: 0.1, ease: "power2.in" }, 19.753);
+      tl.set("#captions-g11", { opacity: 0, visibility: "hidden" }, 19.853);
+      tl.fromTo("#captions-g12", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 19.853);
+      tl.to("#captions-g12", { opacity: 0, duration: 0.1, ease: "power2.in" }, 20.633);
+      tl.set("#captions-g12", { opacity: 0, visibility: "hidden" }, 20.733);
+      tl.fromTo("#captions-g13", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 20.753);
+      tl.to("#captions-g13", { opacity: 0, duration: 0.1, ease: "power2.in" }, 22.633);
+      tl.set("#captions-g13", { opacity: 0, visibility: "hidden" }, 22.733);
+      tl.fromTo("#captions-g14", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 22.773);
+      tl.to("#captions-g14", { opacity: 0, duration: 0.1, ease: "power2.in" }, 24.267);
+      tl.set("#captions-g14", { opacity: 0, visibility: "hidden" }, 24.367);
+      tl.fromTo("#captions-g15", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 24.367);
+      tl.to("#captions-g15", { opacity: 0, duration: 0.1, ease: "power2.in" }, 26.100);
+      tl.set("#captions-g15", { opacity: 0, visibility: "hidden" }, 26.200);
+      tl.fromTo("#captions-g16", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 26.200);
+      tl.to("#captions-g16", { opacity: 0, duration: 0.1, ease: "power2.in" }, 28.333);
+      tl.set("#captions-g16", { opacity: 0, visibility: "hidden" }, 28.433);
+      tl.fromTo("#captions-g17", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 28.433);
+      tl.to("#captions-g17", { opacity: 0, duration: 0.1, ease: "power2.in" }, 30.433);
+      tl.set("#captions-g17", { opacity: 0, visibility: "hidden" }, 30.533);
+      tl.fromTo("#captions-g18", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 30.533);
+      tl.to("#captions-g18", { opacity: 0, duration: 0.1, ease: "power2.in" }, 32.013);
+      tl.set("#captions-g18", { opacity: 0, visibility: "hidden" }, 32.113);
+      tl.fromTo("#captions-g19", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 32.113);
+      tl.to("#captions-g19", { opacity: 0, duration: 0.1, ease: "power2.in" }, 34.400);
+      tl.set("#captions-g19", { opacity: 0, visibility: "hidden" }, 34.500);
+      tl.fromTo("#captions-g20", { opacity: 0, rotationX: -60, y: 16, transformOrigin: "50% 100%" },
+                { opacity: 1, rotationX: 0, y: 0, duration: 0.2, ease: "power3.out" }, 34.500);
+      tl.to("#captions-g20", { opacity: 0, duration: 0.1, ease: "power2.in" }, 37.367);
+      tl.set("#captions-g20", { opacity: 0, visibility: "hidden" }, 37.467);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

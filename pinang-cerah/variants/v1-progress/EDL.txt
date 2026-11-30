@@ -1,0 +1,66 @@
+v1-progress: 40.63s
+   0.00-   2.90  overlay progress Dah *70%* siap
+   0.00-   2.90  video   src  10.48- 13.38  [D]
+   0.01          sfx     riser vol 0.22
+   1.99          sfx     thump vol 0.5
+   2.90-   6.40  overlay ccc      
+   2.90-   6.40  video   src  13.90- 17.40  [G]
+   2.99          sfx     whoosh_short vol 0.4
+   4.24          sfx     thump vol 0.42
+   6.28          sfx     whoosh_deep vol 0.42
+   6.40-   8.93  overlay hook     *Taman Pinang Cerah*
+   6.40-   8.93  video   src   0.00-  2.53  [B]
+   8.93-  14.33  overlay map      Depan *jalan utama*
+   8.93-  14.33  video   src   2.74-  8.14  [A]
+   9.03          sfx     whoosh_low vol 0.5
+  11.05          sfx     click vol 0.55
+  12.65          sfx     click vol 0.55
+  14.33-  16.40  overlay specs    
+  14.33-  16.40  video   src   8.36- 10.43  [C]
+  14.65          sfx     thump vol 0.38
+  14.81          sfx     thump vol 0.38
+  14.97          sfx     thump vol 0.38
+  16.40-  19.87  video   src  19.56- 23.03  [E]
+  16.54-  19.87  overlay chip     Autogate & *pagar solid*
+  19.87-  23.50  overlay chip     *Sangat luas*, siling tinggi
+  19.87-  23.50  video   src  34.30- 37.93  [I]
+  23.50-  26.17  video   src  39.66- 42.33  [J1]
+  23.50-  28.00  overlay chip     *Fully tiled* sampai atas
+  26.17-  28.00  video   src  42.92- 44.75  [J2]
+  28.00-  32.77  overlay chip     Menghadap *taman permainan* atau *jalan utama*
+  28.00-  32.77  video   src  81.36- 86.13  [Q]
+  32.77-  34.50  video   src  97.36- 99.09  [S]
+  32.77-  40.63  overlay cta      
+  33.03          sfx     thump vol 0.42
+  34.07          sfx     thump vol 0.42
+  34.50-  37.73  video   src  99.08-102.31  [T]
+  35.42          sfx     thump vol 0.42
+  35.84          sfx     riser vol 0.25
+  37.56          sfx     impact vol 0.42
+  37.73-  39.63  video   src 102.30-104.20  [U]
+  39.63-  40.63  video   src 104.20-105.20  [TAIL]
+
+CAPTIONS
+   0.12-   1.04  Progres sekarang
+   1.04-   2.90  lebih kurang *70%*
+   2.90-   4.36  Anggaran *CCC*
+   4.36-   6.40  *suku pertama* tahun depan
+   6.40-   7.56  Progres terkini
+   7.56-   8.93  *Taman Pinang Cerah*
+   8.93-  10.43  Depan *jalan utama*
+  10.49-  11.99  Nak pergi *Kepala Batas*
+  12.03-  13.45  ke *Hospital Seberang Jaya*
+  13.45-  14.33  pun dekat
+  14.35-  16.40  Teres, *3 bilik 2 tandas*
+  16.40-  17.52  Nampak siap
+  17.52-  19.87  ada *autogate*, pagar yang solid
+  19.89-  21.87  Master bedroom *sangat luas*
+  21.91-  23.50  Tinggi je dekat atas
+  23.50-  26.17  Toilet yang *tinggi*
+  26.17-  28.00  *Fully tiled* sampai atas
+  28.00-  29.72  Ada unit menghadap *taman permainan*
+  29.72-  32.77  Unit ini menghadap *jalan utama*
+  32.77-  34.50  Loan *LPPSA*, loan *bank* boleh
+  34.50-  35.88  Yang berniaga perlukan *SSM*
+  35.88-  37.73  & statement bank *6 bulan* sahaja
+  37.89-  39.63  Anda *layak memohon*

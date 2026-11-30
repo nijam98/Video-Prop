@@ -1,0 +1,8 @@
+node_modules/
+# large / derived media
+pinang-cerah/assets/video/
+pinang-cerah/variants/*/assets/
+**/.hyperframes/
+**/.media/
+**/renders/
+__pycache__/

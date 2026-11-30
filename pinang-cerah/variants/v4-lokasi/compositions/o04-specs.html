@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o04-specs-row { position: absolute; left: 120px; top: 310px; width: 768px; display: flex; gap: 28px; perspective: 1100px; }
+    .o04-specs-tile { flex: 1; height: 272px; border-radius: 26px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    .o04-specs-big { font: 900 118px/1 Inter; color: #FFFFFF; letter-spacing: -.03em; height: 118px; }
+    .o04-specs-ico { height: 118px; display: flex; align-items: center; }
+    .o04-specs-lab { font: 700 28px/1 Inter; letter-spacing: .14em; color: #C3CAD4; margin-top: 18px; }
+  </style>
+  <div id="root" data-composition-id="o04-specs" data-width="1080" data-height="1920">
+    <div id="o04-specs-row">
+      <div class="o04-specs-tile" id="o04-specs-t0"><div class="o04-specs-ico"><svg viewBox="0 0 48 48" width="104" height="104"><path d="M7 23 L24 9 L41 23 M12 19 V39 H36 V19 M20 39 V28 H28 V39" fill="none" stroke="#F2C14E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="o04-specs-lab">TERES</div></div>
+      <div class="o04-specs-tile" id="o04-specs-t1"><div class="o04-specs-big">3</div><div class="o04-specs-lab">BILIK TIDUR</div></div>
+      <div class="o04-specs-tile" id="o04-specs-t2"><div class="o04-specs-big">2</div><div class="o04-specs-lab">TANDAS</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o04-specs-t0", { rotationY: -105, opacity: 0, z: -120, transformOrigin: "0% 50%" },
+                { rotationY: 0, opacity: 1, z: 0, duration: 0.75, ease: "expo.out" }, 0.080);
+      tl.fromTo("#o04-specs-t1", { rotationY: -105, opacity: 0, z: -120, transformOrigin: "0% 50%" },
+                { rotationY: 0, opacity: 1, z: 0, duration: 0.75, ease: "expo.out" }, 0.240);
+      tl.fromTo("#o04-specs-t2", { rotationY: -105, opacity: 0, z: -120, transformOrigin: "0% 50%" },
+                { rotationY: 0, opacity: 1, z: 0, duration: 0.75, ease: "expo.out" }, 0.400);
+      tl.to("#o04-specs-t0", { rotationX: 75, opacity: 0, duration: 0.26, ease: "power3.in", transformOrigin: "50% 0%" }, 1.707);
+      tl.to("#o04-specs-t1", { rotationX: 75, opacity: 0, duration: 0.26, ease: "power3.in", transformOrigin: "50% 0%" }, 1.747);
+      tl.to("#o04-specs-t2", { rotationX: 75, opacity: 0, duration: 0.26, ease: "power3.in", transformOrigin: "50% 0%" }, 1.787);
+      window.__timelines["o04-specs"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o01-progress-card { position: absolute; left: 120px; top: 300px; width: 768px; height: 540px; border-radius: 30px; overflow: hidden; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    .o01-progress-kick { position: absolute; left: 40px; top: 36px; font: 700 28px/1 Inter; letter-spacing: .2em; color: #F2C14E; }
+    .o01-progress-title { position: absolute; left: 40px; top: 78px; font: 900 70px/1.02 Inter; letter-spacing: -.025em; color: #FFFFFF; }
+    .o01-progress-title .gold { color: #F2C14E; }
+    #o01-progress-view { position: absolute; left: 10px; top: 170px; width: 380px; height: 360px; perspective: 900px; perspective-origin: 50% 30%; }
+    #o01-progress-rot { position: absolute; left: 190px; top: 270px; width: 0; height: 0; transform-style: preserve-3d; }
+    #o01-progress-rot div, #o01-progress-rot svg { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+    .o01-progress-face { border: 2px solid rgba(255,255,255,.85); background: rgba(255,255,255,.05); box-sizing: border-box; }
+    .o01-progress-det { border: 2px solid rgba(255,255,255,.55); box-sizing: border-box; }
+    .o01-progress-roof { border: 2px solid rgba(255,255,255,.9); background: rgba(255,255,255,.13); box-sizing: border-box; }
+    #o01-progress-fillbox { width: 0; height: 0; }
+    .o01-progress-fill { background: rgba(242,193,78,.42); border: 1.5px solid rgba(242,193,78,.95); box-sizing: border-box; }
+    .o01-progress-fill.lid { background: rgba(242,193,78,.55); }
+    .o01-progress-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.45), rgba(0,0,0,0)); }
+    #o01-progress-num { position: absolute; left: 410px; top: 205px; height: 168px; display: flex; font: 900 168px/168px Inter;
+      letter-spacing: -.04em; color: #FFFFFF; overflow: hidden; }
+    #o01-progress-tens { display: flex; flex-direction: column; }
+    #o01-progress-tens span { height: 168px; }
+    #o01-progress-pct { color: #F2C14E; font-size: 110px; line-height: 190px; margin-left: 4px; }
+    #o01-progress-lab { position: absolute; left: 414px; top: 392px; font: 700 28px/1.2 Inter; letter-spacing: .14em; color: #C3CAD4; }
+    #o01-progress-track { position: absolute; left: 414px; top: 468px; width: 310px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.16); }
+    #o01-progress-bar { width: 310px; height: 10px; border-radius: 5px; background: #F2C14E; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="o01-progress" data-width="1080" data-height="1920">
+    <div id="o01-progress-card">
+      <div class="o01-progress-kick">PROGRES TERKINI</div>
+      <div class="o01-progress-title">Dah <em class="gold">70%</em> siap</div>
+      <div id="o01-progress-view">
+        <div id="o01-progress-rot">
+          <div class="o01-progress-shadow" style="width:350px;height:300px;transform:translate3d(-175.0px,-150.0px,0) rotateX(90deg)"></div>
+          <div class="o01-progress-face" style="width:210px;height:112px;transform:translate3d(-105.0px,-112px,80.0px)"></div><div class="o01-progress-face" style="width:210px;height:112px;transform:translate3d(-105.0px,-112px,-80.0px) rotateY(180deg)"></div><div class="o01-progress-face" style="width:160px;height:112px;transform:translate3d(-185.0px,-112px,0) rotateY(-90deg)"></div><div class="o01-progress-face" style="width:160px;height:112px;transform:translate3d(25.0px,-112px,0) rotateY(90deg)"></div><div class="o01-progress-det" style="width:34px;height:62px;transform:translate3d(-17px,-62px,81.0px)"></div><div class="o01-progress-det" style="width:44px;height:30px;transform:translate3d(40px,-82px,81.0px)"></div><div class="o01-progress-det" style="width:44px;height:30px;transform:translate3d(-84px,-82px,81.0px)"></div><svg class="o01-progress-gab" width="210" height="66" viewBox="0 0 210 66" style="transform:translate3d(-105.0px,-178px,80.0px) rotateY(0deg)"><polygon points="1,65 105.0,1 209,65" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.85)" stroke-width="2"/></svg><svg class="o01-progress-gab" width="210" height="66" viewBox="0 0 210 66" style="transform:translate3d(-105.0px,-178px,-80.0px) rotateY(180deg)"><polygon points="1,65 105.0,1 209,65" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.85)" stroke-width="2"/></svg><div class="o01-progress-roof" style="width:138.0px;height:184px;transform:translate3d(-121.5px,-237.0px,0) rotateZ(32.15deg) rotateX(90deg)"></div><div class="o01-progress-roof" style="width:138.0px;height:184px;transform:translate3d(-16.5px,-237.0px,0) rotateZ(-32.15deg) rotateX(90deg)"></div>
+          <div id="o01-progress-fillbox"><div class="o01-progress-fill" style="width:198px;height:112px;transform:translate3d(-99.0px,-112px,74.0px)"></div><div class="o01-progress-fill" style="width:198px;height:112px;transform:translate3d(-99.0px,-112px,-74.0px) rotateY(180deg)"></div><div class="o01-progress-fill" style="width:148px;height:112px;transform:translate3d(-173.0px,-112px,0) rotateY(-90deg)"></div><div class="o01-progress-fill" style="width:148px;height:112px;transform:translate3d(25.0px,-112px,0) rotateY(90deg)"></div><div class="o01-progress-fill lid" style="width:198px;height:148px;transform:translate3d(-99.0px,-186.0px,0) rotateX(90deg)"></div></div>
+        </div>
+      </div>
+      <div id="o01-progress-num" data-layout-allow-overflow><div id="o01-progress-tens" data-layout-ignore><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><span>0</span><span id="o01-progress-pct">%</span></div>
+      <div id="o01-progress-lab">PROGRES BINAAN</div>
+      <div id="o01-progress-track"><div id="o01-progress-bar"></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o01-progress-card", { rotationX: 14, scale: 1.04, y: -12, transformOrigin: "50% 0%" },
+                { rotationX: 0, scale: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0);
+      tl.fromTo("#o01-progress-rot", { rotationX: -18, rotationY: -38 }, { rotationX: -18, rotationY: 28, duration: 2.900, ease: "none" }, 0);
+      tl.fromTo("#o01-progress-fillbox", { scaleY: 0.001, transformOrigin: "0px 0px" }, { scaleY: 0.7, duration: 1.5, ease: "power2.inOut" }, 0.450);
+      tl.fromTo("#o01-progress-tens", { y: 0 }, { y: -1176, duration: 1.5, ease: "power2.inOut" }, 0.450);
+      tl.fromTo("#o01-progress-bar", { scaleX: 0 }, { scaleX: 0.7, duration: 1.5, ease: "power2.inOut" }, 0.450);
+      tl.to("#o01-progress-card", { rotationX: 55, opacity: 0, y: -24, duration: 0.3, ease: "power3.in" }, 2.560);
+      window.__timelines["o01-progress"] = tl;
+    })();
+  </script>
+</template>

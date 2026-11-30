@@ -1,0 +1,59 @@
+v3-tour: 36.63s
+   0.00-   3.63  overlay hook     Master bedroom *sangat luas*
+   0.00-   3.63  video   src  34.30- 37.93  [I]
+   3.63-   5.70  overlay specs    
+   3.63-   5.70  video   src   8.36- 10.43  [C]
+   3.95          sfx     thump vol 0.38
+   4.11          sfx     thump vol 0.38
+   4.27          sfx     thump vol 0.38
+   5.70-   7.97  overlay chip     Ini *ruang parking*
+   5.70-   7.97  video   src  24.04- 26.31  [F]
+   7.97-  10.63  video   src  39.66- 42.33  [J1]
+   7.97-  12.47  overlay chip     Tinggi, *fully tiled* sampai atas
+  10.63-  12.47  video   src  42.92- 44.75  [J2]
+  12.47-  16.67  overlay chip     Luas, tinggi, ada *ruang pencahayaan*
+  12.47-  16.67  video   src  55.90- 60.10  [K]
+  16.67-  18.90  overlay chip     Ini *bilik ketiga*
+  16.67-  18.90  video   src  68.48- 70.71  [M]
+  18.90-  22.37  overlay chip     Autogate & *pagar solid*
+  18.90-  22.37  video   src  19.56- 23.03  [E]
+  22.23          sfx     riser vol 0.22
+  22.37-  25.27  overlay progress Hampir *siap*
+  22.37-  25.27  video   src  10.48- 13.38  [D]
+  24.21          sfx     thump vol 0.5
+  25.27-  28.77  overlay ccc      
+  25.27-  28.77  video   src  13.90- 17.40  [G]
+  25.36          sfx     whoosh_short vol 0.4
+  26.61          sfx     thump vol 0.42
+  28.77-  30.50  video   src  97.36- 99.09  [S]
+  28.77-  36.63  overlay cta      
+  29.03          sfx     thump vol 0.42
+  30.07          sfx     thump vol 0.42
+  30.50-  33.73  video   src  99.08-102.31  [T]
+  31.42          sfx     thump vol 0.42
+  31.84          sfx     riser vol 0.25
+  33.56          sfx     impact vol 0.42
+  33.73-  35.63  video   src 102.30-104.20  [U]
+  35.63-  36.63  video   src 104.20-105.20  [TAIL]
+
+CAPTIONS
+   0.12-   2.00  Master bedroom *sangat luas*
+   2.04-   3.63  Tinggi je dekat atas
+   3.65-   5.70  Teres, *3 bilik 2 tandas*
+   5.70-   7.97  Ini *ruang parking*
+   7.97-  10.63  Toilet yang *tinggi*
+  10.63-  12.47  *Fully tiled* sampai atas
+  12.47-  13.65  Bilik kedua
+  13.65-  15.21  *sangat luas*, sangat tinggi
+  15.21-  16.67  Ada *ruang pencahayaan*
+  16.67-  18.90  *Bilik ketiga*
+  18.90-  20.02  Nampak siap
+  20.02-  22.37  ada *autogate*, pagar yang solid
+  22.39-  23.41  Progres sekarang
+  23.41-  25.27  lebih kurang *70%*
+  25.27-  26.73  Anggaran *CCC*
+  26.73-  28.77  *suku pertama* tahun depan
+  28.77-  30.50  Loan *LPPSA*, loan *bank* boleh
+  30.50-  31.88  Yang berniaga perlukan *SSM*
+  31.88-  33.73  & statement bank *6 bulan* sahaja
+  33.89-  35.63  Anda *layak memohon*

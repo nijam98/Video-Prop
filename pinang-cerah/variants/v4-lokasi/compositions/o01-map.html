@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root em { font-style: normal; }
+
+    #o01-map-card { position: absolute; left: 120px; top: 290px; width: 768px; height: 540px; border-radius: 30px; overflow: hidden; background:linear-gradient(160deg,rgba(30,33,40,.80),rgba(10,12,16,.86));border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14); }
+    .o01-map-kick { position: absolute; left: 40px; top: 36px; font: 700 28px/1 Inter; letter-spacing: .2em; color: #F2C14E; z-index: 2; }
+    .o01-map-title { position: absolute; left: 40px; top: 76px; font: 900 66px/1.02 Inter; letter-spacing: -.025em; color: #FFFFFF; z-index: 2; }
+    .o01-map-title .gold { color: #F2C14E; }
+    #o01-map-view { position: absolute; left: 0; top: 150px; width: 768px; height: 390px; overflow: hidden; perspective: 900px; perspective-origin: 50% -10%; }
+    #o01-map-tilt { position: absolute; left: 384px; top: 205px; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(58deg); }
+    #o01-map-spin { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+    #o01-map-plane { position: absolute; left: -380px; top: -380px; width: 760px; height: 760px; transform-style: preserve-3d; }
+    #o01-map-grid { position: absolute; inset: 0; border-radius: 50%;
+      background-image: linear-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,.09) 1.5px, transparent 1.5px);
+      background-size: 48px 48px; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+    .o01-map-road { position: absolute; height: 40px; background: rgba(255,255,255,.20); border-top: 2px solid rgba(255,255,255,.35); border-bottom: 2px solid rgba(255,255,255,.35); }
+    .o01-map-road i { position: absolute; left: 0; right: 0; top: 18px; height: 0; border-top: 3px dashed rgba(255,255,255,.55); }
+    #o01-map-rlab { position: absolute; left: 470px; top: 520px; font: 900 28px/1 Inter; letter-spacing: .2em; color: rgba(255,255,255,.75); }
+    #o01-map-svg { position: absolute; left: 0; top: 0; }
+    #o01-map-svg path { fill: none; stroke: #F2C14E; stroke-width: 6; stroke-linecap: round; }
+    .o01-map-pin { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+    .o01-map-pz { position: absolute; transform-style: preserve-3d; }
+    .o01-map-px { position: absolute; transform-style: preserve-3d; transform: rotateX(-58deg); transform-origin: 0 0; }
+    .o01-map-stand { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+    .o01-map-chip { position: absolute; bottom: 84px; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.15 !important; padding: 12px 20px;
+      border-radius: 14px; font: 900 34px/1 Inter; letter-spacing: .04em; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 12px 26px rgba(0,0,0,.4); }
+    .o01-map-stem { position: absolute; left: -2px; bottom: 6px; width: 4px; height: 80px; background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.2)); }
+    .o01-map-dot { position: absolute; left: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 8px rgba(242,193,78,.22); }
+  </style>
+  <div id="root" data-composition-id="o01-map" data-width="1080" data-height="1920">
+    <div id="o01-map-card">
+      <div class="o01-map-kick">LOKASI STRATEGIK</div>
+      <div class="o01-map-title">Depan <em class="gold">jalan utama</em></div>
+      <div id="o01-map-view"><div id="o01-map-tilt"><div id="o01-map-spin"><div id="o01-map-plane">
+        <div id="o01-map-grid"></div>
+        <div class="o01-map-road" style="left:-80px;top:500px;width:920px"><i></i></div>
+        <div class="o01-map-road" style="left:300px;top:-60px;width:40px;height:560px;border:0;border-left:2px solid rgba(255,255,255,.3);border-right:2px solid rgba(255,255,255,.3)"></div>
+        <div id="o01-map-rlab" data-layout-ignore>JALAN UTAMA</div>
+        <svg id="o01-map-svg" width="760" height="760" viewBox="0 0 760 760"><path id="o01-map-r0" d="M380,470 Q250,429 205,300" stroke-dasharray="254" stroke-dashoffset="254"/><path id="o01-map-r1" d="M380,470 Q456,404 555,425" stroke-dasharray="188" stroke-dashoffset="188"/></svg>
+        <div class="o01-map-pin" style="left:380px;top:470px"><div class="o01-map-pz" id="o01-map-pzh"><div class="o01-map-px"><div class="o01-map-stand" id="o01-map-sth"><div class="o01-map-chip" style="background:#F2C14E;color:#15171c">LOKASI PROJEK</div><div class="o01-map-stem"></div><div class="o01-map-dot" style="background:#F2C14E"></div></div></div></div></div><div class="o01-map-pin" style="left:205px;top:300px"><div class="o01-map-pz" id="o01-map-pz0"><div class="o01-map-px"><div class="o01-map-stand" id="o01-map-st0"><div class="o01-map-chip" style="background:rgba(14,16,20,.88);color:#FFFFFF">Kepala Batas</div><div class="o01-map-stem"></div><div class="o01-map-dot" style="background:#FFFFFF"></div></div></div></div></div><div class="o01-map-pin" style="left:555px;top:425px"><div class="o01-map-pz" id="o01-map-pz1"><div class="o01-map-px"><div class="o01-map-stand" id="o01-map-st1"><div class="o01-map-chip" style="background:rgba(14,16,20,.88);color:#FFFFFF">Hospital<br>Seberang Jaya</div><div class="o01-map-stem"></div><div class="o01-map-dot" style="background:#FFFFFF"></div></div></div></div></div>
+      </div></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#o01-map-card", { rotationX: 14, scale: 1.04, y: -12, transformOrigin: "50% 0%" },
+                { rotationX: 0, scale: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0);
+      tl.fromTo("#o01-map-spin", { rotationZ: -24, scale: 0.86 }, { rotationZ: -8, scale: 1, duration: 5.400, ease: "power1.out" }, 0);
+      tl.fromTo(".o01-map-pz", { rotationZ: 24 }, { rotationZ: 8, duration: 5.400, ease: "power1.out" }, 0);
+      
+
+      tl.fromTo("#o01-map-r0", { strokeDashoffset: 254 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 1.550);
+      tl.fromTo("#o01-map-st0", { scaleY: 0, opacity: 0, transformOrigin: "0px 0px" }, { scaleY: 1, opacity: 1, duration: 0.55, ease: "expo.out" }, 2.100);
+      tl.fromTo("#o01-map-r1", { strokeDashoffset: 188 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 3.150);
+      tl.fromTo("#o01-map-st1", { scaleY: 0, opacity: 0, transformOrigin: "0px 0px" }, { scaleY: 1, opacity: 1, duration: 0.55, ease: "expo.out" }, 3.700);
+      tl.to("#o01-map-card", { rotationX: 55, opacity: 0, y: -24, duration: 0.3, ease: "power3.in" }, 5.060);
+      window.__timelines["o01-map"] = tl;
+    })();
+  </script>
+</template>
