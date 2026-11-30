@@ -295,8 +295,8 @@ def mapscene(sid, dur, kicker, title, pins, frame0=False, here_label="LOKASI PRO
         chip_fg = "#15171c" if gold else INK
         return (f'<div class="{sid}-pin" style="left:{x}px;top:{y}px"><div class="{sid}-pz" id="{sid}-pz{pid}">'
                 f'<div class="{sid}-px"><div class="{sid}-stand" id="{sid}-st{pid}">'
-                f'<div class="{sid}-chip" style="background:{chip_bg};color:{chip_fg}">{label}</div>'
-                f'<div class="{sid}-stem"></div><div class="{sid}-dot" style="background:{GOLD if gold else INK}"></div>'
+                f'<div class="{sid}-chip" style="background:{chip_bg};color:{chip_fg}{"" if gold else ";bottom:54px"}">{label}</div>'
+                f'<div class="{sid}-stem"{"" if gold else ' style="height:48px"'}></div><div class="{sid}-dot" style="background:{GOLD if gold else INK}"></div>'
                 f'</div></div></div></div>')
 
     pin_html.append(pin("h", *here, here_label, True))
@@ -399,7 +399,7 @@ def chip(sid, dur, kicker, title, ic="check", top=320):
 
 
 # ---------------------------------------------------------------- financing rows + end card
-def cta(sid, dur, rows, end_at, estate, end_kicker="ANDA LAYAK MEMOHON"):
+def cta(sid, dur, rows, end_at, estate, area, end_kicker="ANDA LAYAK MEMOHON"):
     """rows: [(local_time, html_text)]; end_at: local time the end card lands."""
     css = f"""
     #{sid}-list {{ position: absolute; left: 120px; top: 300px; width: 768px; perspective: 1200px; }}
@@ -414,6 +414,7 @@ def cta(sid, dur, rows, end_at, estate, end_kicker="ANDA LAYAK MEMOHON"):
     #{sid}-ek {{ font: 700 28px/1 Inter; letter-spacing: .22em; color: {GOLD}; }}
     #{sid}-et {{ font: 900 96px/1 Inter; color: {INK}; letter-spacing: -.03em; margin-top: 22px; }}
     #{sid}-es {{ font: 700 30px/1.25 Inter; color: {MUTED}; margin-top: 22px; }}
+    #{sid}-area {{ display: inline-flex; align-items: center; gap: 10px; font: 900 40px/1 Inter; color: {GOLD}; margin-bottom: 14px; }}
     #{sid}-line {{ width: 180px; height: 4px; margin: 26px auto 0; background: {GOLD}; border-radius: 2px; transform-origin: 50% 50%; }}
     #{sid}-shine {{ position: absolute; top: -30%; left: 0; width: 30%; height: 160%;
       background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0)); }}"""
@@ -431,7 +432,7 @@ def cta(sid, dur, rows, end_at, estate, end_kicker="ANDA LAYAK MEMOHON"):
       <div id="{sid}-ek">{end_kicker}</div>
       <div id="{sid}-et">{est_html}</div>
       <div id="{sid}-line"></div>
-      <div id="{sid}-es">Teres 3 bilik · 2 tandas</div>
+      <div id="{sid}-es"><div id="{sid}-area">{icon("pin", 40)}<span>{area}</span></div>Teres 3 bilik · 2 tandas</div>
     </div></div>"""
     js, sfx = "", []
     if rows:

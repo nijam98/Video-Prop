@@ -6,7 +6,7 @@ import json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from data import SEGMENTS, ESTATE, CCC_LABEL  # noqa: E402
+from data import SEGMENTS, ESTATE, AREA, CCC_LABEL  # noqa: E402
 import scenes as S  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -30,9 +30,9 @@ VARIANTS = {
         "overlays": [
             ("progress", dict(kicker="PROGRES TERKINI", title="Dah *70%* siap"), ("D", "start"), ("D", "end")),
             ("ccc", {}, ("G", "start"), ("G", "end")),
-            ("hook", dict(kicker="PROGRES TERKINI", title=f"*{ESTATE}*"), ("B", "start"), ("B", "end")),
-            ("map", dict(kicker="LOKASI", title="Depan *jalan utama*",
-                         pins=[("Kepala Batas", (205, 300), ("A", 4.84)), ("Hospital<br>Seberang Jaya", (555, 425), ("A", 6.44))]),
+            ("hook", dict(kicker="BUKIT PINANG, KEDAH", title=f"*{ESTATE}*"), ("B", "start"), ("B", "end")),
+            ("map", dict(kicker="BUKIT PINANG, KEDAH", title="Depan *jalan utama*",
+                         pins=[("Kepala Batas", (205, 300), ("A", 4.84)), ("Hospital<br>Sultanah Bahiyah", (575, 330), ("A", 6.44))]),
              ("A", "start"), ("A", "end")),
             ("specs", {}, ("C", "start"), ("C", "end")),
             ("chip", dict(kicker="DAH SIAP DIPASANG", title="Autogate & *pagar solid*", ic="gate"), ("E", 19.70), ("E", "end")),
@@ -54,8 +54,8 @@ VARIANTS = {
             ("specs", {}, ("C", "start"), ("C", "end")),
             ("progress", dict(kicker="PROGRES BINAAN", title="Hampir *siap*", count_at=0.3), ("D", "start"), ("D", "end")),
             ("ccc", {}, ("G", "start"), ("G", "end")),
-            ("map", dict(kicker="LOKASI", title="Depan *jalan utama*",
-                         pins=[("Kepala Batas", (205, 300), ("A", 4.84)), ("Hospital<br>Seberang Jaya", (555, 425), ("A", 6.44))]),
+            ("map", dict(kicker="BUKIT PINANG, KEDAH", title="Depan *jalan utama*",
+                         pins=[("Kepala Batas", (205, 300), ("A", 4.84)), ("Hospital<br>Sultanah Bahiyah", (575, 330), ("A", 6.44))]),
              ("A", "start"), ("A", "end")),
             ("chip", dict(kicker="MASTER BEDROOM", title="*Sangat luas*, siling tinggi", ic="bed"), ("I", "start"), ("I", "end")),
             ("chip", dict(kicker="BILIK AIR", title="*Fully tiled* sampai atas", ic="bath"), ("J2", "start"), ("J2", "end")),
@@ -86,17 +86,17 @@ VARIANTS = {
         "title": "Lokasi strategik",
         "order": ["A", "B", "Q", "C", "D", "G", "I", "R1", "R2", "R3", "S", "T", "U", "TAIL"],
         "overlays": [
-            ("map", dict(kicker="LOKASI STRATEGIK", title="Depan *jalan utama*", frame0=True,
-                         pins=[("Kepala Batas", (205, 300), ("A", 4.84)), ("Hospital<br>Seberang Jaya", (555, 425), ("A", 6.44))]),
+            ("map", dict(kicker="BUKIT PINANG, KEDAH", title="Depan *jalan utama*", frame0=True,
+                         pins=[("Kepala Batas", (205, 300), ("A", 4.84)), ("Hospital<br>Sultanah Bahiyah", (575, 330), ("A", 6.44))]),
              ("A", "start"), ("A", "end")),
-            ("hook", dict(kicker="PROGRES TERKINI", title=f"*{ESTATE}*"), ("B", "start"), ("B", "end")),
+            ("hook", dict(kicker="BUKIT PINANG, KEDAH", title=f"*{ESTATE}*"), ("B", "start"), ("B", "end")),
             ("chip", dict(kicker="PILIHAN UNIT", title="Menghadap *taman permainan* atau *jalan utama*", ic="pin"), ("Q", "start"), ("Q", "end")),
             ("specs", {}, ("C", "start"), ("C", "end")),
             ("progress", dict(kicker="PROGRES BINAAN", title="Dah *70%* siap", count_at=0.3), ("D", "start"), ("D", "end")),
             ("ccc", {}, ("G", "start"), ("G", "end")),
             ("chip", dict(kicker="MASTER BEDROOM", title="*Sangat luas*, siling tinggi", ic="bed"), ("I", "start"), ("I", "end")),
             ("chip", dict(kicker="DAH NAK SIAP", title="Dekat *segala kemudahan*", ic="pin"), ("R1", "start"), ("R2", "end")),
-            ("hook", dict(kicker="TERES 3 BILIK 2 TANDAS", title=f"*{ESTATE}*"), ("R3", "start"), ("R3", "end")),
+            ("hook", dict(kicker="BUKIT PINANG, KEDAH", title=f"*{ESTATE}*"), ("R3", "start"), ("R3", "end")),
             ("cta", dict(rows=[(("S", 97.42), "Loan *LPPSA*"), (("S", 98.46), "Loan *bank*"),
                                (("T", 99.80), "Berniaga: *SSM* + penyata bank *6 bulan*")],
                          end_at=("U", "start")), ("S", "start"), ("TAIL", "end")),
@@ -163,7 +163,7 @@ def build(name, spec):
             html, sfx = S.chip(sid, dur, p["kicker"], p["title"], p.get("ic", "check"))
         elif kind == "cta":
             rows = [(r3(at(anc) - s0), txt) for anc, txt in p["rows"]]
-            html, sfx = S.cta(sid, dur, rows, r3(at(p["end_at"]) - s0), ESTATE, p.get("end_kicker", "ANDA LAYAK MEMOHON"))
+            html, sfx = S.cta(sid, dur, rows, r3(at(p["end_at"]) - s0), ESTATE, AREA, p.get("end_kicker", "ANDA LAYAK MEMOHON"))
         else:
             raise ValueError(kind)
         with open(os.path.join(pdir, "compositions", f"{sid}.html"), "w") as fh:

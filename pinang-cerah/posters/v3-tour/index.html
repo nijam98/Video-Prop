@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0c0f; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; }
+      #root em { font-style: normal; color: #F2C14E; }
+      #hero { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(6,7,10,.70) 0px, rgba(6,7,10,.50) 640px, rgba(6,7,10,.12) 820px,
+                                    rgba(6,7,10,.25) 960px, rgba(6,7,10,.66) 1200px, rgba(6,7,10,.80) 1920px); }
+      #kick { position: absolute; left: 120px; top: 330px; display: inline-flex; align-items: center; gap: 14px;
+        font: 900 30px/1 Inter; letter-spacing: .22em; color: #fff; }
+      #kick i { width: 46px; height: 4px; background: #F2C14E; display: block; }
+      #head { position: absolute; left: 124px; top: 392px; width: 772px; font: 900 118px/1.0 Inter; letter-spacing: -.035em;
+        color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+      #stage { position: absolute; left: 120px; top: 720px; width: 768px; perspective: 1300px; }
+      #slab { display: inline-flex; align-items: center; gap: 18px; padding: 28px 38px 28px 26px; border-radius: 28px;
+        background: linear-gradient(160deg, #FFD978, #F2C14E 55%, #E2A93A); color: #15171c;
+        transform: rotateX(16deg) rotateY(-14deg) rotateZ(-3deg); transform-origin: 0 50%;
+        box-shadow: 0 1px 0 #b8862a, 0 2px 0 #b8862a, 0 3px 0 #b8862a, 0 4px 0 #b8862a, 0 5px 0 #b8862a, 0 6px 0 #b8862a, 0 7px 0 #b8862a, 0 8px 0 #b8862a, 0 9px 0 #b8862a, 0 10px 0 #b8862a, 0 11px 0 #b8862a, 0 12px 0 #b8862a, 0 30px 40px rgba(0,0,0,.55); }
+      #slab .t { white-space: nowrap; }
+      #slab .a { display: block; font: 900 80px/0.95 Inter; letter-spacing: -.03em; }
+      #slab .b { display: block; font: 900 36px/1 Inter; letter-spacing: .34em; margin-top: 10px; }
+      #slab svg path { stroke: #15171c; }
+      #estate { position: absolute; left: 124px; top: 968px; font: 900 56px/1.1 Inter; color: #fff; letter-spacing: -.02em;
+        text-shadow: 0 4px 22px rgba(0,0,0,.55); }
+      #chips { position: absolute; left: 120px; top: 1070px; width: 768px; display: flex; flex-wrap: wrap; gap: 14px; }
+      .chip { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 16px; border-radius: 18px;
+        background: rgba(14,16,20,.82); border: 1px solid rgba(255,255,255,.18); font: 700 32px/1 Inter; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <img id="hero" class="clip" data-start="0" data-duration="1" src="assets/hero_69.6.jpg" alt="" />
+      <div id="shade"></div>
+      <div id="kick"><i></i>HOUSE TOUR</div>
+      <div id="head">Teres<br><em class="g">3 bilik</em></div>
+      <div id="stage"><div id="slab"><svg viewBox="0 0 48 48" width="64" height="64"><path d="M24 43 C24 43 10 29 10 19 a14 14 0 0 1 28 0 C38 29 24 43 24 43 Z M19 19 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" fill="none" stroke="#F2C14E" stroke-width="3" stroke-linejoin="round"/></svg><span class="t"><span class="a">BUKIT PINANG</span><span class="b">KEDAH</span></span></div></div>
+      <div id="estate">Taman Pinang Ceria</div>
+      <div id="chips"><div class="chip"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M12 25 l8 8 l16 -18" fill="none" stroke="#F2C14E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 tandas</span></div><div class="chip"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M12 25 l8 8 l16 -18" fill="none" stroke="#F2C14E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Master bedroom luas</span></div><div class="chip"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M12 25 l8 8 l16 -18" fill="none" stroke="#F2C14E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fully tiled</span></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

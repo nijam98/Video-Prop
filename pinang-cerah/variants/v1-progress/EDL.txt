@@ -8,7 +8,7 @@ v1-progress: 40.63s
    2.99          sfx     whoosh_short vol 0.4
    4.24          sfx     thump vol 0.42
    6.28          sfx     whoosh_deep vol 0.42
-   6.40-   8.93  overlay hook     *Taman Pinang Cerah*
+   6.40-   8.93  overlay hook     *Taman Pinang Ceria*
    6.40-   8.93  video   src   0.00-  2.53  [B]
    8.93-  14.33  overlay map      Depan *jalan utama*
    8.93-  14.33  video   src   2.74-  8.14  [A]
@@ -46,10 +46,10 @@ CAPTIONS
    2.90-   4.36  Anggaran *CCC*
    4.36-   6.40  *suku pertama* tahun depan
    6.40-   7.56  Progres terkini
-   7.56-   8.93  *Taman Pinang Cerah*
+   7.56-   8.93  *Taman Pinang Ceria*
    8.93-  10.43  Depan *jalan utama*
   10.49-  11.99  Nak pergi *Kepala Batas*
-  12.03-  13.45  ke *Hospital Seberang Jaya*
+  12.03-  13.45  ke *Hospital Sultanah Bahiyah*
   13.45-  14.33  pun dekat
   14.35-  16.40  Teres, *3 bilik 2 tandas*
   16.40-  17.52  Nampak siap

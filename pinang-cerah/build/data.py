@@ -1,22 +1,23 @@
-"""Edit decision data for the Taman Pinang Cerah walkthrough (source: IMG walkthrough, 105 s).
+"""Edit decision data for the Taman Pinang Ceria (Bukit Pinang, Kedah) walkthrough (source: IMG walkthrough, 105 s).
 
 Times are in SOURCE seconds. Word timings come from Whisper medium (checked against the
 speech-energy envelope); spelling comes from Whisper large-v3 plus manual correction.
 """
 
-ESTATE = "Taman Pinang Cerah"  # not verifiable online: confirm spelling with the client
+ESTATE = "Taman Pinang Ceria"  # confirmed by the client
+AREA = "Bukit Pinang, Kedah"
 CCC_LABEL = "Q1 2027"          # speaker: "Anggaran CCC kuartal pertama tahun depan" (filmed Oct/Nov 2026)
 
 # id: (src_in, src_out, [caption groups (src_start, src_end, text with *gold* words)])
 SEGMENTS = {
     "B": (0.00, 2.55, [
         (0.05, 1.08, "Progres terkini"),
-        (1.22, 2.50, "*Taman Pinang Cerah*"),
+        (1.22, 2.50, "*Taman Pinang Ceria*"),
     ]),
     "A": (2.74, 8.15, [
         (2.80, 4.12, "Depan *jalan utama*"),
         (4.36, 5.68, "Nak pergi *Kepala Batas*"),
-        (5.90, 7.32, "ke *Hospital Seberang Jaya*"),
+        (5.90, 7.32, "ke *Hospital Sultanah Bahiyah*"),
         (7.32, 8.10, "pun dekat"),
     ]),
     "C": (8.36, 10.42, [
@@ -67,7 +68,7 @@ SEGMENTS = {
         (91.56, 93.84, "Dekat dengan *segala kemudahan*"),
     ]),
     "R3": (94.04, 97.00, [
-        (94.10, 96.96, "*Taman Pinang Cerah*"),
+        (94.10, 96.96, "*Taman Pinang Ceria*"),
     ]),
     "S": (97.36, 99.08, [
         (97.42, 99.04, "Loan *LPPSA*, loan *bank* boleh"),

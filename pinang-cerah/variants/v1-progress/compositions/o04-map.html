@@ -30,15 +30,15 @@
   </style>
   <div id="root" data-composition-id="o04-map" data-width="1080" data-height="1920">
     <div id="o04-map-card">
-      <div class="o04-map-kick">LOKASI</div>
+      <div class="o04-map-kick">BUKIT PINANG, KEDAH</div>
       <div class="o04-map-title">Depan <em class="gold">jalan utama</em></div>
       <div id="o04-map-view"><div id="o04-map-tilt"><div id="o04-map-spin"><div id="o04-map-plane">
         <div id="o04-map-grid"></div>
         <div class="o04-map-road" style="left:-80px;top:500px;width:920px"><i></i></div>
         <div class="o04-map-road" style="left:300px;top:-60px;width:40px;height:560px;border:0;border-left:2px solid rgba(255,255,255,.3);border-right:2px solid rgba(255,255,255,.3)"></div>
         <div id="o04-map-rlab" data-layout-ignore>JALAN UTAMA</div>
-        <svg id="o04-map-svg" width="760" height="760" viewBox="0 0 760 760"><path id="o04-map-r0" d="M380,470 Q250,429 205,300" stroke-dasharray="254" stroke-dashoffset="254"/><path id="o04-map-r1" d="M380,470 Q456,404 555,425" stroke-dasharray="188" stroke-dashoffset="188"/></svg>
-        <div class="o04-map-pin" style="left:380px;top:470px"><div class="o04-map-pz" id="o04-map-pzh"><div class="o04-map-px"><div class="o04-map-stand" id="o04-map-sth"><div class="o04-map-chip" style="background:#F2C14E;color:#15171c">LOKASI PROJEK</div><div class="o04-map-stem"></div><div class="o04-map-dot" style="background:#F2C14E"></div></div></div></div></div><div class="o04-map-pin" style="left:205px;top:300px"><div class="o04-map-pz" id="o04-map-pz0"><div class="o04-map-px"><div class="o04-map-stand" id="o04-map-st0"><div class="o04-map-chip" style="background:rgba(14,16,20,.88);color:#FFFFFF">Kepala Batas</div><div class="o04-map-stem"></div><div class="o04-map-dot" style="background:#FFFFFF"></div></div></div></div></div><div class="o04-map-pin" style="left:555px;top:425px"><div class="o04-map-pz" id="o04-map-pz1"><div class="o04-map-px"><div class="o04-map-stand" id="o04-map-st1"><div class="o04-map-chip" style="background:rgba(14,16,20,.88);color:#FFFFFF">Hospital<br>Seberang Jaya</div><div class="o04-map-stem"></div><div class="o04-map-dot" style="background:#FFFFFF"></div></div></div></div></div>
+        <svg id="o04-map-svg" width="760" height="760" viewBox="0 0 760 760"><path id="o04-map-r0" d="M380,470 Q250,429 205,300" stroke-dasharray="254" stroke-dashoffset="254"/><path id="o04-map-r1" d="M380,470 Q442,351 575,330" stroke-dasharray="250" stroke-dashoffset="250"/></svg>
+        <div class="o04-map-pin" style="left:380px;top:470px"><div class="o04-map-pz" id="o04-map-pzh"><div class="o04-map-px"><div class="o04-map-stand" id="o04-map-sth"><div class="o04-map-chip" style="background:#F2C14E;color:#15171c">LOKASI PROJEK</div><div class="o04-map-stem"></div><div class="o04-map-dot" style="background:#F2C14E"></div></div></div></div></div><div class="o04-map-pin" style="left:205px;top:300px"><div class="o04-map-pz" id="o04-map-pz0"><div class="o04-map-px"><div class="o04-map-stand" id="o04-map-st0"><div class="o04-map-chip" style="background:rgba(14,16,20,.88);color:#FFFFFF;bottom:54px">Kepala Batas</div><div class="o04-map-stem" style="height:48px"></div><div class="o04-map-dot" style="background:#FFFFFF"></div></div></div></div></div><div class="o04-map-pin" style="left:575px;top:330px"><div class="o04-map-pz" id="o04-map-pz1"><div class="o04-map-px"><div class="o04-map-stand" id="o04-map-st1"><div class="o04-map-chip" style="background:rgba(14,16,20,.88);color:#FFFFFF;bottom:54px">Hospital<br>Sultanah Bahiyah</div><div class="o04-map-stem" style="height:48px"></div><div class="o04-map-dot" style="background:#FFFFFF"></div></div></div></div></div>
       </div></div></div></div>
     </div>
   </div>
@@ -54,7 +54,7 @@
 
       tl.fromTo("#o04-map-r0", { strokeDashoffset: 254 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 1.550);
       tl.fromTo("#o04-map-st0", { scaleY: 0, opacity: 0, transformOrigin: "0px 0px" }, { scaleY: 1, opacity: 1, duration: 0.55, ease: "expo.out" }, 2.100);
-      tl.fromTo("#o04-map-r1", { strokeDashoffset: 188 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 3.150);
+      tl.fromTo("#o04-map-r1", { strokeDashoffset: 250 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 3.150);
       tl.fromTo("#o04-map-st1", { scaleY: 0, opacity: 0, transformOrigin: "0px 0px" }, { scaleY: 1, opacity: 1, duration: 0.55, ease: "expo.out" }, 3.700);
       tl.to("#o04-map-card", { rotationX: 55, opacity: 0, y: -24, duration: 0.3, ease: "power3.in" }, 5.060);
       window.__timelines["o04-map"] = tl;

@@ -4,7 +4,7 @@ v4-lokasi: 41.70s
    2.11          sfx     click vol 0.55
    3.71          sfx     click vol 0.55
    5.28          sfx     whoosh_deep vol 0.42
-   5.40-   7.93  overlay hook     *Taman Pinang Cerah*
+   5.40-   7.93  overlay hook     *Taman Pinang Ceria*
    5.40-   7.93  video   src   0.00-  2.53  [B]
    7.93-  12.70  overlay chip     Menghadap *taman permainan* atau *jalan utama*
    7.93-  12.70  video   src  81.36- 86.13  [Q]
@@ -27,7 +27,7 @@ v4-lokasi: 41.70s
   24.80-  30.87  overlay chip     Dekat *segala kemudahan*
   26.90-  30.87  video   src  89.92- 93.89  [R2]
   30.75          sfx     whoosh_deep vol 0.42
-  30.87-  33.83  overlay hook     *Taman Pinang Cerah*
+  30.87-  33.83  overlay hook     *Taman Pinang Ceria*
   30.87-  33.83  video   src  94.04- 97.01  [R3]
   33.83-  35.57  video   src  97.36- 99.09  [S]
   33.83-  41.70  overlay cta      
@@ -43,10 +43,10 @@ v4-lokasi: 41.70s
 CAPTIONS
    0.12-   1.50  Depan *jalan utama*
    1.56-   3.06  Nak pergi *Kepala Batas*
-   3.10-   4.52  ke *Hospital Seberang Jaya*
+   3.10-   4.52  ke *Hospital Sultanah Bahiyah*
    4.52-   5.40  pun dekat
    5.40-   6.56  Progres terkini
-   6.56-   7.93  *Taman Pinang Cerah*
+   6.56-   7.93  *Taman Pinang Ceria*
    7.93-   9.65  Ada unit menghadap *taman permainan*
    9.65-  12.70  Unit ini menghadap *jalan utama*
   12.72-  14.77  Teres, *3 bilik 2 tandas*
@@ -59,7 +59,7 @@ CAPTIONS
   24.80-  26.90  Yang mencari teres
   26.90-  28.48  yang dah *nak siap*
   28.48-  30.87  Dekat dengan *segala kemudahan*
-  30.87-  33.83  *Taman Pinang Cerah*
+  30.87-  33.83  *Taman Pinang Ceria*
   33.83-  35.57  Loan *LPPSA*, loan *bank* boleh
   35.57-  36.95  Yang berniaga perlukan *SSM*
   36.95-  38.80  & statement bank *6 bulan* sahaja

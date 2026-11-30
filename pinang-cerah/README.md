@@ -1,4 +1,4 @@
-# Taman Pinang Cerah — 4 footage TikTok / IG Reels (HyperFrames)
+# Taman Pinang Ceria, Bukit Pinang, Kedah — 4 footage TikTok / IG Reels (HyperFrames)
 
 Sumber: walkthrough 105 s (iPhone 4K HDR). Diedit kepada 4 video menegak 1080×1920, 30 fps.
 
@@ -7,7 +7,7 @@ Sumber: walkthrough 105 s (iPhone 4K HDR). Diedit kepada 4 video menegak 1080×1
 | `variants/v1-progress` | "Dah 70% siap" + rumah 3D terisi 70% | ~40.6 s |
 | `variants/v2-loan` | "Berniaga sendiri? Cuma perlu SSM + penyata bank 6 bulan" | ~38.5 s |
 | `variants/v3-tour` | "Master bedroom sangat luas" (house tour) | ~36.6 s |
-| `variants/v4-lokasi` | Peta 3D "Depan jalan utama" → Kepala Batas, Hospital Seberang Jaya | ~41.7 s |
+| `variants/v4-lokasi` | Peta 3D "Depan jalan utama" → Kepala Batas, Hospital Sultanah Bahiyah | ~41.7 s |
 
 Setiap variasi: EDL penuh dalam `variants/<v>/EDL.txt`.
 
@@ -26,6 +26,8 @@ python3 build/build.py
 # 3. semak & render
 cd variants/v1-progress && npx hyperframes check && npx hyperframes render -q delivery -o ../../renders/v1-progress.mp4
 ```
+
+Poster thumbnail (1080×1920, highlight "Bukit Pinang, Kedah"): `python3 build/posters.py` lalu `cd posters/<v> && npx hyperframes snapshot --at 0.5 --no-end`. PNG siap dalam `posters/png/`.
 
 Edit teks / masa: `build/data.py` (segmen + caption), `build/build.py` (susunan & overlay setiap variasi), `build/scenes.py` (reka bentuk scene 3D).
 
