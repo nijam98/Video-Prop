@@ -5,3 +5,4 @@ renders/
 **/.hyperframes/
 *.mp4
 !**/assets/sfx/*
+posters/*/snap/

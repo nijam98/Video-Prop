@@ -54,7 +54,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#c01-slab",{rotationX:18,z:-90,transformOrigin:"50% 0%"},{rotationX:0,z:0,duration:0.9,ease:"expo.out"},0);
-      tl.fromTo("#c01-ico",{z:150,rotationY:-35},{z:34,rotationY:0,duration:0.85,ease:"expo.out"},0);
+      tl.set("#c01-ico",{z:34,rotationY:0},0);
       tl.fromTo("#c01-flipper",{rotationX:0},{rotationX:-180,duration:0.62,ease:"back.out(1.25)"},1.040);
       tl.to("#c01-slab",{rotationX:72,transformOrigin:"50% 0%",duration:0.3,ease:"power3.in"},3.14);
       tl.to("#c01-wrap",{opacity:0,filter:"blur(6px)",duration:0.3,ease:"power3.in"},3.14);

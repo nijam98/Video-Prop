@@ -60,9 +60,9 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#c01-slab",{rotationX:18,z:-90,transformOrigin:"50% 0%"},{rotationX:0,z:0,duration:0.9,ease:"expo.out"},0);
-      const R = HF3D.house(document.getElementById("c01-cv")); const st = { t: 0 }; R(0);
-      tl.to(st,{t:3.865,duration:3.865,ease:"none",onUpdate:()=>R(st.t)},0);
-      tl.fromTo("#c01-c1",{rotationX:-90,opacity:0,transformOrigin:"50% 0%"},{rotationX:0,opacity:1,duration:0.5,ease:"back.out(1.4)"},0.000);
+      const R = HF3D.house(document.getElementById("c01-cv")); const st = { t: 1.0 }; R(1.0);
+      tl.fromTo(st,{t:1.0},{t:4.865,duration:3.865,ease:"none",onUpdate:()=>R(st.t)},0);
+      tl.set("#c01-c1",{rotationX:0,opacity:1},0);
       tl.fromTo("#c01-c2",{rotationX:-90,opacity:0,transformOrigin:"50% 0%"},{rotationX:0,opacity:1,duration:0.5,ease:"back.out(1.4)"},1.415);
       tl.fromTo("#c01-sub",{opacity:0,filter:"blur(8px)",y:8},{opacity:1,filter:"blur(0px)",y:0,duration:0.22,ease:"power3.out"},1.855);
       tl.to("#c01-slab",{rotationX:72,transformOrigin:"50% 0%",duration:0.3,ease:"power3.in"},3.505);

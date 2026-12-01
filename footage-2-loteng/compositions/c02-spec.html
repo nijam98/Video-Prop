@@ -62,8 +62,8 @@
       tl.fromTo("#c02-wrap",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},0);
       tl.fromTo("#c02-slab",{rotationX:62,y:60,z:-240,transformOrigin:"50% 100%"},{rotationX:0,y:0,z:0,duration:0.8,ease:"expo.out"},0);
       tl.fromTo("#c02-title .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.15,stagger:0.065,ease:"power2.out"},0.16);
-      const R = HF3D.house(document.getElementById("c02-cv")); const st = { t: 0 }; R(0);
-      tl.to(st,{t:3.660,duration:3.660,ease:"none",onUpdate:()=>R(st.t)},0);
+      const R = HF3D.house(document.getElementById("c02-cv")); const st = { t: 0.0 }; R(0.0);
+      tl.fromTo(st,{t:0.0},{t:3.660,duration:3.660,ease:"none",onUpdate:()=>R(st.t)},0);
       tl.fromTo("#c02-c1",{rotationX:-90,opacity:0,transformOrigin:"50% 0%"},{rotationX:0,opacity:1,duration:0.5,ease:"back.out(1.4)"},0.640);
       tl.fromTo("#c02-c2",{rotationX:-90,opacity:0,transformOrigin:"50% 0%"},{rotationX:0,opacity:1,duration:0.5,ease:"back.out(1.4)"},1.340);
       tl.fromTo("#c02-sub",{opacity:0,filter:"blur(8px)",y:8},{opacity:1,filter:"blur(0px)",y:0,duration:0.22,ease:"power3.out"},1.780);

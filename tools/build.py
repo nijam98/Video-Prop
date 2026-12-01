@@ -120,7 +120,10 @@ def entrance_js(cid, enter, instant, has_ico=True):
         js.append(f'tl.fromTo("{Wr}",{{opacity:0}},{{opacity:1,duration:0.3,ease:"power2.out"}},0);')
         js.append(f'tl.fromTo("{S}",{{rotationX:62,y:60,z:-240,transformOrigin:"50% 100%"}},{{rotationX:0,y:0,z:0,duration:0.8,ease:"expo.out"}},0);')
     if has_ico:
-        js.append(f'tl.fromTo("#{cid}-ico",{{z:150,rotationY:-35}},{{z:34,rotationY:0,duration:0.85,ease:"expo.out"}},{0 if instant else 0.04});')
+        if instant:
+            js.append(f'tl.set("#{cid}-ico",{{z:34,rotationY:0}},0);')
+        else:
+            js.append(f'tl.fromTo("#{cid}-ico",{{z:150,rotationY:-35}},{{z:34,rotationY:0,duration:0.85,ease:"expo.out"}},0.04);')
     if not instant:
         js.append(f'tl.fromTo("#{cid}-title .w",{{opacity:0,filter:"blur(6px)"}},{{opacity:1,filter:"blur(0px)",duration:0.15,stagger:0.065,ease:"power2.out"}},0.16);')
     return js
@@ -195,10 +198,14 @@ def k_spec(cid, o, dur, rel):
         </div>
         <div class="ov-edge" data-layout-ignore></div>"""
     js = entrance_js(cid, "rise", inst, has_ico=False)
-    js.append(f'const R = HF3D.house(document.getElementById("{cid}-cv")); const st = {{ t: 0 }}; R(0);')
-    js.append(f'tl.to(st,{{t:{dur:.3f},duration:{dur:.3f},ease:"none",onUpdate:()=>R(st.t)}},0);')
+    off = 1.0 if inst else 0.0  # a frame-0 hook shows the house already landed
+    js.append(f'const R = HF3D.house(document.getElementById("{cid}-cv")); const st = {{ t: {off} }}; R({off});')
+    js.append(f'tl.fromTo(st,{{t:{off}}},{{t:{dur + off:.3f},duration:{dur:.3f},ease:"none",onUpdate:()=>R(st.t)}},0);')
     for n, key in ((1, "c1At"), (2, "c2At")):
         at = 0 if inst and n == 1 else max(0.3, rel(o[key]))
+        if at == 0:
+            js.append(f'tl.set("#{cid}-c{n}",{{rotationX:0,opacity:1}},0);')
+            continue
         js.append(f'tl.fromTo("#{cid}-c{n}",{{rotationX:-90,opacity:0,transformOrigin:"50% 0%"}},{{rotationX:0,opacity:1,duration:0.5,ease:"back.out(1.4)"}},{at:.3f});')
     js.append(sub_js(f"#{cid}-sub", max(0.6, rel(o["subAt"]))))
     js += exit_js(cid, "rise", dur)
@@ -255,8 +262,11 @@ def k_loan(cid, o, dur, rel):
     js = entrance_js(cid, "flipX", inst, has_ico=False)
     o["_rows"] = []
     for i, (_, _, at) in enumerate(o["rows"]):
-        t = max(0.35, rel(at))
+        t = 0 if (inst and i == 0) else max(0.35, rel(at))
         o["_rows"].append(t)
+        if t == 0:
+            js.append(f'tl.set("#{cid}-r{i}",{{rotationX:0,opacity:1}},0);')
+            continue
         js.append(f'tl.fromTo("#{cid}-r{i}",{{rotationX:-90,opacity:0,transformOrigin:"50% 0%"}},{{rotationX:0,opacity:1,duration:0.5,ease:"back.out(1.3)"}},{t:.3f});')
     js += exit_js(cid, "flipX", dur)
     return body, js
