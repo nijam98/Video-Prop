@@ -6,3 +6,4 @@ renders/
 *.mp4
 !**/assets/sfx/*
 posters/*/snap/
+__pycache__/
