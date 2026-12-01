@@ -1,0 +1,7 @@
+node_modules/
+media/
+renders/
+**/assets/source.mp4
+**/.hyperframes/
+*.mp4
+!**/assets/sfx/*

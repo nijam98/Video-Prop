@@ -1,0 +1,10 @@
+{
+  "name": "footage-2-loteng",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.4 preview",
+    "check": "npx --yes hyperframes@0.10.4 check",
+    "render": "npx --yes hyperframes@0.10.4 render"
+  }
+}
