@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #points3-wrap { position:absolute; left:120px; top:440px; width:768px; perspective:1400px; }
+    #points3-card { padding:34px 38px 26px; border-radius:26px; background: linear-gradient(160deg, rgba(28,31,37,.86), rgba(12,13,16,.80));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter: blur(20px); transform-origin:0% 50%; }
+    #points3-card .eb { font:700 28px Montserrat; letter-spacing:.16em; color:#E3B866; text-transform:uppercase; margin-bottom:14px; }
+    #points3-card .row { display:flex; align-items:center; gap:22px; padding:16px 0; border-top:1px solid rgba(255,255,255,.08);
+      transform-origin:50% 0%; }
+    #points3-card .row:first-of-type { border-top:none; }
+    #points3-card .ic { flex:0 0 62px; height:62px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+      background:rgba(227,184,102,.12); border:1px solid rgba(227,184,102,.30); }
+    #points3-card .tx { font:800 44px/1.12 Montserrat; color:#fff; letter-spacing:-.005em; }
+    #points3-card .tx .g { color:#E3B866; }
+
+  </style>
+  <div id="root" data-composition-id="points3" data-width="1080" data-height="1920">
+    <div id="points3-wrap" class="wrap">
+      <div id="points3-card" class="card">
+        <div class="eb">Ringkasan</div>
+        <div id="points3-r0" class="row"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16M9 4v16"/></svg></div><div class="tx">1,600 <span class="g">sqft</span></div></div><div id="points3-r1" class="row"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7" cy="11" r="1.6"/></svg></div><div class="tx">4 bilik · <span class="g">2 toilet</span></div></div><div id="points3-r2" class="row"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></div><div class="tx">LPPSA · Bank · <span class="g">SJKP</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#points3-card", {rotationY:-70, x:-60, opacity:0, transformPerspective:1400}, {rotationY:0, x:0, opacity:1, duration:.7, ease:"expo.out"}, .02);
+      tl.fromTo("#points3-r0", {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.45, ease:"expo.out"}, 0.20);
+      tl.fromTo("#points3-r1", {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.45, ease:"expo.out"}, 0.60);
+      tl.fromTo("#points3-r2", {rotationX:-90, opacity:0}, {rotationX:0, opacity:.26, duration:.45, ease:"expo.out"}, 0.46);
+      tl.to("#points3-r2", {opacity:1, duration:.25, ease:"power2.out"}, 1.64);
+      tl.fromTo("#points3-r2 .ic", {rotationY:-180, scale:.8}, {rotationY:0, scale:1, duration:.5, ease:"back.out(1.6)", immediateRender:false}, 1.64);
+      tl.fromTo("#points3-card", {rotationX:0}, {rotationX:4, duration:3.82, ease:"sine.inOut"}, .7);
+      tl.to("#points3-card", {rotationY:55, x:40, opacity:0, duration:.32, ease:"power2.in"}, 4.48);
+      window.__timelines["points3"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cta1-scrim { position:absolute; inset:0; background:rgba(6,7,9,.42); }
+    #cta1-wrap { position:absolute; left:120px; top:420px; width:768px; perspective:1400px; }
+    #cta1-card { padding:44px 44px 30px; border-radius:30px; background: linear-gradient(160deg, rgba(28,31,37,.86), rgba(12,13,16,.80));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter: blur(20px); text-align:center; }
+    #cta1-card .eb { font:700 30px Montserrat; letter-spacing:.2em; color:#E3B866; text-transform:uppercase; }
+    #cta1-card .big { margin-top:16px; font:900 84px/1.02 Montserrat; color:#fff; text-transform:uppercase; letter-spacing:-.01em; }
+    #cta1-card .sub { margin-top:18px; font:600 34px/1.3 Inter; color:rgba(255,255,255,.82); }
+    #cta1-card .arrows { margin-top:18px; height:96px; position:relative; }
+    #cta1-card .ar { position:absolute; left:50%; margin-left:-27px; top:0; }
+
+  </style>
+  <div id="root" data-composition-id="cta1" data-width="1080" data-height="1920">
+    <div id="cta1-scrim" class="scrim"></div>
+    <div id="cta1-wrap" class="wrap">
+      <div id="cta1-card" class="card">
+        <div class="eb">Berminat?</div>
+        <div id="cta1-big" class="big">Isi borang di bawah</div>
+        <div class="sub">Fasa 2, Taman Jelutong</div>
+        <div class="arrows"><div id="cta1-a0" class="ar"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div><div id="cta1-a1" class="ar"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cta1-scrim", {opacity:0}, {opacity:1, duration:.4}, 0);
+      tl.fromTo("#cta1-card", {rotationX:70, y:80, z:-200, opacity:0, transformPerspective:1400}, {rotationX:0, y:0, z:0, opacity:1, duration:.75, ease:"expo.out"}, .02);
+      tl.fromTo("#cta1-big", {scale:1.12}, {scale:1, duration:.9, ease:"expo.out"}, .1);
+      tl.set(["#cta1-a0","#cta1-a1"], {y:0, opacity:0}, 0);
+      tl.fromTo("#cta1-a0", {y:0, opacity:1}, {y:34, opacity:0, duration:.55, ease:"power2.in", immediateRender:false}, 0.50);
+      tl.fromTo("#cta1-a1", {y:-30, opacity:0}, {y:0, opacity:1, duration:.55, ease:"power2.out", immediateRender:false}, 0.50);
+      tl.fromTo("#cta1-a0", {y:0, opacity:1}, {y:34, opacity:0, duration:.55, ease:"power2.in", immediateRender:false}, 1.10);
+      tl.fromTo("#cta1-a1", {y:-30, opacity:0}, {y:0, opacity:1, duration:.55, ease:"power2.out", immediateRender:false}, 1.10);
+      window.__timelines["cta1"] = tl;
+    })();
+  </script>
+</template>

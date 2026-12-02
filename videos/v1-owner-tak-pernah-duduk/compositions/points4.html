@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #points4-wrap { position:absolute; left:120px; top:470px; width:768px; perspective:1400px; }
+    #points4-card { padding:34px 38px 26px; border-radius:26px; background: linear-gradient(160deg, rgba(28,31,37,.86), rgba(12,13,16,.80));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter: blur(20px); transform-origin:0% 50%; }
+    #points4-card .eb { font:700 28px Montserrat; letter-spacing:.16em; color:#E3B866; text-transform:uppercase; margin-bottom:14px; }
+    #points4-card .row { display:flex; align-items:center; gap:22px; padding:16px 0; border-top:1px solid rgba(255,255,255,.08);
+      transform-origin:50% 0%; }
+    #points4-card .row:first-of-type { border-top:none; }
+    #points4-card .ic { flex:0 0 62px; height:62px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+      background:rgba(227,184,102,.12); border:1px solid rgba(227,184,102,.30); }
+    #points4-card .tx { font:800 44px/1.12 Montserrat; color:#fff; letter-spacing:-.005em; }
+    #points4-card .tx .g { color:#E3B866; }
+
+  </style>
+  <div id="root" data-composition-id="points4" data-width="1080" data-height="1920">
+    <div id="points4-wrap" class="wrap">
+      <div id="points4-card" class="card">
+        <div class="eb">Siling tinggi</div>
+        <div id="points4-r0" class="row"><div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-4h4v-4h4V8h5"/></svg></div><div class="tx">Sesuai buat <span class="g">loteng</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#points4-card", {rotationY:-70, x:-60, opacity:0, transformPerspective:1400}, {rotationY:0, x:0, opacity:1, duration:.7, ease:"expo.out"}, .02);
+      tl.fromTo("#points4-r0", {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.45, ease:"expo.out"}, 0.22);
+      tl.fromTo("#points4-card", {rotationX:0}, {rotationX:4, duration:2.02, ease:"sine.inOut"}, .7);
+      tl.to("#points4-card", {rotationY:55, x:40, opacity:0, duration:.32, ease:"power2.in"}, 2.68);
+      window.__timelines["points4"] = tl;
+    })();
+  </script>
+</template>

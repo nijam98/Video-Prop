@@ -1,0 +1,7 @@
+assets/footage.mp4
+**/assets/footage.mp4
+renders/
+**/.hyperframes/
+**/__pycache__/
+node_modules/
+**/.transcode-cache/

@@ -1,0 +1,140 @@
+{
+  "title": "Plastik Pun Belum Buang",
+  "angle": "Hook: bukti rumah masih baru (plastik belum buang) -> keadaan rumah",
+  "duration": 22.96,
+  "segments": [
+    {
+      "key": "O",
+      "out_start": 0.0,
+      "src_in": 32.94,
+      "src_out": 34.04,
+      "text": "Plastik pun tak buang."
+    },
+    {
+      "key": "E1",
+      "out_start": 1.1,
+      "src_in": 7.7,
+      "src_out": 9.3,
+      "text": "Rumah ni kira koyak plastik."
+    },
+    {
+      "key": "E2",
+      "out_start": 2.7,
+      "src_in": 9.3,
+      "src_out": 12.18,
+      "text": "Sebab owner beli, tak pernah buat apa. Tak pernah duduk."
+    },
+    {
+      "key": "G",
+      "out_start": 5.58,
+      "src_in": 14.72,
+      "src_out": 16.4,
+      "text": "Yang ni, master bedroom."
+    },
+    {
+      "key": "H",
+      "out_start": 7.26,
+      "src_in": 16.46,
+      "src_out": 18.4,
+      "text": "Ini satu toilet. Nampak?"
+    },
+    {
+      "key": "J",
+      "out_start": 9.2,
+      "src_in": 19.38,
+      "src_out": 20.88,
+      "text": "Ada plastik lagi."
+    },
+    {
+      "key": "M",
+      "out_start": 10.7,
+      "src_in": 28.44,
+      "src_out": 29.92,
+      "text": "Okey, yang ni ruang dapur."
+    },
+    {
+      "key": "N",
+      "out_start": 12.18,
+      "src_in": 30.24,
+      "src_out": 31.56,
+      "text": "Ruang dapur pun nak kata baru."
+    },
+    {
+      "key": "F",
+      "out_start": 13.5,
+      "src_in": 12.46,
+      "src_out": 14.7,
+      "text": "Jadinya elok nak masuk ID sendiri."
+    },
+    {
+      "key": "AA",
+      "out_start": 15.74,
+      "src_in": 60.98,
+      "src_out": 62.4,
+      "text": "Rumah memang cantik."
+    },
+    {
+      "key": "AB",
+      "out_start": 17.16,
+      "src_in": 62.86,
+      "src_out": 63.76,
+      "text": "Main cat balik."
+    },
+    {
+      "key": "AC",
+      "out_start": 18.06,
+      "src_in": 63.76,
+      "src_out": 66.58,
+      "text": "Buat renovate. Buat masuk idea puan sendiri."
+    },
+    {
+      "key": "AD",
+      "out_start": 20.88,
+      "src_in": 67.84,
+      "src_out": 69.92,
+      "text": "Yang penting, isi sahaja borang kat bawah ni."
+    }
+  ],
+  "overlays": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "duration": 2.7
+    },
+    {
+      "id": "points1",
+      "start": 2.7,
+      "duration": 2.88
+    },
+    {
+      "id": "tag1",
+      "start": 5.58,
+      "duration": 1.68
+    },
+    {
+      "id": "tag2",
+      "start": 7.26,
+      "duration": 3.44
+    },
+    {
+      "id": "tag3",
+      "start": 10.7,
+      "duration": 2.8
+    },
+    {
+      "id": "points2",
+      "start": 13.55,
+      "duration": 2.19
+    },
+    {
+      "id": "points3",
+      "start": 17.16,
+      "duration": 3.72
+    },
+    {
+      "id": "cta1",
+      "start": 20.88,
+      "duration": 2.08
+    }
+  ]
+}

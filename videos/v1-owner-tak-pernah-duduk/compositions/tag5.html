@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tag5-wrap { position:absolute; left:120px; top:300px; perspective:900px; }
+    #tag5-pill { display:flex; align-items:center; gap:20px; padding:20px 30px 20px 22px; border-radius:18px;
+      background: linear-gradient(160deg, rgba(28,31,37,.86), rgba(12,13,16,.80));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter: blur(20px); transform-origin:50% 0%; }
+    #tag5-pill .ic { width:64px; height:64px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+      background:rgba(227,184,102,.12); border:1px solid rgba(227,184,102,.35); }
+    #tag5-pill .t { font:800 40px/1.05 Montserrat; color:#fff; letter-spacing:.03em; text-transform:uppercase; }
+    #tag5-pill .s { font:600 28px/1.2 Inter; color:#E3B866; margin-top:6px; }
+    #tag5-pill .idx { margin-left:8px; font:800 28px Montserrat; color:#121317; background:#E3B866;
+      border-radius:10px; padding:8px 12px; }
+
+  </style>
+  <div id="root" data-composition-id="tag5" data-width="1080" data-height="1920">
+    <div id="tag5-wrap" class="wrap">
+      <div id="tag5-pill" class="pill">
+        <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+        <div><div class="t">Ruang Dapur</div><div id="tag5-s" class="s">Macam baru</div></div><div class="idx">04</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tag5-pill", {rotationX:-95, opacity:0, transformPerspective:900}, {rotationX:0, opacity:1, duration:.55, ease:"expo.out"}, .02);
+      tl.fromTo("#tag5-s", {opacity:0, x:-14}, {opacity:1, x:0, duration:.35, ease:"power2.out"}, .30);
+      tl.to("#tag5-pill", {rotationX:80, opacity:0, duration:.28, ease:"power2.in"}, 2.50);
+      window.__timelines["tag5"] = tl;
+    })();
+  </script>
+</template>

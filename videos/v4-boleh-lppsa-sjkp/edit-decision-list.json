@@ -1,0 +1,112 @@
+{
+  "title": "Boleh LPPSA, Loan Bank, SJKP",
+  "angle": "Hook: pembiayaan (penjawat awam / bank / SJKP) -> kenapa rumah ni berbaloi",
+  "duration": 21.82,
+  "segments": [
+    {
+      "key": "Z",
+      "out_start": 0.0,
+      "src_in": 56.72,
+      "src_out": 60.2,
+      "text": "LPPSA pun boleh. Loan bank pun boleh. Atau SJKP pun boleh."
+    },
+    {
+      "key": "AA",
+      "out_start": 3.48,
+      "src_in": 60.98,
+      "src_out": 62.4,
+      "text": "Rumah memang cantik."
+    },
+    {
+      "key": "E2",
+      "out_start": 4.9,
+      "src_in": 9.3,
+      "src_out": 12.18,
+      "text": "Sebab owner beli, tak pernah buat apa. Tak pernah duduk."
+    },
+    {
+      "key": "F",
+      "out_start": 7.78,
+      "src_in": 12.46,
+      "src_out": 14.7,
+      "text": "Jadinya elok nak masuk ID sendiri."
+    },
+    {
+      "key": "Q",
+      "out_start": 10.02,
+      "src_in": 35.7,
+      "src_out": 39.62,
+      "text": "Bilik kedua tinggi. Sesuai kalau nak buat loteng, sangat sesuai."
+    },
+    {
+      "key": "AB",
+      "out_start": 13.94,
+      "src_in": 62.86,
+      "src_out": 63.76,
+      "text": "Main cat balik."
+    },
+    {
+      "key": "AC",
+      "out_start": 14.84,
+      "src_in": 63.76,
+      "src_out": 66.58,
+      "text": "Buat renovate. Buat masuk idea puan sendiri."
+    },
+    {
+      "key": "X",
+      "out_start": 17.66,
+      "src_in": 53.3,
+      "src_out": 55.38,
+      "text": "Total keluasan rumah ni, 1600 sqft."
+    },
+    {
+      "key": "AD",
+      "out_start": 19.74,
+      "src_in": 67.84,
+      "src_out": 69.92,
+      "text": "Yang penting, isi sahaja borang kat bawah ni."
+    }
+  ],
+  "overlays": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "duration": 3.48
+    },
+    {
+      "id": "tag1",
+      "start": 3.48,
+      "duration": 1.42
+    },
+    {
+      "id": "points1",
+      "start": 4.9,
+      "duration": 2.88
+    },
+    {
+      "id": "points2",
+      "start": 7.83,
+      "duration": 2.19
+    },
+    {
+      "id": "points3",
+      "start": 10.22,
+      "duration": 3.72
+    },
+    {
+      "id": "points4",
+      "start": 13.94,
+      "duration": 3.72
+    },
+    {
+      "id": "house3d1",
+      "start": 17.66,
+      "duration": 2.08
+    },
+    {
+      "id": "cta1",
+      "start": 19.74,
+      "duration": 2.08
+    }
+  ]
+}

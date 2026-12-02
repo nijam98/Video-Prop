@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Poster p2-plastik-belum-buang</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0c0e; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #shade { position:absolute; inset:0; background: linear-gradient(180deg, rgba(6,7,9,.35) 0%, rgba(6,7,9,0) 55%, rgba(6,7,9,.55) 100%); }
+      #chips { position:absolute; left:120px; width:768px; display:flex; flex-wrap:wrap; gap:16px; z-index:30; }
+      #chips .chip { display:inline-flex; align-items:center; gap:14px; padding:16px 24px; border-radius:16px;
+        font:800 34px Montserrat; color:#fff; background: linear-gradient(160deg, rgba(28,31,37,.86), rgba(12,13,16,.80));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter: blur(20px); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="1080" data-height="1920">
+      <img id="bg" class="clip" src="assets/bg.jpg" data-start="0" data-duration="2" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" />
+      <div id="shade"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="chips" style="top:1000px"><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Macam baru</span></div><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8-6-6z"/><path d="M6 12l-3 7 7-3"/></svg><span>Sedia ID sendiri</span></div><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16M9 4v16"/></svg><span>1,600 sqft</span></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#chips", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, ease: "power2.out" }, .2);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

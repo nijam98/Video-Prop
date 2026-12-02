@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-scrim { position:absolute; left:0; top:0; width:1080px; height:1250px;
+      background: linear-gradient(180deg, rgba(6,7,9,.82) 0%, rgba(6,7,9,.62) 45%, rgba(6,7,9,0) 100%); }
+    #hook-box { position:absolute; left:134px; top:330px; width:740px; perspective:1100px; }
+    #hook-box .kick { display:inline-flex; align-items:center; gap:14px; padding:12px 22px; border-radius:999px;
+      font:700 28px Montserrat; letter-spacing:.14em; color:#fff; text-transform:uppercase;
+      background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); }
+    #hook-box .dot { width:12px; height:12px; border-radius:50%; background:#E3B866; box-shadow:0 0 16px #E3B866; }
+    #hook-box .stack { margin-top:28px; transform-style:preserve-3d; }
+    #hook-box .hl-line { transform-style:preserve-3d; }
+    #hook-box .hl { font:900 106px/1.0 Montserrat; letter-spacing:-.02em; color:#fff; text-transform:uppercase;
+      text-shadow:0 10px 40px rgba(0,0,0,.45); transform-origin:50% 100%; }
+    #hook-box .hl.gold { color:#E3B866; }
+    #hook-box .rule { margin-top:30px; height:6px; width:240px; border-radius:3px;
+      background:linear-gradient(90deg,#E3B866,rgba(227,184,102,0)); transform-origin:left center; }
+    #hook-box .sub { margin-top:24px; font:600 38px/1.25 Inter; color:rgba(255,255,255,.86); }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-scrim" class="scrim"></div>
+    <div id="hook-box" class="box">
+      <div id="hook-kick" class="kick"><span class="dot"></span>Rumah dijual · Taman Jelutong</div>
+      <div class="stack"><div class="hl-line"><div id="hook-l0" class="hl">LPPSA.</div></div><div class="hl-line"><div id="hook-l1" class="hl">Loan bank.</div></div><div class="hl-line"><div id="hook-l2" class="hl gold">SJKP.</div></div></div>
+      <div id="hook-rule" class="rule"></div>
+      <div id="hook-sub" class="sub">Semua pun boleh.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hook-kick", {opacity:1, y:-10}, {opacity:1, y:0, duration:.35, ease:"power3.out"}, 0);
+      tl.fromTo("#hook-l0", {rotationX:16, z:-40, opacity:1, y:14}, {rotationX:0, z:0, opacity:1, y:0, duration:.55, ease:"expo.out"}, 0.00);
+      tl.fromTo("#hook-l1", {rotationX:16, z:-40, opacity:1, y:14}, {rotationX:0, z:0, opacity:1, y:0, duration:.55, ease:"expo.out"}, 0.07);
+      tl.fromTo("#hook-l2", {rotationX:16, z:-40, opacity:1, y:14}, {rotationX:0, z:0, opacity:1, y:0, duration:.55, ease:"expo.out"}, 0.14);
+      tl.fromTo("#hook-rule", {scaleX:0.25}, {scaleX:1, duration:.6, ease:"expo.out"}, .05);
+      tl.fromTo("#hook-sub", {opacity:1, y:12}, {opacity:1, y:0, duration:.45, ease:"power2.out"}, .05);
+      tl.fromTo("#hook-box .stack", {rotationY:-6, rotationX:4}, {rotationY:4, rotationX:0, duration:2.58, ease:"sine.inOut"}, .4);
+      tl.to("#hook-l0", {rotationX:-75, opacity:0, y:-30, duration:.32, ease:"power3.in"}, 3.06);
+      tl.to("#hook-l1", {rotationX:-75, opacity:0, y:-30, duration:.32, ease:"power3.in"}, 3.10);
+      tl.to("#hook-l2", {rotationX:-75, opacity:0, y:-30, duration:.32, ease:"power3.in"}, 3.14);
+      tl.to(["#hook-kick","#hook-rule","#hook-sub"], {opacity:0, duration:.25}, 3.06);
+      tl.to("#hook-scrim", {opacity:0, duration:.35, ease:"power1.in"}, 3.12);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
