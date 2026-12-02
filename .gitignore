@@ -5,3 +5,4 @@ renders/
 **/__pycache__/
 node_modules/
 **/.transcode-cache/
+**/assets/voice.wav

@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <title>Poster p3-1600-sqft</title>
     <script src="assets/lib/gsap.min.js"></script>
-    <script src="assets/lib/three.iife.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0c0e; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
-      #shade { position:absolute; inset:0; background: linear-gradient(180deg, rgba(6,7,9,.35) 0%, rgba(6,7,9,0) 55%, rgba(6,7,9,.55) 100%); }
-      #chips { position:absolute; left:120px; width:768px; display:flex; flex-wrap:wrap; gap:16px; z-index:30; }
+      #shade { position:absolute; inset:0; background: linear-gradient(180deg, rgba(6,7,9,.35) 0%, rgba(6,7,9,0) 55%, rgba(6,7,9,.12) 100%); }
+      #chips { position:absolute; left:120px; width:660px; display:flex; flex-wrap:wrap; gap:16px; z-index:30; }
       #chips .chip { display:inline-flex; align-items:center; gap:14px; padding:16px 24px; border-radius:16px;
         font:800 34px Montserrat; color:#fff; background: linear-gradient(160deg, rgba(28,31,37,.86), rgba(12,13,16,.80));
       border: 1px solid rgba(255,255,255,.14);
@@ -21,10 +20,10 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="1080" data-height="1920">
-      
+      <img id="bg" class="clip" src="assets/bg.jpg" data-start="0" data-duration="2" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform:scale(1.0);transform-origin:50% 0%" />
       <div id="shade"></div>
-      <div id="house3d1" data-composition-id="house3d1" data-composition-src="compositions/house3d1.html" data-start="0" data-duration="2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
-      <div id="chips" style="top:680px"><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 18v-5a3 3 0 0 0-3-3h-7v4"/><circle cx="7" cy="11" r="1.6"/></svg><span>4 bilik · 2 toilet</span></div><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/></svg><span>Tanah lebih ± 5 kaki</span></div></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="chips" style="top:1000px"><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Lot 23&#x27; × 70&#x27;</span></div><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/></svg><span>Tanah lebih ± 5 kaki</span></div><div class="chip"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E3B866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg><span>LPPSA · Bank · SJKP</span></div></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });

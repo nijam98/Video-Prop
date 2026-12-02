@@ -21,6 +21,7 @@ VIDEOS = [
         title="Owner Beli, Tak Pernah Duduk",
         angle="Hook: rumah 'baru' yang owner tak pernah duduk -> full house tour",
         segs=["E1", "E2", "B", "C", "D", "F", "G", "H", "L", "M", "N", "O", "P", "Q", "R", "T", "U", "W", "X", "Z", "AA", "AB", "AC", "AD"],
+        vis={"X": [(66.60, None, 1.0, 1.0)]},
         overlays=[
             ("hook", "E1", 0, "E2", dict(kicker="Dijual · Taman Jelutong", lines=["Owner beli,", "tak pernah", "duduk."], accent_line=2, sub="Rumah kira koyak plastik je.")),
             ("points", "B", 0.05, "C", dict(eyebrow="Lokasi & lot", rows=[("pin", "Fasa 2,", "Taman Jelutong"), ("ruler", "Bukaan", "23' × 70'")], row_times=["B+0.25", "C+0.1"])),
@@ -98,6 +99,27 @@ VIDEOS = [
         ],
     ),
 ]
+
+# Picture for each sentence: (media_start, out_duration|None=rest, playback_rate, top-anchored crop scale).
+# Rooms piled with the owner's things, floor litter and plastic scraps are never shown:
+# they are replaced with clean shots of the house or cropped to the clean upper part.
+VIS = {
+    "C":  [(3.66, None, 1.0, 1.55)],          # living room, floor stuff cropped
+    "D":  [(5.52, None, 1.0, 1.55)],
+    "E1": [(0.30, None, 1.0, 1.0)],           # was: door onto a pile of boxes
+    "E2": [(9.30, None, 1.0, 1.6)],           # bedroom fan + window, floor litter cropped
+    "F":  [(12.46, None, 1.0, 1.5)],
+    "G":  [(14.72, None, 1.0, 1.4)],
+    "L":  [(41.60, None, 1.0, 1.0)],          # was: room full of boxes -> empty bedroom
+    "O":  [(32.94, None, 1.0, 1.4)],          # sink only, floor scraps cropped
+    "P":  [(24.45, None, 1.0, 1.0)],          # was: cluttered room -> clean corridor
+    "Q":  [(37.25, 2.4, 0.55, 1.65), (58.0, None, 1.0, 1.0)],  # high ceiling only, then clean wall
+    "U":  [(47.0, None, 1.0, 1.6)],
+    "W":  [(49.84, None, 1.0, 1.6)],          # houses + fence, weeds cropped
+    "X":  [(0.30, None, 1.0, 1.15)],
+    "Y":  [(63.5, None, 1.0, 1.0)],
+    "Z":  [(57.40, None, 1.0, 1.0)],          # was: corridor with clutter in view
+}
 
 SFX_VOL = {"whoosh": 0.30, "whoosh-short": 0.24, "click-soft": 0.85, "pop": 0.55, "impact-bass-1": 0.13, "riser": 0.09, "sparkle": 0.16}
 SFX_PEAK = {"whoosh": 0.162, "whoosh-short": 0.162, "click-soft": 0.073, "pop": 0.12, "impact-bass-1": 0.073, "riser": 3.472, "sparkle": 0.027}
@@ -217,14 +239,26 @@ def build_video(v):
     open(os.path.join(pdir, "compositions", "captions.html"), "w").write(C.captions("captions", caps))
 
     # ---------------- root ----------------
-    vids = []
+    vids, voice = [], []
     for i, k in enumerate(v["segs"]):
         s, e, _ = SEG[k]
         T0, d = place[k]
-        vids.append(
-            f'        <video id="seg{i+1:02d}" class="clip" src="assets/footage.mp4" data-start="{T0:.3f}" data-duration="{d:.3f}" '
-            f'data-media-start="{s:.3f}" data-track-index="0" data-has-audio="true" data-fade-in="0.02" data-fade-out="0.03" playsinline '
-            f'style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>')
+        # clean voice track (RNNoise + EQ/compression), cut exactly like the speech
+        voice.append(
+            f'      <audio id="vo{i+1:02d}" class="clip" src="assets/voice.wav" data-start="{T0:.3f}" data-duration="{d:.3f}" '
+            f'data-media-start="{s:.3f}" data-track-index="3" data-volume="0.72" data-fade-in="0.015" data-fade-out="0.03"></audio>')
+        # picture: clean shots only (messy rooms replaced or cropped, see VIS)
+        pieces = v.get("vis", {}).get(k) or VIS.get(k) or [(s, None, 1.0, 1.0)]
+        t = T0
+        for j, (ms, pd, rate, scale) in enumerate(pieces):
+            pd = round(d - (t - T0), 3) if pd is None else pd
+            crop = "" if scale == 1.0 else f"transform:scale({scale});transform-origin:50% 0%;"
+            rate_attr = "" if rate == 1.0 else f' data-playback-rate="{rate}"'
+            vids.append(
+                f'        <video id="seg{i+1:02d}{chr(97+j)}" class="clip" src="assets/footage.mp4" data-start="{t:.3f}" data-duration="{pd:.3f}" '
+                f'data-media-start="{ms:.3f}"{rate_attr} data-track-index="0" muted playsinline '
+                f'style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;{crop}"></video>')
+            t += pd
     host_html = []
     for z, (cid, st, d) in enumerate(hosts):
         host_html.append(
@@ -279,6 +313,7 @@ def build_video(v):
       <div id="shade"></div>
 {chr(10).join(host_html)}
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{total:.3f}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:60"></div>
+{chr(10).join(voice)}
 {chr(10).join(sfx_html)}
     </div>
     <script>

@@ -8,16 +8,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER = os.environ.get("MASTER", "")
 
 POSTERS = [
-    dict(slug="p1-owner-tak-pernah-duduk", bg=10.3,
+    dict(slug="p1-owner-tak-pernah-duduk", bg=15.4, bg_scale=1.1,
          hook=dict(kicker="Dijual · Taman Jelutong", lines=["Owner beli,", "tak pernah", "duduk."], accent_line=2, sub="Rumah kira koyak plastik."),
          chips=[("bed", "4 bilik"), ("bath", "2 toilet"), ("area", "1,600 sqft")], chips_top=1000),
-    dict(slug="p2-plastik-belum-buang", bg=33.2,
+    dict(slug="p2-plastik-belum-buang", bg=33.2, bg_scale=1.45,
          hook=dict(kicker="Rumah dijual", lines=["Plastik pun", "belum", "buang."], accent_line=1, sub="Owner tak pernah duduk."),
          chips=[("check", "Macam baru"), ("brush", "Sedia ID sendiri"), ("area", "1,600 sqft")], chips_top=1000),
-    dict(slug="p3-1600-sqft", bg=None,
-         house=dict(mode="full", kicker="Rumah dijual · Fasa 2", view_shift=-0.07),
-         chips=[("bed", "4 bilik · 2 toilet"), ("leaf", "Tanah lebih ± 5 kaki")], chips_top=680),
-    dict(slug="p4-boleh-lppsa-sjkp", bg=61.6,
+    dict(slug="p3-1600-sqft", bg=43.0,
+         hook=dict(kicker="Rumah dijual · Taman Jelutong", lines=["Rumah", "4 bilik,", "1,600 sqft."], accent_line=2, sub="Kosong, bersih, boleh terus masuk."),
+         chips=[("ruler", "Lot 23' × 70'"), ("leaf", "Tanah lebih ± 5 kaki"), ("bank", "LPPSA · Bank · SJKP")], chips_top=1000),
+    dict(slug="p4-boleh-lppsa-sjkp", bg=2.0,
          hook=dict(kicker="Rumah dijual · Taman Jelutong", lines=["LPPSA.", "Loan bank.", "SJKP."], accent_line=2, sub="Semua pun boleh."),
          chips=[("pin", "Fasa 2, Taman Jelutong"), ("area", "1,600 sqft"), ("bed", "4 bilik · 2 toilet")], chips_top=1000),
 ]
@@ -45,7 +45,7 @@ def build(p):
         open(os.path.join(d, "compositions", "house3d1.html"), "w").write(C.house3d("house3d1", 4.0, 0.0, **p["house"]))
         hosts.append("house3d1")
     bg = ('<img id="bg" class="clip" src="assets/bg.jpg" data-start="0" data-duration="2" data-track-index="0" '
-          'style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" />') if p["bg"] is not None else ""
+          'style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform:scale(%s);transform-origin:50%% 0%%" />' % p.get("bg_scale", 1.0)) if p["bg"] is not None else ""
     host_html = "\n".join(
         f'      <div id="{h}" data-composition-id="{h}" data-composition-src="compositions/{h}.html" data-start="0" data-duration="2" '
         f'data-track-index="{i+1}" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:{10+i}"></div>'
@@ -62,8 +62,8 @@ def build(p):
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0b0c0e; }}
       #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; }}
-      #shade {{ position:absolute; inset:0; background: linear-gradient(180deg, rgba(6,7,9,.35) 0%, rgba(6,7,9,0) 55%, rgba(6,7,9,.55) 100%); }}
-      #chips {{ position:absolute; left:120px; width:768px; display:flex; flex-wrap:wrap; gap:16px; z-index:30; }}
+      #shade {{ position:absolute; inset:0; background: linear-gradient(180deg, rgba(6,7,9,.35) 0%, rgba(6,7,9,0) 55%, rgba(6,7,9,.12) 100%); }}
+      #chips {{ position:absolute; left:120px; width:660px; display:flex; flex-wrap:wrap; gap:16px; z-index:30; }}
       #chips .chip {{ display:inline-flex; align-items:center; gap:14px; padding:16px 24px; border-radius:16px;
         font:800 34px Montserrat; color:#fff; {C.GLASS} }}
     </style>

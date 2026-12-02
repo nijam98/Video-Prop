@@ -8,8 +8,13 @@
 #   ffmpeg -i master.mp4 -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 out.mp4
 set -euo pipefail
 SRC="${1:?path to master.mp4}"
+VOICE="${2:?path to voice.wav (cleaned voice track)}"
+# voice.wav: raw audio -> RNNoise (pyrnnoise, 20 ms delay removed) -> ffmpeg
+#   highpass 90, EQ -3.5 dB@250 -1.5@450 +3.5@3k +1.5@6.5k, lowpass 13k, compressor 3:1,
+#   soft gate (-12 dB range), limiter, loudnorm -14 LUFS / -1.5 dBTP
 cd "$(dirname "$0")/.."
 for d in videos/*/ posters/*/; do
   [ -d "$d/assets" ] || mkdir -p "$d/assets"
   ln -f "$SRC" "$d/assets/footage.mp4" 2>/dev/null || cp "$SRC" "$d/assets/footage.mp4"
+  ln -f "$VOICE" "$d/assets/voice.wav" 2>/dev/null || cp "$VOICE" "$d/assets/voice.wav"
 done
