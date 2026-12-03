@@ -15,6 +15,7 @@ const fps = parseInt(opt('fps', '30'));
 const out = path.resolve(EP, opt('out', 'out/final.mp4'));
 const stills = opt('stills', null);
 const crf = opt('crf', scale < 1 ? '26' : '18');
+const tiktok = args.includes('--tiktok');  // loudness-normalise to -14 LUFS, H.264 high profile
 
 (async () => {
   const browser = await chromium.launch();
@@ -38,7 +39,7 @@ const crf = opt('crf', scale < 1 ? '26' : '18');
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
     '-i', path.resolve(EP, 'audio/mix.wav'),
     '-vf', `scale=${W - (W % 2)}:${H - (H % 2)}`, '-c:v', 'libx264', '-preset', scale < 1 ? 'veryfast' : 'medium', '-crf', crf,
-    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-pix_fmt', 'yuv420p', ...(tiktok ? ['-profile:v', 'high', '-level', '4.1', '-r', String(fps), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100'] : []), '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n = Math.ceil(total * fps);
   const t0 = Date.now();
   for (let i = 0; i < n; i++) {

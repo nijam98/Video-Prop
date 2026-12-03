@@ -18,9 +18,11 @@
     "halimah": {
       "id": "EXAVITQu4vr4xnSDxMaL",
       "name": "Sarah",
-      "stability": 0.45,
+      "model": "eleven_v3",
+      "lang": "ms",
+      "stability": 0.5,
       "style": 0.3,
-      "speed": 0.95
+      "speed": 1.0
     },
     "narrator": {
       "id": "nPczCjzI2devNBz1zQrb",
