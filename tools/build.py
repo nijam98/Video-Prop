@@ -120,8 +120,8 @@ SWAP = {"E2", "F", "G", "Q"}             # plastic scraps / cloth on the floor /
 _ANY = [(40.40, 43.50), (61.00, 63.70), (64.00, 67.80), (2.00, 7.40), (28.40, 32.00),
         (55.40, 60.90), (24.00, 25.40), (68.00, 70.10), (18.40, 21.40), (44.00, 46.00), (7.40, 8.20)]
 CLEAN_POOL = {
-    "G": [(15.40, 17.30), (12.20, 13.30), (40.40, 43.50), (66.58, 68.00)],
-    "Q": [(40.40, 43.50), (66.58, 70.10), (12.20, 13.30)],
+    "G": [(15.40, 17.30), (12.20, 13.30), (40.40, 43.50)],
+    "Q": [(40.40, 43.50), (12.20, 13.30), (15.40, 17.30)],
     "E2": _ANY,
     "F": _ANY,
 }
@@ -145,7 +145,7 @@ def _free(a, b, used):
 def pick_pictures(v, place):
     """Return {seg: [(media_start, out_duration, rate), ...]} for one video.
     Swapped segments take clean footage not yet on screen in this video; if a long
-    cut runs out, footage is only reused when it was last seen 4+ cuts away."""
+    cut runs out, footage is only reused when it was last seen several cuts away."""
     segs = v["segs"]
     out, used = {}, []          # used: (src_in, src_out, cut_index)
     for i, k in enumerate(segs):
@@ -161,8 +161,8 @@ def pick_pictures(v, place):
         out[k] = res
     for i, k in sorted(((i, k) for i, k in enumerate(segs) if k in SWAP), key=lambda x: SWAP_ORDER.index(x[1])):
         need, res = place[k][1], []
-        for strict in (True, False):
-            block = [(a, b) for a, b, j in used if strict or abs(j - i) < 4]
+        for gap in (None, 4, 3, 2):   # None = never reuse; else reuse footage last seen >= gap cuts away
+            block = [(a, b) for a, b, j in used if gap is None or abs(j - i) < gap]
             for a, b in CLEAN_POOL[k]:
                 for fa, fb in _free(a, b, sorted(block)):
                     if fb - fa < 0.8 or need <= 0.01:
