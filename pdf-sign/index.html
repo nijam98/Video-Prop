@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Isi dan tandatangan PDF terus dalam pelayar. Fail anda tidak dimuat naik ke mana-mana.">
+<meta name="theme-color" content="#2442c4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TandaPDF">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="TandaPDF">
+<meta property="og:description" content="Isi dan tandatangan PDF terus dalam pelayar.">
+<meta property="og:image" content="icon-512.png">
 </head>
 <body>
 <!--APP-START-->
@@ -928,6 +941,9 @@ async function exportPdf() {
         else if (code === 'host_unavailable') toast('Aplikasi ini tidak dapat menyimpan fail. Buka halaman ini dalam pelayar web.', 4500);
         else toast('Fail tidak dapat disimpan di sini.');
       }
+    } else if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: 'application/pdf' })] })) {
+      try { await navigator.share({ files: [new File([blob], name, { type: 'application/pdf' })], title: name }); toast('Sedia: ' + name); }
+      catch (e) { if (e && e.name !== 'AbortError') toast('Tidak dapat berkongsi fail. Cuba lagi.'); }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.append(a); a.click(); a.remove();
@@ -1009,10 +1025,17 @@ async function boot() {
   try { await loadPdf(new Uint8Array(await sampleBytes()), 'Contoh - Borang Persetujuan.pdf'); }
   catch (e) { console.error(e); $('#docName').textContent = 'Buka PDF untuk bermula'; }
   window.__tanda = S;
+  if ('launchQueue' in window) launchQueue.setConsumer(async p => { const h = p.files && p.files[0]; if (h) openFile(await h.getFile()); });
 }
 boot();
 })();
 </script>
 <!--APP-END-->
+<script>
+/* Standalone hosting only: offline cache, and open PDFs launched from the OS (installed app). */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>

@@ -3,6 +3,15 @@
 App web satu fail untuk mengisi dan menandatangani PDF, seperti Adobe Fill & Sign.
 Semua kerja berlaku dalam pelayar: PDF anda tidak dimuat naik ke mana-mana pelayan.
 
+## Pasang di homescreen
+
+Buka laman app dalam pelayar telefon, kemudian:
+- **iPhone (Safari)**: butang Kongsi → *Add to Home Screen*.
+- **Android (Chrome)**: menu ⋮ → *Add to Home screen* / *Install app*.
+
+Selepas dipasang, app dibuka skrin penuh dengan ikon sendiri dan masih boleh digunakan tanpa internet.
+Di telefon, butang **Muat turun** membuka menu kongsi supaya PDF boleh terus disimpan ke Fail atau dihantar melalui WhatsApp.
+
 ## Cara guna
 
 1. Buka `index.html` dalam pelayar (Chrome, Edge, Safari atau Firefox).
