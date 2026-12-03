@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; }
+  .poster { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; }
+  .pbg { position:absolute; inset:0; background-size:cover; }
+  .pshade { position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(8,8,10,.86) 0%, rgba(8,8,10,.72) 26%, rgba(8,8,10,.32) 50%, rgba(8,8,10,.08) 66%, rgba(8,8,10,.55) 86%, rgba(8,8,10,.85) 100%); }
+  .pbrand { position:absolute; left:0; top:150px; width:1080px; text-align:center; font:600 24px/1 "Montserrat",sans-serif; letter-spacing:.5em; color:rgba(255,255,255,.75); }
+  .pbody { position:absolute; left:120px; top:300px; width:768px; text-align:center; }
+  .pk { display:inline-block; padding:12px 24px; border:1.5px solid #d4b26a; border-radius:999px; font:600 26px/1 "Montserrat",sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#d4b26a; }
+  .ph { font-variant-numeric: lining-nums; margin-top:34px; font:700 128px/1.0 "Playfair Display",serif; color:#fff; text-shadow:0 8px 40px rgba(0,0,0,.45); }
+  .ph em { font-style:italic; color:#f1d38f; }
+  .prule { margin:34px auto 0; width:200px; height:2px; background:#d4b26a; }
+  .ps { margin-top:26px; font:500 38px/1.3 "Montserrat",sans-serif; color:rgba(255,255,255,.92); }
+  .ppts { list-style:none; margin:46px auto 0; width:700px; padding:26px 34px; border-radius:22px; text-align:left;
+    background:rgba(12,12,15,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(212,178,106,.35); }
+  .ppts li { display:flex; align-items:center; gap:18px; padding:12px 0; font:600 34px/1.2 "Montserrat",sans-serif; color:#fff; }
+  .ppts li svg { flex:none; }
+  .ptag { display:inline-block; margin-top:40px; padding:20px 38px; border-radius:999px; background:#d4b26a; font:700 38px/1 "Montserrat",sans-serif; color:#16130c; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="posters" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+<div class="poster clip" id="p0" data-start="0" data-duration="1" data-track-index="0">
+  <div class="pbg" style="background-image:url(assets/posters/p1.jpg);background-position:50% 50%"></div>
+  <div class="pshade"></div>
+  <div class="pbrand">THE RICH GARDEN</div>
+  <div class="pbody">
+    <div class="pk">Part 1 · Tingkat Bawah</div>
+    <div class="ph">Dalamnya<br><em>Sangat Premium</em></div>
+    <div class="prule"></div>
+    <div class="ps">Bungalow eksklusif · Bukit Banyan</div>
+    <ul class="ppts"><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Porch luas · smart key</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dapur luas konsep minimalis</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bilik tetamu + bilik air</span></li></ul>
+    <div class="ptag">Tonton sampai habis <span>&rarr;</span></div>
+  </div>
+</div>
+<div class="poster clip" id="p1" data-start="1" data-duration="1" data-track-index="0">
+  <div class="pbg" style="background-image:url(assets/posters/p2.jpg);background-position:50% 60%"></div>
+  <div class="pshade"></div>
+  <div class="pbrand">THE RICH GARDEN</div>
+  <div class="pbody">
+    <div class="pk">Part 2 · Tingkat Atas</div>
+    <div class="ph">Atas Ni<br><em>Full SPC</em></div>
+    <div class="prule"></div>
+    <div class="ps">Bawah jubin, atas lantai SPC</div>
+    <ul class="ppts"><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ruang keluarga kedua</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sudah 3 bilik air</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tangga kaca moden</span></li></ul>
+    <div class="ptag">Jom naik atas <span>&rarr;</span></div>
+  </div>
+</div>
+<div class="poster clip" id="p2" data-start="2" data-duration="1" data-track-index="0">
+  <div class="pbg" style="background-image:url(assets/posters/p3b.jpg);background-position:50% 45%"></div>
+  <div class="pshade"></div>
+  <div class="pbrand">THE RICH GARDEN</div>
+  <div class="pbody">
+    <div class="pk">Part 3 · Bilik Tidur</div>
+    <div class="ph">Bangun Pagi,<br><em>View Bukit</em></div>
+    <div class="prule"></div>
+    <div class="ps">Bilik terang dengan tingkap besar</div>
+    <ul class="ppts"><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Setiap bilik ada bilik air</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full tile hingga siling</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pemandangan menawan</span></li></ul>
+    <div class="ptag">Tengok view dia <span>&rarr;</span></div>
+  </div>
+</div>
+<div class="poster clip" id="p3" data-start="3" data-duration="1" data-track-index="0">
+  <div class="pbg" style="background-image:url(assets/posters/p4.jpg);background-position:50% 50%"></div>
+  <div class="pshade"></div>
+  <div class="pbrand">THE RICH GARDEN</div>
+  <div class="pbody">
+    <div class="pk">Part 4 · Master Bedroom</div>
+    <div class="ph">Tinggal<br><em>2 Unit</em> Je!</div>
+    <div class="prule"></div>
+    <div class="ps">Bungalow Freehold · Bumi Lot</div>
+    <ul class="ppts"><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Master bedroom + balkoni</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menghadap taman permainan</span></li><li><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="none" stroke="#d4b26a" stroke-width="1.6"/><path d="M7 12.4l3.2 3.1L17.2 8.6" fill="none" stroke="#d4b26a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Muat katil super king</span></li></ul>
+    <div class="ptag">Isi link di bio <span>&rarr;</span></div>
+  </div>
+</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.set({}, {}, 4);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["posters"] = tl;
+</script>
+</body>
+</html>
