@@ -3,7 +3,7 @@ so editing one line only re-spends credits on that line.
 Needs ELEVENLABS_API_KEY in the environment."""
 import hashlib, json, os, sys, urllib.request
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()  # episode dir
 OUT = os.path.join(HERE, "audio", "lines")
 MODEL = "eleven_multilingual_v2"
 

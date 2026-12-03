@@ -152,5 +152,112 @@
       "text": "Part Dua. Rumah Ali naik nilai. Boleh keluarkan duit?",
       "sub": "Part 2: Rumah Ali naik nilai. Boleh keluarkan duit?"
     }
+  ],
+  "pads": {
+    "1": [
+      0.3,
+      1.6
+    ],
+    "2": [
+      0.5,
+      0.6
+    ],
+    "3": [
+      0.6,
+      0.9
+    ],
+    "4": [
+      0.3,
+      0.6
+    ],
+    "5": [
+      0.3,
+      0.9
+    ],
+    "6": [
+      0.3,
+      1.0
+    ],
+    "7": [
+      0.3,
+      1.0
+    ],
+    "8": [
+      0.6,
+      1.8
+    ],
+    "9": [
+      0.3,
+      0.8
+    ],
+    "10": [
+      0.4,
+      2.2
+    ]
+  },
+  "sfx": [
+    {
+      "name": "spit",
+      "line": "s1b",
+      "off": 0.05
+    },
+    {
+      "name": "whoosh",
+      "scene": 2
+    },
+    {
+      "name": "click",
+      "scene": 2,
+      "off": 0.25
+    },
+    {
+      "name": "whoosh",
+      "scene": 3
+    },
+    {
+      "name": "whoosh",
+      "scene": 4
+    },
+    {
+      "name": "pop",
+      "scene": 5,
+      "off": 0.5
+    },
+    {
+      "name": "pop",
+      "line": "s6a",
+      "off": 1.0
+    },
+    {
+      "name": "pop",
+      "line": "s6b",
+      "off": 0.6
+    },
+    {
+      "name": "ding",
+      "line": "s6c",
+      "at": "end",
+      "off": -0.4
+    },
+    {
+      "name": "ding",
+      "line": "s7c",
+      "off": -0.2
+    },
+    {
+      "name": "sting",
+      "line": "s8a",
+      "at": "end",
+      "off": 0.05
+    },
+    {
+      "name": "ding",
+      "scene": 9,
+      "off": 0.2
+    },
+    {
+      "name": "whoosh",
+      "scene": 10
+    }
   ]
 }

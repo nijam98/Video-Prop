@@ -3,23 +3,11 @@
 import json, os, subprocess
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+import sys
+HERE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()  # episode dir
 SR = 44100
 ENV_HZ = 30
 
-# per-scene lead-in before first line and hold after last line (seconds)
-SCENE_PAD = {
-    1: (0.3, 1.6),   # spit take after "Hah?!"
-    2: (0.5, 0.6),
-    3: (0.6, 0.9),
-    4: (0.3, 0.6),
-    5: (0.3, 0.9),
-    6: (0.3, 1.0),
-    7: (0.3, 1.0),
-    8: (0.6, 1.8),   # cliffhanger hangs
-    9: (0.3, 0.8),
-    10: (0.4, 2.2),
-}
 GAP = 0.3
 
 def load(path):
@@ -93,7 +81,7 @@ def main():
     scenes, out_lines = [], []
     audio = {}
     for sc in sorted({l["scene"] for l in lines}):
-        pre, post = SCENE_PAD[sc]
+        pre, post = script["pads"][str(sc)]
         start = t
         t += pre
         first = True
@@ -113,21 +101,13 @@ def main():
 
     def S(n): return next(s for s in scenes if s["n"] == n)
     def L(i): return next(l for l in out_lines if l["id"] == i)
-    sfx = [
-        {"name": "spit",   "at": L("s1b")["start"] + 0.05},
-        {"name": "whoosh", "at": S(2)["start"]},
-        {"name": "click",  "at": S(2)["start"] + 0.25},
-        {"name": "whoosh", "at": S(3)["start"]},
-        {"name": "whoosh", "at": S(4)["start"]},
-        {"name": "pop",    "at": S(5)["start"] + 0.5},
-        {"name": "pop",    "at": L("s6a")["start"] + 1.0},
-        {"name": "pop",    "at": L("s6b")["start"] + 0.6},
-        {"name": "ding",   "at": L("s6c")["start"] + L("s6c")["dur"] - 0.4},
-        {"name": "ding",   "at": L("s7c")["start"] - 0.2},
-        {"name": "sting",  "at": L("s8a")["start"] + L("s8a")["dur"] + 0.05},
-        {"name": "ding",   "at": S(9)["start"] + 0.2},
-        {"name": "whoosh", "at": S(10)["start"]},
-    ]
+    sfx = []
+    for x in script.get("sfx", []):
+        if "line" in x:
+            l = L(x["line"]); base = l["start"] + (l["dur"] if x.get("at") == "end" else 0)
+        else:
+            base = S(x["scene"])["start"]
+        sfx.append({"name": x["name"], "at": round(max(0, base + x.get("off", 0)), 3)})
     mix = np.zeros(int((total + 0.5)*SR), dtype=np.float32)
     for st, x in audio.values():
         i = int(st*SR); mix[i:i+len(x)] += x

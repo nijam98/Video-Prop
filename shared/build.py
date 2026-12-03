@@ -1,9 +1,11 @@
-"""Bundle anim.js + timeline + fonts (+ audio for the player) into self-contained HTML.
-  python3 build.py            -> out/player.html  (plays in a browser, with audio)
-  python3 build.py --render   -> out/render.html  (no audio, used by render.js)"""
+"""Bundle shared/lib.js + <ep>/scenes.js + timeline + fonts (+ audio for the player) into self-contained HTML.
+  python3 shared/build.py <ep>            -> out/player.html  (plays in a browser, with audio)
+  python3 shared/build.py <ep> --render   -> out/render.html  (no audio, used by render.js)"""
 import base64, json, os, subprocess, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+SHARED = os.path.dirname(os.path.abspath(__file__))
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+HERE = os.path.abspath(args[0]) if args else os.getcwd()  # episode dir
 OUT = os.path.join(HERE, "out")
 
 def b64(path):
@@ -13,9 +15,9 @@ def main():
     render = "--render" in sys.argv
     os.makedirs(OUT, exist_ok=True)
     tl = open(os.path.join(HERE, "timeline.json")).read()
-    js = open(os.path.join(HERE, "anim.js")).read()
-    fonts = (f"@font-face{{font-family:'Fredoka';src:url(data:font/ttf;base64,{b64(os.path.join(HERE,'fonts','Fredoka.ttf'))});font-weight:300 700}}"
-             f"@font-face{{font-family:'PatrickHand';src:url(data:font/ttf;base64,{b64(os.path.join(HERE,'fonts','PatrickHand.ttf'))})}}")
+    js = open(os.path.join(SHARED, "lib.js")).read() + "\n" + open(os.path.join(HERE, "scenes.js")).read()
+    fonts = (f"@font-face{{font-family:'Fredoka';src:url(data:font/ttf;base64,{b64(os.path.join(SHARED,'fonts','Fredoka.ttf'))});font-weight:300 700}}"
+             f"@font-face{{font-family:'PatrickHand';src:url(data:font/ttf;base64,{b64(os.path.join(SHARED,'fonts','PatrickHand.ttf'))})}}")
     audio_tag, controls = "", ""
     if not render:
         mp3 = os.path.join(HERE, "audio", "mix.mp3")
@@ -30,7 +32,7 @@ au.onended=()=>{pp.textContent='▶ Main'};
 function loop(){const t=Math.min(au.currentTime,TOTAL-0.001);renderAt(t);tm.textContent=t.toFixed(1)+'s / '+TOTAL.toFixed(1)+'s';if(!au.paused)sk.value=t/TOTAL*1000;requestAnimationFrame(loop);}
 document.fonts.ready.then(()=>{renderAt(0);loop();});
 """
-    html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Episod 1</title>
+    html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{json.loads(tl)["title"]}</title>
 <style>{fonts}
 html,body{{margin:0;background:#222;font-family:Fredoka,sans-serif}}
 #wrap{{display:flex;flex-direction:column;align-items:center;gap:10px;padding:{'0' if render else '12px'}}}

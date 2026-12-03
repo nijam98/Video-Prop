@@ -1,0 +1,4 @@
+out/*
+!out/preview_ep2.mp4
+!out/final_ep2.mp4
+audio/mix.mp3
