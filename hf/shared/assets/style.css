@@ -81,3 +81,18 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .lsweep { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 85; overflow: hidden; pointer-events: none; }
 .lsweep i { position: absolute; left: -600px; top: -300px; width: 360px; height: 2600px; transform: rotate(16deg);
   background: linear-gradient(90deg, rgba(255,246,228,0) 0%, rgba(255,246,228,.32) 50%, rgba(255,246,228,0) 100%); }
+
+/* Freehold · Bumi Lot emphasis */
+.hook-fh { margin: 28px auto 0; display: flex; align-items: center; justify-content: center; gap: 18px; width: 640px; padding: 20px 0 18px;
+  border: 2px solid var(--gold); border-radius: 18px; background: rgba(10,10,12,.62); position: relative; overflow: hidden;
+  font: 800 46px/1 var(--font-ui); letter-spacing: .06em; color: #f6dfa6; white-space: nowrap; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.hook-fh i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); display: block; }
+.hook-fh b { position: absolute; top: 0; bottom: 0; left: -200px; width: 140px; display: block;
+  background: linear-gradient(100deg, rgba(255,240,200,0) 0%, rgba(255,240,200,.45) 50%, rgba(255,240,200,0) 100%); }
+.fhtag { position: absolute; left: 120px; top: 1028px; height: 50px; z-index: 85; }
+.fhtag-in { display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 20px; border-radius: 999px;
+  background: rgba(10,10,12,.62); border: 1.5px solid rgba(212,178,106,.85);
+  font: 700 25px/1 var(--font-ui); letter-spacing: .14em; color: #f1d9a0; text-transform: uppercase; }
+.fhtag-in i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: block; }
+.cap-in .w.kw { color: #f1d38f; }
+.hook-h, .st-h { font-variant-numeric: lining-nums; }

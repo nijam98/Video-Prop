@@ -14,43 +14,40 @@ def q(x):  # snap to frame grid
 
 # ------------------------------------------------------------------ corrected captions (per tag)
 CAPS = {
-    "hook": "Rumah ini freehold, tapi yang available Bumi Lot, Bumi Lot 2 unit saja lagi yang available.",
-    "intro": "Depan saya ni ada satu unit bungalow, The Rich Garden, bungalow yang eksklusif dekat dengan Bukit Banyan.",
+    "hook": "Rumah ini freehold, tapi yang available Bumi Lot, Bumi Lot 2 unit saja yang lagi available.",
+    "intro": "Depan saya ni ada satu unit bungalow, The Ridge Garden, bungalow yang eksklusif dekat dengan Bukit Banyan.",
     "baki": "Untuk kawasan sini, berbaki lagi 2 unit bungalow dan satu lagi semi-D.",
-    "porch": "Sekarang kita berada di porch ni. Tengok porch, sangat luas, sangat cantik.",
+    "porch": "Sekarang kita berada di porch ni.",
     "masuk": "Jom kita masuk tengok dalam.",
     "premium": "Yang penting rumah ni, dalam sangat-sangat premium, sangat eksklusif.",
     "smartkey": "Dapat dengan smart key ni.",
     "tamu": "Yang ni ruang tamu.",
     "bilik1": "Sebelah sini kita ada bilik bawah, built-in satu tandas.",
     "void": "",
-    "dapur": "Dan sini ruang makan, ruang dapur yang sangat luas. Sangat eksklusif, minimalis, cantik. Kalau ID lebih kurang dalam RM100-200 ribu, memang meletup. Wah, ni memang cantik.",
+    "dapur": "Dan sini ruang makan, ruang dapur. Minimalis, cantik. Kalau ID lebih kurang dalam RM100-200 ribu, memang meletup. Wah, ni memang cantik.",
     "guest": "Ini bilik bawah satu lagi, ini sebagai guest room. Okey, sini tandas yang kedua di tingkat bawah.",
     "naiknext": "Jom kita naik tingkat atas pula.",
     "naik": "Sekarang kita naik tingkat atas. Bawah ni, atas ni full SPC.",
-    "keluarga": "Sini ruang keluarga yang kedua. Sangat-sangat luas.",
+    "keluarga": "Sini ruang keluarga yang kedua.",
     "toilet3": "Built-in ada satu toilet. Dah 3 toilet.",
     "bilik3": "Ini bilik yang ketiga, built-in juga satu, tandas full tile sampai ke atas.",
-    "bilik2": "Kita ada bilik yang kedua, jelas sangat cantik, nampak view yang menawan, view yang eksklusif di mana? Di Bukit Banyan.",
+    "bilik2": "Kita ada bilik yang kedua, nampak view yang menawan, view yang eksklusif di mana? Di Bukit Banyan.",
     "tandas": "Built-in satu tandas lagi.",
-    "master": "Kita panggil master bedroom yang sangat-sangat luas.",
+    "master": "Kita panggil master bedroom.",
     "wardrobe": "Sebelah sini kita boleh buat ruang wardrobe. Sini boleh muat katil super king, ada set balkoni yang",
-    "balkoni": "penting open facing, menghadap taman permainan. Sangat-sangat eksklusif, sangat-sangat premium.",
-    "cta": "Jadi yang mana mencari bungalow di Rich Garden, kawasan yang sangat premium di Bukit Banyan, boleh isi link dekat bawah ni.",
+    "balkoni": "yang penting open facing, menghadap taman permainan.",
+    "cta": "Jadi yang mana mencari bungalow di The Ridge Garden, kawasan yang premium di Bukit Banyan, boleh isi link dekat bawah ni.",
     "peluang": "Jangan lepaskan peluang untuk menikmati keindahan kehidupan di mana? Di Bukit Banyan.",
 }
-CAPS_OVR = {
-    "part1": {"hook": CAPS["premium"]},
-    "part2": {"hook": CAPS["naik"]},
-    "part3": {"hook": "Nampak view yang menawan, view yang eksklusif di mana? Di Bukit Banyan.",
-              "bilik2": "Kita ada bilik yang kedua, jelas sangat cantik."},
-}
+CAPS_OVR = {}
 
 # ------------------------------------------------------------------ key-point chips: tag -> [(offset, kicker, text, dur)]
 CHIPS = {
-    "intro": [(4.4, "Lokasi", "The Rich Garden · Bukit Banyan", 2.6)],
+    "intro": [(4.4, "Lokasi", "The Ridge Garden · Bukit Banyan", 2.6)],
     "baki": [(0.9, "Baki unit", "2 bungalow + 1 semi-D", 3.2)],
-    "porch": [(1.0, "Luar rumah", "Porch luas & cantik", 2.4)],
+    "naik": [(1.6, "Tingkat atas", "Lantai SPC penuh", 2.4)],
+    "bilik3": [(0.4, "Bilik 3", "Bilik air sendiri", 2.2), (3.3, "Bilik air", "Full tile hingga siling", 2.3)],
+    "porch": [(0.4, "Luar rumah", "Porch luas", 1.5)],
     "premium": [(0.4, "Kemasan", "Premium & eksklusif", 2.6)],
     "smartkey": [(0.3, "Akses", "Smart key lock", 1.6)],
     "bilik1": [(1.4, "Tingkat bawah", "Bilik + bilik air sendiri", 2.6)],
@@ -59,31 +56,31 @@ CHIPS = {
     "guest": [(1.6, "Tingkat bawah", "Guest room + tandas ke-2", 3.2)],
     "keluarga": [(0.7, "Tingkat atas", "Ruang keluarga ke-2", 2.8)],
     "toilet3": [(1.2, "Setakat ini", "3 bilik air", 2.0)],
-    "bilik3": [(0.4, "Bilik 3", "Bilik air sendiri", 2.2), (3.3, "Bilik air", "Full tile hingga siling", 2.3)],
     "bilik2": [(0.3, "Bilik 2", "View bukit menawan", 3.0)],
     "tandas": [(0.1, "Bilik 2", "Bilik air sendiri", 1.6)],
     "wardrobe": [(0.3, "Master bedroom", "Ruang wardrobe", 2.0), (2.6, "Master bedroom", "Muat katil super king", 2.6)],
     "balkoni": [(0.6, "Balkoni", "Menghadap taman permainan", 3.4)],
-    "cta": [(1.0, "Tawaran", "Freehold · Bumi Lot", 3.6), (5.6, "Tindakan", "Isi link di bio", 3.4)],
+    "cta": [(0.8, "Status hak milik", "Freehold · Bumi Lot", 3.6), (5.2, "Tindakan", "Isi link di bio", 3.4)],
 }
-CHIPS_OVR = {"part3": {"bilik2": [(0.3, "Bilik 2", "Cantik & terang", 1.7)]}}
+CHIPS_OVR = {}
 
 # ------------------------------------------------------------------ per-variant set pieces
+B = "The Ridge Garden · Bukit Banyan"
 HOOKS = {
-    "master": dict(k="The Rich Garden · Bukit Banyan", h="Bungalow<br><em>Freehold</em>", s="Tinggal 2 unit sahaja"),
-    "part1": dict(k="Part 1 · Tingkat bawah", h="Dalamnya<br><em>Sangat Premium</em>", s="Bungalow · Bukit Banyan"),
-    "part2": dict(k="Part 2 · Tingkat atas", h="Atas Ni<br><em>Full SPC</em>", s="Ruang keluarga ke-2"),
-    "part3": dict(k="Part 3 · Bilik tidur", h="Bilik Dengan<br><em>View Bukit</em>", s="Setiap bilik ada bilik air"),
-    "part4": dict(k="Part 4 · Master bedroom", h="Bungalow<br><em>Freehold</em>", s="Tinggal 2 unit sahaja"),
+    "master": dict(k=B, h="Bungalow<br><em>Freehold</em>", s="Tinggal 2 unit sahaja"),
+    "part1": dict(k=B, h="Bungalow<br><em>Eksklusif</em>", s="Tinggal 2 unit sahaja"),
+    "part2": dict(k=B, h="Tinggal<br><em>2 Unit</em> Je!", s="Part 2 · Tingkat atas"),
+    "part3": dict(k=B, h="Bilik Dengan<br><em>View Bukit</em>", s="Tinggal 2 unit sahaja"),
+    "part4": dict(k=B, h="Tinggal<br><em>2 Unit</em> Je!", s="Part 4 · Master bedroom"),
 }
 ENDS = {
-    "master": dict(k="The Rich Garden · Bukit Banyan", h="Tinggal<br><em>2 Unit</em>", s="Freehold · Bumi Lot", cta="Isi link di bio"),
-    "part4": dict(k="The Rich Garden · Bukit Banyan", h="Tinggal<br><em>2 Unit</em>", s="Freehold · Bumi Lot", cta="Isi link di bio"),
-    "part1": dict(k="Bersambung", h="Part 2<br><em>Tingkat Atas</em>", s="The Rich Garden · Bukit Banyan", cta="Follow untuk sambungan"),
-    "part2": dict(k="Bersambung", h="Part 3<br><em>Bilik Tidur</em>", s="The Rich Garden · Bukit Banyan", cta="Follow untuk sambungan"),
-    "part3": dict(k="Bersambung", h="Part 4<br><em>Master Bedroom</em>", s="The Rich Garden · Bukit Banyan", cta="Follow untuk sambungan"),
+    "master": dict(k=B, h="Tinggal<br><em>2 Unit</em>", s="Freehold · Bumi Lot", cta="Isi link di bio"),
+    "part4": dict(k=B, h="Tinggal<br><em>2 Unit</em>", s="Freehold · Bumi Lot", cta="Isi link di bio"),
+    "part1": dict(k="Bersambung · Part 2", h="Tingkat<br><em>Atas</em>", s="Freehold · Bumi Lot", cta="Follow untuk sambungan"),
+    "part2": dict(k="Bersambung · Part 3", h="Bilik<br><em>Tidur</em>", s="Freehold · Bumi Lot", cta="Follow untuk sambungan"),
+    "part3": dict(k="Bersambung · Part 4", h="Master<br><em>Bedroom</em>", s="Freehold · Bumi Lot", cta="Follow untuk sambungan"),
 }
-# intro sting over the first seconds of the "intro" item (title lands with "The Rich Garden")
+# intro sting over the first seconds of the "intro" item (title lands with "The Ridge Garden")
 STING = {"master": 3.9, "part1": 3.9}
 # floor-locator badges: (tag, floor index, kicker, title)
 BADGES = {
@@ -210,12 +207,14 @@ def build(name):
             ge = q(min(max(g[-1][2] + 0.25, gs + 0.5), nxt, t1 + 0.2))
             if ge - gs < 0.2:
                 ge = q(gs + 0.2)
-            spans = " ".join(f'<span class="w" id="c{cap_n}w{k}">{html.escape(w)}</span>' for k, (w, s, e) in enumerate(g))
+            KW = ("freehold", "bumi", "lot")
+            spans = " ".join(f'<span class="w{" kw" if norm(w) in KW else ""}" id="c{cap_n}w{k}">{html.escape(w)}</span>' for k, (w, s, e) in enumerate(g))
             body.append(f'<div class="cap clip" id="c{cap_n}" data-start="{gs}" data-duration="{q(ge-gs)}" data-track-index="5"><div class="cap-in" id="c{cap_n}i">{spans}</div></div>')
             js.append(f'tl.fromTo("#c{cap_n}i",{{opacity:0,y:10}},{{opacity:1,y:0,duration:0.14,ease:"power2.out"}},{gs});')
             for k, (w, s, e) in enumerate(g):
                 js.append(f'tl.set("#c{cap_n}w{k}",{{color:"#f1d38f"}},{q(max(s, gs))});')
-                js.append(f'tl.set("#c{cap_n}w{k}",{{color:"#ffffff"}},{q(min(max(e, s + 0.12), ge - 0.02))});')
+                if norm(w) not in KW:
+                    js.append(f'tl.set("#c{cap_n}w{k}",{{color:"#ffffff"}},{q(min(max(e, s + 0.12), ge - 0.02))});')
             js.append(f'tl.to("#c{cap_n}i",{{opacity:0,duration:0.08,ease:"power2.in"}},{q(max(ge-0.08, gs+0.15))});')
 
     # ---------------- hook title (visible from frame 0)
@@ -225,14 +224,24 @@ def build(name):
     body.append(f'<div class="hook-scrim clip" id="hks" data-start="0" data-duration="{hd}" data-track-index="6"></div>')
     body.append(f'''<div class="hook clip" id="hook" data-start="0" data-duration="{hd}" data-track-index="7"><div class="hook-in" id="hooki">
   <div class="hook-k" id="hookk">{hk["k"]}</div><div class="hook-h" id="hookh">{hk["h"]}</div>
-  <div class="hook-rule" id="hookr"></div><div class="hook-s" id="hooksub">{hk["s"]}</div></div></div>''')
+  <div class="hook-rule" id="hookr"></div>
+  <div class="hook-fh" id="hookfh"><span>FREEHOLD</span><i></i><span>BUMI LOT</span><b id="hookfhb"></b></div>
+  <div class="hook-s" id="hooksub">{hk["s"]}</div></div></div>''')
     js += [
         'tl.fromTo("#hookh",{scale:1.06},{scale:1,duration:1.4,ease:"power3.out"},0);',
         'tl.fromTo("#hookr",{scaleX:0.35},{scaleX:1,duration:1.0,ease:"power2.out"},0);',
         'tl.fromTo("#hooksub",{scale:0.96},{scale:1.0,duration:0.6,ease:"back.out(2)"},0.05);',
+        'tl.fromTo("#hookfh",{scale:1.18,opacity:0},{scale:1,opacity:1,duration:0.45,ease:"back.out(2.2)"},0.55);',
+        'tl.fromTo("#hookfhb",{x:0},{x:1000,duration:0.9,ease:"power2.inOut"},1.3);',
         f'tl.to("#hooki",{{opacity:0,y:-20,duration:0.3,ease:"power2.in"}},{q(hd-0.32)});',
         f'tl.to("#hks",{{opacity:0,duration:0.3,ease:"power2.in"}},{q(hd-0.32)});',
     ]
+    sfx += [("impact-bass-1", 0.55, 0.16), ("sparkle", 1.35, 0.08)]
+    # persistent Freehold · Bumi Lot tag from end of hook to the end card (stage layers cover it)
+    fs = q(hd + 0.1)
+    body.append(f'<div class="fhtag clip" id="fht" data-start="{fs}" data-duration="{q(total_speech-fs)}" data-track-index="12"><div class="fhtag-in" id="fhti"><span>Freehold</span><i></i><span>Bumi Lot</span></div></div>')
+    js += [f'tl.fromTo("#fhti",{{opacity:0,x:-16}},{{opacity:1,x:0,duration:0.45,ease:"power2.out"}},{fs});',
+           f'tl.to("#fhti",{{opacity:0,duration:0.25}},{q(total_speech-0.3)});']
     # hook cuts get a soft whoosh (rotate takes)
     hook_vis = [x for x in items[0].get("v", [])]
     tv = 0
@@ -249,7 +258,7 @@ def build(name):
         threed.append(("g_sting", "build", -1, q(s0), sd, 1080, 1920))
         body.append(f'''<div class="stage clip" id="sting" data-start="{q(s0)}" data-duration="{q(sd)}" data-track-index="8"><div class="stage-bg"></div><div class="stage-glow"></div>
   <canvas id="g_sting" width="1080" height="1920"></canvas>
-  <div class="st-txt" id="stt" style="top:330px"><div class="st-k" id="sttk">Bukit Banyan</div><div class="st-rule" id="sttr"></div><div class="st-h" id="stth">The Rich<br><em>Garden</em></div></div>
+  <div class="st-txt" id="stt" style="top:330px"><div class="st-k" id="sttk">Bukit Banyan</div><div class="st-rule" id="sttr"></div><div class="st-h" id="stth">The Ridge<br><em>Garden</em></div></div>
   <div class="lsweep"><b class="lsw" id="stsw" style="position:absolute;inset:0;display:block"><i></i></b></div></div>''')
         title_t = 2.75
         js += [

@@ -6,7 +6,7 @@ SR=48000
 src={k:None for k in ['v1','v2','v3','v4']}
 def load(k):
     if src[k] is None:
-        w=wave.open(f'hf/prop/assets/audio/{k}.wav'); src[k]=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768
+        w=wave.open(f'hf/shared/assets/audio/{k}.wav'); src[k]=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768
     return src[k]
 names=sys.argv[2:] or list(EDL)
 m=WhisperModel(sys.argv[1],device='cpu',compute_type='int8',cpu_threads=4)
