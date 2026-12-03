@@ -115,10 +115,17 @@ VIS = {
     "Z":  [(57.40, None, 1.0)],          # was: corridor with clutter in view
 }
 SWAP = {"E2", "F", "G", "Q"}             # plastic scraps / cloth on the floor / boxes in bilik 2
-# Clean full-frame windows (src_in, src_out), in order of preference.
-CLEAN_POOL = [(40.40, 43.50), (28.40, 32.00), (61.00, 63.70), (64.00, 67.80), (2.00, 7.40),
-              (15.50, 17.30), (55.40, 60.90), (24.00, 25.40), (18.40, 21.40), (44.00, 46.00),
-              (7.40, 8.20), (68.00, 70.10)]
+# Clean full-frame windows (src_in, src_out) per swapped segment, in order of preference.
+# Labelled rooms only get footage of that kind of room (G = master bedroom, Q = tall bedroom).
+_ANY = [(40.40, 43.50), (61.00, 63.70), (64.00, 67.80), (2.00, 7.40), (28.40, 32.00),
+        (55.40, 60.90), (24.00, 25.40), (68.00, 70.10), (18.40, 21.40), (44.00, 46.00), (7.40, 8.20)]
+CLEAN_POOL = {
+    "G": [(15.40, 17.30), (12.20, 13.30), (40.40, 43.50), (66.58, 68.00)],
+    "Q": [(40.40, 43.50), (66.58, 70.10), (12.20, 13.30)],
+    "E2": _ANY,
+    "F": _ANY,
+}
+SWAP_ORDER = ["G", "Q", "E2", "F"]   # room-specific picks first
 
 
 def _free(a, b, used):
@@ -152,13 +159,11 @@ def pick_pictures(v, place):
             pd = round(d - t, 3) if pd is None else pd
             res.append((ms, pd, rate)); used.append((ms, ms + pd * rate, i)); t += pd
         out[k] = res
-    for i, k in enumerate(segs):
-        if k not in SWAP:
-            continue
+    for i, k in sorted(((i, k) for i, k in enumerate(segs) if k in SWAP), key=lambda x: SWAP_ORDER.index(x[1])):
         need, res = place[k][1], []
         for strict in (True, False):
             block = [(a, b) for a, b, j in used if strict or abs(j - i) < 4]
-            for a, b in CLEAN_POOL:
+            for a, b in CLEAN_POOL[k]:
                 for fa, fb in _free(a, b, sorted(block)):
                     if fb - fa < 0.8 or need <= 0.01:
                         continue
