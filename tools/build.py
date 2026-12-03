@@ -21,7 +21,7 @@ VIDEOS = [
         title="Owner Beli, Tak Pernah Duduk",
         angle="Hook: rumah 'baru' yang owner tak pernah duduk -> full house tour",
         segs=["E1", "E2", "B", "C", "D", "F", "G", "H", "L", "M", "N", "O", "P", "Q", "R", "T", "U", "W", "X", "Z", "AA", "AB", "AC", "AD"],
-        vis={"X": [(66.60, None, 1.0, 1.0)]},
+        vis={"X": [(66.60, None, 1.0)]},
         overlays=[
             ("hook", "E1", 0, "E2", dict(kicker="Dijual · Taman Jelutong", lines=["Owner beli,", "tak pernah", "duduk."], accent_line=2, sub="Rumah kira koyak plastik je.")),
             ("points", "B", 0.05, "C", dict(eyebrow="Lokasi & lot", rows=[("pin", "Fasa 2,", "Taman Jelutong"), ("ruler", "Bukaan", "23' × 70'")], row_times=["B+0.25", "C+0.1"])),
@@ -100,26 +100,84 @@ VIDEOS = [
     ),
 ]
 
-# Picture for each sentence: (media_start, out_duration|None=rest, playback_rate, top-anchored crop scale).
-# Rooms piled with the owner's things, floor litter and plastic scraps are never shown:
-# they are replaced with clean shots of the house or cropped to the clean upper part.
+# Picture for each sentence, always full frame (no crop, no zoom).
+# Default is the footage under the words. Rooms piled with the owner's things or
+# floor litter are swapped for clean full-frame shots of the house:
+#   VIS     fixed replacement (media_start, out_duration|None=rest, playback_rate)
+#   SWAP    segments filled from CLEAN_POOL, skipping footage already on screen in that video
 VIS = {
-    "C":  [(3.66, None, 1.0, 1.55)],          # living room, floor stuff cropped
-    "D":  [(5.52, None, 1.0, 1.55)],
-    "E1": [(0.30, None, 1.0, 1.0)],           # was: door onto a pile of boxes
-    "E2": [(9.30, None, 1.0, 1.6)],           # bedroom fan + window, floor litter cropped
-    "F":  [(12.46, None, 1.0, 1.5)],
-    "G":  [(14.72, None, 1.0, 1.4)],
-    "L":  [(41.60, None, 1.0, 1.0)],          # was: room full of boxes -> empty bedroom
-    "O":  [(32.94, None, 1.0, 1.4)],          # sink only, floor scraps cropped
-    "P":  [(24.45, None, 1.0, 1.0)],          # was: cluttered room -> clean corridor
-    "Q":  [(37.25, 2.4, 0.55, 1.65), (58.0, None, 1.0, 1.0)],  # high ceiling only, then clean wall
-    "U":  [(47.0, None, 1.0, 1.6)],
-    "W":  [(49.84, None, 1.0, 1.6)],          # houses + fence, weeds cropped
-    "X":  [(0.30, None, 1.0, 1.15)],
-    "Y":  [(63.5, None, 1.0, 1.0)],
-    "Z":  [(57.40, None, 1.0, 1.0)],          # was: corridor with clutter in view
+    "E1": [(0.30, None, 1.0)],           # was: door onto a pile of boxes
+    "L":  [(41.60, None, 1.0)],          # was: room full of boxes -> empty bedroom
+    "P":  [(24.45, None, 1.0)],          # was: cluttered room -> clean corridor
+    "U":  [(47.0, None, 1.0)],           # was: cloth on the floor
+    "X":  [(0.30, None, 1.0)],
+    "Y":  [(63.5, None, 1.0)],
+    "Z":  [(57.40, None, 1.0)],          # was: corridor with clutter in view
 }
+SWAP = {"E2", "F", "G", "Q"}             # plastic scraps / cloth on the floor / boxes in bilik 2
+# Clean full-frame windows (src_in, src_out), in order of preference.
+CLEAN_POOL = [(40.40, 43.50), (28.40, 32.00), (61.00, 63.70), (64.00, 67.80), (2.00, 7.40),
+              (15.50, 17.30), (55.40, 60.90), (24.00, 25.40), (18.40, 21.40), (44.00, 46.00),
+              (7.40, 8.20), (68.00, 70.10)]
+
+
+def _free(a, b, used):
+    free = [(a, b)]
+    for ua, ub in used:
+        nxt = []
+        for fa, fb in free:
+            if ub <= fa or ua >= fb:
+                nxt.append((fa, fb))
+            else:
+                if ua > fa: nxt.append((fa, ua))
+                if ub < fb: nxt.append((ub, fb))
+        free = nxt
+    return free
+
+
+def pick_pictures(v, place):
+    """Return {seg: [(media_start, out_duration, rate), ...]} for one video.
+    Swapped segments take clean footage not yet on screen in this video; if a long
+    cut runs out, footage is only reused when it was last seen 4+ cuts away."""
+    segs = v["segs"]
+    out, used = {}, []          # used: (src_in, src_out, cut_index)
+    for i, k in enumerate(segs):
+        if k in SWAP:
+            continue
+        s, e, _ = SEG[k]
+        d = place[k][1]
+        pieces = v.get("vis", {}).get(k) or VIS.get(k) or [(s, None, 1.0)]
+        t, res = 0.0, []
+        for ms, pd, rate in pieces:
+            pd = round(d - t, 3) if pd is None else pd
+            res.append((ms, pd, rate)); used.append((ms, ms + pd * rate, i)); t += pd
+        out[k] = res
+    for i, k in enumerate(segs):
+        if k not in SWAP:
+            continue
+        need, res = place[k][1], []
+        for strict in (True, False):
+            block = [(a, b) for a, b, j in used if strict or abs(j - i) < 4]
+            for a, b in CLEAN_POOL:
+                for fa, fb in _free(a, b, sorted(block)):
+                    if fb - fa < 0.8 or need <= 0.01:
+                        continue
+                    take = need if fb - fa >= need else fb - fa
+                    if need - take < 0.8 and take < need:   # never leave a sliver of a shot
+                        take = need - 0.8
+                        if take < 0.8:
+                            continue
+                    take = round(take, 3)
+                    res.append((round(fa, 3), take, 1.0)); used.append((fa, fa + take, i)); block.append((fa, fa + take))
+                    need = round(need - take, 3)
+                if need <= 0.01:
+                    break
+            if need <= 0.01:
+                break
+        assert need <= 0.01, (v["slug"], k, need)
+        out[k] = res
+    return out
+
 
 SFX_VOL = {"whoosh": 0.30, "whoosh-short": 0.24, "click-soft": 0.85, "pop": 0.55, "impact-bass-1": 0.13, "riser": 0.09, "sparkle": 0.16}
 SFX_PEAK = {"whoosh": 0.162, "whoosh-short": 0.162, "click-soft": 0.073, "pop": 0.12, "impact-bass-1": 0.073, "riser": 3.472, "sparkle": 0.027}
@@ -240,6 +298,7 @@ def build_video(v):
 
     # ---------------- root ----------------
     vids, voice = [], []
+    pics = pick_pictures(v, place)
     for i, k in enumerate(v["segs"]):
         s, e, _ = SEG[k]
         T0, d = place[k]
@@ -247,17 +306,14 @@ def build_video(v):
         voice.append(
             f'      <audio id="vo{i+1:02d}" class="clip" src="assets/voice.wav" data-start="{T0:.3f}" data-duration="{d:.3f}" '
             f'data-media-start="{s:.3f}" data-track-index="3" data-volume="0.72" data-fade-in="0.015" data-fade-out="0.03"></audio>')
-        # picture: clean shots only (messy rooms replaced or cropped, see VIS)
-        pieces = v.get("vis", {}).get(k) or VIS.get(k) or [(s, None, 1.0, 1.0)]
+        # picture: full frame, clean shots only (see VIS / SWAP)
         t = T0
-        for j, (ms, pd, rate, scale) in enumerate(pieces):
-            pd = round(d - (t - T0), 3) if pd is None else pd
-            crop = "" if scale == 1.0 else f"transform:scale({scale});transform-origin:50% 0%;"
+        for j, (ms, pd, rate) in enumerate(pics[k]):
             rate_attr = "" if rate == 1.0 else f' data-playback-rate="{rate}"'
             vids.append(
                 f'        <video id="seg{i+1:02d}{chr(97+j)}" class="clip" src="assets/footage.mp4" data-start="{t:.3f}" data-duration="{pd:.3f}" '
                 f'data-media-start="{ms:.3f}"{rate_attr} data-track-index="0" muted playsinline '
-                f'style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;{crop}"></video>')
+                f'style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;"></video>')
             t += pd
     host_html = []
     for z, (cid, st, d) in enumerate(hosts):
@@ -280,13 +336,7 @@ def build_video(v):
         sfx_html.append(f'      <audio id="sfx{n+1:02d}" class="clip" src="assets/sfx/{name}.mp3" data-start="{st:.3f}"{dur_attr} '
                         f'data-track-index="{4+li}" data-volume="{SFX_VOL[name]}"></audio>')
 
-    # punch-ins: alternate framing on every cut + slow push inside each shot
-    js = []
-    for i, k in enumerate(v["segs"]):
-        T0, d = place[k]
-        base = 1.0 if i % 2 == 0 else 1.10
-        yoff = 0 if i % 2 == 0 else -40
-        js.append(f'tl.fromTo("#vwrap", {{scale:{base:.3f}, y:{yoff}}}, {{scale:{base+0.035:.3f}, y:{yoff}, duration:{d:.3f}, ease:"none", immediateRender:false}}, {T0:.3f});')
+    js = []  # no punch-ins / zoom: footage stays at its original framing
 
     three_tag = '    <script src="assets/lib/three.iife.js"></script>\n' if uses3d else ""
     index = f"""<!doctype html>
