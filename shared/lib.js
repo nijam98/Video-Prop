@@ -88,7 +88,7 @@ function measure(s, size, font = 'PatrickHand', weight = 400) {
 }
 
 // ---------------------------------------------------------------- characters
-const E0 = { eye: 1, lid: 0, px: 0, py: 0, browB: 0, browF: 0, byB: 0, byF: 0, curve: 0.3, open: 0, mw: 1, happy: 0, wide: 0, sweat: 0, blush: 0, star: 0 };
+const E0 = { eye: 1, lid: 0, px: 0, py: 0, browB: 0, browF: 0, byB: 0, byF: 0, curve: 0.3, open: 0, mw: 1, happy: 0, wide: 0, sweat: 0, blush: 0, star: 0, tear: 0 };
 const EX = {
   neutral: {}, smile: { curve: 0.8 },
   smug: { lid: 0.3, browB: -4, browF: 18, byB: -10, byF: 2, curve: 1, mw: 1.3 },
@@ -136,7 +136,7 @@ const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 
 function face(a, e, T, talk, o, R) {
   // features in head-local coords, forward = +x
-  let out = '';
+  let out = '', s0 = '';
   const tud = o.type === 'kurung';
   const fs = tud ? 0.82 : 1, oy = tud ? 14 : 0;
   const fx = 24;
@@ -179,6 +179,7 @@ function face(a, e, T, talk, o, R) {
     if (e.curve > 0.75 && !tud) out += path(`M${mx - 8} ${my + 34} Q${mx} ${my + 40} ${mx + 8} ${my + 34}`, 'none', 5);
   }
   if (e.sweat > 0.5) out += path(`M${-R * 0.62} ${-R * 0.55} q-14 26 0 32 q14 -6 0 -32Z`, '#9ad8ff', 5);
+  if (e.tear > 0.5) { const tx = fx + 30 * fs, ty = eyeY + 26 + ((T * 0.8) % 1) * 30; s0 = path(`M${n1(tx)} ${n1(ty)} q-9 16 0 20 q9 -4 0 -20Z`, '#7cc7ff', 4); out += s0; }
   if (e.blush > 0.5) out += ell(fx + 50, 30, 16, 8, '#f6a6a6', 0) + ell(fx - 52, 30, 16, 8, '#f6a6a6', 0);
   return out;
 }
@@ -377,6 +378,27 @@ function bersambung(lt, st) {
 function tapeLabel(s, x = 540, y = 330, rot = -3) {
   const w = measure(s, 58) + 70;
   return g(rect(-w / 2, -46, w, 92, 10, '#ffe27a', 6) + text(0, 22, s, 58, { font: 'PatrickHand', weight: 400 }), `translate(${x} ${y}) rotate(${rot})`);
+}
+function fire(x, y, s = 1, T = 0) {
+  const f = (k) => 1 + Math.sin(T * 13 + k) * 0.08;
+  return g(path(`M0 0 Q-46 -30 -26 -${n1(90 * f(1))} Q-12 -60 0 -${n1(120 * f(2))} Q14 -70 26 -${n1(96 * f(3))} Q48 -36 0 0Z`, '#ff7a2f', 6) +
+    path(`M0 -4 Q-22 -24 -12 -${n1(56 * f(4))} Q0 -40 4 -${n1(72 * f(5))} Q24 -30 0 -4Z`, '#ffd23f', 0), `translate(${n1(x)} ${n1(y)}) scale(${s})`);
+}
+function lockIcon(x, y, s = 1, open = 0) {
+  return g(path(`M-40 -40 L-40 -80 A40 40 0 0 1 40 -80 L40 ${n1(-40 - open * 30)}`, 'none', 14) +
+    rect(-60, -46, 120, 100, 14, '#ffc928', 7) + circ(0, -6, 12, INK, 0) + rect(-5, -4, 10, 28, 3, INK, 0), `translate(${n1(x)} ${n1(y)}) scale(${s})`);
+}
+function snail(x, y, s = 1, T = 0) {
+  return g(path('M-60 0 Q-70 -20 -50 -22 L40 -22 Q60 -22 64 -6 Q66 0 60 0Z', '#f6d58e', 6) +
+    line(48, -20, 58, -50, 5) + line(58, -20, 72, -46, 5) + circ(58, -52, 6, INK, 0) + circ(72, -48, 6, INK, 0) +
+    circ(-6, -50, 40, '#d98c4a', 7) + path('M-6 -50 m-24 0 a24 24 0 1 0 24 -24 a14 14 0 1 0 14 14', 'none', 5),
+    `translate(${n1(x)} ${n1(y)}) scale(${s})`);
+}
+function scissors(x, y, s = 1, open = 0.5, rot = 0) {
+  const a = 8 + open * 22;
+  return g(g(line(0, 0, 90, 0, 9, '#9aa3ad'), `rotate(${-a})`) + g(line(0, 0, 90, 0, 9, '#9aa3ad'), `rotate(${a})`) +
+    circ(-22, -14, 15, 'none', 8, '#e0322b') + circ(-22, 14, 15, 'none', 8, '#e0322b') + circ(0, 0, 5, INK, 0),
+    `translate(${n1(x)} ${n1(y)}) rotate(${n1(rot)}) scale(${s})`);
 }
 // walking: returns feet/hand targets for a stride phase
 function walkPose(ph) {

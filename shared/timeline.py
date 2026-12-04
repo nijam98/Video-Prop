@@ -71,7 +71,13 @@ def sfx_pop():
     f = 600 + 900*t/t[-1]
     return (np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*35)*0.35).astype(np.float32)
 
-SFX = {"spit": sfx_spit, "whoosh": sfx_whoosh, "click": sfx_click, "sting": sfx_sting,
+def sfx_ring():
+    n = int(1.6*SR); t = np.arange(n)/SR
+    tone = np.sin(2*np.pi*880*t) + np.sin(2*np.pi*1100*t)
+    gate = (((t % 0.8) < 0.5) & ((t * 20 % 1) < 0.6)).astype(float)
+    return (tone*gate*0.12).astype(np.float32)
+
+SFX = {"ring": sfx_ring, "spit": sfx_spit, "whoosh": sfx_whoosh, "click": sfx_click, "sting": sfx_sting,
        "ding": sfx_ding, "pop": sfx_pop}
 
 def main():

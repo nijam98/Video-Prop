@@ -1,0 +1,313 @@
+{
+  "title": "Episod 3: Hutang Kad Kredit Halimah",
+  "voices": {
+    "abu": {
+      "id": "cjVigY5qzO86Huf0OWal",
+      "name": "Eric",
+      "stability": 0.4,
+      "style": 0.35,
+      "speed": 1.05
+    },
+    "ali": {
+      "id": "iP95p4xoKVk53GoZ742B",
+      "name": "Chris",
+      "stability": 0.35,
+      "style": 0.45,
+      "speed": 1.05
+    },
+    "halimah": {
+      "id": "EXAVITQu4vr4xnSDxMaL",
+      "name": "Sarah",
+      "model": "eleven_v3",
+      "lang": "ms",
+      "stability": 0.5,
+      "style": 0.3,
+      "speed": 1.0
+    },
+    "narrator": {
+      "id": "nPczCjzI2devNBz1zQrb",
+      "name": "Brian",
+      "stability": 0.5,
+      "style": 0.3,
+      "speed": 1.1
+    }
+  },
+  "pads": {
+    "1": [
+      0.3,
+      1.4
+    ],
+    "2": [
+      0.3,
+      0.8
+    ],
+    "3": [
+      0.4,
+      1.2
+    ],
+    "4": [
+      0.6,
+      0.9
+    ],
+    "5": [
+      0.3,
+      1.0
+    ],
+    "6": [
+      0.3,
+      1.0
+    ],
+    "7": [
+      0.3,
+      1.1
+    ],
+    "8": [
+      0.6,
+      1.2
+    ],
+    "9": [
+      0.6,
+      1.8
+    ],
+    "10": [
+      0.3,
+      0.8
+    ],
+    "11": [
+      0.4,
+      2.2
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1a",
+      "scene": 1,
+      "who": "halimah",
+      "text": "Tiga kad kredit, bang. Semua sekali... tiga puluh ribu.",
+      "sub": "Tiga kad kredit, bang. Semua sekali... RM30 ribu."
+    },
+    {
+      "id": "s2a",
+      "scene": 2,
+      "who": "narrator",
+      "text": "Part dua, rumah Ali naik nilai. Sekarang, giliran Halimah. Dia bayar seribu sebulan, tapi hampir separuh habis kena faedah. Hutang lambat sangat turun.",
+      "sub": "Part 2, rumah Ali naik nilai. Sekarang, giliran Halimah. Dia bayar RM1,000 sebulan, tapi hampir separuh habis kena faedah. Hutang lambat sangat turun."
+    },
+    {
+      "id": "s3a",
+      "scene": 3,
+      "who": "halimah",
+      "text": "Halimah minta maaf, bang..."
+    },
+    {
+      "id": "s3b",
+      "scene": 3,
+      "who": "ali",
+      "text": "Takpe. Kita selesaikan sama-sama.",
+      "gap_before": 1.0
+    },
+    {
+      "id": "s4a",
+      "scene": 4,
+      "who": "abu",
+      "text": "Kad kredit, faedah lapan belas peratus. Tiga puluh ribu, faedah empat ratus lima puluh sebulan. Hangus macam tu je.",
+      "sub": "Kad kredit, faedah 18%. RM30 ribu, faedah RM450 sebulan. Hangus macam tu je."
+    },
+    {
+      "id": "s4b",
+      "scene": 4,
+      "who": "abu",
+      "text": "Dalam pinjaman rumah empat peratus, faedah cuma seratus.",
+      "sub": "Dalam pinjaman rumah 4%, faedah cuma RM100."
+    },
+    {
+      "id": "s5a",
+      "scene": 5,
+      "who": "abu",
+      "text": "Ambil tiga puluh ribu dari cash out tu, langsai semua kad. Tiga hutang, jadi satu.",
+      "sub": "Ambil RM30 ribu dari cash out tu, langsai semua kad. Tiga hutang, jadi satu."
+    },
+    {
+      "id": "s6a",
+      "scene": 6,
+      "who": "ali",
+      "text": "Ansuran naik seratus lima puluh lapan je! Senang!",
+      "sub": "Ansuran naik RM158 je! Senang!"
+    },
+    {
+      "id": "s6b",
+      "scene": 6,
+      "who": "abu",
+      "text": "Hati-hati. Kalau bayar macam tu dua puluh lima tahun, faedah jadi tujuh belas ribu lima ratus. Lagi banyak dari kekal kat kad kredit!",
+      "gap_before": 0.4,
+      "sub": "Hati-hati. Kalau bayar macam tu 25 tahun, faedah jadi RM17,505. Lagi banyak dari kekal kat kad kredit!"
+    },
+    {
+      "id": "s7a",
+      "scene": 7,
+      "who": "abu",
+      "text": "Cara bijak: teruskan bayar seribu sebulan, macam biasa. Bawah tiga tahun dah habis. Faedah cuma seribu enam ratus enam puluh satu.",
+      "sub": "Cara bijak: teruskan bayar RM1,000 sebulan, macam biasa. Bawah 3 tahun dah habis. Faedah cuma RM1,661."
+    },
+    {
+      "id": "s7b",
+      "scene": 7,
+      "who": "abu",
+      "text": "Kalau kekal kat kad kredit? Faedah sepuluh ribu seratus lima puluh lima.",
+      "sub": "Kalau kekal kat kad kredit? Faedah RM10,155."
+    },
+    {
+      "id": "s8a",
+      "scene": 8,
+      "who": "abu",
+      "text": "Dan paling penting... stop guna kad.",
+      "gap_before": 0.3
+    },
+    {
+      "id": "s9a",
+      "scene": 9,
+      "who": "abu",
+      "text": "Helo? Ha, ya... okey, setuju. Minggu ni kita refinance."
+    },
+    {
+      "id": "s9b",
+      "scene": 9,
+      "who": "ali",
+      "text": "Eh, Abu... kau baru refinance setahun lepas, kan?",
+      "gap_before": 0.5
+    },
+    {
+      "id": "s10a",
+      "scene": 10,
+      "who": "narrator",
+      "text": "Ada hutang kad kredit? WhatsApp kami untuk semakan percuma. Dan follow, untuk Part Empat!",
+      "sub": "Ada hutang kad kredit? WhatsApp kami untuk semakan percuma. Dan follow, untuk Part 4!"
+    },
+    {
+      "id": "s11a",
+      "scene": 11,
+      "who": "narrator",
+      "text": "Part Empat. Abu hampir kena penalti lock-in!",
+      "sub": "Part 4: Abu hampir kena penalti lock-in!"
+    }
+  ],
+  "sfx": [
+    {
+      "name": "whoosh",
+      "line": "s1a",
+      "at": "end",
+      "off": -0.6
+    },
+    {
+      "name": "pop",
+      "line": "s1a",
+      "at": "end",
+      "off": 0.4
+    },
+    {
+      "name": "whoosh",
+      "scene": 2
+    },
+    {
+      "name": "pop",
+      "line": "s2a",
+      "off": 5.6
+    },
+    {
+      "name": "whoosh",
+      "scene": 3
+    },
+    {
+      "name": "ding",
+      "line": "s3b",
+      "at": "end",
+      "off": -0.3
+    },
+    {
+      "name": "whoosh",
+      "scene": 4
+    },
+    {
+      "name": "pop",
+      "line": "s4a",
+      "off": 3.2
+    },
+    {
+      "name": "pop",
+      "line": "s4b",
+      "off": 1.6
+    },
+    {
+      "name": "whoosh",
+      "scene": 5
+    },
+    {
+      "name": "click",
+      "line": "s5a",
+      "off": 2.0
+    },
+    {
+      "name": "click",
+      "line": "s5a",
+      "off": 2.3
+    },
+    {
+      "name": "click",
+      "line": "s5a",
+      "off": 2.6
+    },
+    {
+      "name": "ding",
+      "line": "s5a",
+      "at": "end",
+      "off": -0.4
+    },
+    {
+      "name": "ding",
+      "line": "s6a",
+      "off": 0.6
+    },
+    {
+      "name": "sting",
+      "line": "s6b",
+      "at": "end",
+      "off": -2.2
+    },
+    {
+      "name": "ding",
+      "line": "s7a",
+      "at": "end",
+      "off": -1.0
+    },
+    {
+      "name": "pop",
+      "line": "s7b",
+      "off": 1.5
+    },
+    {
+      "name": "click",
+      "line": "s8a",
+      "at": "end",
+      "off": 0.15
+    },
+    {
+      "name": "ring",
+      "scene": 9
+    },
+    {
+      "name": "sting",
+      "line": "s9b",
+      "at": "end",
+      "off": 0.05
+    },
+    {
+      "name": "ding",
+      "scene": 10,
+      "off": 0.2
+    },
+    {
+      "name": "whoosh",
+      "scene": 11
+    }
+  ]
+}
