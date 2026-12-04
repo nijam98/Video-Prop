@@ -60,11 +60,11 @@ RM20,000 untuk dana kecemasan), jadi ansuran rumah keseluruhan kekal **RM2,718**
 | 1. Hook (sambung cliffhanger) | 0-4s | Sambung terus dari Part 2: ruang tamu, malam. Wani hulur sampul surat. Nizam buka, kertas penyata panjang jatuh bergulung sampai ke lantai. Nizam terduduk atas sofa. | **WANI:** "Tiga kad, bang. Semua sekali… RM30 ribu." **NIZAM:** "Tiga puluh… ribu?" | **Hutang kad kredit: RM30,000** | Bunyi kertas bergulung panjang + "thud" |
 | 2. Recap + punca | 4-10s | Montaj laju "previously on": tablet "RM650,000", tisu "RM50K". Kemudian Wani tunduk, ikon tiga kad kredit berpusing atas kepala dia dengan api kecil. | **NARATOR:** "Part 2, Nizam boleh cash out RM50 ribu. Tapi Wani simpan rahsia." **WANI:** "Wani bayar seribu sebulan, tapi hutang lambat sangat turun." | **Bayar RM1,000. Hutang lambat turun.** | Bunyi rewind "vrrrp", muzik sedih ringan |
 | 3. Sokongan | 10-14s | Nizam tarik nafas, senyum, genggam tangan Wani. Cahaya suam memenuhi bilik, ikon api atas kepala Wani padam. | **NIZAM:** "Takpe. Kita selesaikan sama-sama." | (tiada) | Muzik lembut, bunyi "fssst" api padam |
-| 4. Faedah terbakar | 14-22s | Kedai mamak, malam. Nizam & Wani duduk sebelah-menyebelah, Kamal di depan. Animasi: duit RM450 masuk ke tong sampah berapi setiap bulan (kalendar berpusing). Kemudian tukar: hanya RM100 masuk ke tong kecil. | **KAMAL:** "Kad kredit caj sampai 18% setahun. Tiga puluh ribu, faedah RM450 sebulan, terbakar macam tu je. Kalau masuk pinjaman rumah, 4%, faedah RM100 je." | **Faedah: RM450 → RM100 sebulan** | Bunyi api "fwoosh" setiap kali duit masuk |
+| 4. Faedah terbakar | 14-22s | Kedai mamak, malam. Nizam & Wani duduk sebelah-menyebelah, Kamal di depan. Animasi: duit RM450 masuk ke tong sampah berapi setiap bulan (kalendar berpusing). Kemudian tukar: hanya RM100 masuk ke tong kecil. | **KAMAL:** "Kad kredit caj sampai 18% setahun. Tiga puluh ribu, faedah RM450 sebulan, terbakar macam tu je. Masuk pinjaman rumah, 4%, RM100 je." | **Faedah: RM450 → RM100 sebulan** | Bunyi api "fwoosh" setiap kali duit masuk |
 | 5. Satukan | 22-28s | Kamal tulis atas tisu. Animasi: tiga kad kredit terbang dan bergabung masuk ke dalam ikon rumah teres Nizam, keluar jadi satu bil sahaja. | **KAMAL:** "Ambil 30 ribu dari cash out, langsai semua kad. Tiga hutang, jadi satu." | **3 hutang → 1 ansuran** | Bunyi "swoosh" ×3 + "ding" |
 | 6. Perangkap | 28-36s | Nizam angkat tangan gembira, belon "RM158 JE!" muncul. Kamal angkat jari amaran. Garis masa panjang terbentang 25 tahun, timbunan duit "RM17,505" makin tinggi di hujungnya. Nizam & Wani ternganga. | **NIZAM:** "Ansuran tambah RM158 je! Settle!" **KAMAL:** "Hati-hati. Bayar RM158 selama 25 tahun, faedah jadi RM17 ribu. Lagi banyak!" | **25 tahun = faedah RM17,505 ❌** | Bunyi belon pecah "pop!" |
 | 7. Cara bijak | 36-45s | Kamal balik tisu: "Teruskan RM1,000/bulan". Dua bar perbandingan: merah "Kad kredit: RM10,155" (panjang) vs hijau "Cara bijak: RM1,661" (pendek). Kalendar "2.7 tahun" dengan tanda ✔. Teks kecil di bawah: "*jika pinjaman benarkan bayaran awal". | **KAMAL:** "Cara bijak: teruskan bayar seribu sebulan, macam biasa. Habis bawah tiga tahun, faedah cuma RM1,700. Duduk dalam kad kredit? Sepuluh ribu." | **Faedah RM10,155 → RM1,661 ✔** | Bunyi counter turun laju + "ka-ching" |
-| 8. Gunting kad | 45-50s | Wani ambil gunting, potong kad kredit jadi dua. Kepingan kad jatuh perlahan (slow motion). Nizam tepuk tangan. Kamal angguk bangga. | **KAMAL:** "Dan paling penting, stop guna kad. Kalau tak, hutang datang balik dua kali ganda." **WANI:** "Done!" | **Stop guna kad!** | Bunyi gunting "snip!" + tepukan |
+| 8. Gunting kad | 45-50s | Wani ambil gunting, potong kad kredit jadi dua. Kepingan kad jatuh perlahan (slow motion). Nizam tepuk tangan. Kamal angguk bangga. | **KAMAL:** "Dan paling penting, stop guna kad. Kalau tak, hutang datang balik." **WANI:** "Done!" | **Stop guna kad!** | Bunyi gunting "snip!" + tepukan |
 | 9. Cliffhanger | 50-54s | Telefon Kamal berbunyi. Kamal jawab, wajah ceria. Nizam terdengar, kerut dahi, kemudian pandang Kamal tajam. Kamal kaku dengan teh tarik di tangan, peluh menitis. | **KAMAL:** (telefon) "Kadar lagi rendah? Okay, saya refinance minggu ni!" **NIZAM:** "Eh Kamal… kau baru refinance setahun lepas, kan?" | **Lock-in?!** | Bunyi telefon, kemudian "dun-dun-DUN!" |
 | 10. CTA + teaser | 54-60s | Freeze frame muka Kamal kaku, warna jadi monokrom. Ikon WhatsApp berdenyut + butang "Follow". Kad tajuk akhir: "PART 4: Kamal Hampir Kena Penalti Lock-in!" | **NARATOR:** "Ada hutang macam Wani? WhatsApp kami untuk semakan percuma. Follow untuk Part 4." | **SEMAKAN PERCUMA 👉 Link di bio** → **PART 4 → Penalti lock-in?** | Muzik penutup siri, "pop", "whoosh" |
 
@@ -95,8 +95,7 @@ NIZAM      : (tarik nafas, genggam tangan Wani) Takpe. Kita selesaikan sama-sama
 
 BABAK 4 – KEDAI MAMAK, MALAM
 KAMAL      : Kad kredit caj sampai 18% setahun. Tiga puluh ribu, faedah RM450
-             sebulan, terbakar macam tu je. Kalau masuk pinjaman rumah, 4%,
-             faedah RM100 je.
+             sebulan, terbakar macam tu je. Masuk pinjaman rumah, 4%, RM100 je.
 
 BABAK 5
 KAMAL      : (tulis atas tisu) Ambil 30 ribu dari cash out, langsai semua kad.
@@ -113,8 +112,7 @@ KAMAL      : (balik tisu) Cara bijak: teruskan bayar seribu sebulan, macam biasa
              Sepuluh ribu.
 
 BABAK 8
-KAMAL      : Dan paling penting, stop guna kad. Kalau tak, hutang datang balik
-             dua kali ganda.
+KAMAL      : Dan paling penting, stop guna kad. Kalau tak, hutang datang balik.
 WANI       : (gunting kad, senyum) Done!
 
 BABAK 9
