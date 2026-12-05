@@ -1,0 +1,32 @@
+# Generate Malay VO per scene with word timings (edge-tts WordBoundary).
+import asyncio, json, os, subprocess, edge_tts
+VOICE = 'ms-MY-OsmanNeural'
+SCRIPT = [
+  # (spoken text, caption text with *highlight* words)
+  ("Gaji lapan ribu ringgit. Mohon rumah... REJECT.", "Gaji *RM8,000*. Mohon rumah... *REJECT.*"),
+  ("Jiran kau, gaji tiga ribu lima ratus. LULUS rumah tiga ratus ribu!", "Jiran kau, gaji *RM3,500.* *LULUS* rumah *RM300K!*"),
+  ("Kau pun nak rumah bukit sendiri. Penat bayar sewa rumah orang.", "Kau pun nak *rumah bukit* sendiri. Penat bayar *sewa* rumah orang."),
+  ("Tapi dalam perjalanan, ada tiga perangkap. Satu, hutang kereta dan kad kredit, buat D S R kau tinggi.", "Tapi dalam perjalanan, ada *tiga perangkap.* Satu, *hutang kereta* dan *kad kredit,* buat *DSR* kau tinggi."),
+  ("Dua, bayaran tertunggak, rosakkan rekod kredit.", "Dua, bayaran *tertunggak,* rosakkan *rekod kredit.*"),
+  ("Tiga, bayar booking dulu, loan reject, duit hangus!", "Tiga, bayar *booking* dulu, loan *reject,* duit *hangus!*"),
+  ("Jadi buat terbalik. Lulus loan dulu, baru cari rumah.", "Jadi buat *terbalik.* *Lulus loan* dulu, baru *cari rumah.*"),
+  ("Komen RUMAH, aku semak kelayakan kau, free.", "Komen *RUMAH,* aku semak *kelayakan* kau, *free.*"),
+]
+async def one(i, text):
+    c = edge_tts.Communicate(text, VOICE, rate='+6%', boundary='WordBoundary', proxy=os.environ.get('HTTPS_PROXY'))
+    audio = bytearray(); words = []
+    async for ch in c.stream():
+        if ch['type'] == 'audio': audio += ch['data']
+        elif ch['type'] == 'WordBoundary':
+            words.append({'t': ch['offset'] / 1e7, 'd': ch['duration'] / 1e7, 'w': ch['text']})
+    open(f'vo/raw{i+1}.mp3', 'wb').write(audio)
+    return words
+async def main():
+    out = []
+    for i, (spoken, cap) in enumerate(SCRIPT):
+        words = await one(i, spoken)
+        dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'vo/raw{i+1}.mp3']))
+        out.append({'spoken': spoken, 'caption': cap, 'words': words, 'audio': dur})
+        print(i + 1, f'{dur:.2f}s', len(words), 'words')
+    json.dump(out, open('vo/timing.json', 'w'), indent=1, ensure_ascii=False)
+asyncio.run(main())
