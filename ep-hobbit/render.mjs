@@ -18,6 +18,7 @@ const server = http.createServer((req, res) => {
 const port = server.address().port;
 
 const mode = process.argv[2] || 'video';
+const FMT = process.env.FMT || 'jpeg'; // FMT=png for the final master
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
@@ -32,8 +33,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const frames = mode === 'stills' ? process.argv[3].split(',').map(Number) : [...Array(total).keys()];
 const t0 = Date.now();
 for (const f of frames) {
-  const url = await page.evaluate(f => window.renderFrame(f), f);
-  fs.writeFileSync(path.join(outDir, `${String(f).padStart(4, '0')}.jpg`), Buffer.from(url.split(',')[1], 'base64'));
+  const url = await page.evaluate(([f, fmt]) => window.renderFrame(f, 0.95, fmt), [f, FMT]);
+  fs.writeFileSync(path.join(outDir, `${String(f).padStart(4, '0')}.${FMT === 'png' ? 'png' : 'jpg'}`), Buffer.from(url.split(',')[1], 'base64'));
   if (f % 48 === 0) console.log(`frame ${f}/${total} ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 }
 console.log('done', frames.length, 'frames in', ((Date.now() - t0) / 1000).toFixed(1), 's');

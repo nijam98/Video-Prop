@@ -578,7 +578,7 @@ window.ready = (async () => {
   return true;
 })();
 
-window.renderFrame = (frame, quality = 0.92) => {
+window.renderFrame = (frame, quality = 0.92, fmt = 'jpeg') => {
   const time = frame / FPS;
   let si = 0; while (si < SCENES.length - 1 && time >= starts[si + 1]) si++;
   const t = time - starts[si];
@@ -600,5 +600,5 @@ window.renderFrame = (frame, quality = 0.92) => {
   // part badge
   rrect(36, 40, 170, 50, 25, '#2b2b2b', 0); text('PART 1', 121, 66, { size: 28, color: '#ffd23f' });
   ctx.restore();
-  return c.toDataURL('image/jpeg', quality);
+  return c.toDataURL('image/' + fmt, quality);
 };

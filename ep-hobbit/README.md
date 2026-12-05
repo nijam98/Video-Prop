@@ -15,4 +15,4 @@ caption karaoke di jalur beige bawah — ikut gaya video rujukan. Latar: kampung
 | 7 | Kedai Kopi Bukit | Orang tua bijak tunjuk peta: 1 SEMAK KELAYAKAN → 2 BARU CARI RUMAH | Jadi buat terbalik! Semak kelayakan dulu, baru cari rumah! | 🔑 SEMAK KELAYAKAN DULU! |
 | 8 | Sunburst kuning | Hero + orang tua bijak tunjuk ke bawah | Komen RUMAH, aku semak kelayakan kau, free. | 💬 KOMEN "RUMAH" |
 
-Render semula: `npm install && python3 tts.py && node render.mjs video` (lihat `story.js`).
+Render semula: `npm install && python3 tts.py && FMT=png node render.mjs video`, kemudian enkod `frames/%04d.png` + `vo/VO-FULL.mp3` (lihat `story.js`). Video akhir: `FINAL-Part1-Rumah-Bukit.mp4` di akar repo.
