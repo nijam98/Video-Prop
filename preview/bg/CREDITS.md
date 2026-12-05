@@ -1,0 +1,10 @@
+# Kredit gambar latar (Creative Commons / CC0, melalui Openverse)
+
+- **scene1.jpg** — "my tidy office desk" by hansbrastad is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. (https://live.staticflickr.com/3460/3370238964_afa516da45_b.jpg)
+- **scene2.jpg** — "China Daily office lobby interior" by jiulong is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/. (https://live.staticflickr.com/23/31319709_b5bc1650c3_b.jpg)
+- **scene3.jpg** — "Pretty place in Nîmes" by =Nahemoth= is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. (https://live.staticflickr.com/5518/14490870536_bbfd9cab36_b.jpg)
+- **scene4.jpg** — "56/365 Scrap Piles" by Jellaluna is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. (https://live.staticflickr.com/5093/5493116929_662ed7e0bf_b.jpg)
+- **scene5.jpg** — "Living room" by andrewmalone is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. (https://live.staticflickr.com/2170/2475128983_921881580f_b.jpg)
+- **scene6.jpg** — "Concrete Housing Construction in Chile" by Concrete Forms is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. (https://live.staticflickr.com/234/523784595_f79a1b4248_b.jpg)
+- **scene7.jpg** — "Coffee Shop near Times Square" by Neo_II is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. (https://live.staticflickr.com/8003/7483010074_82422bd167_b.jpg)
+- **scene8.jpg** — "Modern Home in Victoria, BC" by pnwra is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. (https://live.staticflickr.com/219/501843266_2ed6e60fc4_b.jpg)
