@@ -429,6 +429,7 @@ function drawCaption(si, t) {
 
 // ---------- scenes ----------
 // word time helper: time of the n-th spoken word in scene
+const ww = (si, w) => (TIMING[si].words.find(x => x.w.toLowerCase().startsWith(w)) || TIMING[si].words.at(-1)).t;
 const wt = (si, n) => TIMING[si].words[Math.min(n, TIMING[si].words.length - 1)].t;
 function talkAmt(si, t) { const w = TIMING[si].words.find(w => t >= w.t && t <= w.t + w.d); if (!w) return 0; return 0.4 + 0.6 * Math.abs(Math.sin((t - w.t) * 18)); }
 
@@ -436,7 +437,7 @@ const SCENES = [
   { // 1 HOOK: rejection scroll at the village bank
     bg: t => villageBG(t, { bankSign: 'BANK BUKIT', doorCol: '#8a5a34' }),
     draw(t, si) {
-      const rej = wt(si, 5);
+      const rej = ww(si, 'reject');
       const k = seg(t, rej - 0.05, rej + 0.25);
       const shock = t > rej;
       drawChar({ type: 'hero', x: 540, y: 1340, s: 1.55, face: { expr: shock ? 'shock' : 'happy', sweat: shock }, jump: shock && t < rej + 0.3 ? Math.sin(seg(t, rej, rej + 0.3) * Math.PI) * 30 : 0,
@@ -450,7 +451,7 @@ const SCENES = [
     draw(t, si) {
       const hop = Math.abs(Math.sin(t * 5)) * 26;
       drawChar({ type: 'hijab', x: 740, y: 1340, s: 1.42, jump: hop, face: { expr: 'laugh' }, pose: { lA: [-0.4, -0.3], rA: [2.6, 0.3] }, holdR: (tt) => { ctx.rotate(Math.sin(tt * 6) * 0.2); bigKey(1.1); sparkle(40, -80, 18, tt); sparkle(-40, -20, 12, tt + 1); } }, t);
-      const jaw = t > wt(si, 6);
+      const jaw = t > ww(si, 'lulus');
       drawChar({ type: 'hero', x: 280, y: 1340, s: 1.42, face: { expr: jaw ? 'shock' : 'worry', sweat: true, gaze: [1, 0] }, pose: { lA: [-0.3, -0.2], rA: [0.6, 2.2] } }, t);
       titleCard('✅ RM3.5K LULUS?!', seg(t, 0.1, 0.45), 150, '#2e9e4f', 'Gaji RM3,500 → Rumah RM300K');
     },
@@ -471,7 +472,7 @@ const SCENES = [
   { // 4 three traps + trap 1 heavy debt sack on bridge
     bg: t => bridgeBG(t),
     draw(t, si) {
-      const satu = wt(si, 6);
+      const satu = ww(si, 'satu');
       const walk = t * 2.4;
       const x = lerp(250, 520, seg(t, 0, satu + 2.5));
       const heavy = t > satu;
@@ -502,7 +503,7 @@ const SCENES = [
   { // 5 dark forest, red credit record
     bg: t => forestBG(t),
     draw(t, si) {
-      const k = seg(t, wt(si, 3) - 0.2, wt(si, 3) + 0.3);
+      const k = seg(t, ww(si, 'rosak') - 0.2, ww(si, 'rosak') + 0.3);
       ctx.save(); ctx.globalAlpha = 0.35 * k; circle(540, 860, 300 + Math.sin(t * 6) * 10, '#ff2b3a', 0); ctx.restore();
       drawChar({ type: 'hero', x: 540, y: 1340, s: 1.55, face: { expr: k > 0.5 ? 'shock' : 'worry', sweat: true }, pose: { lA: [-0.35, 1.95], rA: [0.35, -1.95] },
         after: (J) => { ctx.save(); ctx.translate((J.lH[0] + J.rH[0]) / 2, J.lH[1] + 95); scroll(240, 220, [{ t: 'REKOD KREDIT', size: 26, w: 700 }, ...['Jan', 'Feb', 'Mac', 'Apr'].map((m, i) => ({ t: `${m}   ${i % 2 ? '✕ LEWAT' : '✕ TAK BAYAR'}`, size: 20, c: '#d62828', gap: 34 }))], null); ctx.restore(); } }, t);
@@ -512,7 +513,7 @@ const SCENES = [
   { // 6 dragon burns booking money
     bg: t => dragonBG(t),
     draw(t, si) {
-      const fireStart = wt(si, 6) - 0.3;
+      const fireStart = ww(si, 'reject') - 0.15;
       const fk = seg(t, fireStart, fireStart + 0.35) * (1 - seg(t, fireStart + 1.6, fireStart + 2.0));
       drawDragon(820, 1180, t, fk > 0);
       // bag of booking money on a rock
@@ -534,16 +535,16 @@ const SCENES = [
       const talk = talkAmt(si, t);
       drawChar({ type: 'wizard', x: 270, y: 1340, s: 1.4, talk, face: { expr: 'smug', gaze: [1, 0] }, pose: { rA: [1.7, 0.2], lA: [-0.2, -0.1] },
         holdL: () => { line([[0, -40], [0, 260]], 12, '#8a5a34'); circle(0, -60, 22, '#9fe8ff', 5); ctx.save(); ctx.globalAlpha = 0.3 + 0.1 * Math.sin(t * 6); circle(0, -60, 50, '#cfffff', 0); ctx.restore(); } }, t);
-      drawChar({ type: 'hero', x: 830, y: 1340, s: 1.35, face: { expr: t > wt(si, 3) ? 'happy' : 'normal', gaze: [-1, 0] }, pose: { lA: [-0.4, -0.3] } }, t);
+      drawChar({ type: 'hero', x: 830, y: 1340, s: 1.35, face: { expr: t > ww(si, 'semak') ? 'happy' : 'normal', gaze: [-1, 0] }, pose: { lA: [-0.4, -0.3] } }, t);
       table(560, 1100, 480); mug(400, 1100); mug(720, 1100);
       // map card with reversed order
       const mk = seg(t, 0.15, 0.5);
       card(W / 2, 330, 900, 420, mk, () => {
         rrect(-420, -190, 840, 380, 16, '#f6e7c1', 0);
-        text('🔑 LULUS DULU, BARU SURVEY', 0, -140, { size: 46, color: '#2e9e4f' });
+        text('🔑 SEMAK KELAYAKAN DULU!', 0, -140, { size: 46, color: '#2e9e4f' });
         const step = (n, label, sub, y, k, good) => { if (k <= 0) return; ctx.save(); ctx.translate(0, y); ctx.scale(easeBack(k), easeBack(k)); rrect(-360, -55, 720, 110, 18, good ? '#dff5e3' : '#fff', 5); circle(-300, 0, 34, good ? '#2e9e4f' : '#ffb703', 5); text(n, -300, 2, { size: 36, color: '#fff' }); text(label, -240, -12, { size: 38, align: 'left' }); text(sub, -240, 28, { size: 24, weight: 500, align: 'left', color: '#555' }); ctx.restore(); };
-        step('1', 'LULUS LOAN ✅', 'Semak kelayakan & dapat kelulusan', -30, seg(t, wt(si, 3) - 0.1, wt(si, 3) + 0.3), true);
-        step('2', 'BARU CARI RUMAH 🏡', 'Survey ikut bajet yang lulus', 110, seg(t, wt(si, 6) - 0.1, wt(si, 6) + 0.3), false);
+        step('1', 'SEMAK KELAYAKAN ✅', 'Tahu bajet & peluang lulus loan', -30, seg(t, ww(si, 'semak') - 0.1, ww(si, 'semak') + 0.3), true);
+        step('2', 'BARU CARI RUMAH 🏡', 'Survey ikut bajet yang layak', 110, seg(t, ww(si, 'baru') - 0.1, ww(si, 'baru') + 0.3), false);
       });
     },
   },
@@ -569,7 +570,7 @@ const SCENES = [
 const starts = []; let total = 0; const durs = [];
 window.ready = (async () => {
   TIMING = await (await fetch('vo/timing.json')).json();
-  for (const tm of TIMING) { starts.push(total); const d = tm.audio + 0.35; durs.push(d); total += d; }
+  for (const tm of TIMING) { starts.push(total); const d = tm.audio + 0.25; durs.push(d); total += d; }
   window.TOTAL_FRAMES = Math.ceil(total * FPS);
   window.SCENE_STARTS = starts.slice(); window.SCENE_DURS = durs.slice();
   for (const w of [500, 600, 700]) await document.fonts.load(F(w, 40));

@@ -12,7 +12,7 @@ caption karaoke di jalur beige bawah — ikut gaya video rujukan. Latar: kampung
 | 4 | Jambatan batu | Peta 3 perangkap → hero pikul guni HUTANG, meter DSR naik ke merah | Tapi dalam perjalanan, ada tiga perangkap. Satu, hutang kereta dan kad kredit, buat DSR kau tinggi. | 1️⃣ DSR TINGGI |
 | 5 | Hutan gelap | Skrol REKOD KREDIT bercahaya merah | Dua, bayaran tertunggak, rosakkan rekod kredit. | 2️⃣ REKOD KREDIT MERAH |
 | 6 | Gunung naga | Naga bakar guni BOOKING RM10,000 jadi abu | Tiga, bayar booking dulu, loan reject, duit hangus! | 3️⃣ BOOKING HANGUS 🔥 |
-| 7 | Kedai Kopi Bukit | Orang tua bijak tunjuk peta: 1 LULUS LOAN → 2 CARI RUMAH | Jadi buat terbalik. Lulus loan dulu, baru cari rumah. | 🔑 LULUS DULU, BARU SURVEY |
+| 7 | Kedai Kopi Bukit | Orang tua bijak tunjuk peta: 1 SEMAK KELAYAKAN → 2 BARU CARI RUMAH | Jadi buat terbalik! Semak kelayakan dulu, baru cari rumah! | 🔑 SEMAK KELAYAKAN DULU! |
 | 8 | Sunburst kuning | Hero + orang tua bijak tunjuk ke bawah | Komen RUMAH, aku semak kelayakan kau, free. | 💬 KOMEN "RUMAH" |
 
 Render semula: `npm install && python3 tts.py && node render.mjs video` (lihat `story.js`).
