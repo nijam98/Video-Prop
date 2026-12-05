@@ -14,9 +14,9 @@ LINES = [
  "Ansuran bulanan lebih kurang sama dengan sewa. Bezanya, rumah tu awak punya.",
  "Nak tahu awak layak ke tak? DM RUMAH sekarang. Semak kelayakan, percuma.",
 ]
-out = sys.argv[1]; rate = sys.argv[2] if len(sys.argv) > 2 else "+5%"
+out = sys.argv[1]; rate = sys.argv[2] if len(sys.argv) > 2 else "+0%"; VOICE = sys.argv[3] if len(sys.argv) > 3 else "ms-MY-OsmanNeural"
 async def one(i, text):
-    c = edge_tts.Communicate(text.replace("RM500", "R M lima ratus"), "ms-MY-YasminNeural", rate=rate, boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY"))
+    c = edge_tts.Communicate(text.replace("RM500", "R M lima ratus"), VOICE, rate=rate, boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY"))
     words = []
     with open(f"{out}/s{i+1}.mp3", "wb") as fh:
         async for ch in c.stream():

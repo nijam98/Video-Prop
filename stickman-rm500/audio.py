@@ -6,7 +6,7 @@ import sys, wave, subprocess, os
 import numpy as np
 
 SR = 44100
-DURS = [5.15, 5.7, 6.1, 5.0, 5.95, 6.65, 2.8]   # must match scene.html
+DURS = [4.88, 5.5, 5.71, 4.71, 5.19, 6.22, 2.8]   # must match scene.html
 RAW = [False] * 5 + [True, True]
 ST = list(np.cumsum([0] + DURS[:-1]))
 DUR = sum(DURS)
