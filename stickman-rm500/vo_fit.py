@@ -1,6 +1,6 @@
 # Decode each scene VO, shrink long pauses using word boundaries, write wav + timing json.
 import json, subprocess, sys, wave, numpy as np
-D = sys.argv[1]; SR = 24000; MAXGAP = 0.28; LEAD = 0.12; TAIL = 0.30
+D = sys.argv[1]; SR = 24000; MAXGAP = 0.32; LEAD = 0.12; TAIL = 0.30
 words = json.load(open(f"{D}/words.json"))
 out = []
 for i, ws in enumerate(words):

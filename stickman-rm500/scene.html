@@ -481,20 +481,56 @@ function scene6(lt) {
   return s;
 }
 
+
+function scene7(lt) {
+  // end card: follow / like / share
+  let s = `<rect width="1080" height="1400" fill="#FFE9A8"/>`;
+  s += `<g transform="translate(540,760) rotate(${f(40 + lt * 8)})">`;
+  for (let i = 0; i < 18; i++) s += `<path d="M0,0 L${f(Math.cos(i * Math.PI / 9) * 1500)},${f(Math.sin(i * Math.PI / 9) * 1500)} L${f(Math.cos(i * Math.PI / 9 + .17) * 1500)},${f(Math.sin(i * Math.PI / 9 + .17) * 1500)} Z" fill="#FFD666"/>`;
+  s += `</g>`;
+  s += `<rect x="0" y="1180" width="1080" height="220" fill="#EAD9B8"/><line x1="0" y1="1180" x2="1080" y2="1180" stroke="${INK}" stroke-width="7"/>`;
+  // icon buttons
+  const icons = [['FOLLOW', '#3B82F6', 200, .25], ['LIKE', '#EF4B6C', 540, .55], ['SHARE', '#2EB872', 880, .85]];
+  for (const [lbl, col, x, t0] of icons) {
+    const p = pop(lt, t0, .4); if (p <= 0) continue;
+    const beat = lbl === 'LIKE' ? 1 + .08 * Math.max(0, Math.sin(lt * 9)) * (lt > 1.2 ? 1 : 0) : 1;
+    s += `<g transform="translate(${x},560) scale(${f(p * beat * 100) / 100})">
+      <circle r="118" fill="${col}" stroke="${INK}" stroke-width="8"/>`;
+    if (lbl === 'FOLLOW') s += `<circle cx="-18" cy="-28" r="30" fill="#fff" stroke="${INK}" stroke-width="6"/><path d="M-70,40 Q-70,-6 -18,-6 Q34,-6 34,40 Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M58,-30 L58,22 M32,-4 L84,-4" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M58,-30 L58,22 M32,-4 L84,-4" stroke="${INK}" stroke-width="0"/>`;
+    if (lbl === 'LIKE') s += `<path d="M0,58 C-90,0 -80,-70 -38,-70 C-14,-70 0,-50 0,-36 C0,-50 14,-70 38,-70 C80,-70 90,0 0,58 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+    if (lbl === 'SHARE') s += `<path d="M-62,50 Q-62,-24 18,-24 L18,-62 L76,-6 L18,50 L18,12 Q-34,12 -62,50 Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+    s += `<text x="0" y="190" text-anchor="middle" font-size="50" font-weight="700" fill="${INK}" font-family="Fredoka">${lbl}</text></g>`;
+  }
+  // floating hearts
+  if (lt > 1.2) for (let i = 0; i < 4; i++) {
+    const p = ((lt - 1.2) * .6 + i * .25) % 1;
+    const hx = 540 + Math.sin(p * 6 + i) * 60 + (i - 1.5) * 50, hy = 430 - p * 300;
+    s += `<g transform="translate(${f(hx)},${f(hy)}) scale(${f((1 - p) * .45 * 100) / 100})" opacity="${f((1 - p) * 100) / 100}"><path d="M0,58 C-90,0 -80,-70 -38,-70 C-14,-70 0,-50 0,-36 C0,-50 14,-70 38,-70 C80,-70 90,0 0,58 Z" fill="#EF4B6C" stroke="${INK}" stroke-width="7"/></g>`;
+  }
+  // waving woman
+  const wave = Math.sin(lt * 10) * 22;
+  const W = woman({ x: 540, y: 1280, s: .8, expr: 'grin', look: [0, 0],
+    front: [110 + wave, -150, -1], back: [-30, 170, 1], sway: Math.sin(lt * 2) * 6 });
+  s += W.svg;
+  return s;
+}
+
 /* ---------- timeline ---------- */
 const SCENES = [
   { fn: scene1, header: null,
-    dur: 4.9, caps: [[.1, '<b>RM500.</b>'], [1.72, 'Itu je modal awal'], [2.86, 'untuk mula beli'], [3.56, '<b>rumah sendiri.</b>']] },
+    dur: 5.15, caps: [[.1, '<b>RM500.</b>'], [1.83, 'Itu je modal awal'], [3.04, 'untuk mula beli'], [3.78, '<b>rumah sendiri.</b>']] },
   { fn: scene2, header: '<span style="color:#3A5A8C">Sewa RM1,200/bulan 😩</span>',
-    dur: 5.4, caps: [[.1, 'Gaji habis'], [.9, 'bayar <b>sewa.</b>'], [1.87, 'Nak kumpul <b>deposit</b>'], [2.95, '<b>puluh ribu?</b>'], [3.77, 'Memang <b>tak sempat.</b>']] },
+    dur: 5.7, caps: [[.1, 'Gaji habis'], [.95, 'bayar <b>sewa.</b>'], [2.0, 'Nak kumpul <b>deposit</b>'], [3.14, '<b>puluh ribu?</b>'], [4.02, 'Memang <b>tak sempat.</b>']] },
   { fn: scene3, header: '<span style="color:#E8A317;font-size:68px">ZERO DEPOSIT ✨</span>',
-    dur: 5.8, caps: [[.1, 'Rupanya ada projek'], [1.26, '<b>zero deposit.</b>'], [2.29, 'Downpayment <b>10%</b> tu,'], [4.18, '<b>ditanggung pemaju.</b>']] },
+    dur: 6.1, caps: [[.1, 'Rupanya ada projek'], [1.33, '<b>zero deposit.</b>'], [2.44, 'Downpayment <b>10%</b> tu,'], [4.47, '<b>ditanggung pemaju.</b>']] },
   { fn: scene4, header: 'checklist',
-    dur: 4.8, caps: [[.1, 'Bayar <b>booking</b>'], [.79, '<b>RM500</b> je.'], [2.66, '<b>Kos guaman</b>'], [3.37, 'pun <b>ditanggung.</b>']] },
+    dur: 5.0, caps: [[.1, 'Bayar <b>booking</b>'], [.83, '<b>RM500</b> je.'], [2.83, '<b>Kos guaman</b>'], [3.57, 'pun <b>ditanggung.</b>']] },
   { fn: scene5, header: '<span style="color:#B5562E;font-size:50px">Ansuran ± macam sewa.</span><br><span style="font-size:58px;color:#2B2622">Tapi rumah <span class="hl">SENDIRI.</span></span>',
-    dur: 5.65, caps: [[.1, 'Ansuran bulanan'], [1.02, 'lebih kurang'], [1.65, 'sama dengan <b>sewa.</b>'], [3.0, 'Bezanya,'], [3.91, 'rumah tu <b>awak punya.</b>']] },
+    dur: 5.95, caps: [[.1, 'Ansuran bulanan'], [1.08, 'lebih kurang'], [1.74, 'sama dengan <b>sewa.</b>'], [3.18, 'Bezanya,'], [4.16, 'rumah tu <b>awak punya.</b>']] },
   { fn: scene6, header: 'cta',
-    dur: 6.8, raw: true, caps: [[.1, 'Nak tahu awak'], [.9, '<b>layak</b> ke tak?'], [1.85, 'DM <b>"RUMAH"</b> sekarang.'], [3.45, 'Semak kelayakan,'], [4.97, '<b>percuma.</b>']] },
+    dur: 6.65, raw: true, caps: [[.1, 'Nak tahu awak'], [.95, '<b>layak</b> ke tak?'], [1.98, 'DM <b>"RUMAH"</b> sekarang.'], [3.7, 'Semak kelayakan,'], [5.3, '<b>percuma.</b>']] },
+  { fn: scene7, header: '<span style="font-size:46px;color:#2B2622">Jangan lupa</span><br><span style="font-size:62px;color:#E8A317">FOLLOW, LIKE &amp; SHARE!</span>',
+    dur: 2.8, raw: true, caps: [[.15, 'Jangan lupa <b>follow,</b>'], [1.0, '<b>like &amp; share!</b>']] },
 ];
 // scene durations follow the VO; animations are authored on a 5 s clock and stretched (raw = unstretched)
 const STARTS = []; let TOTAL = 0; for (const sc of SCENES) { STARTS.push(TOTAL); TOTAL += sc.dur; }
@@ -515,7 +551,7 @@ function checklistHTML(lt) {
   return h;
 }
 function ctaHTML(lt) {
-  const b = pop(lt, 1.9, .4), sub = pop(lt, 3.2, .35);
+  const b = pop(lt, 1.95, .4), sub = pop(lt, 3.65, .35);
   return `<div style="font-size:50px;color:#2B2622">Nak tahu awak layak?</div>
    <div class="btn" style="transform:scale(${f(b * 100) / 100});opacity:${b > 0 ? 1 : 0}">💬 DM "RUMAH"</div>
    <div class="sub" style="transform:scale(${f(sub * 100) / 100});opacity:${sub > 0 ? 1 : 0}">Semak kelayakan <span style="color:#1F9D5C">PERCUMA</span></div>`;
@@ -552,7 +588,7 @@ window.renderAt = function (t) {
   setHTML($('caption'), cap);
   const cp = cap ? .86 + .14 * easeOut(clamp((vt - c0) / .12)) : 1;
   $('caption').style.transform = `scale(${f(cp * 100) / 100})`;
-  setHTML($('disc'), si === 5 ? DISC6 : DISC);
+  setHTML($('disc'), si >= 5 ? DISC6 : DISC);
 };
 window.TOTAL = TOTAL; window.STARTS = STARTS;
 // interactive preview when opened directly in a browser

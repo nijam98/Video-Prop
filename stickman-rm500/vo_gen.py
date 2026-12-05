@@ -1,5 +1,10 @@
 import os, ssl, edge_tts.communicate as _ec
 _ec.SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+import aiohttp
+_orig_send = aiohttp.ClientWebSocketResponse.send_str
+async def _send(self, data, *a, **k):  # ask for the higher-bitrate stream (clearer voice)
+    return await _orig_send(self, data.replace("audio-24khz-48kbitrate-mono-mp3", "audio-24khz-96kbitrate-mono-mp3"), *a, **k)
+aiohttp.ClientWebSocketResponse.send_str = _send
 import asyncio, json, sys, edge_tts
 LINES = [
  "RM500. Itu je modal awal untuk mula beli rumah sendiri.",

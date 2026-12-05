@@ -6,8 +6,8 @@ import sys, wave, subprocess, os
 import numpy as np
 
 SR = 44100
-DURS = [4.9, 5.4, 5.8, 4.8, 5.65, 6.8]          # must match scene.html
-RAW = [False] * 5 + [True]
+DURS = [5.15, 5.7, 6.1, 5.0, 5.95, 6.65, 2.8]   # must match scene.html
+RAW = [False] * 5 + [True, True]
 ST = list(np.cumsum([0] + DURS[:-1]))
 DUR = sum(DURS)
 N = int(SR * DUR)
@@ -124,7 +124,7 @@ def sigh():
 for i in range(5):                       # notes landing (scene 1)
     add(coin(), at(0, .35 + i * .38 + .3), .10, pan=-.2 + .1 * i)
 add(chaching(), at(0, 2.25), .20)        # RM500 sticker
-for i in range(1, 6):
+for i in range(1, 7):
     add(pop_sfx(), at(i, .05), .16)      # header card pops
 add(pop_sfx(), at(1, 1.9), .12)          # thought bubble
 add(sigh(), at(1, 2.1), .18)             # sigh
@@ -136,14 +136,19 @@ for t in [.6, 1.6, 2.6]:                 # checklist rows
     add(pop_sfx(), at(3, t), .16); add(coin(), at(3, t) + .02, .05)
 add(chaching(), at(4, 1.3), .07)         # key sparkle
 add(pop_sfx(), at(5, 1.6), .12)          # arrow
-add(ding(), at(5, 1.9), .22)             # DM "RUMAH"
-add(pop_sfx(), at(5, 3.2), .14)
+add(ding(), at(5, 1.95), .22)            # DM "RUMAH"
+add(pop_sfx(), at(5, 3.65), .14)
+for t in [.25, .55, .85]:                # follow / like / share icons
+    add(pop_sfx(), at(6, t), .18)
+add(ding(), at(6, 1.0), .12)
 
 # ---------------- VO ----------------
 vo_dir = sys.argv[2] if len(sys.argv) > 2 else None
+# clarity chain: cut rumble, dip mud, lift presence, gentle compression
+VO_FX = 'highpass=f=90,equalizer=f=280:t=q:w=1:g=-2.5,equalizer=f=3200:t=q:w=1.2:g=3.5,equalizer=f=7000:t=q:w=1:g=1.5,acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2'
 if vo_dir:
     for i in range(6):
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(vo_dir, f"fit{i+1}.wav"), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(vo_dir, f"fit{i+1}.wav"), "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
         v = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
         i0 = int(ST[i] * SR); v = v[: N - i0]
         vo[i0:i0 + len(v)] += v
@@ -152,9 +157,9 @@ if vo_dir:
     env = np.convolve(np.abs(vo), np.ones(int(.05 * SR)) / int(.05 * SR), mode='same')
     speaking = np.clip(env / 0.03, 0, 1)
     k = int(.25 * SR); speaking = np.convolve(speaking, np.ones(k) / k, mode='same')
-    music *= (1 - 0.55 * speaking)[:, None]
-    mix *= 0.75
-mix += music * (2.0 if vo_dir else 1.0)
+    music *= (1 - 0.7 * speaking)[:, None]
+    mix *= (0.65 * (1 - 0.35 * speaking))[:, None]
+mix += music * (1.5 if vo_dir else 1.0)
 mix = np.tanh(mix * 1.4) / np.tanh(1.4) * 0.55 if vo_dir else mix
 mix[:, 0] += vo; mix[:, 1] += vo
 
