@@ -9,7 +9,7 @@ Animasi 9:16 (1080x1920, 30 fps, ±35 s, dengan VO lelaki Melayu (Osman) + penut
 - `vo_fit.py`: pendekkan jeda VO + kira masa setiap perkataan (`vo/fit.json`)
 - `vo/fit1..6.wav`: VO setiap babak (dah dipadankan)
 - `audio.py`: campur VO + muzik + SFX sintetik (muzik placeholder; tukar dengan muzik berlesen)
-- `out/PREVIEW-RM500-Zero-Deposit-Stickman-Osman.mp4`: preview dengan suara Osman
+- `out/FINAL-RM500-Zero-Deposit-Stickman.mp4`: video akhir (suara Osman)
 - `out/pilihan-suara/`: sampel 5 pilihan suara
 - `sync.py`: selaraskan durasi babak + kapsyen dengan `vo/fit.json`
 
@@ -20,6 +20,6 @@ Bina semula:
 python3 vo_gen.py /tmp/vo +0% ms-MY-OsmanNeural && python3 vo_fit.py /tmp/vo && python3 sync.py /tmp/vo/fit.json   # atau guna vo/ sedia ada
 python3 audio.py /tmp/audio.wav vo
 NODE_PATH=$(npm root -g) node render.js video /tmp/silent.mp4 30
-ffmpeg -i /tmp/silent.mp4 -i /tmp/audio.wav -c:v copy -c:a aac -shortest out/PREVIEW-RM500-Zero-Deposit-Stickman-Osman.mp4
+ffmpeg -i /tmp/silent.mp4 -i /tmp/audio.wav -c:v copy -c:a aac -shortest out/FINAL-RM500-Zero-Deposit-Stickman.mp4
 ```
 Font: Fredoka (SIL OFL).
