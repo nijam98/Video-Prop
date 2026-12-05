@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>RM500 Zero Deposit — stickman 2D</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+html, body { margin: 0; padding: 0; background: #111; }
+#frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #EFE7D7;
+  font-family: 'Fredoka', 'Noto Color Emoji', sans-serif; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1400px; display: block; }
+#panel { position: absolute; left: 0; top: 1400px; width: 1080px; height: 520px; background: #EFE7D7;
+  border-top: 7px solid #2B2622; box-sizing: border-box; }
+#tag { position: absolute; left: 34px; top: 34px; background: #2B2622; color: #FFC83D; font-weight: 700;
+  font-size: 30px; padding: 8px 22px; border-radius: 30px; letter-spacing: 1px; }
+.card { position: absolute; left: 50%; top: 96px; background: #fff; border: 6px solid #2B2622; border-radius: 28px;
+  box-shadow: 0 9px 0 rgba(0,0,0,.18); padding: 16px 36px; font-weight: 700; font-size: 54px; white-space: nowrap;
+  transform-origin: 50% 0; text-align: center; line-height: 1.15; }
+#caption { position: absolute; left: 0; width: 1080px; top: 1505px; text-align: center; font-weight: 700; font-size: 80px;
+  color: #fff; -webkit-text-stroke: 14px #2B2622; paint-order: stroke fill; letter-spacing: 1px; transform-origin: 50% 50%; }
+#caption b { color: #FFC83D; font-weight: 700; }
+#disc { position: absolute; left: 60px; right: 60px; bottom: 44px; text-align: center; color: #7E7468; font-size: 25px; font-weight: 500; line-height: 1.3; }
+#sticker { position: absolute; left: 50%; top: 330px; background: #FFC83D; border: 7px solid #2B2622; border-radius: 30px;
+  box-shadow: 0 12px 0 rgba(0,0,0,.2); padding: 22px 40px; text-align: center; font-weight: 700; color: #2B2622; line-height: 1.05;
+  transform-origin: 50% 50%; }
+.row { display: flex; align-items: center; gap: 18px; font-size: 48px; text-align: left; margin: 12px 0; transform-origin: 0 50%; }
+.row .ck { width: 56px; height: 56px; border-radius: 14px; background: #2EB872; color: #fff; display: flex; align-items: center;
+  justify-content: center; font-size: 40px; border: 4px solid #2B2622; flex: none; }
+.btn { background: #2EB872; color: #fff; border: 6px solid #2B2622; border-radius: 60px; padding: 14px 40px; font-size: 64px; margin: 14px auto 10px;
+  display: inline-block; -webkit-text-stroke: 0; box-shadow: 0 7px 0 rgba(0,0,0,.2); }
+.sub { font-size: 40px; color: #2B2622; }
+.hl { color: #E8A317; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <svg id="stage" viewBox="0 0 1080 1400" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="panel"></div>
+  <div id="tag">ZERO DEPOSIT</div>
+  <div id="header" class="card" style="display:none"></div>
+  <div id="sticker" style="display:none"></div>
+  <div id="caption"></div>
+  <div id="disc"></div>
+</div>
+<script>
+const INK = '#2B2622';
+const HIJAB = '#EAD4B2', HIJAB_D = '#D7BC93', SKIRT = '#3E8E7E', SKIN = '#F2D3B3';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeIn = p => p * p * p;
+const easeIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const backOut = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const pop = (t, t0, d = .35) => t < t0 ? 0 : backOut(clamp((t - t0) / d));
+const f = n => Math.round(n * 10) / 10;
+function mixHex(a, b, p) {
+  const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16));
+  return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], p)).toString(16).padStart(2, '0')).join('');
+}
+
+/* ---------- rig ---------- */
+function ik(sx, sy, tx, ty, bend = 1, L1 = 105, L2 = 98) {
+  let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy);
+  const maxD = L1 + L2 - 2; if (d > maxD) { dx *= maxD / d; dy *= maxD / d; d = maxD; }
+  d = Math.max(d, 30);
+  const th = Math.atan2(dy, dx);
+  const a = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+  const ex = sx + L1 * Math.cos(th + bend * a), ey = sy + L1 * Math.sin(th + bend * a);
+  return { ex, ey, hx: sx + dx, hy: sy + dy };
+}
+function armSvg(sx, sy, A) {
+  return `<path d="M${f(sx)},${f(sy)} L${f(A.ex)},${f(A.ey)}" stroke="${INK}" stroke-width="31" stroke-linecap="round" fill="none"/>
+  <path d="M${f(sx)},${f(sy)} L${f(A.ex)},${f(A.ey)}" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M${f(A.ex)},${f(A.ey)} L${f(A.hx)},${f(A.hy)}" stroke="${INK}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+}
+const handSvg = (x, y) => `<circle cx="${f(x)}" cy="${f(y)}" r="17" fill="#fff" stroke="${INK}" stroke-width="6"/>`;
+function phoneSvg(x, y, glow = 0) {
+  let s = '';
+  if (glow > 0) s += `<circle cx="${f(x)}" cy="${f(y - 34)}" r="${f(70 + 30 * glow)}" fill="#FFE27A" opacity="${f(.45 * glow * 100) / 100}"/>`;
+  s += `<rect x="${f(x - 24)}" y="${f(y - 78)}" width="48" height="84" rx="9" fill="${INK}"/>
+  <rect x="${f(x - 17)}" y="${f(y - 70)}" width="34" height="62" rx="4" fill="${glow > 0 ? mixHex('#9FD8F5', '#FFF4B8', glow) : '#9FD8F5'}"/>`;
+  return s;
+}
+function keySvg(x, y, sc = 1, rot = 0) {
+  return `<g transform="translate(${f(x)},${f(y)}) rotate(${f(rot)}) scale(${sc})">
+   <circle cx="-62" cy="-6" r="26" fill="none" stroke="${INK}" stroke-width="7"/>
+   <circle cx="-62" cy="-6" r="26" fill="none" stroke="#E2B53A" stroke-width="3"/>
+   <path d="M-6,-14 L92,-14 L92,0 L80,0 L80,16 L68,16 L68,0 L58,0 L58,12 L46,12 L46,0 L-6,0 Z" fill="#D5DCE4" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+   <circle cx="-16" cy="-7" r="30" fill="#D5DCE4" stroke="${INK}" stroke-width="6"/>
+   <circle cx="-22" cy="-7" r="9" fill="#fff" stroke="${INK}" stroke-width="5"/>
+   <path d="M-34,-24 Q-26,-32 -12,-30" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>`;
+}
+const star = (x, y, r, col = '#FFD84D') => `<path d="M${f(x)},${f(y - r)} Q${f(x)},${f(y)} ${f(x + r)},${f(y)} Q${f(x)},${f(y)} ${f(x)},${f(y + r)} Q${f(x)},${f(y)} ${f(x - r)},${f(y)} Q${f(x)},${f(y)} ${f(x)},${f(y - r)} Z" fill="${col}" stroke="${INK}" stroke-width="3"/>`;
+
+function face(cy, expr, look) {
+  const [lx, ly] = look; let s = '';
+  const ey = cy - 8;
+  for (const sx of [-31, 31]) {
+    const ex = sx;
+    if (expr === 'happy' || expr === 'grin') {
+      s += `<path d="M${ex - 16},${ey + 5} Q${ex},${ey - 17} ${ex + 16},${ey + 5}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    } else {
+      const r = expr === 'surprised' ? 23 : 19, pr = expr === 'surprised' ? 8 : 9.5;
+      s += `<circle cx="${ex}" cy="${ey}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
+      s += `<circle cx="${f(ex + lx * 7)}" cy="${f(ey + ly * 7)}" r="${pr}" fill="${INK}"/>`;
+      s += `<circle cx="${f(ex + lx * 7 + 3)}" cy="${f(ey + ly * 7 - 3)}" r="3" fill="#fff"/>`;
+      if (expr === 'tired' || expr === 'sad') {
+        // heavy lid
+        s += `<path d="M${ex - 21},${ey - 1} Q${ex},${ey - 10} ${ex + 21},${ey - 1} L${ex + 21},${ey - 24} L${ex - 21},${ey - 24} Z" fill="#fff"/>`;
+        s += `<path d="M${ex - 20},${ey - 1} Q${ex},${ey - 9} ${ex + 20},${ey - 1}" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+      }
+    }
+    // brows
+    const side = Math.sign(sx);
+    if (expr === 'sad' || expr === 'tired') s += `<path d="M${ex + side * 18},${ey - 30} L${ex - side * 12},${ey - 38}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+    else if (expr === 'surprised') s += `<path d="M${ex - 14},${ey - 40} Q${ex},${ey - 50} ${ex + 14},${ey - 40}" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    else if (expr === 'confident') s += `<path d="M${ex - 14},${ey - 33} Q${ex},${ey - 39} ${ex + 14},${ey - 35}" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  }
+  s += `<ellipse cx="-54" cy="${cy + 22}" rx="16" ry="9" fill="#F7A9B8" opacity=".85"/><ellipse cx="54" cy="${cy + 22}" rx="16" ry="9" fill="#F7A9B8" opacity=".85"/>`;
+  const my = cy + 38;
+  if (expr === 'smile' || expr === 'happy' || expr === 'confident') s += `<path d="M-20,${my - 4} Q0,${my + 16} 20,${my - 4}" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  else if (expr === 'grin') s += `<path d="M-26,${my - 8} Q0,${my - 6} 26,${my - 8} Q24,${my + 26} 0,${my + 26} Q-24,${my + 26} -26,${my - 8} Z" fill="#7A2E2E" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-12,${my + 18} Q0,${my + 8} 12,${my + 18} Q0,${my + 25} -12,${my + 18} Z" fill="#F08B99"/>`;
+  else if (expr === 'sad' || expr === 'tired') s += `<path d="M-18,${my + 8} Q0,${my - 8} 18,${my + 8}" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  else if (expr === 'surprised') s += `<ellipse cx="0" cy="${my + 4}" rx="11" ry="14" fill="#7A2E2E" stroke="${INK}" stroke-width="5"/>`;
+  return s;
+}
+
+/* woman: o = {x,y,s,flip,expr,look,sit,walk,front:[tx,ty,bend],back:[tx,ty,bend],holdF,holdB,sway,tilt,glow} (targets relative to shoulder) */
+function woman(o) {
+  const { x, y, s = 1, flip = false, expr = 'smile', look = [0, 0], sit = false, walk = null, sway = 0, tilt = 0, glow = 0 } = o;
+  let bob = 0, g = '';
+  const by = sit ? 58 : 0;
+  if (walk !== null) bob = -Math.abs(Math.sin(walk)) * 9;
+  const up = by + bob;
+  const waistY = -250 + up, shY = -395 + up, headY = -525 + up, faceCy = headY + 12;
+  // shadow
+  g += `<ellipse cx="${sit ? 40 : 0}" cy="4" rx="${sit ? 150 : 115}" ry="16" fill="#000" opacity=".12"/>`;
+  // lower body
+  if (!sit) {
+    let fl = -26, fr = 26, ll = 0, lr = 0;
+    if (walk !== null) { fl += Math.sin(walk) * 36; fr -= Math.sin(walk) * 36; ll = -Math.max(0, Math.cos(walk)) * 14; lr = -Math.max(0, -Math.cos(walk)) * 14; }
+    for (const [hx, fx, lift] of [[-26, fl, ll], [26, fr, lr]]) {
+      g += `<path d="M${hx},${-50 + bob} L${f(fx)},${f(-12 + lift)}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+      g += `<ellipse cx="${f(fx + 10)}" cy="${f(-8 + lift)}" rx="31" ry="13" fill="${SKIN}" stroke="${INK}" stroke-width="5"/>`;
+    }
+    g += `<path d="M-62,${waistY} L62,${waistY} L104,${-46 + bob} Q0,${-30 + bob} -104,${-46 + bob} Z" fill="${SKIRT}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+    g += `<path d="M-20,${waistY + 30} L-34,${-44 + bob} M24,${waistY + 30} L38,${-42 + bob}" stroke="#2F7365" stroke-width="5" stroke-linecap="round"/>`;
+  } else {
+    for (const fx of [118, 156]) {
+      g += `<path d="M${fx},-46 L${fx},-12" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+      g += `<ellipse cx="${fx + 12}" cy="-8" rx="29" ry="13" fill="${SKIN}" stroke="${INK}" stroke-width="5"/>`;
+    }
+    g += `<path d="M-66,${waistY} L58,${waistY - 6} Q150,-218 178,-196 Q190,-170 178,-150 L184,-44 Q140,-34 98,-44 L104,-138 L-70,-136 Z" fill="${SKIRT}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  }
+  // torso (blouse)
+  g += `<path d="M-56,${shY + 12} Q0,${shY - 4} 56,${shY + 12} L70,${waistY + 6} Q0,${waistY + 16} -70,${waistY + 6} Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  // head group (hijab + face)
+  let h = '';
+  const sw = sway;
+  h += `<path d="M-98,${headY + 40} Q-128,${shY + 10} ${f(-92 + sw * .6)},${shY + 74} Q0,${shY + 100} ${f(92 + sw)},${shY + 74} Q128,${shY + 10} 98,${headY + 40} Z" fill="${HIJAB}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  h += `<path d="M-40,${shY + 40} Q${f(-10 + sw * .4)},${shY + 70} ${f(30 + sw * .5)},${shY + 86}" stroke="${HIJAB_D}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  h += `<circle cx="0" cy="${headY - 2}" r="112" fill="${HIJAB}" stroke="${INK}" stroke-width="6"/>`;
+  h += `<path d="M-70,${headY - 70} Q0,${headY - 112} 70,${headY - 70}" stroke="${HIJAB_D}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  h += `<ellipse cx="0" cy="${faceCy}" rx="81" ry="86" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
+  h += face(faceCy, expr, look);
+  g += `<g transform="rotate(${f(tilt)} 0 ${shY})">${h}</g>`;
+  // arms (targets relative to shoulder)
+  const SF = [50, shY + 34], SB = [-50, shY + 34];
+  const fr = o.front || [26, 188, -1], bk = o.back || [-26, 188, 1];
+  const AF = ik(SF[0], SF[1], SF[0] + fr[0], SF[1] + fr[1], fr[2]);
+  const AB = ik(SB[0], SB[1], SB[0] + bk[0], SB[1] + bk[1], bk[2]);
+  g += armSvg(SB[0], SB[1], AB);
+  if (o.holdB === 'phone') g += phoneSvg(AB.hx + 4, AB.hy + 10, glow);
+  g += handSvg(AB.hx, AB.hy);
+  g += armSvg(SF[0], SF[1], AF);
+  if (o.holdF === 'phone') g += phoneSvg(AF.hx + 4, AF.hy + 10, glow);
+  if (o.holdF === 'key') g += keySvg(AF.hx + 4, AF.hy - 36, .75, -70);
+  if (o.holdF === 'point') g += `<path d="M${f(AF.hx)},${f(AF.hy)} L${f(AF.hx + (AF.hx - AF.ex) * .32)},${f(AF.hy + (AF.hy - AF.ey) * .32)}" stroke="${INK}" stroke-width="20" stroke-linecap="round"/><path d="M${f(AF.hx)},${f(AF.hy)} L${f(AF.hx + (AF.hx - AF.ex) * .32)},${f(AF.hy + (AF.hy - AF.ey) * .32)}" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`;
+  g += handSvg(AF.hx, AF.hy);
+  const sx = s * (flip ? -1 : 1);
+  return { svg: `<g transform="translate(${f(x)},${f(y)}) scale(${sx},${s})">${g}</g>`, AF, AB, shY,
+    hand: (A) => [x + A.hx * sx, y + A.hy * s] };
+}
+
+/* ---------- shared backdrop bits ---------- */
+function planks(x0, y0, x1, y1, base, line, step = 70) {
+  let s = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="${base}"/>`;
+  for (let y = y0 + step; y < y1; y += step) s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${line}" stroke-width="4"/>`;
+  return s;
+}
+function floorBoards(y0, base, line) {
+  let s = `<rect x="0" y="${y0}" width="1080" height="${1400 - y0}" fill="${base}"/><line x1="0" y1="${y0}" x2="1080" y2="${y0}" stroke="${INK}" stroke-width="7"/>`;
+  for (let i = -2; i < 14; i++) s += `<line x1="${i * 110}" y1="${y0}" x2="${i * 110 - 60}" y2="1400" stroke="${line}" stroke-width="4"/>`;
+  return s;
+}
+function windowSvg(x, y, w, h, sky = '#BFE6FF', hill = '#7CC56B') {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${sky}" stroke="${INK}" stroke-width="8"/>
+   <path d="M${x + 6},${y + h * .72} Q${x + w * .35},${y + h * .55} ${x + w * .6},${y + h * .7} T${x + w - 6},${y + h * .66} L${x + w - 6},${y + h - 6} L${x + 6},${y + h - 6} Z" fill="${hill}"/>
+   <line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" stroke="${INK}" stroke-width="7"/>
+   <line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="${INK}" stroke-width="7"/>
+   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="${INK}" stroke-width="8"/>`;
+}
+function box(x, y, w, h) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#C99A5B" stroke="${INK}" stroke-width="6"/>
+   <rect x="${x + w / 2 - 16}" y="${y}" width="32" height="${h}" fill="#E8C88C" stroke="${INK}" stroke-width="4"/>
+   <line x1="${x + 14}" y1="${y + h - 22}" x2="${x + 50}" y2="${y + h - 22}" stroke="#8E6A3A" stroke-width="5" stroke-linecap="round"/>`;
+}
+function bill(x, y, w = 190, rot = 0, flap = null) {
+  const h = w * .5;
+  let s = `<g transform="translate(${f(x)},${f(y)}) rotate(${f(rot)})">`;
+  if (flap !== null) {
+    const a = Math.sin(flap) * 35;
+    s += `<g transform="translate(-10,${-h / 2 + 4}) rotate(${f(-20 - a)})"><path d="M0,0 Q-60,-40 -90,-10 Q-50,-5 0,0 Z" fill="#fff" stroke="${INK}" stroke-width="5"/></g>`;
+    s += `<g transform="translate(10,${-h / 2 + 4}) rotate(${f(20 + a)})"><path d="M0,0 Q60,-40 90,-10 Q50,-5 0,0 Z" fill="#fff" stroke="${INK}" stroke-width="5"/></g>`;
+  }
+  s += `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="#9B6FC4" stroke="${INK}" stroke-width="5"/>
+   <rect x="${-w / 2 + 10}" y="${-h / 2 + 10}" width="${w - 20}" height="${h - 20}" rx="6" fill="none" stroke="#D2B8EC" stroke-width="4"/>
+   <circle cx="${w * .22}" cy="0" r="${h * .26}" fill="#C7A8E6" stroke="${INK}" stroke-width="4"/>
+   <text x="${-w * .2}" y="${h * .16}" font-size="${h * .42}" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka">100</text>
+  </g>`;
+  return s;
+}
+function bubbleCloud(cx, cy, w, h, tail) {
+  let s = '';
+  const [tx, ty] = tail;
+  s += `<circle cx="${tx}" cy="${ty}" r="12" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
+  s += `<circle cx="${lerp(tx, cx, .35)}" cy="${lerp(ty, cy + h / 2, .5)}" r="19" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
+  s += `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2.4}" fill="#fff" stroke="${INK}" stroke-width="6"/>`;
+  return s;
+}
+function palm(x, y, h, trunk = '#8A5A3B', leaf = '#4F9A57', sway = 0) {
+  const tx = x + 30 + sway, ty = y - h;
+  let s = `<path d="M${x},${y} Q${x + 10},${y - h * .5} ${f(tx)},${ty}" stroke="${INK}" stroke-width="26" fill="none" stroke-linecap="round"/>
+   <path d="M${x},${y} Q${x + 10},${y - h * .5} ${f(tx)},${ty}" stroke="${trunk}" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  for (const a of [-160, -120, -60, -20, 200, 90]) {
+    const r = a * Math.PI / 180, L = 120;
+    const ex = tx + Math.cos(r) * L, ey = ty + Math.sin(r) * L * .7 + 30;
+    const mx = tx + Math.cos(r) * L * .5, my = ty + Math.sin(r) * L * .5 - 30;
+    s += `<path d="M${f(tx)},${ty} Q${f(mx)},${f(my)} ${f(ex)},${f(ey)} Q${f(mx)},${f(my + 30)} ${f(tx)},${ty} Z" fill="${leaf}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  }
+  return s;
+}
+
+/* ---------- scenes (lt = local time 0..5) ---------- */
+function scene1(lt) {
+  let s = '';
+  const z = 1 + .09 * easeIO(lt / 5);
+  s += `<g transform="translate(540,1000) scale(${f(z * 1000) / 1000}) translate(-540,-1000)">`;
+  s += planks(0, 0, 1080, 900, '#F6D7A4', '#E9C38A', 76);
+  s += windowSvg(110, 300, 300, 330);
+  s += `<polygon points="410,300 700,900 980,900 410,630" fill="#FFF3C4" opacity=".35"/>`;
+  s += `<rect x="640" y="430" width="300" height="20" rx="6" fill="#9C6B3E" stroke="${INK}" stroke-width="5"/>`;
+  s += `<rect x="670" y="350" width="46" height="80" rx="6" fill="#E25C4B" stroke="${INK}" stroke-width="5"/><rect x="728" y="370" width="40" height="60" rx="6" fill="#4C8FD6" stroke="${INK}" stroke-width="5"/><path d="M800,430 Q800,380 840,372 Q880,380 880,430 Z" fill="#7CC56B" stroke="${INK}" stroke-width="5"/>`;
+  // table
+  s += `<rect x="0" y="880" width="1080" height="520" fill="#C2834F"/><rect x="0" y="870" width="1080" height="34" fill="#D99B63" stroke="${INK}" stroke-width="7"/>`;
+  for (let i = 0; i < 6; i++) s += `<path d="M${i * 210 - 40},${1000 + (i % 3) * 110} q120,-24 240,0" stroke="#A86D3E" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  // key
+  const kp = pop(lt, .15, .4);
+  if (kp > 0) s += `<ellipse cx="800" cy="1150" rx="${130 * kp}" ry="18" fill="#000" opacity=".12"/>` + keySvg(800, 1115, 1.55 * kp, -8 + Math.sin(lt * 3) * 2);
+  // notes fanned
+  const pivot = [400, 1170], angs = [-58, -42, -26, -10, 6];
+  let handPos = null;
+  angs.forEach((a, i) => {
+    const t0 = .35 + i * .38, p = easeOut(seg(lt, t0, t0 + .32));
+    if (lt < t0) return;
+    const fx = pivot[0], fy = pivot[1];
+    const ox = lerp(fx + 620, fx, p), oy = lerp(fy - 260, fy, p), ar = lerp(a + 40, a, p);
+    s += `<g transform="translate(${f(ox)},${f(oy)}) rotate(${f(ar)})"><g transform="translate(150,-75)">${bill(0, 0, 300)}</g></g>`;
+    if (p < 1 || lt < t0 + .45) {
+      const r = ar * Math.PI / 180, lx = 280, ly = -60;
+      handPos = [ox + lx * Math.cos(r) - ly * Math.sin(r), oy + lx * Math.sin(r) + ly * Math.cos(r)];
+    }
+  });
+  if (lt > 2.35 && lt < 2.9) { const p = easeIn(seg(lt, 2.35, 2.85)); handPos = [lerp(760, 1300, p), lerp(1040, 760, p)]; }
+  if (handPos) {
+    const [hx, hy] = handPos, sx = 1240, sy = 700;
+    const ex = (hx + sx) / 2 + 30, ey = Math.max(hy, sy) + 90;
+    s += `<path d="M${sx},${sy} Q${f(ex)},${f(ey)} ${f(hx)},${f(hy)}" stroke="${INK}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M${sx},${sy} Q${f(ex)},${f(ey)} ${f(hx)},${f(hy)}" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round"/>`;
+    s += `<circle cx="${f(hx)}" cy="${f(hy)}" r="26" fill="#fff" stroke="${INK}" stroke-width="7"/>`;
+  }
+  // sparkles
+  if (lt > 2.2) for (const [x, y, ph] of [[905, 1040, 0], [700, 1060, 1.7], [560, 860, 3.1], [300, 880, 4.2]]) {
+    const r = 18 + 12 * Math.sin(lt * 7 + ph);
+    if (r > 8) s += star(x, y, r);
+  }
+  s += `</g>`;
+  return s;
+}
+
+function room2(warm) {
+  // cramped rental room; warm 0..1 shifts palette
+  let s = '';
+  s += planks(0, 0, 1080, 1180, mixHex('#C3CAD3', '#F4D9AE', warm), mixHex('#B1B9C4', '#E6C590', warm), 74);
+  s += windowSvg(640, 250, 250, 270, mixHex('#9AA7B8', '#BFE6FF', warm), mixHex('#7D8F83', '#7CC56B', warm));
+  // stain / crack
+  s += `<path d="M120,180 l20,40 l-14,30 l22,36" stroke="${mixHex('#97A1AE', '#D8B57E', warm)}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s += floorBoards(1180, mixHex('#8E7E6E', '#B9875A', warm), mixHex('#7A6A5B', '#9E7047', warm));
+  // boxes
+  s += box(30, 930, 200, 160) + box(50, 790, 170, 140) + box(250, 1000, 150, 110);
+  s += `<text x="135" y="880" text-anchor="middle" font-size="34" font-weight="700" fill="#7A5528" font-family="Fredoka">BARANG</text>`;
+  // sofa
+  const sc = mixHex('#7F8FA6', '#E58F6B', warm), sd = mixHex('#6B7A90', '#C9714F', warm);
+  s += `<rect x="420" y="840" width="520" height="250" rx="40" fill="${sd}" stroke="${INK}" stroke-width="7"/>`;
+  s += `<rect x="400" y="1040" width="560" height="120" rx="26" fill="${sc}" stroke="${INK}" stroke-width="7"/>`;
+  s += `<rect x="370" y="960" width="80" height="200" rx="30" fill="${sc}" stroke="${INK}" stroke-width="7"/><rect x="910" y="960" width="80" height="200" rx="30" fill="${sc}" stroke="${INK}" stroke-width="7"/>`;
+  s += `<rect x="420" y="1158" width="18" height="30" fill="${INK}"/><rect x="920" y="1158" width="18" height="30" fill="${INK}"/>`;
+  return s;
+}
+
+function scene2(lt) {
+  let s = room2(0);
+  // sigh & forehead rub
+  const rub = seg(lt, 2.0, 2.5) * (1 - seg(lt, 4.3, 4.8));
+  const wob = Math.sin(lt * 14) * 10 * rub;
+  const W = woman({ x: 560, y: 1250, sit: true, expr: lt < 1.0 ? 'sad' : 'tired', look: [.6, .7],
+    front: [lerp(60, 70, 0), lerp(-20, -20, 0), -1], holdF: 'phone',
+    back: [lerp(-20, 70 + wob, rub), lerp(160, -228, rub), lerp(1, 1, rub)],
+    tilt: 4 * rub });
+  s += W.svg;
+  // sigh puff
+  if (lt > 2.1 && lt < 3.3) {
+    const p = seg(lt, 2.1, 3.3);
+    s += `<g opacity="${f((1 - p) * 100) / 100}"><path d="M${f(690 + p * 60)},${f(820 - p * 40)} q20,-20 40,0 q20,-20 40,0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+  }
+  // flying salary bills
+  for (let i = 0; i < 3; i++) {
+    const t0 = .4 + i * .35, p = seg(lt, t0, t0 + 1.9);
+    if (p <= 0 || p >= 1) continue;
+    const x = lerp(720, 120 + i * 120, easeOut(p)), y = lerp(860, 120 - i * 40, p);
+    s += bill(x, y, 120, -15 + Math.sin(lt * 6 + i) * 10, lt * 18 + i);
+  }
+  // thought bubble: deposit savings
+  const bp = pop(lt, 1.9, .4);
+  if (bp > 0) {
+    s += `<g transform="translate(560,470) scale(${f(bp * 100) / 100}) translate(-560,-470)">`;
+    s += bubbleCloud(540, 450, 760, 280, [700, 690]);
+    s += `<text x="540" y="400" text-anchor="middle" font-size="54" font-weight="700" fill="${INK}" font-family="Fredoka">Deposit 10% = RM30K?!</text>`;
+    s += `<rect x="230" y="450" width="620" height="60" rx="30" fill="#EEE" stroke="${INK}" stroke-width="6"/>`;
+    const fill = 620 * .07 * easeOut(seg(lt, 2.4, 3.6));
+    s += `<rect x="236" y="456" width="${f(Math.max(fill, 1))}" height="48" rx="24" fill="#E25C4B"/>`;
+    s += `<text x="540" y="560" text-anchor="middle" font-size="36" font-weight="600" fill="#7E7468" font-family="Fredoka">simpanan: RM2,100…</text>`;
+    const xp = pop(lt, 3.85, .3);
+    if (xp > 0) s += `<g transform="translate(860,380) scale(${f(xp * 100) / 100})"><circle r="58" fill="#E25C4B" stroke="${INK}" stroke-width="7"/><path d="M-24,-24 L24,24 M24,-24 L-24,24" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>`;
+    s += `</g>`;
+  }
+  // sweat drop
+  if (lt > 1.2) s += `<path d="M${450},${700 + (lt * 40) % 30} q-12,22 0,30 q12,-8 0,-30 Z" fill="#7EC8F2" stroke="${INK}" stroke-width="4"/>`;
+  // cool dim light
+  s += `<rect x="0" y="0" width="1080" height="1400" fill="#1E2A44" opacity=".16"/>`;
+  return s;
+}
+
+function scene3(lt) {
+  const warm = easeOut(seg(lt, 0, 1.0));
+  let s = room2(warm);
+  // light rays
+  if (warm > 0) s += `<polygon points="640,250 890,250 1080,1180 380,1180" fill="#FFF1B0" opacity="${f(warm * 30) / 100}"/>`;
+  const lift = easeOut(seg(lt, .1, .7));
+  const expr = lt < .25 ? 'tired' : lt < 1.1 ? 'surprised' : 'grin';
+  const W = woman({ x: 560, y: 1250, sit: true, expr, look: [lerp(.6, .2, lift), lerp(.7, -.6, lift)],
+    front: [lerp(60, 120, lift), lerp(-20, -150, lift), -1], holdF: 'phone', glow: easeOut(seg(lt, .2, .8)),
+    back: lt < 1.1 ? [-20, 160, 1] : [lerp(-20, -110, seg(lt, 1.1, 1.5)), lerp(160, -150, seg(lt, 1.1, 1.5)), 1],
+    tilt: -4 * lift });
+  s += W.svg;
+  // sparkles around phone
+  const [px, py] = W.hand(W.AF);
+  if (lt > .3) for (let i = 0; i < 5; i++) {
+    const a = lt * 2 + i * 1.256, r = 110 + 10 * Math.sin(lt * 5 + i);
+    const sz = 14 + 9 * Math.sin(lt * 8 + i * 2);
+    if (sz > 6) s += star(px + Math.cos(a) * r, py - 40 + Math.sin(a) * r * .8, sz);
+  }
+  // downpayment card + stamp
+  const cp = pop(lt, 2.3, .4);
+  if (cp > 0) {
+    s += `<g transform="translate(540,470) scale(${f(cp * 100) / 100}) translate(-540,-470)">`;
+    s += `<rect x="190" y="330" width="700" height="280" rx="30" fill="#fff" stroke="${INK}" stroke-width="7"/>`;
+    s += `<text x="540" y="410" text-anchor="middle" font-size="44" font-weight="600" fill="#7E7468" font-family="Fredoka">Downpayment</text>`;
+    const strike = seg(lt, 3.4, 3.7);
+    s += `<text x="540" y="530" text-anchor="middle" font-size="120" font-weight="700" fill="${INK}" font-family="Fredoka">10%</text>`;
+    if (strike > 0) s += `<line x1="410" y1="490" x2="${f(410 + 260 * strike)}" y2="490" stroke="#E25C4B" stroke-width="16" stroke-linecap="round"/>`;
+    s += `</g>`;
+    const sp = lt < 3.5 ? 0 : clamp(1 - (lt - 3.5) / .18);
+    if (lt >= 3.5) {
+      const sc = 1 + sp * 1.2;
+      s += `<g transform="translate(700,560) rotate(-9) scale(${f(sc * 100) / 100})" opacity="${f((1 - sp * .6) * 100) / 100}">
+        <rect x="-230" y="-58" width="460" height="116" rx="18" fill="#E7F8EE" stroke="#1F9D5C" stroke-width="10"/>
+        <text x="0" y="-8" text-anchor="middle" font-size="40" font-weight="700" fill="#1F9D5C" font-family="Fredoka">DITANGGUNG</text>
+        <text x="0" y="38" text-anchor="middle" font-size="40" font-weight="700" fill="#1F9D5C" font-family="Fredoka">PEMAJU ✓</text></g>`;
+    }
+  }
+  return s;
+}
+
+function livingRoom(lt) {
+  let s = '';
+  s += planks(0, 0, 1080, 1180, '#FBF7EF', '#EFE7D8', 90);
+  // big windows
+  s += windowSvg(330, 470, 230, 470, '#BFE6FF', '#7CC56B') + windowSvg(600, 470, 230, 470, '#BFE6FF', '#7CC56B');
+  s += `<polygon points="330,470 830,470 1080,1180 560,1180" fill="#FFF3C4" opacity=".4"/>`;
+  // stairs on the right (double storey)
+  let st = 'M1080,1180 ';
+  for (let i = 0; i < 7; i++) st += `L${1080 - 30 - i * 0},${1180 - i * 70} `;
+  s += `<path d="M880,1180 L880,1110 L930,1110 L930,1040 L980,1040 L980,970 L1030,970 L1030,900 L1080,900 L1080,1180 Z" fill="#E8DCC6" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  s += `<path d="M880,1000 L1080,800" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+  for (const x of [900, 950, 1000, 1050]) s += `<line x1="${x}" y1="${1180 - (x - 880) * 1 - 70}" x2="${x}" y2="${1000 - (x - 880)}" stroke="${INK}" stroke-width="5"/>`;
+  // door (open) on left
+  s += `<rect x="40" y="700" width="210" height="480" fill="#FFF9DD" stroke="${INK}" stroke-width="8"/>`;
+  s += `<path d="M40,700 L110,730 L110,1150 L40,1180 Z" fill="#B57B4B" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  s += `<circle cx="95" cy="950" r="8" fill="#E2B53A" stroke="${INK}" stroke-width="3"/>`;
+  // tiled floor
+  s += `<rect x="0" y="1180" width="1080" height="220" fill="#E9E4DA"/><line x1="0" y1="1180" x2="1080" y2="1180" stroke="${INK}" stroke-width="7"/>`;
+  for (let i = 0; i < 9; i++) s += `<line x1="${i * 135}" y1="1180" x2="${i * 135 - 80}" y2="1400" stroke="#D2CBBE" stroke-width="4"/>`;
+  s += `<line x1="0" y1="1280" x2="1080" y2="1280" stroke="#D2CBBE" stroke-width="4"/>`;
+  return s;
+}
+
+function scene4(lt) {
+  let s = livingRoom(lt);
+  const wp = clamp(lt / 1.9);
+  const x = lerp(150, 520, easeIO(wp) * .3 + wp * .7);
+  const walking = lt < 1.9;
+  const cheer = seg(lt, 2.0, 2.4);
+  const flip = lt > 2.9 && lt < 3.7;
+  const W = woman({ x, y: 1265, s: .98, flip, walk: walking ? lt * 9 : null, expr: walking ? 'smile' : 'grin', look: [.5, -.3],
+    front: walking ? [20 + Math.sin(lt * 9) * 40, 185, -1] : [lerp(26, 120, cheer), lerp(188, -150, cheer), -1],
+    back: walking ? [-20 - Math.sin(lt * 9) * 40, 185, 1] : [lerp(-26, -120, cheer), lerp(188, -150, cheer), 1] });
+  s += W.svg;
+  if (lt > 2.1) for (const [sx, sy, ph] of [[300, 600, 0], [760, 560, 1.4], [850, 760, 2.6], [230, 820, 3.3]]) {
+    const r = 16 + 11 * Math.sin(lt * 7 + ph); if (r > 7) s += star(sx, sy, r);
+  }
+  return s;
+}
+
+function scene5(lt) {
+  let s = '';
+  s += `<defs><linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E7A"/><stop offset=".55" stop-color="#FFC27A"/><stop offset="1" stop-color="#FFE3A3"/></linearGradient>
+    <radialGradient id="sun5"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFE07A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE07A" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<rect width="1080" height="1400" fill="url(#sky5)"/>`;
+  s += `<circle cx="790" cy="820" r="300" fill="url(#sun5)"/><circle cx="790" cy="820" r="110" fill="#FFD25C" stroke="${INK}" stroke-width="6"/>`;
+  // birds
+  for (let i = 0; i < 3; i++) { const bx = (lt * 40 + i * 140) % 1200 - 60, by = 420 + i * 40 + Math.sin(lt * 3 + i) * 8; s += `<path d="M${f(bx)},${f(by)} q14,-14 28,0 q14,-14 28,0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`; }
+  // neighbourhood roofs
+  s += `<path d="M0,1000 L0,930 L80,880 L160,930 L160,900 L250,850 L340,900 L340,930 L430,875 L520,930 L520,910 L600,860 L690,910 L780,860 L870,915 L960,865 L1080,925 L1080,1000 Z" fill="#E08C6E" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  s += `<rect x="0" y="990" width="1080" height="60" fill="#C9775C"/>`;
+  s += palm(130, 1010, 300, '#8A5A3B', '#5E9A57', Math.sin(lt * 1.6) * 6) + palm(940, 1020, 260, '#8A5A3B', '#5E9A57', Math.sin(lt * 1.6 + 1) * 6) + palm(620, 1015, 200, '#8A5A3B', '#6AA65F', Math.sin(lt * 1.6 + 2) * 5);
+  // balcony floor + rail
+  s += `<rect x="0" y="1180" width="1080" height="220" fill="#C9A47C"/><line x1="0" y1="1180" x2="1080" y2="1180" stroke="${INK}" stroke-width="7"/>`;
+  // woman (before rail top bar? she stands in front of rail)
+  let rail = `<rect x="0" y="1010" width="1080" height="26" rx="10" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>`;
+  for (let x = 30; x < 1080; x += 70) rail += `<rect x="${x}" y="1036" width="16" height="146" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
+  s += rail;
+  const raise = easeOut(seg(lt, .2, 1.4));
+  const W = woman({ x: 400, y: 1275, expr: lt < 1.4 ? 'smile' : 'happy', look: [.6, -.6],
+    front: [lerp(26, 150, raise), lerp(188, -150, raise), -1], holdF: 'key',
+    back: [-30, 170, 1], sway: Math.sin(lt * 2.2) * 12, tilt: -3 * raise });
+  s += W.svg;
+  const [kx, ky] = W.hand(W.AF);
+  if (lt > 1.2) for (let i = 0; i < 4; i++) { const r = 15 + 10 * Math.sin(lt * 6 + i * 1.7); if (r > 7) s += star(kx + [60, -40, 90, 20][i], ky - [120, 90, 40, 170][i], r); }
+  s += `<rect width="1080" height="1400" fill="#FF9A4D" opacity=".08"/>`;
+  return s;
+}
+
+function scene6(lt) {
+  let s = `<rect width="1080" height="1400" fill="#FFE9A8"/>`;
+  const rot = lt * 8;
+  s += `<g transform="translate(540,760) rotate(${f(rot)})">`;
+  for (let i = 0; i < 18; i++) s += `<path d="M0,0 L${f(Math.cos(i * Math.PI / 9) * 1500)},${f(Math.sin(i * Math.PI / 9) * 1500)} L${f(Math.cos(i * Math.PI / 9 + .17) * 1500)},${f(Math.sin(i * Math.PI / 9 + .17) * 1500)} Z" fill="#FFD666"/>`;
+  s += `</g>`;
+  // simple sofa backdrop
+  s += `<rect x="0" y="1180" width="1080" height="220" fill="#EAD9B8"/><line x1="0" y1="1180" x2="1080" y2="1180" stroke="${INK}" stroke-width="7"/>`;
+  // down arrow (bouncing)
+  const ap = pop(lt, 1.6, .35), bounce = Math.abs(Math.sin(lt * 5)) * 26;
+  if (ap > 0) s += `<g transform="translate(330,${f(1180 + bounce)}) scale(${f(ap * 100) / 100})"><path d="M-40,-120 L40,-120 L40,-40 L80,-40 L0,40 L-80,-40 L-40,-40 Z" fill="#FFC83D" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></g>`;
+  const pt = easeOut(seg(lt, 1.2, 1.7));
+  const W = woman({ x: 680, y: 1270, flip: true, expr: lt < .8 ? 'smile' : 'confident', look: [0, 0],
+    front: [lerp(26, 210, pt), lerp(188, 120, pt), -1], holdF: pt > .5 ? 'point' : null,
+    back: [-40, 110, -1], sway: Math.sin(lt * 2) * 6 });
+  s += W.svg;
+  return s;
+}
+
+/* ---------- timeline ---------- */
+const SCENES = [
+  { fn: scene1, header: null,
+    caps: [[.25, '<b>RM500.</b>'], [1.25, 'Itu je modal awal'], [2.55, 'untuk mula beli'], [3.55, '<b>rumah sendiri.</b>']] },
+  { fn: scene2, header: '<span style="color:#3A5A8C">Sewa RM1,200/bulan 😩</span>',
+    caps: [[.2, 'Gaji habis'], [1.0, 'bayar <b>sewa.</b>'], [1.9, 'Nak kumpul <b>deposit</b>'], [2.9, '<b>puluh ribu?</b>'], [3.7, 'Memang <b>tak sempat.</b>']] },
+  { fn: scene3, header: '<span style="color:#E8A317;font-size:68px">ZERO DEPOSIT ✨</span>',
+    caps: [[.2, 'Rupanya ada projek'], [1.2, '<b>zero deposit.</b>'], [2.3, 'Downpayment <b>10%</b> tu,'], [3.6, '<b>ditanggung pemaju.</b>']] },
+  { fn: scene4, header: 'checklist',
+    caps: [[.2, 'Bayar <b>booking</b>'], [1.0, '<b>RM500</b> je.'], [2.1, '<b>Kos guaman</b>'], [3.0, 'pun <b>ditanggung.</b>']] },
+  { fn: scene5, header: '<span style="color:#B5562E;font-size:50px">Ansuran ± macam sewa.</span><br><span style="font-size:58px;color:#2B2622">Tapi rumah <span class="hl">SENDIRI.</span></span>',
+    caps: [[.2, 'Ansuran bulanan'], [1.1, 'lebih kurang'], [1.8, 'sama dengan <b>sewa.</b>'], [2.9, 'Bezanya,'], [3.5, 'rumah tu <b>awak punya.</b>']] },
+  { fn: scene6, header: 'cta',
+    caps: [[.2, 'Nak tahu awak'], [1.0, '<b>layak</b> ke tak?'], [1.9, 'DM <b>"RUMAH"</b> sekarang.'], [3.2, 'Semak kelayakan,'], [4.1, '<b>percuma.</b>']] },
+];
+const SCENE_LEN = 5, TOTAL = SCENES.length * SCENE_LEN;
+const DISC = '*Contoh ilustrasi. Tertakluk kepada kelulusan bank &amp; terma pemaju.';
+const DISC6 = '<span style="color:#5E554A;font-size:28px">*Tertakluk kepada kelulusan pinjaman bank &amp; terma pemaju.<br>Projek terpilih sahaja.</span>';
+
+const $ = id => document.getElementById(id);
+const cache = {};
+function setHTML(el, html) { if (cache[el.id] !== html) { el.innerHTML = html; cache[el.id] = html; } }
+function checklistHTML(lt) {
+  const rows = [['Booking RM500', .6], ['Downpayment 0%', 1.6], ['Kos guaman ditanggung*', 2.6]];
+  let h = `<div style="font-size:46px;color:#2B2622;margin-bottom:6px">🏡 Tawaran projek terpilih</div>`;
+  rows.forEach(([txt, t0], i) => {
+    const p = pop(lt, t0, .35);
+    h += `<div class="row" style="transform:scale(${f(p * 100) / 100});opacity:${p > 0 ? 1 : 0}"><span class="ck">✓</span><span>${txt.replace(/(RM500|0%)/, '<span class="hl">$1</span>')}</span></div>`;
+  });
+  return h;
+}
+function ctaHTML(lt) {
+  const b = pop(lt, 1.9, .4), sub = pop(lt, 3.2, .35);
+  return `<div style="font-size:50px;color:#2B2622">Nak tahu awak layak?</div>
+   <div class="btn" style="transform:scale(${f(b * 100) / 100});opacity:${b > 0 ? 1 : 0}">💬 DM "RUMAH"</div>
+   <div class="sub" style="transform:scale(${f(sub * 100) / 100});opacity:${sub > 0 ? 1 : 0}">Semak kelayakan <span style="color:#1F9D5C">PERCUMA</span></div>`;
+}
+
+window.renderAt = function (t) {
+  t = clamp(t, 0, TOTAL - 1e-4);
+  const si = Math.floor(t / SCENE_LEN), lt = t - si * SCENE_LEN, sc = SCENES[si];
+  $('stage').innerHTML = sc.fn(lt);
+  // header card
+  const hd = $('header');
+  if (sc.header) {
+    hd.style.display = 'block';
+    let html = sc.header;
+    if (sc.header === 'checklist') html = checklistHTML(lt);
+    if (sc.header === 'cta') html = ctaHTML(lt);
+    hd.innerHTML = html;
+    const p = pop(lt, .05, .35);
+    hd.style.transform = `translateX(-50%) scale(${f(p * 100) / 100})`;
+  } else hd.style.display = 'none';
+  // scene-1 sticker
+  const st = $('sticker');
+  if (si === 0 && lt > 2.25) {
+    st.style.display = 'block';
+    setHTML(st, '<div style="font-size:150px">RM500</div><div style="font-size:66px">= RUMAH SENDIRI?</div>');
+    const p = pop(lt, 2.25, .4);
+    st.style.transform = `translateX(-50%) rotate(-4deg) scale(${f(p * 100) / 100})`;
+  } else st.style.display = 'none';
+  // captions
+  let cap = '', c0 = 0;
+  for (const [ct, txt] of sc.caps) if (lt >= ct) { cap = txt; c0 = ct; }
+  setHTML($('caption'), cap);
+  const cp = cap ? .86 + .14 * easeOut(clamp((lt - c0) / .12)) : 1;
+  $('caption').style.transform = `scale(${f(cp * 100) / 100})`;
+  setHTML($('disc'), si === 5 ? DISC6 : DISC);
+};
+window.TOTAL = TOTAL;
+// interactive preview when opened directly in a browser
+if (!window.__CAPTURE__) {
+  const t0 = performance.now();
+  const loop = () => { renderAt(((performance.now() - t0) / 1000) % TOTAL); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>
