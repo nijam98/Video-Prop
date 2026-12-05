@@ -1,11 +1,11 @@
 # Generate Malay VO per scene with word timings (edge-tts WordBoundary).
 import asyncio, json, os, subprocess, edge_tts
 VOICE = 'ms-MY-OsmanNeural'
-RATE, PITCH = '+20%', '+6Hz'  # faster, brighter delivery
-# punchier, less flat: trim tail silence, compress, add presence, normalise loudness
+RATE, PITCH = '+12%', '+0Hz'  # natural (neutral) pitch, slightly brisk pace
+# post-processing applied to each clip
 POST = ('areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
-        'acompressor=threshold=-20dB:ratio=3.5:attack=4:release=60:makeup=2,'
-        'equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=4,loudnorm=I=-14:TP=-1.5:LRA=7')
+        'acompressor=threshold=-18dB:ratio=2:attack=10:release=120,'
+        'loudnorm=I=-14:TP=-1.5:LRA=9')  # light touch: trim tail, gentle compression, even loudness
 SCRIPT = [
   # (spoken text, caption text with *highlight* words)
   ("Gaji lapan ribu ringgit! Mohon rumah... REJECT!", "Gaji *RM8,000!* Mohon rumah... *REJECT!*"),
