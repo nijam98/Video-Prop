@@ -484,19 +484,21 @@ function scene6(lt) {
 /* ---------- timeline ---------- */
 const SCENES = [
   { fn: scene1, header: null,
-    caps: [[.25, '<b>RM500.</b>'], [1.25, 'Itu je modal awal'], [2.55, 'untuk mula beli'], [3.55, '<b>rumah sendiri.</b>']] },
+    dur: 4.9, caps: [[.1, '<b>RM500.</b>'], [1.72, 'Itu je modal awal'], [2.86, 'untuk mula beli'], [3.56, '<b>rumah sendiri.</b>']] },
   { fn: scene2, header: '<span style="color:#3A5A8C">Sewa RM1,200/bulan 😩</span>',
-    caps: [[.2, 'Gaji habis'], [1.0, 'bayar <b>sewa.</b>'], [1.9, 'Nak kumpul <b>deposit</b>'], [2.9, '<b>puluh ribu?</b>'], [3.7, 'Memang <b>tak sempat.</b>']] },
+    dur: 5.4, caps: [[.1, 'Gaji habis'], [.9, 'bayar <b>sewa.</b>'], [1.87, 'Nak kumpul <b>deposit</b>'], [2.95, '<b>puluh ribu?</b>'], [3.77, 'Memang <b>tak sempat.</b>']] },
   { fn: scene3, header: '<span style="color:#E8A317;font-size:68px">ZERO DEPOSIT ✨</span>',
-    caps: [[.2, 'Rupanya ada projek'], [1.2, '<b>zero deposit.</b>'], [2.3, 'Downpayment <b>10%</b> tu,'], [3.6, '<b>ditanggung pemaju.</b>']] },
+    dur: 5.8, caps: [[.1, 'Rupanya ada projek'], [1.26, '<b>zero deposit.</b>'], [2.29, 'Downpayment <b>10%</b> tu,'], [4.18, '<b>ditanggung pemaju.</b>']] },
   { fn: scene4, header: 'checklist',
-    caps: [[.2, 'Bayar <b>booking</b>'], [1.0, '<b>RM500</b> je.'], [2.1, '<b>Kos guaman</b>'], [3.0, 'pun <b>ditanggung.</b>']] },
+    dur: 4.8, caps: [[.1, 'Bayar <b>booking</b>'], [.79, '<b>RM500</b> je.'], [2.66, '<b>Kos guaman</b>'], [3.37, 'pun <b>ditanggung.</b>']] },
   { fn: scene5, header: '<span style="color:#B5562E;font-size:50px">Ansuran ± macam sewa.</span><br><span style="font-size:58px;color:#2B2622">Tapi rumah <span class="hl">SENDIRI.</span></span>',
-    caps: [[.2, 'Ansuran bulanan'], [1.1, 'lebih kurang'], [1.8, 'sama dengan <b>sewa.</b>'], [2.9, 'Bezanya,'], [3.5, 'rumah tu <b>awak punya.</b>']] },
+    dur: 5.65, caps: [[.1, 'Ansuran bulanan'], [1.02, 'lebih kurang'], [1.65, 'sama dengan <b>sewa.</b>'], [3.0, 'Bezanya,'], [3.91, 'rumah tu <b>awak punya.</b>']] },
   { fn: scene6, header: 'cta',
-    caps: [[.2, 'Nak tahu awak'], [1.0, '<b>layak</b> ke tak?'], [1.9, 'DM <b>"RUMAH"</b> sekarang.'], [3.2, 'Semak kelayakan,'], [4.1, '<b>percuma.</b>']] },
+    dur: 6.8, raw: true, caps: [[.1, 'Nak tahu awak'], [.9, '<b>layak</b> ke tak?'], [1.85, 'DM <b>"RUMAH"</b> sekarang.'], [3.45, 'Semak kelayakan,'], [4.97, '<b>percuma.</b>']] },
 ];
-const SCENE_LEN = 5, TOTAL = SCENES.length * SCENE_LEN;
+// scene durations follow the VO; animations are authored on a 5 s clock and stretched (raw = unstretched)
+const STARTS = []; let TOTAL = 0; for (const sc of SCENES) { STARTS.push(TOTAL); TOTAL += sc.dur; }
+TOTAL = Math.round(TOTAL * 1000) / 1000;
 const DISC = '*Contoh ilustrasi. Tertakluk kepada kelulusan bank &amp; terma pemaju.';
 const DISC6 = '<span style="color:#5E554A;font-size:28px">*Tertakluk kepada kelulusan pinjaman bank &amp; terma pemaju.<br>Projek terpilih sahaja.</span>';
 
@@ -521,7 +523,9 @@ function ctaHTML(lt) {
 
 window.renderAt = function (t) {
   t = clamp(t, 0, TOTAL - 1e-4);
-  const si = Math.floor(t / SCENE_LEN), lt = t - si * SCENE_LEN, sc = SCENES[si];
+  let si = 0; while (si < SCENES.length - 1 && t >= STARTS[si + 1]) si++;
+  const sc = SCENES[si], vt = t - STARTS[si];          // vt = VO/caption clock
+  const lt = sc.raw ? vt : vt * 5 / sc.dur;            // lt = animation clock (0..5)
   $('stage').innerHTML = sc.fn(lt);
   // header card
   const hd = $('header');
@@ -544,13 +548,13 @@ window.renderAt = function (t) {
   } else st.style.display = 'none';
   // captions
   let cap = '', c0 = 0;
-  for (const [ct, txt] of sc.caps) if (lt >= ct) { cap = txt; c0 = ct; }
+  for (const [ct, txt] of sc.caps) if (vt >= ct) { cap = txt; c0 = ct; }
   setHTML($('caption'), cap);
-  const cp = cap ? .86 + .14 * easeOut(clamp((lt - c0) / .12)) : 1;
+  const cp = cap ? .86 + .14 * easeOut(clamp((vt - c0) / .12)) : 1;
   $('caption').style.transform = `scale(${f(cp * 100) / 100})`;
   setHTML($('disc'), si === 5 ? DISC6 : DISC);
 };
-window.TOTAL = TOTAL;
+window.TOTAL = TOTAL; window.STARTS = STARTS;
 // interactive preview when opened directly in a browser
 if (!window.__CAPTURE__) {
   const t0 = performance.now();

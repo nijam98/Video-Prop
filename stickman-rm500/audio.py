@@ -1,26 +1,39 @@
-"""Synthesize a placeholder music bed + SFX for the 30 s stickman preview.
-Replace with licensed CapCut/TikTok music and a real VO in the final edit.
-Usage: python3 audio.py out.wav
+"""Mix the 30-ish s stickman video soundtrack: Malay female VO + synthetic music bed + SFX.
+Music is a placeholder; swap in licensed CapCut/TikTok music for the final edit.
+Usage: python3 audio.py out.wav [vo_dir]   (vo_dir holds fit1..6.wav from vo_fit.py)
 """
-import sys, wave
+import sys, wave, subprocess, os
 import numpy as np
 
 SR = 44100
-DUR = 30.0
+DURS = [4.9, 5.4, 5.8, 4.8, 5.65, 6.8]          # must match scene.html
+RAW = [False] * 5 + [True]
+ST = list(np.cumsum([0] + DURS[:-1]))
+DUR = sum(DURS)
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 mix = np.zeros((N, 2))
+music = np.zeros((N, 2))
+vo = np.zeros(N)
+
+def at(i, lt5):
+    """scene i, 5-second animation clock -> absolute seconds"""
+    return ST[i] + (lt5 if RAW[i] else lt5 * DURS[i] / 5)
 
 def note_hz(n):  # midi -> Hz
     return 440.0 * 2 ** ((n - 69) / 12)
 
-def add(sig, t0, gain=1.0, pan=0.0):
+def add(sig, t0, gain=1.0, pan=0.0, bus=None):
+    bus = mix if bus is None else bus
     i0 = int(t0 * SR)
     if i0 >= N: return
     sig = sig[: N - i0]
     l, r = np.sqrt(0.5 * (1 - pan)), np.sqrt(0.5 * (1 + pan))
-    mix[i0:i0 + len(sig), 0] += sig * gain * l
-    mix[i0:i0 + len(sig), 1] += sig * gain * r
+    bus[i0:i0 + len(sig), 0] += sig * gain * l
+    bus[i0:i0 + len(sig), 1] += sig * gain * r
+
+def addm(sig, t0, gain=1.0, pan=0.0):
+    add(sig, t0, gain, pan, bus=music)
 
 def tone(hz, dur, decay=3.0, harm=(1, .5, .25, .12), attack=.005):
     t = np.arange(int(dur * SR)) / SR
@@ -33,35 +46,38 @@ def noise(dur):
 
 # ---------------- music ----------------
 CH = {'Am': [57, 60, 64], 'F': [53, 57, 60], 'C': [48, 52, 55, 60], 'G': [55, 59, 62], 'Em': [52, 55, 59]}
-# 0-10 s: soft, slightly sad piano (Am F C G, 2.5 s each)
+# scenes 1-2: soft, slightly sad piano (Am F C G)
+SAD_END = ST[2]; step = SAD_END / 4
 for i, c in enumerate(['Am', 'F', 'C', 'G']):
-    t0 = i * 2.5
+    t0 = i * step
     for k, n in enumerate(CH[c]):
-        add(tone(note_hz(n), 2.6, decay=1.3), t0 + k * 0.06, 0.07)
-    add(tone(note_hz(CH[c][0] - 12), 2.6, decay=1.0, harm=(1, .3)), t0, 0.09)
+        addm(tone(note_hz(n), step + .1, decay=1.3), t0 + k * 0.06, 0.07)
+    addm(tone(note_hz(CH[c][0] - 12), step + .1, decay=1.0, harm=(1, .3)), t0, 0.09)
     for k, n in enumerate([CH[c][-1] + 12, CH[c][1] + 12]):
-        add(tone(note_hz(n), 1.2, decay=2.5, harm=(1, .2)), t0 + 1.25 + k * 0.6, 0.035)
+        addm(tone(note_hz(n), 1.2, decay=2.5, harm=(1, .2)), t0 + step / 2 + k * 0.6, 0.035)
 
-# 10-30 s: upbeat (120 bpm, C G Am F, one bar = 2 s)
+# scene 3 onward: upbeat (120 bpm, C G Am F, one bar = 2 s)
 BPM = 120; beat = 60 / BPM
 prog = ['C', 'G', 'Am', 'F']
-for bar in range(10):
-    t0 = 10 + bar * 2.0
+bar = 0
+while SAD_END + bar * 2.0 < DUR:
+    t0 = SAD_END + bar * 2.0
     c = CH[prog[bar % 4]]
-    add(tone(note_hz(c[0] - 12), 2.0, decay=1.2, harm=(1, .6, .2)), t0, 0.11)       # bass
+    addm(tone(note_hz(c[0] - 12), 2.0, decay=1.2, harm=(1, .6, .2)), t0, 0.11)       # bass
     for e in range(8):                                                               # plucks on 8ths
         n = c[[0, 1, 2, 1, 0, 2, 1, 2][e]] + 12
-        add(tone(note_hz(n), 0.35, decay=9, harm=(1, .4, .2)), t0 + e * beat / 2, 0.045, pan=(-.3 if e % 2 else .3))
+        addm(tone(note_hz(n), 0.35, decay=9, harm=(1, .4, .2)), t0 + e * beat / 2, 0.045, pan=(-.3 if e % 2 else .3))
     for b in range(4):                                                               # kick + hat + clap
         tb = t0 + b * beat
         tk = np.arange(int(.25 * SR)) / SR
         kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tk * 30)) * tk) * np.exp(-tk * 14)
-        add(kick, tb, 0.30)
+        addm(kick, tb, 0.30)
         hat = noise(.05) * np.exp(-np.arange(int(.05 * SR)) / SR * 90)
-        add(np.diff(hat, prepend=0), tb + beat / 2, 0.05, pan=.2)
+        addm(np.diff(hat, prepend=0), tb + beat / 2, 0.05, pan=.2)
         if b % 2 == 1:
             clap = noise(.12) * np.exp(-np.arange(int(.12 * SR)) / SR * 30)
-            add(clap, tb, 0.05)
+            addm(clap, tb, 0.05)
+    bar += 1
 
 # ---------------- SFX ----------------
 def pop_sfx():
@@ -106,28 +122,48 @@ def sigh():
     return lp * np.sin(np.pi * t) ** 2
 
 for i in range(5):                       # notes landing (scene 1)
-    add(coin(), .35 + i * .38 + .3, .10, pan=-.2 + .1 * i)
-add(chaching(), 2.25, .22)               # RM500 sticker
-for t in [5.05, 10.05, 15.05, 20.05, 25.05]:
-    add(pop_sfx(), t, .16)               # header card pops
-add(sigh(), 7.0, .25)                    # sigh
-add(pop_sfx(), 6.9, .12)                 # thought bubble
-add(thud(), 8.85, .25)                   # red X
-add(whoosh(.8), 9.6, .30)                # mood flip
-add(pop_sfx(), 12.3, .14)                # downpayment card
-add(thud(), 13.5, .35)                   # stamp
-for t in [15.6, 16.6, 17.6]:
-    add(pop_sfx(), t, .16); add(coin(), t + .02, .05)
-add(chaching(), 21.3, .08)               # key sparkle
-add(ding(), 26.9, .22)                   # DM "RUMAH"
-add(pop_sfx(), 28.2, .14)
+    add(coin(), at(0, .35 + i * .38 + .3), .10, pan=-.2 + .1 * i)
+add(chaching(), at(0, 2.25), .20)        # RM500 sticker
+for i in range(1, 6):
+    add(pop_sfx(), at(i, .05), .16)      # header card pops
+add(pop_sfx(), at(1, 1.9), .12)          # thought bubble
+add(sigh(), at(1, 2.1), .18)             # sigh
+add(thud(), at(1, 3.85), .25)            # red X
+add(whoosh(.8), ST[2] - .45, .30)        # mood flip
+add(pop_sfx(), at(2, 2.3), .14)          # downpayment card
+add(thud(), at(2, 3.5), .35)             # stamp
+for t in [.6, 1.6, 2.6]:                 # checklist rows
+    add(pop_sfx(), at(3, t), .16); add(coin(), at(3, t) + .02, .05)
+add(chaching(), at(4, 1.3), .07)         # key sparkle
+add(pop_sfx(), at(5, 1.6), .12)          # arrow
+add(ding(), at(5, 1.9), .22)             # DM "RUMAH"
+add(pop_sfx(), at(5, 3.2), .14)
+
+# ---------------- VO ----------------
+vo_dir = sys.argv[2] if len(sys.argv) > 2 else None
+if vo_dir:
+    for i in range(6):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(vo_dir, f"fit{i+1}.wav"), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
+        v = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+        i0 = int(ST[i] * SR); v = v[: N - i0]
+        vo[i0:i0 + len(v)] += v
+    vo *= 0.92 / max(np.abs(vo).max(), 1e-6)
+    # duck music under speech (smoothed envelope)
+    env = np.convolve(np.abs(vo), np.ones(int(.05 * SR)) / int(.05 * SR), mode='same')
+    speaking = np.clip(env / 0.03, 0, 1)
+    k = int(.25 * SR); speaking = np.convolve(speaking, np.ones(k) / k, mode='same')
+    music *= (1 - 0.55 * speaking)[:, None]
+    mix *= 0.75
+mix += music * (2.0 if vo_dir else 1.0)
+mix = np.tanh(mix * 1.4) / np.tanh(1.4) * 0.55 if vo_dir else mix
+mix[:, 0] += vo; mix[:, 1] += vo
 
 # master: fades, soft limit
 fade = np.ones(N)
 fi = int(.3 * SR); fo = int(1.0 * SR)
 fade[:fi] = np.linspace(0, 1, fi); fade[-fo:] = np.linspace(1, 0, fo)
 mix *= fade[:, None]
-mix = np.tanh(mix * 1.6) / np.tanh(1.6)
+mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 peak = np.abs(mix).max()
 mix = mix / peak * 0.89
 out = (mix * 32767).astype(np.int16)

@@ -1,0 +1,47 @@
+# Decode each scene VO, shrink long pauses using word boundaries, write wav + timing json.
+import json, subprocess, sys, wave, numpy as np
+D = sys.argv[1]; SR = 24000; MAXGAP = 0.28; LEAD = 0.12; TAIL = 0.30
+words = json.load(open(f"{D}/words.json"))
+out = []
+for i, ws in enumerate(words):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/s{i+1}.mp3", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32)
+    # segments to keep: start..end of speech with gaps capped
+    fr = int(.01 * SR); nfr = len(a) // fr
+    rms = np.sqrt(np.mean(a[:nfr * fr].reshape(nfr, fr) ** 2, axis=1))
+    quiet = rms < max(rms.max() * 0.03, 60)
+    cuts, k = [], 0
+    first = ws[0][0]; last = ws[-1][0]
+    while k < nfr:
+        if quiet[k]:
+            j = k
+            while j < nfr and quiet[j]: j += 1
+            t0, t1 = k * .01, j * .01
+            if t1 - t0 > MAXGAP and t0 > first and t1 < last + 0.05:
+                cuts.append((t0 + MAXGAP / 2, t1 - MAXGAP / 2))
+            k = j
+        else: k += 1
+    start = max(0, ws[0][0] - LEAD); stop = min(len(a) / SR, ws[-1][0] + ws[-1][1] + TAIL)
+    keep, pos = [], start
+    for c0, c1 in cuts: keep.append((pos, c0)); pos = c1
+    keep.append((pos, stop))
+    def remap(t):
+        acc = 0
+        for k0, k1 in keep:
+            if t < k0: return acc
+            if t <= k1: return acc + t - k0
+            acc += k1 - k0
+        return acc
+    pieces = []
+    for k0, k1 in keep:
+        seg = a[int(k0 * SR):int(k1 * SR)].copy()
+        f = min(len(seg), int(.01 * SR))
+        if f: seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        pieces.append(seg)
+    y = np.concatenate(pieces)
+    with wave.open(f"{D}/fit{i+1}.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.astype(np.int16).tobytes())
+    out.append({"len": len(y) / SR, "words": [[round(remap(t), 3), txt] for t, d, txt in ws]})
+json.dump(out, open(f"{D}/fit.json", "w"), ensure_ascii=False)
+for i, o in enumerate(out): print(i + 1, round(o["len"], 2), o["words"])
+print("total", round(sum(o["len"] for o in out), 2))
