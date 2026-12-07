@@ -1,0 +1,370 @@
+{
+ "title": "Cara Jadi Jutawan Dalam 1 Hari",
+ "style": "poster",
+ "scenes": [
+  {
+   "id": "hook",
+   "duration": 4.3,
+   "title": "Jutawan dalam 1 hari?",
+   "caption": "Nak jadi jutawan dalam satu hari? Ikut tiga tip saya. Dijamin!",
+   "actors": [
+    {
+     "id": "abang",
+     "x": 330,
+     "pose": "stand",
+     "expression": "happy",
+     "keys": [
+      {
+       "at": 0.69,
+       "pose": "confident",
+       "say": "Ikut saya!"
+      },
+      {
+       "at": 2.58,
+       "pose": "point_up",
+       "say": "Dijamin!"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 820,
+     "y": 330,
+     "size": 150,
+     "float": 10,
+     "appear": 0.52
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 990,
+     "y": 430,
+     "size": 100,
+     "float": 8,
+     "appear": 1.03,
+     "color": "accent2"
+    },
+    {
+     "type": "icon",
+     "name": "star",
+     "x": 1000,
+     "y": 230,
+     "size": 80,
+     "spin": 40,
+     "appear": 1.55
+    }
+   ]
+  },
+  {
+   "id": "tip1",
+   "duration": 5.5,
+   "title": "Tip 1: Bangun 4 pagi",
+   "caption": "Tip satu: bangun pukul 4 pagi! Dah bangun... lepas tu tidur balik sampai tengah hari.",
+   "actors": [
+    {
+     "id": "abang",
+     "x": 330,
+     "pose": "sit",
+     "expression": "none",
+     "keys": [
+      {
+       "at": 1.1,
+       "pose": "cheer",
+       "expression": "happy",
+       "say": "Semangat!"
+      },
+      {
+       "at": 2.57,
+       "pose": "sit",
+       "expression": "none"
+      },
+      {
+       "at": 3.85,
+       "expression": "neutral",
+       "say": "Dah bangun tadi..."
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 330,
+     "w": 260,
+     "h": 62,
+     "fill": "muted"
+    },
+    {
+     "type": "icon",
+     "name": "clock",
+     "x": 850,
+     "y": 280,
+     "size": 140,
+     "appear": 0.37
+    },
+    {
+     "type": "text",
+     "text": "4:00 PAGI",
+     "x": 850,
+     "y": 420,
+     "size": "l",
+     "appear": 0.55,
+     "disappear": 3.12
+    },
+    {
+     "type": "text",
+     "text": "Zzz...",
+     "x": 450,
+     "y": 300,
+     "size": "m",
+     "color": "accent2",
+     "appear": 2.75,
+     "float": 6,
+     "disappear": 3.76
+    },
+    {
+     "type": "text",
+     "text": "11:47 PAGI",
+     "x": 850,
+     "y": 420,
+     "size": "l",
+     "color": "accent",
+     "appear": 3.21
+    }
+   ]
+  },
+  {
+   "id": "tip2",
+   "duration": 5.9,
+   "title": "Tip 2: Jimat duit kopi",
+   "caption": "Tip dua: tak beli kopi, jimat RM15 sehari. Nak cecah sejuta... cuma 182 tahun.",
+   "actors": [
+    {
+     "id": "abang",
+     "x": 260,
+     "pose": "explain",
+     "expression": "happy",
+     "keys": [
+      {
+       "at": 2.95,
+       "pose": "surprised",
+       "expression": "surprised"
+      },
+      {
+       "at": 4.33,
+       "pose": "shrug",
+       "expression": "neutral",
+       "say": "Skip tip ni."
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "path",
+     "x": 470,
+     "y": 430,
+     "size": 110,
+     "appear": 0.29,
+     "color": "accent2",
+     "d": "M25 35 L32 90 L68 90 L75 35 Z M75 45 Q95 52 75 70 M40 25 Q35 15 42 5 M55 25 Q50 15 57 5"
+    },
+    {
+     "type": "text",
+     "text": "RM15 x hari",
+     "x": 860,
+     "y": 250,
+     "size": "m",
+     "appear": 0.59
+    },
+    {
+     "type": "text",
+     "text": "RM1,000,000 ÷ RM15",
+     "x": 860,
+     "y": 330,
+     "size": "m",
+     "appear": 1.57
+    },
+    {
+     "type": "counter",
+     "x": 860,
+     "y": 450,
+     "to": 182,
+     "prefix": "= ",
+     "suffix": " TAHUN",
+     "size": "xl",
+     "color": "accent",
+     "appear": 2.36,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "id": "tip3",
+   "duration": 7.1,
+   "title": "Tip 3: Manifestasi",
+   "caption": "Tip tiga: tulis RM1,000,000 seratus kali. Kali ke-37, dakwat habis... rugi RM3.",
+   "actors": [
+    {
+     "id": "abang",
+     "x": 300,
+     "pose": "write",
+     "expression": "happy",
+     "keys": [
+      {
+       "at": 3.55,
+       "pose": "surprised",
+       "expression": "surprised"
+      },
+      {
+       "at": 4.97,
+       "pose": "sad",
+       "expression": "sad",
+       "say": "Rugi RM3..."
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 790,
+     "y": 330,
+     "w": 520,
+     "h": 300
+    },
+    {
+     "type": "text",
+     "text": "RM1,000,000",
+     "x": 790,
+     "y": 240,
+     "size": "m",
+     "enter": "type",
+     "appear": 0.59
+    },
+    {
+     "type": "text",
+     "text": "RM1,000,000",
+     "x": 790,
+     "y": 300,
+     "size": "m",
+     "enter": "type",
+     "appear": 1.42
+    },
+    {
+     "type": "text",
+     "text": "RM1,00",
+     "x": 720,
+     "y": 360,
+     "size": "m",
+     "enter": "type",
+     "appear": 2.25
+    },
+    {
+     "type": "text",
+     "text": "DAKWAT HABIS!",
+     "x": 790,
+     "y": 430,
+     "size": "m",
+     "color": "accent",
+     "appear": 3.55
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "duration": 7.2,
+   "title": "Rahsia sebenar...",
+   "caption": "Rahsia sebenar? Jual kursus Jutawan 1 Hari! RM999. Terima kasih sebab beli!",
+   "actors": [
+    {
+     "id": "abang",
+     "x": 300,
+     "pose": "think",
+     "expression": "thinking",
+     "say": "Psst...",
+     "keys": [
+      {
+       "at": 1.2,
+       "pose": "point",
+       "expression": "happy"
+      },
+      {
+       "at": 4.73,
+       "pose": "confident",
+       "expression": "happy",
+       "say": "Terima kasih beli!"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "text": "KURSUS JUTAWAN\n1 HARI",
+     "x": 850,
+     "y": 220,
+     "size": "m",
+     "appear": 1.2
+    },
+    {
+     "type": "text",
+     "text": "RM999",
+     "x": 850,
+     "y": 340,
+     "size": "xl",
+     "color": "accent",
+     "appear": 2.6
+    },
+    {
+     "type": "icon",
+     "name": "phone",
+     "x": 850,
+     "y": 500,
+     "size": 110,
+     "color": "accent2",
+     "appear": 3.5
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 960,
+     "y": 470,
+     "size": 60,
+     "float": 10,
+     "appear": 3.81
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 1050,
+     "y": 410,
+     "size": 60,
+     "float": 10,
+     "appear": 4.11
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 740,
+     "y": 440,
+     "size": 60,
+     "float": 10,
+     "appear": 4.42
+    },
+    {
+     "type": "text",
+     "text": "*Tidak dijamin. Langsung.",
+     "x": 850,
+     "y": 660,
+     "size": "s",
+     "color": "muted",
+     "appear": 5.76
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "title": "Cara Jadi Jutawan Dalam 1 Hari",
+ "style": "poster",
+ "scenes": [
+  {
+   "id": "twist",
+   "duration": 7,
+   "title": "Rahsia sebenar...",
+   "caption": "Cara sebenar jadi jutawan dalam sehari? Jual kursus Jutawan Satu Hari. Sembilan ratus sembilan puluh sembilan ringgit. Terima kasih sebab beli!",
+   "actors": [
+    {
+     "id": "abang",
+     "x": 300,
+     "pose": "think",
+     "expression": "thinking",
+     "say": "Sebenarnya...",
+     "keys": [
+      {
+       "at": 1.8,
+       "pose": "point",
+       "expression": "happy"
+      },
+      {
+       "at": 4.6,
+       "pose": "confident",
+       "expression": "happy",
+       "say": "Terima kasih beli!"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "text": "KURSUS JUTAWAN\n1 HARI",
+     "x": 850,
+     "y": 220,
+     "size": "m",
+     "appear": 1.8
+    },
+    {
+     "type": "text",
+     "text": "RM999",
+     "x": 850,
+     "y": 340,
+     "size": "xl",
+     "color": "accent",
+     "appear": 2.6
+    },
+    {
+     "type": "icon",
+     "name": "phone",
+     "x": 850,
+     "y": 500,
+     "size": 110,
+     "color": "accent2",
+     "appear": 3.4
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 960,
+     "y": 470,
+     "size": 60,
+     "float": 10,
+     "appear": 3.7
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 1050,
+     "y": 410,
+     "size": 60,
+     "float": 10,
+     "appear": 4.0
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 740,
+     "y": 440,
+     "size": 60,
+     "float": 10,
+     "appear": 4.3
+    },
+    {
+     "type": "text",
+     "text": "*Tidak dijamin. Langsung.",
+     "x": 850,
+     "y": 660,
+     "size": "s",
+     "color": "muted",
+     "appear": 5.6
+    }
+   ]
+  }
+ ]
+}
