@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Prop — Penjana Video AI</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <span>Video Prop</span>
+      <small>Penjana Video AI</small>
+    </div>
+    <button id="settingsBtn" class="ghost" type="button">⚙ Tetapan</button>
+  </header>
+
+  <div id="tokenBanner" class="banner" hidden>
+    Tiada API token Replicate lagi. <button type="button" class="link" id="bannerSettings">Masukkan token</button>
+    untuk mula menjana video.
+  </div>
+
+  <main class="layout">
+    <form id="genForm" class="panel form" autocomplete="off">
+      <h2>Cipta video</h2>
+
+      <label class="field">
+        <span>Prompt</span>
+        <textarea id="prompt" rows="6" maxlength="4000" required
+          placeholder="Contoh: Drone terbang perlahan di atas sawah padi waktu matahari terbit, kabus nipis, gaya sinematik"></textarea>
+        <small class="hint"><span id="promptCount">0</span>/4000 · Tulis dalam Bahasa Inggeris untuk hasil terbaik.</small>
+      </label>
+
+      <div class="chips" id="ideas"></div>
+
+      <label class="field">
+        <span>Model</span>
+        <select id="model"></select>
+        <small class="hint" id="modelDesc"></small>
+      </label>
+
+      <div class="row">
+        <label class="field" id="aspectField">
+          <span>Nisbah</span>
+          <select id="aspectRatio"></select>
+        </label>
+        <label class="field" id="durationField">
+          <span>Tempoh</span>
+          <select id="duration"></select>
+        </label>
+        <label class="field" id="resolutionField">
+          <span>Resolusi</span>
+          <select id="resolution"></select>
+        </label>
+      </div>
+
+      <div class="field" id="imageField">
+        <span>Gambar mula <em>(pilihan)</em></span>
+        <label class="drop" id="drop">
+          <input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif" />
+          <span id="dropText">Klik atau seret gambar ke sini untuk jadikan bingkai pertama</span>
+          <img id="imagePreview" alt="Pratonton gambar mula" hidden />
+        </label>
+        <button type="button" class="link" id="clearImage" hidden>Buang gambar</button>
+      </div>
+
+      <details class="advanced">
+        <summary>Tetapan lanjutan</summary>
+        <label class="field" id="negativeField">
+          <span>Prompt negatif</span>
+          <input type="text" id="negativePrompt" placeholder="Contoh: kabur, teks, watermark" />
+        </label>
+        <label class="field" id="seedField">
+          <span>Seed</span>
+          <input type="number" id="seed" step="1" placeholder="Rawak" />
+        </label>
+        <label class="check" id="audioField">
+          <input type="checkbox" id="audio" checked />
+          <span>Jana audio sekali</span>
+        </label>
+      </details>
+
+      <button id="generateBtn" class="primary" type="submit">Jana video</button>
+      <p class="error" id="formError" role="alert" hidden></p>
+    </form>
+
+    <section class="panel results">
+      <div class="results-head">
+        <h2>Video anda</h2>
+        <span class="muted" id="jobCount"></span>
+      </div>
+      <div id="emptyState" class="empty">
+        <p>Belum ada video. Tulis prompt dan tekan <strong>Jana video</strong>.</p>
+        <p class="muted">Setiap video mengambil masa lebih kurang 1 hingga 5 minit.</p>
+      </div>
+      <div id="jobs" class="jobs"></div>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings-form">
+      <h2>Tetapan</h2>
+      <p>Aplikasi ini menggunakan <a href="https://replicate.com/account/api-tokens" target="_blank" rel="noopener">Replicate</a>
+        untuk menjana video. Daftar akaun, tambah kaedah bayaran, kemudian salin API token anda.</p>
+      <label class="field">
+        <span>API token Replicate</span>
+        <input type="password" id="tokenInput" placeholder="r8_..." autocomplete="off" />
+        <small class="hint" id="tokenHint">Disimpan dalam pelayar ini sahaja.</small>
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" class="ghost">Batal</button>
+        <button value="save" id="saveToken" class="primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
