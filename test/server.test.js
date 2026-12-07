@@ -7,7 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const VIDEO_BYTES = Buffer.from('fake-mp4-bytes');
-const received = { predictions: [], files: 0, auth: [] };
+const received = { predictions: [], files: 0, auth: [], translations: [] };
 let pollCount = 0;
 
 const fake = http.createServer((req, res) => {
@@ -26,6 +26,11 @@ const fake = http.createServer((req, res) => {
       return json(201, { id: 'f1', urls: { get: `${base}/v1/files/f1` } });
     }
     const m = req.url.match(/^\/v1\/models\/([^/]+\/[^/]+)\/predictions$/);
+    if (req.method === 'POST' && m && m[1] === 'anthropic/claude-4.5-haiku') {
+      const { input } = JSON.parse(body);
+      received.translations.push({ input, prefer: req.headers.prefer });
+      return json(201, { id: 't1', status: 'succeeded', output: ['"Drone flying ', 'over a rice field"'] });
+    }
     if (req.method === 'POST' && m) {
       const { input } = JSON.parse(body);
       if (m[1] === 'bytedance/seedance-1-lite' && input.prompt === 'fail me') {
@@ -76,7 +81,7 @@ const post = (url, body, headers = {}) =>
 test('serves the page and config', async () => {
   const page = await fetch(base + '/');
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Penjana Video AI/);
+  assert.match(await page.text(), /<title>Video Prop<\/title>/);
   const config = await (await fetch(base + '/api/config')).json();
   assert.equal(config.serverHasToken, true);
   assert.ok(config.models.length >= 5);
@@ -112,7 +117,7 @@ test('generates a video, uploads the start image and saves the result locally', 
       seed: 42,
     },
   });
-  assert.equal(job.input.image, '(gambar dimuat naik)');
+  assert.equal(job.input.image, '(gambar)');
 
   let polled = await (await fetch(`${base}/api/jobs/${job.id}`)).json();
   assert.equal(polled.job.status, 'processing');
@@ -148,6 +153,7 @@ test('cancels a running job and deletes it', async () => {
   assert.equal(job.predictionId, 'p2');
   const canceled = await (await post(`/api/jobs/${job.id}/cancel`, {})).json();
   assert.equal(canceled.job.status, 'canceled');
+  assert.equal(canceled.job.errorCode, 'e_canceled');
   const del = await fetch(`${base}/api/jobs/${job.id}`, { method: 'DELETE' });
   assert.equal(del.status, 200);
   const { jobs } = await (await fetch(base + '/api/jobs')).json();
@@ -165,6 +171,25 @@ test('reports validation and Replicate errors clearly', async () => {
   res = await post('/api/jobs', { model: 'bytedance/seedance-1-lite', prompt: 'fail me' });
   assert.equal(res.status, 422);
   assert.match((await res.json()).error, /invalid input/);
+});
+
+test('error messages follow the chosen dialect', async () => {
+  const cases = { ms: 'Model tidak dikenali.', utara: 'Model ni tak kenai.', selatan: 'Model ni tak kenal.', timur: 'Model ni tok kenal.' };
+  for (const [lang, expected] of Object.entries(cases)) {
+    const res = await post('/api/jobs', { model: 'nope/nope', prompt: 'x' }, { 'X-Lang': lang });
+    assert.equal((await res.json()).error, expected);
+  }
+});
+
+test('translates a dialect prompt to English before generating', async () => {
+  const res = await post('/api/jobs', { model: 'bytedance/seedance-1-lite', prompt: 'Dron terbe atah bendang', translate: true });
+  assert.equal(res.status, 201);
+  const { job } = await res.json();
+  assert.equal(received.translations.at(-1).input.prompt, 'Dron terbe atah bendang');
+  assert.equal(received.translations.at(-1).prefer, 'wait=60');
+  assert.equal(received.predictions.at(-1).input.prompt, 'Drone flying over a rice field');
+  assert.equal(job.prompt, 'Drone flying over a rice field');
+  assert.equal(job.originalPrompt, 'Dron terbe atah bendang');
 });
 
 test('a token from the browser overrides the server token', async () => {

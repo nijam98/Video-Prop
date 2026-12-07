@@ -23,9 +23,7 @@ async function call(token, path, options = {}) {
     body = { detail: text };
   }
   if (!res.ok) {
-    const detail = body.detail || body.title || body.error || `HTTP ${res.status}`;
-    const hint = res.status === 401 ? ' (API token tidak sah)' : res.status === 402 ? ' (kredit Replicate tidak mencukupi)' : '';
-    throw new ReplicateError(`Replicate: ${detail}${hint}`, res.status);
+    throw new ReplicateError(body.detail || body.title || body.error || `HTTP ${res.status}`, res.status);
   }
   return body;
 }
@@ -38,10 +36,11 @@ async function uploadFile(token, buffer, mimeType, filename) {
   return file.urls.get;
 }
 
-function createPrediction(token, modelId, input) {
+// waitSeconds asks Replicate to hold the response until the prediction finishes (max 60).
+function createPrediction(token, modelId, input, waitSeconds) {
   return call(token, `/models/${modelId}/predictions`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(waitSeconds && { Prefer: `wait=${waitSeconds}` }) },
     body: JSON.stringify({ input }),
   });
 }

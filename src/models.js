@@ -8,7 +8,6 @@ const MODELS = [
   {
     id: 'google/veo-3.1-fast',
     label: 'Google Veo 3.1 Fast',
-    description: 'Kualiti tinggi, dengan audio. Pantas.',
     aspectRatios: ['16:9', '9:16'],
     durations: [4, 6, 8],
     resolutions: ['720p', '1080p'],
@@ -32,7 +31,6 @@ const MODELS = [
   {
     id: 'google/veo-3.1',
     label: 'Google Veo 3.1',
-    description: 'Kualiti terbaik Veo, dengan audio. Lebih mahal.',
     aspectRatios: ['16:9', '9:16'],
     durations: [4, 6, 8],
     resolutions: ['720p', '1080p'],
@@ -47,7 +45,6 @@ const MODELS = [
   {
     id: 'kwaivgi/kling-v2.5-turbo-pro',
     label: 'Kling 2.5 Turbo Pro',
-    description: 'Pergerakan realistik, 5 atau 10 saat.',
     aspectRatios: ['16:9', '9:16', '1:1'],
     durations: [5, 10],
     resolutions: [],
@@ -68,7 +65,6 @@ const MODELS = [
   {
     id: 'minimax/hailuo-02',
     label: 'MiniMax Hailuo 02',
-    description: 'Fizik dan pergerakan yang baik. Nisbah ikut gambar mula (lalai 16:9).',
     aspectRatios: [],
     durations: [6, 10],
     resolutions: ['512p', '768p', '1080p'],
@@ -92,7 +88,6 @@ const MODELS = [
   {
     id: 'bytedance/seedance-1-pro-fast',
     label: 'Seedance 1 Pro Fast',
-    description: 'Banyak pilihan nisbah, 2 hingga 12 saat.',
     aspectRatios: ['16:9', '4:3', '1:1', '3:4', '9:16', '21:9', '9:21'],
     durations: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     resolutions: ['480p', '720p', '1080p'],
@@ -114,7 +109,6 @@ const MODELS = [
   {
     id: 'bytedance/seedance-1-lite',
     label: 'Seedance 1 Lite',
-    description: 'Murah dan pantas, sesuai untuk mencuba idea.',
     aspectRatios: ['16:9', '4:3', '1:1', '3:4', '9:16', '21:9', '9:21'],
     durations: [4, 5, 6, 7, 8, 9, 10, 11, 12],
     resolutions: ['480p', '720p', '1080p'],
@@ -136,7 +130,6 @@ const MODELS = [
   {
     id: 'wan-video/wan-2.5-t2v-fast',
     label: 'Wan 2.5 (teks ke video)',
-    description: 'Model terbuka dari Alibaba. Teks sahaja, tiada gambar mula.',
     aspectRatios: ['16:9', '9:16'],
     durations: [5, 10],
     resolutions: ['720p', '1080p'],
