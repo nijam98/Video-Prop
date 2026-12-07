@@ -227,3 +227,20 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
 .segmented button { border: 0; background: transparent; color: var(--muted); font-size: 16px; font-weight: 700; padding: 8px 0; border-radius: 9px; }
 .segmented button.on { background: var(--accent); color: #fff; }
 .total { margin: -4px 0 12px; color: var(--text); }
+
+/* ---------- home screen install card ---------- */
+.install-card {
+  position: relative; display: flex; gap: 12px; align-items: flex-start;
+  margin-bottom: 16px; padding: 14px 40px 14px 14px; border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(124, 92, 255, .18), rgba(34, 211, 238, .12));
+  border: 1px solid #4b3a80;
+}
+.install-card img { border-radius: 10px; flex: none; }
+.install-text { display: flex; flex-direction: column; gap: 4px; }
+.install-text p { margin: 0; font-size: 14px; color: var(--text); opacity: .85; }
+.install-btn { width: auto; align-self: flex-start; padding: 8px 18px; margin-top: 6px; font-size: 15px; }
+.install-close {
+  position: absolute; top: 6px; right: 6px; width: 34px; height: 34px;
+  border: 0; background: none; color: var(--muted); font-size: 16px;
+}
+.ghost.full { width: 100%; margin: 4px 0 16px; }

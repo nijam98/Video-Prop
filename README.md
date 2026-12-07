@@ -74,9 +74,27 @@ npm start
 
 Buka `http://localhost:3000` di Chrome dan pasang ke skrin utama. Termux mesti dibiarkan terbuka semasa menjana video.
 
-### Pilihan C: Pelayan awan (boleh guna di mana-mana)
+### Pilihan C: Render (alamat tetap, boleh guna di mana-mana)
 
-Aplikasi boleh dihoskan di Render, Railway, VPS dan seumpamanya. Tetapkan pembolehubah `REPLICATE_API_TOKEN`, `APP_PIN`, `HOST=0.0.0.0`, dan arahan mula `npm start`. Gunakan cakera kekal (persistent disk) untuk `DATA_DIR` jika mahu video kekal selepas pelayan dimulakan semula.
+Cara paling mudah untuk dapat shortcut di skrin utama yang berfungsi walaupun anda di luar rumah.
+
+1. Daftar di [render.com](https://render.com) dengan akaun GitHub anda.
+2. Pilih **New → Blueprint**, kemudian pilih repo `Video-Prop`. Render akan membaca fail `render.yaml`.
+3. Isi `REPLICATE_API_TOKEN` dan `APP_PIN` bila diminta, kemudian tekan **Apply**.
+4. Selepas beberapa minit, anda dapat alamat seperti `https://video-prop-xxxx.onrender.com`. Buka di phone dan letak di skrin utama (lihat bawah).
+
+Pelan percuma Render:
+- Pelayan tidur selepas tiada pengguna untuk seketika. Bila dibuka semula, ambil masa lebih kurang satu minit untuk bangun.
+- Fail tidak kekal: video dan sejarah hilang bila pelayan dimulakan semula. Tekan **Simpan** untuk simpan video ke phone, atau naik taraf ke pelan dengan cakera kekal dan tetapkan `DATA_DIR` ke cakera itu.
+
+## Letak shortcut di skrin utama
+
+Buka alamat app di phone. App akan tunjuk kad **"Letak app ini di Skrin Utama"**. Anda juga boleh buka Tetapan ⚙ dan tekan **📲 Cara letak di Skrin Utama**.
+
+- **iPhone (Safari):** tekan butang Kongsi ⬆ (dalam iOS terbaru, ia mungkin di bawah menu ⋯), kemudian pilih **Tambah ke Skrin Utama**.
+- **Android (Chrome):** tekan **Pasang** pada kad itu, atau tekan menu ⋮ dan pilih **Tambah ke skrin utama**.
+
+Ikon Video Prop akan muncul di skrin utama dan dibuka dalam skrin penuh seperti app biasa. Di iPhone, app di skrin utama menyimpan data berasingan daripada Safari, jadi anda perlu masukkan PIN dan pilih loghat sekali lagi. Letak token dalam `.env` atau tetapan Render supaya tidak perlu masukkan token di phone.
 
 ## Kos
 

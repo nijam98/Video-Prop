@@ -81,6 +81,7 @@ function applyI18n() {
   }
   refreshPromptList();
   updateTotal();
+  renderInstallCard();
   // Redraw cards so status words follow the dialect.
   for (const [id, card] of cards) {
     card.key = null;
@@ -612,6 +613,75 @@ async function poll(id) {
   polling.delete(id);
 }
 
+// ---------- home screen shortcut ----------
+
+const INSTALL_DISMISSED = 'installDismissed';
+let installPrompt = null; // Chrome/Android's own install dialog, kept for the Pasang button
+let installMode = null; // 'prompt' | 'ios' | 'android'
+let installReady = false;
+
+// Chrome can fire this before the app has finished loading, so listen straight away.
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  if (installReady && (!$('installCard').hidden || !localStorage.getItem(INSTALL_DISMISSED))) showInstallCard();
+});
+
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+}
+
+function isIos() {
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function renderInstallCard() {
+  if (!installMode) return;
+  const steps = { prompt: 'installAndroid', ios: 'installIos', android: 'installAndroidManual' }[installMode];
+  $('installSteps').textContent = tr(steps);
+  $('installBtn').hidden = installMode !== 'prompt';
+}
+
+function showInstallCard(force = false) {
+  if (isStandalone()) return;
+  if (!force && localStorage.getItem(INSTALL_DISMISSED)) return;
+  installMode = installPrompt ? 'prompt' : isIos() ? 'ios' : 'android';
+  renderInstallCard();
+  $('installCard').hidden = false;
+}
+
+function hideInstallCard() {
+  $('installCard').hidden = true;
+  localStorage.setItem(INSTALL_DISMISSED, '1');
+}
+
+function setupInstall() {
+  installReady = true;
+  if (installPrompt) showInstallCard();
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    hideInstallCard();
+  });
+  $('installBtn').addEventListener('click', async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    installPrompt = null;
+    if (outcome === 'accepted') hideInstallCard();
+    else showInstallCard(true);
+  });
+  $('installClose').addEventListener('click', hideInstallCard);
+  $('installHowBtn').addEventListener('click', () => {
+    $('settings').close();
+    switchTab('createView');
+    showInstallCard(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  // iPhone has no install event; Android over plain http may not fire one either.
+  if (isIos()) showInstallCard();
+  else setTimeout(() => { if (!installPrompt && /Android/.test(navigator.userAgent)) showInstallCard(); }, 3000);
+}
+
 // ---------- settings ----------
 
 function openSettings() {
@@ -619,7 +689,7 @@ function openSettings() {
   $('tokenInput').value = token();
   $('tokenHint').textContent = serverHasToken ? tr('tokenHintServer') : tr('tokenHintLocal');
   $('logoutBtn').hidden = !authRequired;
-  $('installHint').hidden = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  $('installHowBtn').hidden = isStandalone();
   $('settings').showModal();
 }
 
@@ -697,6 +767,7 @@ async function init() {
     updateBanner();
     $('appView').hidden = false;
     started = true;
+    setupInstall();
 
     const { jobs: list } = await api('/api/jobs');
     for (const job of list) upsertJob(job);

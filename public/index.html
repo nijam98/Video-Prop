@@ -55,6 +55,16 @@
     <main class="container">
       <div id="tokenBanner" class="banner" data-i18n-html="bannerHtml" hidden></div>
 
+      <div id="installCard" class="install-card" hidden>
+        <img src="/icons/icon-192.png" alt="" width="44" height="44" />
+        <div class="install-text">
+          <strong data-i18n="installTitle"></strong>
+          <p id="installSteps"></p>
+          <button type="button" class="primary install-btn" id="installBtn" data-i18n="installBtn" hidden></button>
+        </div>
+        <button type="button" class="install-close" id="installClose" aria-label="✕">✕</button>
+      </div>
+
       <section id="createView" class="view">
         <form id="genForm" autocomplete="off">
           <div class="field" id="imageField">
@@ -174,7 +184,7 @@
         <input type="password" id="tokenInput" placeholder="r8_..." autocomplete="off" />
         <small class="hint" id="tokenHint"></small>
       </label>
-      <p class="muted small" id="installHint" data-i18n="installHint"></p>
+      <button type="button" class="ghost full" id="installHowBtn" data-i18n="installHow"></button>
       <div class="dialog-actions">
         <button type="button" class="link danger-link" id="logoutBtn" data-i18n="logout" hidden></button>
         <span class="spacer"></span>
