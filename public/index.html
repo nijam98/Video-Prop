@@ -57,11 +57,26 @@
 
       <section id="createView" class="view">
         <form id="genForm" autocomplete="off">
-          <label class="field">
+          <div class="field" id="imageField">
+            <span><span data-i18n="imageLabel"></span> <em data-i18n="optional"></em></span>
+            <label class="drop" id="drop">
+              <input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif" />
+              <span id="dropText" data-i18n="dropText"></span>
+              <img id="imagePreview" alt="" hidden />
+            </label>
+            <div id="imageTools" class="image-tools" hidden>
+              <button type="button" class="secondary" id="suggestBtn" data-i18n="suggestBtn"></button>
+              <small class="hint" data-i18n="suggestHint"></small>
+              <button type="button" class="link" id="clearImage" data-i18n="clearImage"></button>
+            </div>
+          </div>
+
+          <div class="field">
             <span data-i18n="promptLabel"></span>
-            <textarea id="prompt" rows="5" maxlength="4000" required data-i18n-placeholder="promptPlaceholder"></textarea>
-            <small class="hint"><span id="promptCount">0</span>/4000 · <span data-i18n="promptHint"></span></small>
-          </label>
+            <div id="promptList" class="prompt-list"></div>
+            <button type="button" class="add-prompt" id="addPrompt" data-i18n="addPrompt"></button>
+            <small class="hint" data-i18n="promptHint"></small>
+          </div>
 
           <div class="chips" id="ideas"></div>
 
@@ -91,16 +106,6 @@
             </label>
           </div>
 
-          <div class="field" id="imageField">
-            <span><span data-i18n="imageLabel"></span> <em data-i18n="optional"></em></span>
-            <label class="drop" id="drop">
-              <input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif" />
-              <span id="dropText" data-i18n="dropText"></span>
-              <img id="imagePreview" alt="" hidden />
-            </label>
-            <button type="button" class="link" id="clearImage" data-i18n="clearImage" hidden></button>
-          </div>
-
           <details class="advanced">
             <summary data-i18n="advanced"></summary>
             <label class="field" id="negativeField">
@@ -117,6 +122,17 @@
             </label>
           </details>
 
+          <div class="field">
+            <span data-i18n="countLabel"></span>
+            <div class="segmented" id="countPicker" role="radiogroup">
+              <button type="button" data-count="1" class="on">1</button>
+              <button type="button" data-count="2">2</button>
+              <button type="button" data-count="3">3</button>
+              <button type="button" data-count="4">4</button>
+            </div>
+          </div>
+
+          <p class="hint total" id="totalLine" hidden></p>
           <p class="error" id="formError" role="alert" hidden></p>
           <button id="generateBtn" class="primary big" type="submit" data-i18n="generate"></button>
         </form>

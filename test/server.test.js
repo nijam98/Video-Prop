@@ -7,7 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const VIDEO_BYTES = Buffer.from('fake-mp4-bytes');
-const received = { predictions: [], files: 0, auth: [], translations: [] };
+const received = { predictions: [], files: 0, auth: [], translations: [], suggestions: [] };
 let pollCount = 0;
 
 const fake = http.createServer((req, res) => {
@@ -28,8 +28,13 @@ const fake = http.createServer((req, res) => {
     const m = req.url.match(/^\/v1\/models\/([^/]+\/[^/]+)\/predictions$/);
     if (req.method === 'POST' && m && m[1] === 'anthropic/claude-4.5-haiku') {
       const { input } = JSON.parse(body);
+      if (input.image) {
+        received.suggestions.push(input);
+        return json(201, { id: 's1', status: 'succeeded', output: ['Sure:\n["Kamera zoom perlahan', ' ke arah kucing", "Kucing menguap dan meregang", "Hujan mula turun di luar tingkap"]'] });
+      }
       received.translations.push({ input, prefer: req.headers.prefer });
-      return json(201, { id: 't1', status: 'succeeded', output: ['"Drone flying ', 'over a rice field"'] });
+      const english = input.prompt === 'Dron terbe atah bendang' ? ['"Drone flying ', 'over a rice field"'] : [`EN: ${input.prompt}`];
+      return json(201, { id: 't1', status: 'succeeded', output: english });
     }
     if (req.method === 'POST' && m) {
       const { input } = JSON.parse(body);
@@ -190,6 +195,66 @@ test('translates a dialect prompt to English before generating', async () => {
   assert.equal(received.predictions.at(-1).input.prompt, 'Drone flying over a rice field');
   assert.equal(job.prompt, 'Drone flying over a rice field');
   assert.equal(job.originalPrompt, 'Dron terbe atah bendang');
+});
+
+test('one picture makes many videos: several prompts, several variations each', async () => {
+  const png = 'data:image/png;base64,' + Buffer.from('one-picture').toString('base64');
+  const filesBefore = received.files;
+  const predsBefore = received.predictions.length;
+  const res = await post('/api/jobs', {
+    model: 'bytedance/seedance-1-lite',
+    prompts: ['zoom in', '  ', 'kucing menguap'],
+    count: 2,
+    seed: '10',
+    translate: true,
+    image: png,
+  });
+  assert.equal(res.status, 201);
+  const body = await res.json();
+  assert.equal(body.jobs.length, 4);
+  assert.equal(body.failed, 0);
+  assert.equal(received.files, filesBefore + 1, 'picture uploaded once');
+  const sent = received.predictions.slice(predsBefore);
+  assert.deepEqual(sent.map((p) => [p.input.prompt, p.input.seed]).sort(), [
+    ['EN: kucing menguap', 10], ['EN: kucing menguap', 11], ['EN: zoom in', 10], ['EN: zoom in', 11],
+  ]);
+  assert.ok(sent.every((p) => p.input.image === `${process.env.REPLICATE_API_BASE}/files/f1`));
+  const batchIds = new Set(body.jobs.map((j) => j.batchId));
+  assert.equal(batchIds.size, 1);
+  assert.ok([...batchIds][0]);
+
+  // The same picture again is not uploaded a second time.
+  await post('/api/jobs', { model: 'bytedance/seedance-1-lite', prompts: ['again'], image: png });
+  assert.equal(received.files, filesBefore + 1);
+
+  const { jobs } = await (await fetch(base + '/api/jobs')).json();
+  assert.deepEqual(jobs.slice(1, 5).map((j) => j.originalPrompt), ['zoom in', 'zoom in', 'kucing menguap', 'kucing menguap']);
+});
+
+test('refuses more than 12 videos in one go', async () => {
+  const before = received.predictions.length;
+  let res = await post('/api/jobs', { model: 'bytedance/seedance-1-lite', prompts: ['a', 'b', 'c', 'd'], count: 4 }, { 'X-Lang': 'utara' });
+  assert.equal(res.status, 400);
+  assert.equal((await res.json()).error, 'Paling banyak 12 video sekali buat.');
+  res = await post('/api/jobs', { model: 'bytedance/seedance-1-lite', prompts: ['a'], count: 5 });
+  assert.equal(res.status, 400);
+  res = await post('/api/jobs', { model: 'bytedance/seedance-1-lite', prompts: ['1', '2', '3', '4', '5', '6', '7'] });
+  assert.equal(res.status, 400);
+  assert.equal(received.predictions.length, before);
+});
+
+test('suggests different video ideas from one picture', async () => {
+  const png = 'data:image/png;base64,' + Buffer.from('cat-photo').toString('base64');
+  const res = await post('/api/suggest', { image: png, count: 3 });
+  assert.equal(res.status, 200);
+  const { prompts } = await res.json();
+  assert.deepEqual(prompts, ['Kamera zoom perlahan ke arah kucing', 'Kucing menguap dan meregang', 'Hujan mula turun di luar tingkap']);
+  const sent = received.suggestions.at(-1);
+  assert.match(sent.prompt, /Give 3 ideas/);
+  assert.equal(sent.image, `${process.env.REPLICATE_API_BASE}/files/f1`);
+  const noImage = await post('/api/suggest', {}, { 'X-Lang': 'timur' });
+  assert.equal(noImage.status, 400);
+  assert.equal((await noImage.json()).error, 'Pileh gambar dulu.');
 });
 
 test('a token from the browser overrides the server token', async () => {

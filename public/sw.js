@@ -1,6 +1,6 @@
 // Service worker: lets the app open from the home screen and keeps the shell cached.
 // API calls and videos always go to the network (they need the PIN cookie and fresh data).
-const CACHE = 'video-prop-v2';
+const CACHE = 'video-prop-v3';
 const SHELL = ['/', '/style.css', '/app.js', '/i18n.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {

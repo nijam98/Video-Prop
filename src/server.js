@@ -23,6 +23,9 @@ const HISTORY_FILE = path.join(DATA_DIR, 'history.json');
 const SECRET_FILE = path.join(DATA_DIR, 'secret.key');
 const MAX_BODY = 20 * 1024 * 1024; // room for a ~15 MB image as base64
 const MAX_PROMPT = 4000;
+const MAX_PROMPTS = 6; // different prompts in one go
+const MAX_COUNT = 4; // variations of each prompt
+const MAX_TOTAL = 12; // videos in one go
 const TERMINAL = new Set(['succeeded', 'failed', 'canceled']);
 const TRANSLATE_MODEL = process.env.TRANSLATE_MODEL || 'anthropic/claude-4.5-haiku';
 const SESSION_DAYS = 90;
@@ -230,84 +233,157 @@ function textOutput(output) {
   return typeof output === 'string' ? output : '';
 }
 
-// Turn a prompt written in Malay or a dialect into an English video prompt.
-async function translatePrompt(token, text) {
+// Run the text model (Claude Haiku on Replicate) and return its reply as text.
+async function runText(token, input, errorKey) {
   let prediction;
   try {
-    prediction = await replicate.createPrediction(
-      token,
-      TRANSLATE_MODEL,
-      { prompt: text, system_prompt: TRANSLATE_SYSTEM, max_tokens: 1024 },
-      60,
-    );
+    prediction = await replicate.createPrediction(token, TRANSLATE_MODEL, { max_tokens: 1024, ...input }, 60);
     const deadline = Date.now() + 90000;
     while (!TERMINAL.has(prediction.status) && Date.now() < deadline) {
       await new Promise((r) => setTimeout(r, 1000));
       prediction = await replicate.getPrediction(token, prediction.id);
     }
   } catch (err) {
-    if (err instanceof replicate.ReplicateError) throw new HttpError(502, 'e_translateFailed', { msg: err.message });
+    if (err instanceof replicate.ReplicateError) throw new HttpError(502, errorKey, { msg: err.message });
     throw err;
   }
-  const english = textOutput(prediction.output).trim().replace(/^["'“”]+|["'“”]+$/g, '').trim();
-  if (prediction.status !== 'succeeded' || !english) {
-    throw new HttpError(502, 'e_translateFailed', { msg: prediction.error || prediction.status });
+  const text = textOutput(prediction.output).trim();
+  if (prediction.status !== 'succeeded' || !text) {
+    throw new HttpError(502, errorKey, { msg: prediction.error || prediction.status });
   }
-  return english.slice(0, MAX_PROMPT);
+  return text;
 }
 
-async function startJob(req, body) {
+// Turn a prompt written in Malay or a dialect into an English video prompt.
+async function translatePrompt(token, text) {
+  const english = await runText(token, { prompt: text, system_prompt: TRANSLATE_SYSTEM }, 'e_translateFailed');
+  return english.replace(/^["'“”]+|["'“”]+$/g, '').trim().slice(0, MAX_PROMPT);
+}
+
+// Uploads are cached by content, so one picture used for many videos is sent to Replicate once.
+const uploadCache = new Map(); // sha256(token + image) -> url
+async function uploadImage(token, file) {
+  const key = crypto.createHash('sha256').update(token).update(file.buffer).digest('hex');
+  if (!uploadCache.has(key)) {
+    const url = await replicate.uploadFile(token, file.buffer, file.mime, `start.${file.ext}`);
+    uploadCache.set(key, url);
+    if (uploadCache.size > 50) uploadCache.delete(uploadCache.keys().next().value);
+  }
+  return uploadCache.get(key);
+}
+
+const SUGGEST_SYSTEM = `You help someone turn ONE photo into several different short AI videos (5 to 10 seconds each).
+Look at the photo and propose distinct ideas for animating it: vary the camera movement, what the subjects do, and the mood, weather or lighting.
+Every idea must keep what is actually in the photo (same people, objects and place) and be physically possible in a few seconds.
+Write each idea in simple, natural Bahasa Melayu, 12 to 30 words, as a direct description of the video.
+Reply with a JSON array of strings only.`;
+
+async function suggestPrompts(req, body) {
+  const token = tokenFor(req);
+  if (!body.image) throw new HttpError(400, 'needImage');
+  const count = Math.min(Math.max(parseInt(body.count, 10) || 4, 1), MAX_PROMPTS);
+  const image = await uploadImage(token, parseDataUrl(body.image));
+  const hint = String(body.hint || '').trim().slice(0, 500);
+  const reply = await runText(
+    token,
+    {
+      prompt: `Give ${count} ideas.${hint ? ` The person also said: "${hint}"` : ''}`,
+      system_prompt: SUGGEST_SYSTEM,
+      image,
+    },
+    'e_suggestFailed',
+  );
+  const match = reply.match(/\[[\s\S]*\]/);
+  let ideas;
+  try {
+    ideas = JSON.parse(match ? match[0] : reply);
+  } catch {
+    ideas = reply.split(/\n+/).map((l) => l.replace(/^\s*(\d+[.)]|[-*•])\s*/, ''));
+  }
+  ideas = (Array.isArray(ideas) ? ideas : [])
+    .map((i) => String(i).trim())
+    .filter(Boolean)
+    .slice(0, count);
+  if (!ideas.length) throw new HttpError(502, 'e_suggestFailed', { msg: 'empty' });
+  return ideas;
+}
+
+// One request can make many videos: several prompts, each in several variations,
+// all from the same start image.
+async function startJobs(req, body) {
   const token = tokenFor(req);
   const model = getModel(body.model);
   if (!model) throw new HttpError(400, 'e_badModel');
 
-  const original = String(body.prompt || '').trim();
-  if (!original) throw new HttpError(400, 'errNoPrompt');
-  if (original.length > MAX_PROMPT) throw new HttpError(400, 'e_promptTooLong', { n: MAX_PROMPT });
+  const prompts = (Array.isArray(body.prompts) ? body.prompts : [body.prompt])
+    .map((p) => String(p ?? '').trim())
+    .filter(Boolean);
+  if (!prompts.length) throw new HttpError(400, 'errNoPrompt');
+  if (prompts.length > MAX_PROMPTS) throw new HttpError(400, 'e_tooManyVideos', { n: MAX_TOTAL });
+  if (prompts.some((p) => p.length > MAX_PROMPT)) throw new HttpError(400, 'e_promptTooLong', { n: MAX_PROMPT });
+
+  const count = body.count == null ? 1 : Number(body.count);
+  if (!Number.isInteger(count) || count < 1 || count > MAX_COUNT || prompts.length * count > MAX_TOTAL) {
+    throw new HttpError(400, 'e_tooManyVideos', { n: MAX_TOTAL });
+  }
 
   const seed = body.seed === '' || body.seed == null ? undefined : Number(body.seed);
   if (seed !== undefined && !Number.isInteger(seed)) throw new HttpError(400, 'e_badSeed');
 
   const imageFile = body.image && model.startImage ? parseDataUrl(body.image) : null;
-  const prompt = body.translate ? await translatePrompt(token, original) : original;
+  const [image, sent] = await Promise.all([
+    imageFile ? uploadImage(token, imageFile) : undefined,
+    Promise.all(prompts.map((p) => (body.translate ? translatePrompt(token, p) : p))),
+  ]);
 
-  let image;
-  if (imageFile) {
-    image = await replicate.uploadFile(token, imageFile.buffer, imageFile.mime, `start.${imageFile.ext}`);
-  }
-
-  const input = model.build({
-    prompt,
-    negativePrompt: String(body.negativePrompt || '').trim(),
-    aspectRatio: body.aspectRatio,
-    duration: Number(body.duration),
-    resolution: body.resolution,
-    audio: body.audio,
-    seed,
-    image,
+  const batchId = prompts.length * count > 1 ? crypto.randomUUID() : undefined;
+  const tasks = [];
+  prompts.forEach((original, pi) => {
+    for (let v = 0; v < count; v++) {
+      tasks.push({ original, prompt: sent[pi], variant: v });
+    }
   });
 
-  const prediction = await replicate.createPrediction(token, model.id, input);
+  const results = await Promise.allSettled(
+    tasks.map(async ({ original, prompt, variant }) => {
+      const input = model.build({
+        prompt,
+        negativePrompt: String(body.negativePrompt || '').trim(),
+        aspectRatio: body.aspectRatio,
+        duration: Number(body.duration),
+        resolution: body.resolution,
+        audio: body.audio,
+        // With a fixed seed, each variation gets the next number so they still differ.
+        seed: seed === undefined ? undefined : seed + variant,
+        image,
+      });
+      const prediction = await replicate.createPrediction(token, model.id, input);
+      return {
+        id: crypto.randomUUID(),
+        predictionId: prediction.id,
+        batchId,
+        model: model.id,
+        modelLabel: model.label,
+        prompt,
+        originalPrompt: prompt !== original ? original : undefined,
+        input: Object.fromEntries(Object.entries(input).map(([k, v]) => [k, v === image ? '(gambar)' : v])),
+        hasImage: Boolean(image),
+        status: prediction.status || 'starting',
+        createdAt: new Date().toISOString(),
+        completedAt: null,
+        video: null,
+        errorCode: null,
+        errorDetail: null,
+      };
+    }),
+  );
 
-  const job = {
-    id: crypto.randomUUID(),
-    predictionId: prediction.id,
-    model: model.id,
-    modelLabel: model.label,
-    prompt,
-    originalPrompt: prompt !== original ? original : undefined,
-    input: Object.fromEntries(Object.entries(input).map(([k, v]) => [k, v === image ? '(gambar)' : v])),
-    hasImage: Boolean(image),
-    status: prediction.status || 'starting',
-    createdAt: new Date().toISOString(),
-    completedAt: null,
-    video: null,
-    errorCode: null,
-    errorDetail: null,
-  };
-  history.unshift(job);
+  const jobs = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+  const failures = results.filter((r) => r.status === 'rejected').map((r) => r.reason);
+  if (!jobs.length) throw failures[0];
+  history.unshift(...jobs); // first prompt ends up on top, same as on the phone
   await saveHistory();
-  return job;
+  return { jobs, failed: failures.length, failMessage: failures[0] ? failures[0].message : undefined };
 }
 
 const downloads = new Map();
@@ -396,8 +472,13 @@ async function handleApi(req, res, pathname) {
 
   if (req.method === 'POST' && pathname === '/api/jobs') {
     const body = await readJson(req);
-    const job = await startJob(req, body);
-    return sendJson(res, 201, { job });
+    const { jobs, failed, failMessage } = await startJobs(req, body);
+    return sendJson(res, 201, { jobs, job: jobs[0], failed, failMessage });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/suggest') {
+    const body = await readJson(req);
+    return sendJson(res, 200, { prompts: await suggestPrompts(req, body) });
   }
 
   const m = pathname.match(/^\/api\/jobs\/([0-9a-f-]{36})(\/cancel)?$/);

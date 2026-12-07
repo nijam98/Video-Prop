@@ -7,6 +7,8 @@ const LANG_KEY = 'lang';
 const POLL_MS = 4000;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const ACTIVE = new Set(['starting', 'processing']);
+const MAX_PROMPTS = 6;
+const MAX_TOTAL = 12;
 
 // Contoh prompt (English, supaya terus jalan walaupun terjemahan dimatikan).
 const IDEA_PROMPTS = [
@@ -22,6 +24,8 @@ let models = [];
 let serverHasToken = false;
 let authRequired = false;
 let imageDataUrl = null;
+let videoCount = 1; // variations of each prompt
+let lastPromptBox = null; // where the idea chips write
 let started = false;
 const jobs = new Map(); // id -> job (newest first by insertion order handled in render)
 const cards = new Map(); // id -> { el, key }
@@ -63,8 +67,9 @@ function applyI18n() {
     chip.className = 'chip';
     chip.textContent = label;
     chip.onclick = () => {
-      $('prompt').value = IDEA_PROMPTS[i];
-      updateCount();
+      const box = lastPromptBox && lastPromptBox.isConnected ? lastPromptBox : promptBoxes()[0];
+      box.value = IDEA_PROMPTS[i];
+      updateTotal();
     };
     ideas.append(chip);
   });
@@ -74,6 +79,8 @@ function applyI18n() {
     $('modelDesc').textContent = tr('models')[m.id] || '';
     fillSelect($('duration'), m.durations, (d) => `${d} ${tr('seconds')}`);
   }
+  refreshPromptList();
+  updateTotal();
   // Redraw cards so status words follow the dialect.
   for (const [id, card] of cards) {
     card.key = null;
@@ -192,7 +199,7 @@ function setImage(file) {
     $('imagePreview').src = imageDataUrl;
     $('imagePreview').hidden = false;
     $('dropText').hidden = true;
-    $('clearImage').hidden = false;
+    $('imageTools').hidden = false;
     showError('');
   };
   reader.readAsDataURL(file);
@@ -204,15 +211,121 @@ function clearImage() {
   $('imagePreview').hidden = true;
   $('imagePreview').removeAttribute('src');
   $('dropText').hidden = false;
-  $('clearImage').hidden = true;
+  $('imageTools').hidden = true;
+}
+
+// ---------- many prompts ----------
+
+function promptBoxes() {
+  return [...$('promptList').querySelectorAll('textarea')];
+}
+
+function getPrompts() {
+  return promptBoxes().map((t) => t.value.trim()).filter(Boolean);
+}
+
+function addPromptBox(text = '', focus = false) {
+  if (promptBoxes().length >= MAX_PROMPTS) return null;
+  const item = document.createElement('div');
+  item.className = 'prompt-item';
+  item.innerHTML = '<div class="prompt-head"><span></span><button type="button"></button></div>';
+  const box = document.createElement('textarea');
+  box.rows = 3;
+  box.maxLength = 4000;
+  box.value = text;
+  box.placeholder = tr('promptPlaceholder');
+  box.addEventListener('input', updateTotal);
+  box.addEventListener('focus', () => (lastPromptBox = box));
+  item.querySelector('button').onclick = () => {
+    item.remove();
+    if (!promptBoxes().length) addPromptBox();
+    refreshPromptList();
+    updateTotal();
+  };
+  item.append(box);
+  $('promptList').append(item);
+  refreshPromptList();
+  if (focus) box.focus();
+  return box;
+}
+
+function setPrompts(list) {
+  $('promptList').innerHTML = '';
+  for (const text of list.length ? list : ['']) addPromptBox(text);
+  updateTotal();
+}
+
+function refreshPromptList() {
+  const items = [...$('promptList').querySelectorAll('.prompt-item')];
+  items.forEach((item, i) => {
+    item.querySelector('.prompt-head span').textContent = tr('promptN', { n: i + 1 });
+    item.querySelector('.prompt-head button').textContent = tr('removePrompt');
+    item.querySelector('textarea').placeholder = tr('promptPlaceholder');
+  });
+  $('promptList').classList.toggle('single', items.length <= 1);
+  $('addPrompt').hidden = items.length >= MAX_PROMPTS;
+}
+
+function totalVideos() {
+  return Math.max(1, getPrompts().length) * videoCount;
+}
+
+function updateTotal() {
+  const total = totalVideos();
+  $('totalLine').textContent = tr('totalVideos', { n: total });
+  $('totalLine').hidden = total <= 1;
+  const btn = $('generateBtn');
+  if (!btn.disabled) btn.textContent = total > 1 ? tr('generateMany', { n: total }) : tr('generate');
+  // Keep the total within the server's limit.
+  for (const b of $('countPicker').querySelectorAll('button')) {
+    b.disabled = Math.max(1, getPrompts().length) * Number(b.dataset.count) > MAX_TOTAL;
+  }
+}
+
+function setCount(n) {
+  videoCount = n;
+  for (const b of $('countPicker').querySelectorAll('button')) {
+    b.classList.toggle('on', Number(b.dataset.count) === n);
+    b.setAttribute('aria-checked', String(Number(b.dataset.count) === n));
+  }
+  updateTotal();
+}
+
+async function suggestFromImage() {
+  if (!imageDataUrl) return showError(tr('needImage'));
+  if (!serverHasToken && !token()) {
+    openSettings();
+    return showError(tr('errNoToken'));
+  }
+  showError('');
+  const btn = $('suggestBtn');
+  btn.disabled = true;
+  btn.textContent = tr('suggesting');
+  try {
+    const existing = getPrompts();
+    const room = MAX_PROMPTS - existing.length;
+    const { prompts } = await api('/api/suggest', {
+      method: 'POST',
+      body: JSON.stringify({ image: imageDataUrl, count: Math.min(room || MAX_PROMPTS, 4) }),
+    });
+    // Fill empty boxes first, then add new ones; if all are full, replace them.
+    setPrompts(room > 0 ? [...existing, ...prompts].slice(0, MAX_PROMPTS) : prompts);
+    if (videoCount * getPrompts().length > MAX_TOTAL) setCount(1);
+    $('translate').checked = true;
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = tr('suggestBtn');
+  }
 }
 
 async function onSubmit(event) {
   event.preventDefault();
   showError('');
   const m = currentModel();
-  const prompt = $('prompt').value.trim();
-  if (!prompt) return showError(tr('errNoPrompt'));
+  const prompts = getPrompts();
+  if (!prompts.length) return showError(tr('errNoPrompt'));
   if (!serverHasToken && !token()) {
     openSettings();
     return showError(tr('errNoToken'));
@@ -222,11 +335,12 @@ async function onSubmit(event) {
   btn.disabled = true;
   btn.textContent = tr('sending');
   try {
-    const { job } = await api('/api/jobs', {
+    const result = await api('/api/jobs', {
       method: 'POST',
       body: JSON.stringify({
         model: m.id,
-        prompt,
+        prompts,
+        count: videoCount,
         translate: $('translate').checked,
         aspectRatio: $('aspectRatio').value,
         duration: $('duration').value,
@@ -237,15 +351,18 @@ async function onSubmit(event) {
         image: m.startImage ? imageDataUrl : null,
       }),
     });
-    upsertJob(job, true);
+    for (const job of result.jobs.slice().reverse()) upsertJob(job, true);
+    for (const job of result.jobs) poll(job.id);
+    if (result.failed) {
+      alert(tr('partialFail', { ok: result.jobs.length, fail: result.failed, msg: result.failMessage || '' }));
+    }
     switchTab('videosView');
     window.scrollTo({ top: 0 });
-    poll(job.id);
   } catch (err) {
     showError(err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = tr('generate');
+    updateTotal();
   }
 }
 
@@ -398,13 +515,12 @@ function renderJob(job) {
   }
   actions.append(
     button(`↺ ${tr('reuse')}`, '', () => {
-      $('prompt').value = job.originalPrompt || job.prompt;
+      setPrompts([job.originalPrompt || job.prompt]);
       $('translate').checked = Boolean(job.originalPrompt);
       if (models.some((m) => m.id === job.model)) {
         $('model').value = job.model;
         applyModel();
       }
-      updateCount();
       switchTab('createView');
       window.scrollTo({ top: 0 });
     }),
@@ -511,15 +627,19 @@ function updateBanner() {
   $('tokenBanner').hidden = serverHasToken || Boolean(token());
 }
 
-function updateCount() {
-  $('promptCount').textContent = $('prompt').value.length;
-}
 
 // ---------- start ----------
 
 function wireEvents() {
   $('loginForm').addEventListener('submit', onLogin);
-  $('prompt').addEventListener('input', updateCount);
+  $('addPrompt').addEventListener('click', () => {
+    addPromptBox('', true);
+    updateTotal();
+  });
+  $('suggestBtn').addEventListener('click', suggestFromImage);
+  for (const b of $('countPicker').querySelectorAll('button')) {
+    b.addEventListener('click', () => setCount(Number(b.dataset.count)));
+  }
   $('model').addEventListener('change', applyModel);
   $('genForm').addEventListener('submit', onSubmit);
   $('image').addEventListener('change', (e) => setImage(e.target.files[0]));
@@ -555,6 +675,7 @@ function wireEvents() {
 
 async function init() {
   wireEvents();
+  setPrompts(['']);
   applyI18n();
 
   if ('serviceWorker' in navigator && window.isSecureContext) {

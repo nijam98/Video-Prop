@@ -21,6 +21,15 @@ Anda boleh tulis prompt dalam loghat sendiri. Aplikasi akan terjemahkan ke Engli
 | Seedance 1 Lite | Murah, sesuai untuk mencuba | Ya | Tidak |
 | Wan 2.5 | Model terbuka | Tidak | Tidak |
 
+## Satu gambar, banyak video
+
+1. Pilih satu gambar.
+2. Tekan **Cadangkan idea dari gambar**: AI melihat gambar dan mengisi beberapa idea gerakan yang berbeza (kamera, aksi, cuaca, cahaya). Anda juga boleh tulis sendiri dan tekan **+ Tambah prompt lain** (sehingga 6 prompt).
+3. Pilih **bilangan video bagi setiap prompt** (1 hingga 4 variasi).
+4. Tekan **Jana N video**. Semua video dijana serentak daripada gambar yang sama.
+
+Contoh: 3 prompt × 2 variasi = 6 video. Had sekali jalan ialah 12 video. Setiap video dicaj berasingan oleh Replicate, jadi jumlahnya dipaparkan sebelum anda tekan butang.
+
 ## Ciri-ciri
 
 - Reka untuk skrin phone: tab bawah, butang besar, boleh dipasang ke Skrin Utama seperti app
@@ -79,7 +88,7 @@ Replicate mengecaj setiap video mengikut model, tempoh dan resolusi. Seedance 1 
 npm test   # ujian menggunakan pelayan Replicate palsu, tiada token diperlukan
 ```
 
-- `src/server.js`: pelayan HTTP, kunci PIN, terjemahan, API `/api/jobs`
+- `src/server.js`: pelayan HTTP, kunci PIN, terjemahan, cadangan dari gambar, API `/api/jobs` dan `/api/suggest`
 - `src/models.js`: senarai model dan pemetaan input. Tambah model baharu di sini.
 - `src/replicate.js`: klien API Replicate
 - `public/i18n.js`: semua teks dalam empat loghat. Betulkan perkataan loghat di sini.
