@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Video Prop" />
+  <title>Video Prop</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Skrin PIN -->
+  <section id="loginView" class="screen" hidden>
+    <form id="loginForm" class="card center-card">
+      <img src="/favicon.svg" alt="" width="56" height="56" />
+      <h1 data-i18n="loginTitle"></h1>
+      <p class="muted" data-i18n="loginIntro"></p>
+      <label class="field">
+        <span data-i18n="pinLabel"></span>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required class="pin-input" />
+      </label>
+      <button class="primary" type="submit" data-i18n="loginBtn"></button>
+      <p class="error" id="loginError" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <!-- Pilih loghat (kali pertama) -->
+  <section id="langView" class="screen" hidden>
+    <div class="card center-card">
+      <img src="/favicon.svg" alt="" width="56" height="56" />
+      <h1>Pilih loghat / Pileh loghat</h1>
+      <div id="langChoices" class="lang-choices"></div>
+    </div>
+  </section>
+
+  <!-- Aplikasi -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <div>
+          <strong>Video Prop</strong>
+          <small data-i18n="appSubtitle"></small>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="Tetapan">⚙</button>
+    </header>
+
+    <main class="container">
+      <div id="tokenBanner" class="banner" data-i18n-html="bannerHtml" hidden></div>
+
+      <div id="installCard" class="install-card" hidden>
+        <img src="/icons/icon-192.png" alt="" width="44" height="44" />
+        <div class="install-text">
+          <strong data-i18n="installTitle"></strong>
+          <p id="installSteps"></p>
+          <button type="button" class="primary install-btn" id="installBtn" data-i18n="installBtn" hidden></button>
+        </div>
+        <button type="button" class="install-close" id="installClose" aria-label="✕">✕</button>
+      </div>
+
+      <section id="createView" class="view">
+        <form id="genForm" autocomplete="off">
+          <div class="field" id="imageField">
+            <span><span data-i18n="imageLabel"></span> <em data-i18n="optional"></em></span>
+            <label class="drop" id="drop">
+              <input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif" />
+              <span id="dropText" data-i18n="dropText"></span>
+              <img id="imagePreview" alt="" hidden />
+            </label>
+            <div id="imageTools" class="image-tools" hidden>
+              <button type="button" class="secondary" id="suggestBtn" data-i18n="suggestBtn"></button>
+              <small class="hint" data-i18n="suggestHint"></small>
+              <button type="button" class="link" id="clearImage" data-i18n="clearImage"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span data-i18n="promptLabel"></span>
+            <div id="promptList" class="prompt-list"></div>
+            <button type="button" class="add-prompt" id="addPrompt" data-i18n="addPrompt"></button>
+            <small class="hint" data-i18n="promptHint"></small>
+          </div>
+
+          <div class="chips" id="ideas"></div>
+
+          <label class="check">
+            <input type="checkbox" id="translate" checked />
+            <span data-i18n="translateLabel"></span>
+          </label>
+
+          <label class="field">
+            <span data-i18n="modelLabel"></span>
+            <select id="model"></select>
+            <small class="hint" id="modelDesc"></small>
+          </label>
+
+          <div class="row">
+            <label class="field" id="aspectField">
+              <span data-i18n="aspectLabel"></span>
+              <select id="aspectRatio"></select>
+            </label>
+            <label class="field" id="durationField">
+              <span data-i18n="durationLabel"></span>
+              <select id="duration"></select>
+            </label>
+            <label class="field" id="resolutionField">
+              <span data-i18n="resolutionLabel"></span>
+              <select id="resolution"></select>
+            </label>
+          </div>
+
+          <details class="advanced">
+            <summary data-i18n="advanced"></summary>
+            <label class="field" id="negativeField">
+              <span data-i18n="negativeLabel"></span>
+              <input type="text" id="negativePrompt" data-i18n-placeholder="negativePlaceholder" />
+            </label>
+            <label class="field" id="seedField">
+              <span data-i18n="seedLabel"></span>
+              <input type="number" id="seed" step="1" inputmode="numeric" data-i18n-placeholder="seedPlaceholder" />
+            </label>
+            <label class="check" id="audioField">
+              <input type="checkbox" id="audio" checked />
+              <span data-i18n="audioLabel"></span>
+            </label>
+          </details>
+
+          <div class="field">
+            <span data-i18n="countLabel"></span>
+            <div class="segmented" id="countPicker" role="radiogroup">
+              <button type="button" data-count="1" class="on">1</button>
+              <button type="button" data-count="2">2</button>
+              <button type="button" data-count="3">3</button>
+              <button type="button" data-count="4">4</button>
+            </div>
+          </div>
+
+          <p class="hint total" id="totalLine" hidden></p>
+          <p class="error" id="formError" role="alert" hidden></p>
+          <button id="generateBtn" class="primary big" type="submit" data-i18n="generate"></button>
+        </form>
+      </section>
+
+      <section id="videosView" class="view" hidden>
+        <div class="results-head">
+          <h2 data-i18n="videosTitle"></h2>
+          <span class="muted" id="jobCount"></span>
+        </div>
+        <div id="emptyState" class="empty">
+          <p data-i18n-html="emptyHtml"></p>
+          <p class="muted" data-i18n="emptyHint"></p>
+        </div>
+        <div id="jobs" class="jobs"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button type="button" class="tab active" data-tab="createView">
+        <span class="tab-icon">✨</span><span data-i18n="tabCreate"></span>
+      </button>
+      <button type="button" class="tab" data-tab="videosView">
+        <span class="tab-icon">🎬</span><span data-i18n="tabVideos"></span><span id="activeBadge" class="tab-badge" hidden></span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings-form">
+      <h2 data-i18n="settings"></h2>
+      <label class="field">
+        <span data-i18n="language"></span>
+        <select id="langSelect"></select>
+      </label>
+      <p class="muted small" data-i18n-html="settingsIntroHtml"></p>
+      <label class="field">
+        <span data-i18n="tokenLabel"></span>
+        <input type="password" id="tokenInput" placeholder="r8_..." autocomplete="off" />
+        <small class="hint" id="tokenHint"></small>
+      </label>
+      <button type="button" class="ghost full" id="installHowBtn" data-i18n="installHow"></button>
+      <div class="dialog-actions">
+        <button type="button" class="link danger-link" id="logoutBtn" data-i18n="logout" hidden></button>
+        <span class="spacer"></span>
+        <button value="cancel" class="ghost" data-i18n="close"></button>
+        <button value="save" class="primary" data-i18n="save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

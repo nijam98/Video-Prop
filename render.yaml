@@ -1,0 +1,19 @@
+# Render Blueprint: gives the app a permanent https address for the phone's home screen.
+# Render asks for REPLICATE_API_TOKEN and APP_PIN when you create it (they are never stored in git).
+services:
+  - type: web
+    name: video-prop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/session
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: "22"
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: APP_PIN
+        sync: false
