@@ -4,25 +4,69 @@
  "scenes": [
   {
    "id": "hook",
-   "duration": 4.3,
-   "title": "Jutawan dalam 1 hari?",
-   "caption": "Nak jadi jutawan dalam satu hari? Ikut tiga tip saya. Dijamin!",
+   "duration": 3.9,
+   "title": "Misi: Jutawan 1 Hari",
+   "caption": "Hari ni... saya akan jadi jutawan. Dalam satu hari. Tengok!",
    "actors": [
     {
      "id": "abang",
      "x": 330,
-     "pose": "stand",
+     "pose": "confident",
      "expression": "happy",
      "keys": [
       {
-       "at": 0.69,
-       "pose": "confident",
-       "say": "Ikut saya!"
-      },
-      {
-       "at": 2.58,
+       "at": 3.1,
        "pose": "point_up",
-       "say": "Dijamin!"
+       "say": "Tengok!"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "text": "BAKI AKAUN",
+     "x": 820,
+     "y": 260,
+     "size": "s",
+     "appear": 0.8
+    },
+    {
+     "type": "text",
+     "text": "RM50",
+     "x": 820,
+     "y": 350,
+     "size": "xl",
+     "color": "accent2",
+     "appear": 1.1
+    },
+    {
+     "type": "text",
+     "text": "(sebelum bayar sewa)",
+     "x": 820,
+     "y": 430,
+     "size": "s",
+     "color": "muted",
+     "appear": 2.0
+    }
+   ]
+  },
+  {
+   "id": "kursus",
+   "duration": 6.4,
+   "title": "Langkah 1: Beli kursus",
+   "caption": "Langkah satu: beli kursus jutawan. RM999. Bayar guna PayLater.",
+   "actors": [
+    {
+     "id": "abang",
+     "x": 280,
+     "pose": "explain",
+     "expression": "happy",
+     "keys": [
+      {
+       "at": 4.8,
+       "pose": "hold_up",
+       "say": "Pelaburan diri!"
       }
      ]
     }
@@ -30,61 +74,80 @@
    "props": [
     {
      "type": "icon",
-     "name": "coin",
-     "x": 820,
+     "name": "book",
+     "x": 680,
      "y": 330,
      "size": 150,
-     "float": 10,
-     "appear": 0.52
+     "appear": 0.9,
+     "label": "KURSUS JUTAWAN"
+    },
+    {
+     "type": "text",
+     "text": "RM999",
+     "x": 680,
+     "y": 500,
+     "size": "l",
+     "color": "accent",
+     "appear": 2.4
     },
     {
      "type": "icon",
-     "name": "coin",
-     "x": 990,
-     "y": 430,
-     "size": 100,
-     "float": 8,
-     "appear": 1.03,
-     "color": "accent2"
+     "name": "phone",
+     "x": 0,
+     "size": 70,
+     "color": "accent2",
+     "held_by": "abang",
+     "appear": 4.8
     },
     {
-     "type": "icon",
-     "name": "star",
-     "x": 1000,
-     "y": 230,
-     "size": 80,
-     "spin": 40,
-     "appear": 1.55
+     "type": "text",
+     "text": "HUTANG",
+     "x": 1080,
+     "y": 170,
+     "size": "s",
+     "appear": 5.4
+    },
+    {
+     "type": "counter",
+     "x": 1080,
+     "y": 220,
+     "from": 0,
+     "to": 949,
+     "prefix": "RM",
+     "size": "m",
+     "color": "accent",
+     "appear": 5.4,
+     "dur": 0.5
     }
    ]
   },
   {
-   "id": "tip1",
-   "duration": 5.5,
-   "title": "Tip 1: Bangun 4 pagi",
-   "caption": "Tip satu: bangun pukul 4 pagi! Dah bangun... lepas tu tidur balik sampai tengah hari.",
+   "id": "lambo",
+   "duration": 6.6,
+   "title": "Langkah 2: Nampak kaya",
+   "caption": "Langkah dua: kena nampak kaya. Sewa Lamborghini, buat content... alamak, lupa tarik handbrake!",
    "actors": [
     {
      "id": "abang",
-     "x": 330,
-     "pose": "sit",
-     "expression": "none",
+     "x": 230,
+     "pose": "confident",
+     "expression": "happy",
      "keys": [
       {
-       "at": 1.1,
-       "pose": "cheer",
-       "expression": "happy",
-       "say": "Semangat!"
+       "at": 2.8,
+       "pose": "point",
+       "say": "Content!"
       },
       {
-       "at": 2.57,
-       "pose": "sit",
-       "expression": "none"
+       "at": 4.2,
+       "pose": "surprised",
+       "expression": "surprised",
+       "say": "Eh eh eh!"
       },
       {
-       "at": 3.85,
-       "expression": "neutral",
-       "say": "Dah bangun tadi..."
+       "at": 6.0,
+       "pose": "sad",
+       "expression": "sad"
       }
      ]
     }
@@ -92,55 +155,67 @@
    "props": [
     {
      "type": "box",
-     "x": 330,
-     "w": 260,
-     "h": 62,
-     "fill": "muted"
+     "x": 1160,
+     "w": 26,
+     "h": 300,
+     "fill": "muted",
+     "label": ""
     },
     {
-     "type": "icon",
-     "name": "clock",
-     "x": 850,
-     "y": 280,
-     "size": 140,
-     "appear": 0.37
-    },
-    {
-     "type": "text",
-     "text": "4:00 PAGI",
-     "x": 850,
-     "y": 420,
-     "size": "l",
-     "appear": 0.55,
-     "disappear": 3.12
-    },
-    {
-     "type": "text",
-     "text": "Zzz...",
-     "x": 450,
-     "y": 300,
-     "size": "m",
-     "color": "accent2",
-     "appear": 2.75,
-     "float": 6,
-     "disappear": 3.76
-    },
-    {
-     "type": "text",
-     "text": "11:47 PAGI",
-     "x": 850,
-     "y": 420,
-     "size": "l",
+     "type": "path",
+     "x": 600,
+     "size": 300,
      "color": "accent",
-     "appear": 3.21
+     "fill": true,
+     "appear": 2.4,
+     "d": "M4 72 L8 58 L30 46 L44 40 L70 42 L92 56 L96 66 L96 72 Z M28 72 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M66 72 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0",
+     "keys": [
+      {
+       "at": 4.2,
+       "x": 1000,
+       "dur": 1.7
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "KRAKKK!",
+     "x": 880,
+     "y": 330,
+     "size": "xl",
+     "color": "accent",
+     "appear": 5.9
+    },
+    {
+     "type": "text",
+     "text": "HUTANG",
+     "x": 1080,
+     "y": 170,
+     "size": "s",
+     "appear": 0,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 1080,
+     "y": 220,
+     "from": 949,
+     "to": 80949,
+     "prefix": "RM",
+     "size": "m",
+     "color": "accent",
+     "appear": 0,
+     "enter": "none",
+     "start": 5.9,
+     "dur": 0.5
     }
    ]
   },
   {
-   "id": "tip2",
-   "duration": 5.9,
-   "title": "Tip 2: Jimat duit kopi",
-   "caption": "Tip dua: tak beli kopi, jimat RM15 sehari. Nak cecah sejuta... cuma 182 tahun.",
+   "id": "coin",
+   "duration": 5.3,
+   "title": "Langkah 3: Kucing Coin",
+   "caption": "Langkah tiga: labur semua dalam Kucing Coin. Budak Telegram kata, confirm naik!",
    "actors": [
     {
      "id": "abang",
@@ -149,154 +224,125 @@
      "expression": "happy",
      "keys": [
       {
-       "at": 2.95,
-       "pose": "surprised",
-       "expression": "surprised"
+       "at": 2.8,
+       "pose": "cheer",
+       "say": "Ke bulan!"
       },
       {
-       "at": 4.33,
-       "pose": "shrug",
-       "expression": "neutral",
-       "say": "Skip tip ni."
+       "at": 4.75,
+       "pose": "surprised",
+       "expression": "surprised"
       }
      ]
     }
    ],
    "props": [
     {
-     "type": "path",
-     "x": 470,
-     "y": 430,
-     "size": 110,
-     "appear": 0.29,
-     "color": "accent2",
-     "d": "M25 35 L32 90 L68 90 L75 35 Z M75 45 Q95 52 75 70 M40 25 Q35 15 42 5 M55 25 Q50 15 57 5"
+     "type": "bar",
+     "x": 720,
+     "w": 110,
+     "h": 60,
+     "label": "Kucing Coin",
+     "value": "RM0.01",
+     "appear": 1.6,
+     "keys": [
+      {
+       "at": 2.8,
+       "h": 330,
+       "value": "RM50",
+       "dur": 1.6
+      },
+      {
+       "at": 4.75,
+       "h": 4,
+       "value": "RM0.0001",
+       "dur": 0.2
+      }
+     ]
     },
     {
      "type": "text",
-     "text": "RM15 x hari",
-     "x": 860,
-     "y": 250,
-     "size": "m",
-     "appear": 0.59
+     "text": "LINGKUP!",
+     "x": 720,
+     "y": 300,
+     "size": "l",
+     "color": "accent",
+     "appear": 4.8
     },
     {
      "type": "text",
-     "text": "RM1,000,000 ÷ RM15",
-     "x": 860,
-     "y": 330,
-     "size": "m",
-     "appear": 1.57
+     "text": "HUTANG",
+     "x": 1080,
+     "y": 170,
+     "size": "s",
+     "enter": "none"
     },
     {
      "type": "counter",
-     "x": 860,
-     "y": 450,
-     "to": 182,
-     "prefix": "= ",
-     "suffix": " TAHUN",
-     "size": "xl",
+     "x": 1080,
+     "y": 220,
+     "from": 80949,
+     "to": 380949,
+     "prefix": "RM",
+     "size": "m",
      "color": "accent",
-     "appear": 2.36,
-     "dur": 0.8
+     "enter": "none",
+     "start": 4.8,
+     "dur": 0.4
     }
    ]
   },
   {
-   "id": "tip3",
-   "duration": 7.1,
-   "title": "Tip 3: Manifestasi",
-   "caption": "Tip tiga: tulis RM1,000,000 seratus kali. Kali ke-37, dakwat habis... rugi RM3.",
+   "id": "sejuta",
+   "duration": 7.8,
+   "caption": "Langkah terakhir: pinjam Ah Long. Tengok! Dah sejuta! Negatif ke positif... yang penting sejuta!",
    "actors": [
     {
      "id": "abang",
-     "x": 300,
-     "pose": "write",
+     "x": 240,
+     "pose": "explain",
      "expression": "happy",
      "keys": [
       {
-       "at": 3.55,
+       "at": 2.3,
+       "pose": "cheer",
+       "say": "SEJUTA!"
+      },
+      {
+       "at": 4.3,
+       "pose": "shrug",
+       "say": "Arah tak penting!"
+      },
+      {
+       "at": 6.2,
        "pose": "surprised",
        "expression": "surprised"
       },
       {
-       "at": 4.97,
-       "pose": "sad",
-       "expression": "sad",
-       "say": "Rugi RM3..."
+       "at": 6.9,
+       "x": -200,
+       "dur": 0.6
       }
      ]
-    }
-   ],
-   "props": [
-    {
-     "type": "box",
-     "x": 790,
-     "y": 330,
-     "w": 520,
-     "h": 300
     },
     {
-     "type": "text",
-     "text": "RM1,000,000",
-     "x": 790,
-     "y": 240,
-     "size": "m",
-     "enter": "type",
-     "appear": 0.59
-    },
-    {
-     "type": "text",
-     "text": "RM1,000,000",
-     "x": 790,
-     "y": 300,
-     "size": "m",
-     "enter": "type",
-     "appear": 1.42
-    },
-    {
-     "type": "text",
-     "text": "RM1,00",
-     "x": 720,
-     "y": 360,
-     "size": "m",
-     "enter": "type",
-     "appear": 2.25
-    },
-    {
-     "type": "text",
-     "text": "DAKWAT HABIS!",
-     "x": 790,
-     "y": 430,
-     "size": "m",
-     "color": "accent",
-     "appear": 3.55
-    }
-   ]
-  },
-  {
-   "id": "twist",
-   "duration": 7.2,
-   "title": "Rahsia sebenar...",
-   "caption": "Rahsia sebenar? Jual kursus Jutawan 1 Hari! RM999. Terima kasih sebab beli!",
-   "actors": [
-    {
-     "id": "abang",
-     "x": 300,
-     "pose": "think",
-     "expression": "thinking",
-     "say": "Psst...",
+     "id": "along",
+     "x": 1420,
+     "face": "left",
+     "color": "accent2",
+     "label": "Ah Long",
+     "scale": 1.1,
      "keys": [
       {
-       "at": 1.2,
-       "pose": "point",
-       "expression": "happy"
+       "at": 5.0,
+       "x": 1080,
+       "dur": 1.9,
+       "pose": "stand"
       },
       {
-       "at": 4.73,
-       "pose": "confident",
-       "expression": "happy",
-       "say": "Terima kasih beli!"
+       "at": 6.95,
+       "pose": "point",
+       "say": "BAYAR!"
       }
      ]
     }
@@ -304,65 +350,33 @@
    "props": [
     {
      "type": "text",
-     "text": "KURSUS JUTAWAN\n1 HARI",
-     "x": 850,
-     "y": 220,
+     "text": "HUTANG",
+     "x": 640,
+     "y": 115,
      "size": "m",
-     "appear": 1.2
+     "enter": "none"
     },
     {
-     "type": "text",
-     "text": "RM999",
-     "x": 850,
-     "y": 340,
+     "type": "counter",
+     "x": 640,
+     "y": 205,
+     "from": 380949,
+     "to": 1000000,
+     "prefix": "RM",
      "size": "xl",
      "color": "accent",
-     "appear": 2.6
-    },
-    {
-     "type": "icon",
-     "name": "phone",
-     "x": 850,
-     "y": 500,
-     "size": 110,
-     "color": "accent2",
-     "appear": 3.5
-    },
-    {
-     "type": "icon",
-     "name": "coin",
-     "x": 960,
-     "y": 470,
-     "size": 60,
-     "float": 10,
-     "appear": 3.81
-    },
-    {
-     "type": "icon",
-     "name": "coin",
-     "x": 1050,
-     "y": 410,
-     "size": 60,
-     "float": 10,
-     "appear": 4.11
-    },
-    {
-     "type": "icon",
-     "name": "coin",
-     "x": 740,
-     "y": 440,
-     "size": 60,
-     "float": 10,
-     "appear": 4.42
+     "enter": "none",
+     "start": 1.9,
+     "dur": 1.0
     },
     {
      "type": "text",
-     "text": "*Tidak dijamin. Langsung.",
-     "x": 850,
+     "text": "*Jangan cuba di rumah",
+     "x": 640,
      "y": 660,
      "size": "s",
      "color": "muted",
-     "appear": 5.76
+     "appear": 7.0
     }
    ]
   }
