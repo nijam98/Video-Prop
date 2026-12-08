@@ -359,14 +359,7 @@ function checkMark(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, c
 function crossMark(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, circ(0, 0, 24, '#e5484d', { sw: 4.5 }) + line(-9, -9, 9, 9, '#fff', 6) + line(9, -9, -9, 9, '#fff', 6)); }
 
 // ---------- captions ----------
-const CAPS = [
-  [0.1, 'Rumah ni dah'], [0.9, '*5 tahun* kosong...'], [2.0, 'Setiap bulan,'], [2.8, 'dia *makan duit* kau.'],
-  [4.3, '*Cukai tanah,*'], [5.0, '*bil,*'], [5.5, '*atap bocor.*'], [6.7, 'Belum lagi risiko'], [7.8, 'kena *pecah masuk!*'],
-  [9.6, 'Nak *jual?*'], [10.3, 'Tak tahu mula'], [10.9, 'dari mana.'], [11.6, 'Nak *baiki?*'], [12.3, 'Takde masa.'], [13.0, 'Nak *sewa?*'], [13.8, 'Penat urus.'],
-  [15.3, 'Akhirnya...'], [16.2, 'biar je.'], [17.0, 'Rumah *makin teruk.*'],
-  [19.1, 'Sebab tu'], [19.7, '*kami* ada.'], [20.5, 'Kami bantu'], [21.5, '*cari pembeli,*'], [22.6, '*repair rumah,*'], [23.4, 'dan *percepatkan jualan!*'],
-  [25.7, 'Dah tak larat?'], [26.7, 'Klik *link di bio,*'], [28.0, 'jom *berbincang!*'],
-];
+const CAPS = [[0.05, "Rumah ni dah"], [0.6, "*5 tahun* kosong."], [1.79, "Setiap bulan,"], [2.88, "dia *makan duit* kau."], [4.25, "*Cukai tanah,*"], [5.24, "*bil,*"], [5.87, "*atap bocor.*"], [6.95, "Belum lagi risiko"], [7.9, "kena *pecah masuk!*"], [9.55, "Nak *jual?*"], [10.24, "Tak tahu mula"], [10.9, "dari mana."], [11.7, "Nak *baiki?*"], [12.47, "Takde masa."], [13.4, "Nak *sewa?*"], [14.26, "Penat urus."], [15.25, "Akhirnya..."], [16.07, "biar je."], [16.9, "Rumah *makin teruk.*"], [19.05, "Sebab tu"], [19.63, "*kami* ada."], [20.44, "Kami bantu"], [21.19, "*cari pembeli,*"], [22.27, "*repair rumah,*"], [23.32, "dan *percepatkan jualan!*"], [25.75, "Dah tak larat?"], [26.7, "Klik *link di bio,*"], [28.02, "jom *berbincang!*"]];
 function captions(t) {
   let idx = -1;
   for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0]) idx = i;
@@ -411,7 +404,7 @@ function scene1(t) { // 0–4.2
 
 function scene2(t) { // 4.2–9.5 (local)
   const T0 = 4.2;
-  sfx(T0, 'whoosh'); sfx(T0 + .15, 'pop'); sfx(T0 + .45, 'pop'); sfx(T0 + .9, 'pop'); sfx(T0 + 1.4, 'pop'); sfx(T0 + 3.6, 'alarm');
+  sfx(T0, 'whoosh'); sfx(T0 + 0.05, 'pop'); sfx(T0 + 1.04, 'pop'); sfx(T0 + 1.67, 'pop'); sfx(T0 + 3.88, 'alarm');
   for (let k = 0; k < 6; k++) sfx(T0 + 1.6 + k * .55, 'drip');
   let g = bgOutdoor(t + T0) + coconut(960, FLOOR, 1, t + T0) + house({ x: 470, y: FLOOR, s: 1, state: 'old', lock: true, grass: 1 + .5 * eout(P(t, 2.4, 1.2)) });
   // pail + drips
@@ -426,7 +419,7 @@ function scene2(t) { // 4.2–9.5 (local)
   g += actor({ x: 1200, s: 1.25, outfit: 'owner', shirt: '#e07a3f', blinkOff: .4, keys: [{ at: 0, x: 860, dur: 1.3, face: -1 }, { at: 1.4, expr: 'worried' }, { at: 3.6, pose: 'surprised', expr: 'surprised', sweat: true }] }, t);
   g += badge();
   // problem list card
-  const items = [[.15, 'Cukai tanah'], [.75, 'Bil air & elektrik'], [1.3, 'Atap bocor'], [3.6, 'Risiko pecah masuk']];
+  const items = [[0.05, 'Cukai tanah'], [1.04, 'Bil air & elektrik'], [1.67, 'Atap bocor'], [3.88, 'Risiko pecah masuk']];
   let inner = rect(64, 250, 200, 52, '#ffe1e1', { rx: 16, sw: 0 }) + txt(164, 288, 'MASALAH', { size: 32, weight: 700, fill: '#e5484d', anchor: 'middle' });
   items.forEach(([at, s], i) => { const y = 350 + i * 68; inner += popAt(t, at, 100, y - 12, crossMark(100, y - 12, .9) + txt(140, y, s, { size: 40, weight: 600 })); });
   g += popAt(t, 0.05, 300, 420, card(40, 230, 540, 380, inner), .3);
@@ -435,14 +428,14 @@ function scene2(t) { // 4.2–9.5 (local)
 
 function scene3(t) { // 9.5–15.2
   const T0 = 9.5;
-  sfx(T0, 'whoosh'); sfx(T0 + .3, 'pop'); sfx(T0 + 1.9, 'pop'); sfx(T0 + 3.5, 'pop'); sfx(T0 + 4.4, 'boing');
+  sfx(T0, 'whoosh'); sfx(T0 + 0.14, 'pop'); sfx(T0 + 2.38, 'pop'); sfx(T0 + 4.13, 'pop'); sfx(T0 + 4.4, 'boing');
   let g = bgIndoor(t + T0, false, false) + wallFrame(880, 780);
   g += chair(330, 1);
   g += actor({ x: 330, s: 1.55, sit: true, outfit: 'owner', shirt: '#e07a3f', pose: 'sit_think', expr: 'think', look: -4, keys: [{ at: 2.0, expr: 'worried' }, { at: 3.4, pose: 'sit_scratch', sweat: true }] }, t);
   g += table(700, 1040) + tehCup(800, 1040) + papers(650, 1036, -4) + papers(660, 1026, 6) + phone(560, 1036);
   // thought trail
   g += popAt(t, .15, 430, 760, circ(430, 760, 12, '#fff', { sw: 4.5 })) + popAt(t, .22, 470, 700, circ(470, 700, 18, '#fff', { sw: 4.5 }));
-  const opts = [[.3, 210, 'JUAL?', 'tag'], [1.9, 540, 'BAIKI?', 'hammer'], [3.5, 870, 'SEWA?', 'key']];
+  const opts = [[0.14, 210, 'JUAL?', 'tag'], [2.38, 540, 'BAIKI?', 'hammer'], [4.13, 870, 'SEWA?', 'key']];
   opts.forEach(([at, cx, l, ic]) => {
     const wob = t > 4.4 ? Math.sin((t - 4.4) * 9 + cx) * 3 : 0;
     g += popAt(t, at, cx, 480, G(`rotate(${n(wob)} ${cx} 480)`, optCard(cx, 480, l, ic)));
@@ -489,7 +482,7 @@ function scene4(t) { // 15.2–19.0
 
 function scene5(t) { // 19.0–25.6
   const T0 = 19.0;
-  sfx(T0, 'whoosh'); sfx(T0 + 1.5, 'pop'); sfx(T0 + 1.7, 'pop'); [2.5, 3.6, 4.4].forEach(x => sfx(T0 + x, 'ding'));
+  sfx(T0, 'whoosh'); sfx(T0 + 1.5, 'pop'); sfx(T0 + 1.7, 'pop'); [2.19, 3.27, 4.6].forEach(x => sfx(T0 + x, 'ding'));
   let g = bgIndoor(t + T0, true, false);
   // frame of renewed house on wall
   g += rect(400, 760, 260, 190, '#fff', { sw: 5 }) + `<g>${rect(412, 772, 236, 166, '#dff0ff', { sw: 3 })}${house({ x: 530, y: 930, s: .22, state: 'new' })}</g>`;
@@ -498,7 +491,7 @@ function scene5(t) { // 19.0–25.6
   g += badge();
   // checklist card
   let inner = rect(70, 255, 300, 58, '#d8f5e1', { rx: 18, sw: 0 }) + txt(220, 296, '✓ KAMI BANTU', { size: 34, weight: 700, fill: '#1f9d55', anchor: 'middle' });
-  [[2.5, 'Cari pembeli'], [3.6, 'Repair rumah'], [4.4, 'Percepatkan jualan']].forEach(([at, s], i) => {
+  [[2.19, 'Cari pembeli'], [3.27, 'Repair rumah'], [4.6, 'Percepatkan jualan']].forEach(([at, s], i) => {
     const y = 375 + i * 78;
     g += ''; inner += popAt(t, at, 110, y - 14, checkMark(110, y - 14) + txt(155, y, s, { size: 46, weight: 600 }));
   });
