@@ -364,7 +364,7 @@ const CAPS = [
   [4.3, '*Cukai tanah,*'], [5.0, '*bil,*'], [5.5, '*atap bocor.*'], [6.7, 'Belum lagi risiko'], [7.8, 'kena *pecah masuk!*'],
   [9.6, 'Nak *jual?*'], [10.3, 'Tak tahu mula'], [10.9, 'dari mana.'], [11.6, 'Nak *baiki?*'], [12.3, 'Takde masa.'], [13.0, 'Nak *sewa?*'], [13.8, 'Penat urus.'],
   [15.3, 'Akhirnya...'], [16.2, 'biar je.'], [17.0, 'Rumah *makin teruk.*'],
-  [19.1, 'Sebab tu'], [19.7, '*kami* ada.'], [20.5, 'Kami bantu susun'], [21.5, 'langkah demi langkah,'], [22.6, 'dari *dokumen*'], [23.4, 'sampai *keputusan terbaik.*'],
+  [19.1, 'Sebab tu'], [19.7, '*kami* ada.'], [20.5, 'Kami bantu'], [21.5, '*cari pembeli,*'], [22.6, '*repair rumah,*'], [23.4, 'dan *percepatkan jualan!*'],
   [25.7, 'Dah tak larat?'], [26.7, 'Klik *link di bio,*'], [28.0, 'jom *berbincang!*'],
 ];
 function captions(t) {
@@ -498,7 +498,7 @@ function scene5(t) { // 19.0–25.6
   g += badge();
   // checklist card
   let inner = rect(70, 255, 300, 58, '#d8f5e1', { rx: 18, sw: 0 }) + txt(220, 296, '✓ KAMI BANTU', { size: 34, weight: 700, fill: '#1f9d55', anchor: 'middle' });
-  [[2.5, 'Semak dokumen rumah'], [3.6, 'Nilai rumah & tanah'], [4.4, 'Pelan tindakan jelas']].forEach(([at, s], i) => {
+  [[2.5, 'Cari pembeli'], [3.6, 'Repair rumah'], [4.4, 'Percepatkan jualan']].forEach(([at, s], i) => {
     const y = 375 + i * 78;
     g += ''; inner += popAt(t, at, 110, y - 14, checkMark(110, y - 14) + txt(155, y, s, { size: 46, weight: 600 }));
   });
