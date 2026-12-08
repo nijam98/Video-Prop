@@ -70,6 +70,7 @@ const POSES = {
   sit_scratch: { R: [140, 185], L: [42, 92], tilt: 8 },
   sit_sad: { R: [38, 96], L: [42, 92], tilt: 24 },
   hips: { R: [35, -45], L: [-35, 45], tilt: 0 },
+  give: { R: [60, 85], L: [-10, -4], tilt: -4 },
 };
 function blendPose(a, b, k) {
   const A = POSES[a], B = POSES[b];
@@ -359,7 +360,7 @@ function checkMark(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, c
 function crossMark(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, circ(0, 0, 24, '#e5484d', { sw: 4.5 }) + line(-9, -9, 9, 9, '#fff', 6) + line(9, -9, -9, 9, '#fff', 6)); }
 
 // ---------- captions ----------
-const CAPS = [[0.05, "Rumah ni dah"], [0.6, "*5 tahun* kosong."], [1.79, "Setiap bulan,"], [2.88, "dia *makan duit* kau."], [4.25, "*Cukai tanah,*"], [5.24, "*bil,*"], [5.87, "*atap bocor.*"], [6.95, "Belum lagi risiko"], [7.9, "kena *pecah masuk!*"], [9.55, "Nak *jual?*"], [10.24, "Tak tahu mula"], [10.9, "dari mana."], [11.7, "Nak *baiki?*"], [12.47, "Takde masa."], [13.4, "Nak *sewa?*"], [14.26, "Penat urus."], [15.25, "Akhirnya..."], [16.07, "biar je."], [16.9, "Rumah *makin teruk.*"], [19.05, "Sebab tu"], [19.63, "*kami* ada."], [20.44, "Kami bantu"], [21.19, "*cari pembeli,*"], [22.27, "*repair rumah,*"], [23.32, "dan *percepatkan jualan!*"], [25.75, "Dah tak larat?"], [26.7, "Klik *link di bio,*"], [28.02, "jom *berbincang!*"]];
+const CAPS = [[0, "*WEH!*"], [0.38, "Rumah kosong ni"], [1.11, "tengah *curi duit* kau..."], [2.26, "*SETIAP BULAN!*"], [4.25, "*Cukai tanah,*"], [5.24, "*bil,*"], [5.87, "*atap bocor.*"], [6.95, "Belum lagi risiko"], [7.9, "kena *pecah masuk!*"], [9.55, "Nak *jual?*"], [10.24, "Tak tahu mula"], [10.9, "dari mana."], [11.7, "Nak *baiki?*"], [12.47, "Takde masa."], [13.4, "Nak *sewa?*"], [14.26, "Penat urus."], [15.25, "Akhirnya..."], [16.07, "biar je."], [16.9, "Rumah *makin teruk.*"], [19.05, "Sebab tu"], [19.63, "*kami* ada."], [20.44, "Kami bantu"], [21.19, "*cari pembeli,*"], [22.27, "*repair rumah,*"], [23.32, "dan *percepatkan jualan!*"], [25.75, "Dah tak larat?"], [26.7, "Klik *link di bio,*"], [28.02, "jom *berbincang!*"]];
 function captions(t) {
   let idx = -1;
   for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0]) idx = i;
@@ -369,8 +370,8 @@ function captions(t) {
   let spans = '';
   parts.forEach((p, i) => { if (p) spans += `<tspan fill="${i % 2 ? '#ffd43b' : '#fff'}">${p}</tspan>`; });
   const len = s.replace(/\*/g, '').length;
-  const size = len > 22 ? 70 : 82;
-  const sc = back(P(t, at, .18)) * .25 + .75;
+  const size = len > 22 ? 70 : len <= 6 ? 130 : 82;
+  const sc = at === 0 ? 1 : back(P(t, at, .18)) * .25 + .75;
   const cx = 540, cy = 1545;
   return G(`translate(${cx} ${cy}) scale(${sc.toFixed(3)})`, `<text x="0" y="0" font-family="Baloo, sans-serif" font-size="${size}" font-weight="800" text-anchor="middle" word-spacing="14" xml:space="preserve" stroke="${INK}" stroke-width="16" paint-order="stroke" stroke-linejoin="round">${spans}</text>`);
 }
@@ -379,26 +380,74 @@ function captions(t) {
 const SFX = [];
 const sfx = (t, type) => SFX.push({ t, type });
 
-function scene1(t) { // 0–4.2
-  sfx(0, 'whoosh'); sfx(0.35, 'pop'); sfx(0.6, 'tick'); sfx(0.85, 'tick'); sfx(1.1, 'tick'); sfx(1.35, 'thud'); [2.8, 3.0, 3.2, 3.4, 3.6].forEach(x => sfx(x, 'coin'));
-  const z = lerp(1, 1.13, eio(P(t, 0, 4.2)));
-  let world = coconut(960, FLOOR, 1, t) + house({ x: 470, y: FLOOR, s: 1, state: 'old', lock: true });
-  // leaves blowing
-  for (let i = 0; i < 4; i++) {
-    const p = ((t * .35 + i * .27) % 1);
-    const lx = -60 + p * 1200, ly = 1180 + i * 40 + Math.sin(p * 12 + i) * 30;
-    world += G(`translate(${n(lx)} ${n(ly)}) rotate(${n(p * 720)})`, path('M-14 0 Q0 -12 14 0 Q0 12 -14 0 Z', '#b08a3e', { sw: 3 }));
+function wallet(x, y, open) {
+  let g = rect(x - 40, y - 28, 80, 56, '#8a5a34', { rx: 10, sw: 5 });
+  if (open) g += path(`M${x - 40} ${y - 26} L${x - 30} ${y - 58} L${x + 30} ${y - 58} L${x + 40} ${y - 26} Z`, '#a8724a', { sw: 5 });
+  else g += path(`M${x - 40} ${y - 6} L${x + 40} ${y - 6}`, 'none', { sw: 4 }) + circ(x + 24, y - 6, 6, '#f2c14e', { sw: 3 });
+  return g;
+}
+function note(x, y, rot) {
+  return G(`translate(${n(x)} ${n(y)}) rotate(${n(rot)})`, rect(-42, -24, 84, 48, '#7cc576', { rx: 6, sw: 4.5 }) + circ(0, 0, 13, '#a8dca0', { sw: 3 }) + txt(-28, 8, 'RM', { size: 20, weight: 700, font: 'Baloo' }));
+}
+// angry house face overlay (house at x=HX, s=HS)
+function houseFace(HX, HS, t, mouth) {
+  let g = '';
+  const glow = .55 + .25 * Math.sin(t * 10);
+  for (const wx of [-215, 215]) {
+    g += rect(wx - 50, -388, 100, 136, `rgba(229,72,77,${glow.toFixed(2)})`, { stroke: 'none' });
+    g += ell(wx, -312, 36, 42, '#fff', { sw: 5 }) + circ(wx + 12, -306, 15, INK, { stroke: 'none' }) + circ(wx + 17, -312, 4, '#fff', { stroke: 'none' });
+    const inner = wx < 0 ? 1 : -1; // toward centre
+    g += line(wx - inner * 56, -392, wx + inner * 44, -352, INK, 14);
   }
-  // coins flying out
-  for (let i = 0; i < 6; i++) {
-    const st = 2.8 + i * .2, p = P(t, st, 1.1);
-    if (t >= st && p < 1) world += coin(470 + (i - 2.5) * 50 + (i - 2.5) * 140 * p, 1050 - 520 * eout(p), .9 + .3 * p, 1 - p * p);
+  // mouth on the door
+  const h = 18 + mouth * 120, cy = -262;
+  if (mouth < .05) g += path(`M-46 ${cy} Q0 ${cy + 26} 46 ${cy - 12}`, 'none', { sw: 9 });
+  else {
+    g += rect(-56, cy - h / 2, 112, h, '#2a0f0f', { rx: 22, sw: 6 });
+    let teeth = '';
+    for (let i = 0; i < 4; i++) { const x = -48 + i * 26; teeth += path(`M${x} ${n(cy - h / 2 + 2)} l13 18 l13 -18 Z`, '#fff', { sw: 3 }) + path(`M${x} ${n(cy + h / 2 - 2)} l13 -16 l13 16 Z`, '#fff', { sw: 3 }); }
+    g += teeth + (h > 60 ? ell(0, cy + h / 2 - 16, 30, 11, '#e85d75', { stroke: 'none' }) : '');
   }
-  let g = bgOutdoor(t) + G(`translate(470 1150) scale(${z.toFixed(4)}) translate(-470 -1150)`, world);
+  return G(`translate(${HX} ${FLOOR}) scale(${HS})`, g);
+}
+function scene1(t) { // 0–4.2  HOOK
+  const HX = 345, HS = .95, MX = HX, MY = FLOOR - 262 * HS, WX = 712, WY = 1062;
+  sfx(0, 'thud'); sfx(0, 'whoosh'); sfx(2.26, 'thud'); sfx(3.1, 'boing');
+  const items = []; for (let i = 0; i < 9; i++) items.push(1.1 + i * .2);
+  items.forEach(st => { sfx(st, 'coin'); sfx(st + .45, 'chomp'); });
+  // camera slam + shake
+  const z = 1 + .32 * (1 - eout(P(t, 0, .32))) + .05 * eio(P(t, .4, 3.8));
+  let sh = Math.sin(t * 95) * 16 * (1 - P(t, 0, .4));
+  if (t > 2.26) sh += Math.sin(t * 90) * 12 * (1 - P(t, 2.26, .4));
+  let mouth = 0;
+  if (t > 1.0 && t < 3.05) mouth = .35 + .65 * Math.abs(Math.sin((t - 1.0) * 7.85));
+  let world = house({ x: HX, y: FLOOR, s: HS, state: 'old', lock: false }) + houseFace(HX, HS, t, mouth);
+  // wallet (behind owner's hand)
+  world += wallet(WX, WY, t > 3.0);
+  const pose = t < 3.0 ? 'give' : 'surprised';
+  world += actor({ x: 905, s: 1.2, face: -1, outfit: 'owner', shirt: '#e07a3f', pose: 'give', expr: 'surprised', keys: [{ at: .5, expr: 'worried', sweat: true }, { at: 3.05, pose: 'sad', expr: 'sad', sweat: true }] }, t);
+  if (t > 3.05) world = world.replace(wallet(WX, WY, true), '') + wallet(WX - 10, WY + 40, true);
+  // money stream wallet -> mouth
+  items.forEach((st, i) => {
+    const p = P(t, st, .45);
+    if (t >= st && p < 1) {
+      const x = lerp(WX, MX, p), y = lerp(WY - 20, MY, p) - Math.sin(p * Math.PI) * 190;
+      world += i % 2 ? coin(x, y, .9) : note(x, y, p * 360 + i * 40);
+    }
+    const q = P(t, st + .45, .6);
+    if (t >= st + .45 && q < 1) world += `<g opacity="${(1 - q).toFixed(2)}">${txt(MX + (i % 3 - 1) * 60, MY - 110 - q * 90, '-RM', { size: 46, weight: 800, fill: '#e5484d', anchor: 'middle', font: 'Baloo', stroke: '#fff', sw: 8 })}</g>`;
+  });
+  // moth from empty wallet
+  if (t > 3.1) {
+    const p = P(t, 3.1, 1.1), mx = WX - 10 + Math.sin(p * 9) * 40, my = WY - 10 - p * 300, fl = .3 + .7 * Math.abs(Math.sin(t * 30));
+    world += G(`translate(${n(mx)} ${n(my)}) scale(1.7)`, ell(-14, 0, 16, 22 * fl, '#cfc7bb', { sw: 3.5 }) + ell(14, 0, 16, 22 * fl, '#cfc7bb', { sw: 3.5 }) + ell(0, 2, 6, 14, '#7d7468', { sw: 3 }));
+  }
+  let g = bgOutdoor(t) + G(`translate(${n(sh)} 0) translate(520 1100) scale(${z.toFixed(4)}) translate(-520 -1100)`, world);
   g += badge();
-  const yrs = 1 + Math.floor(4 * P(t, .5, .85));
-  g += popAt(t, .3, 290, 320, card(40, 240, 570, 170, txt(75, 300, 'Rumah arwah ayah', { size: 36, weight: 500, fill: '#555' }) + txt(75, 375, `${yrs} TAHUN KOSONG`, { size: 60, weight: 800, fill: '#e5484d', font: 'Baloo' })));
-  if (t > 1.35) g += popAt(t, 1.35, 850, 330, G('rotate(-8 850 330)', rect(690, 280, 320, 100, 'none', { rx: 14, sw: 8, stroke: '#e5484d' }) + txt(850, 350, 'TERBIAR!', { size: 62, weight: 800, fill: '#e5484d', anchor: 'middle', font: 'Baloo' })), .25);
+  const m = Math.round(lerp(12, 60, eio(P(t, .1, 2.1))));
+  g += G(`translate(${n(sh * .5)} 0)`, card(40, 240, 570, 170, txt(75, 300, 'Rumah arwah ayah', { size: 36, weight: 500, fill: '#555' }) + txt(75, 375, `KOSONG ${m} BULAN`, { size: 60, weight: 800, fill: '#e5484d', font: 'Baloo' })));
+  if (t > 2.26) g += popAt(t, 2.26, 860, 330, G('rotate(-9 860 330)', rect(700, 270, 320, 116, 'rgba(255,255,255,.85)', { rx: 16, sw: 9, stroke: '#e5484d' }) + txt(860, 358, 'RUGI!', { size: 86, weight: 800, fill: '#e5484d', anchor: 'middle', font: 'Baloo' })), .25);
+  if (t > 2.26) g += rect(0, 0, W, H, `rgba(229,72,77,${(.28 * (1 - P(t, 2.26, .35))).toFixed(3)})`, { stroke: 'none' });
   return g;
 }
 
