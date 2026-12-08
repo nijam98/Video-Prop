@@ -220,11 +220,12 @@ function bgOutdoor(t) {
     const x = cx + Math.sin(t * .3 + cx) * 12;
     g += G(`translate(${n(x)} ${cy}) scale(${sc})`, path('M-90 20 Q-95 -20 -50 -18 Q-35 -55 5 -45 Q40 -70 65 -30 Q105 -28 95 20 Z', '#fff', { sw: 4, stroke: '#d8d2c4' }));
   }
-  // far bushes
-  g += path(`M0 ${FLOOR} Q60 ${FLOOR - 70} 140 ${FLOOR - 30} Q220 ${FLOOR - 95} 320 ${FLOOR - 25} L320 ${FLOOR} Z`, '#a9cf8f', { sw: 4 });
-  g += path(`M700 ${FLOOR} Q780 ${FLOOR - 80} 880 ${FLOOR - 35} Q980 ${FLOOR - 100} 1080 ${FLOOR - 40} L1080 ${FLOOR} Z`, '#a9cf8f', { sw: 4 });
-  g += rect(-10, FLOOR, W + 20, H - FLOOR + 10, '#dfe8cc', { sw: 6 });
-  for (let i = 0; i < 9; i++) g += line(80 + i * 120, FLOOR + 60 + (i % 3) * 70, 110 + i * 120, FLOOR + 60 + (i % 3) * 70, '#c3d1aa', 5);
+  // taman: kerb, longkang, road
+  g += rect(-10, FLOOR, W + 20, 36, '#cfc8bb', { sw: 6 });
+  g += rect(-10, FLOOR + 36, W + 20, 22, '#7d8a8f', { sw: 4 });
+  for (let x = 20; x < W; x += 70) g += line(x, FLOOR + 38, x, FLOOR + 56, '#5f6b70', 3);
+  g += rect(-10, FLOOR + 58, W + 20, H - FLOOR, '#d8d6d0', { sw: 4 });
+  for (let x = 40; x < W; x += 220) g += rect(x, FLOOR + 360, 120, 16, '#f4f2ec', { stroke: 'none' });
   return g;
 }
 function coconut(x, y, s, t) {
@@ -242,72 +243,69 @@ function coconut(x, y, s, t) {
 function grassTuft(x, y, h, c = '#6fbf5a') {
   return path(`M${x - 18} ${y} Q${x - 22} ${y - h * .6} ${x - 30} ${y - h} Q${x - 8} ${y - h * .5} ${x} ${y - h * 1.15} Q${x + 8} ${y - h * .5} ${x + 30} ${y - h * .9} Q${x + 20} ${y - h * .5} ${x + 18} ${y} Z`, c, { sw: 4 });
 }
-// kampung house. o: x,y,s,state,lock,grass,sag,t
-function house(o) {
-  const old = o.state === 'old';
-  const plank = old ? '#bba78c' : '#d08c4f', pline = old ? '#8f7b62' : '#9c5d2c';
-  const roofC = old ? '#8d6b57' : '#c9503a', gable = old ? '#c9b89f' : '#f0d9a8';
-  const shut = old ? '#7f8f86' : '#2f8f7b';
+// ---- rumah teres taman ----
+function tamanUnit(o, nb, paint) {
+  const old = o.state === 'old' && !nb;
+  const dull = o.state === 'old';
+  const wallC = nb ? paint : old ? '#d6ccb6' : '#f7e6c2';
+  const roofC = dull ? '#93695a' : '#cf5a3f', roofL = dull ? '#7a5446' : '#a8432d';
   let g = '';
-  if (!old) g += ell(0, -2, 460, 20, 'rgba(0,0,0,.08)', { stroke: 'none' });
-  for (const px of [-320, -160, 160, 320]) g += rect(px - 13, -168, 26, 168, old ? '#6e5948' : '#6b4630', { sw: 4.5 });
-  g += rect(-360, -182, 720, 22, old ? '#7c6450' : '#7a4a2c');
-  g += rect(-330, -425, 660, 245, plank);
-  for (let x = -330 + 33; x < 330; x += 33) g += line(x, -423, x, -182, pline, 3);
-  if (old) { // missing plank + crack
-    g += rect(-100, -300, 33, 90, '#4a3a2e', { sw: 3 });
-    g += pl([[140, -425], [128, -390], [146, -360], [132, -330]], INK, 4);
-  }
-  // windows
-  for (const wx of [-215, 215]) {
-    g += rect(wx - 52, -390, 104, 140, old ? '#3d3129' : '#ffe9b0');
-    if (!old) g += path(`M${wx - 52} -390 Q${wx - 20} -330 ${wx - 30} -250 L${wx - 52} -250 Z`, '#e86f5a', { sw: 3.5 }) + path(`M${wx + 52} -390 Q${wx + 20} -330 ${wx + 30} -250 L${wx + 52} -250 Z`, '#e86f5a', { sw: 3.5 });
-    for (const bx of [-26, 0, 26]) g += line(wx + bx, -388, wx + bx, -252, old ? '#8b7d6f' : '#7a4a2c', 4);
-    g += rect(wx - 102, -390, 50, 140, shut, { sw: 4.5 });
-    g += line(wx - 96, -320, wx - 58, -320, INK, 3);
-    if (old && wx > 0) g += G(`rotate(24 ${wx + 52} -390)`, rect(wx + 52, -390, 50, 140, shut, { sw: 4.5 }));
-    else g += rect(wx + 52, -390, 50, 140, shut, { sw: 4.5 });
-    g += line(wx - 62, -250, wx + 62, -250, INK, 6);
-  }
-  if (old) { // cobweb
-    const cx = -267, cy = -390;
-    g += pl([[cx, cy + 50], [cx, cy], [cx + 50, cy]], '#eee', 2.5) + line(cx, cy, cx + 40, cy + 40, '#eee', 2.5) + path(`M${cx} ${cy + 22} Q${cx + 14} ${cy + 14} ${cx + 22} ${cy}`, 'none', { stroke: '#eee', sw: 2.5 }) + path(`M${cx} ${cy + 40} Q${cx + 26} ${cy + 26} ${cx + 40} ${cy}`, 'none', { stroke: '#eee', sw: 2.5 });
-  }
-  // door
-  g += rect(-52, -362, 104, 182, old ? '#7a5a44' : '#8a4b2a');
-  g += rect(-38, -346, 76, 70, 'none', { sw: 3.5 }) + rect(-38, -262, 76, 66, 'none', { sw: 3.5 });
-  if (o.lock) {
-    g += path('M14 -282 v-14 a14 14 0 0 1 28 0 v14', 'none', { sw: 5, stroke: '#555' });
-    g += rect(8, -284, 40, 32, '#d9a43a', { rx: 6, sw: 4.5 }) + circ(28, -270, 4, INK, { stroke: 'none' });
-    g += pl([[-52, -275], [10, -270]], '#777', 5);
-  } else g += circ(34, -270, 6, '#f2c14e', { sw: 3 });
-  // tangga with tiles
-  for (let i = 0; i < 4; i++) {
-    const y = -180 + i * 45, w = 150 + i * 26;
-    g += rect(-w / 2, y, w, 45, old ? '#d6d0c2' : '#f5f1e6', { sw: 4.5 });
-    for (let tx = -w / 2 + 12; tx < w / 2 - 10; tx += 26) g += path(`M${tx + 7} ${y + 10} l7 12 l-7 12 l-7 -12 Z`, old ? '#9fb0bb' : '#3f7fc4', { stroke: 'none' });
-  }
-  // roof
-  let rf = '';
-  rf += path('M-440 -400 L0 -655 L440 -400 Z', roofC, { sw: 6 });
-  rf += path('M-352 -425 L0 -612 L352 -425 Z', gable, { sw: 5 });
-  for (let x = -300; x <= 300; x += 40) { const top = -612 + Math.abs(x) * (187 / 352); g += ''; rf += line(x, top + 6, x, -428, old ? '#a8977f' : '#d6b27a', 3); }
-  rf += path('M-28 -540 L0 -566 L28 -540 L0 -514 Z', old ? '#5a4a3c' : '#7a4a2c', { sw: 4 });
-  rf += line(-446, -398, 446, -398, INK, 8);
-  if (old) rf += path('M210 -485 l46 -20 l14 30 l-46 20 Z', '#6d8a91', { sw: 4 }) + circ(-250, -470, 10, '#a0522d', { stroke: 'none' }) + circ(-215, -490, 7, '#a0522d', { stroke: 'none' }) + circ(300, -440, 9, '#a0522d', { stroke: 'none' });
+  let roof = path('M-300 -330 L-238 -455 L238 -455 L300 -330 Z', roofC, { sw: 5 });
+  for (let y = -355; y > -450; y -= 24) { const k = (-330 - y) / 125; roof += line(-300 + 62 * k, y, 300 - 62 * k, y, roofL, 3); }
+  if (old) roof += path('M150 -360 q30 -6 52 4 q-8 22 -40 18 Z', '#5f7d62', { sw: 3 }) + path('M-210 -380 q24 -8 40 6 q-12 16 -36 10 Z', '#5f7d62', { sw: 3 });
   const sag = o.sag || 0;
-  g += G(`rotate(${n(sag * 4)} -440 -400) translate(0 ${n(sag * 10)})`, rf);
-  // grass / pots
-  const gr = o.grass === undefined ? (old ? 1 : 0) : o.grass;
-  if (gr > 0) for (const [gx, gh] of [[-400, 70], [-320, 90], [-230, 60], [-150, 85], [140, 75], [230, 95], [320, 80], [410, 65]]) g += grassTuft(gx, 0, gh * gr);
-  if (!old) for (const px of [-130, 130]) g += path(`M${px - 26} -50 L${px + 26} -50 L${px + 18} 0 L${px - 18} 0 Z`, '#c8643c', { sw: 4.5 }) + circ(px - 12, -66, 16, '#4fae5a', { sw: 4 }) + circ(px + 12, -70, 18, '#4fae5a', { sw: 4 }) + circ(px, -86, 8, '#f25f7a', { sw: 3 });
+  g += G(`rotate(${n(sag * 3)} -300 -330) translate(0 ${n(sag * 8)})`, roof);
+  g += rect(-300, -335, 600, 335, wallC, { sw: 5 });
+  if (old) for (const sx of [-170, 170]) g += path(`M${sx - 50} -125 q8 50 -4 90 l18 0 q-6 -50 8 -90 Z`, 'rgba(90,70,50,.22)', { stroke: 'none' });
+  // porch canopy + pillars
+  g += rect(-306, -302, 612, 28, old ? '#c4b8a1' : '#fffaf0', { sw: 5 });
+  for (const px of [-292, 262]) g += rect(px, -274, 30, 274, old ? '#cbbfa8' : '#fffaf0', { sw: 4.5 });
+  // windows with grille
+  for (const wx of [-170, 170]) {
+    g += rect(wx - 80, -250, 160, 125, nb ? '#a9c6d4' : old ? '#56656c' : '#bfe1f2', { sw: 5 });
+    for (let k = -2; k <= 2; k++) g += line(wx + k * 32, -248, wx + k * 32, -127, nb ? '#7c8f99' : old ? '#8d9aa0' : '#5c6f78', 3);
+    g += line(wx - 78, -188, wx + 78, -188, nb ? '#7c8f99' : old ? '#8d9aa0' : '#5c6f78', 3);
+    if (old && wx > 0) g += pl([[wx + 20, -246], [wx + 4, -212], [wx + 30, -190], [wx + 12, -160]], '#dfe8ec', 3);
+    g += rect(wx - 88, -128, 176, 12, wallC, { sw: 4 });
+  }
+  // door + grille door
+  g += rect(-55, -240, 110, 238, old ? '#7d5c45' : nb ? '#8a6b52' : '#8a4b2a', { sw: 5 });
+  g += rect(-40, -222, 80, 90, 'none', { sw: 3 }) + rect(-40, -118, 80, 96, 'none', { sw: 3 });
+  for (let x = -45; x <= 45; x += 18) g += line(x, -238, x, -4, old ? '#55504a' : '#2f2f2f', 3);
+  // number plate
+  if (!nb) g += rect(266, -230, 22, 30, '#fff', { sw: 3 }) + txt(277, -208, '27', { size: 16, weight: 700, anchor: 'middle', font: 'Baloo' });
+  // fence: low wall + grille + gate
+  g += rect(-300, -40, 600, 40, old ? '#cfc6b4' : '#ece3d2', { sw: 4.5 });
+  g += line(-300, -92, 300, -92, INK, 5);
+  for (let x = -285; x < 300; x += 30) g += line(x, -92, x, -40, old ? '#5a554e' : INK, 3.5);
+  g += line(-300, -66, 300, -66, old ? '#5a554e' : INK, 3);
+  if (o.lock && !nb) g += pl([[-30, -78], [0, -62], [30, -78]], '#888', 5) + rect(-14, -66, 28, 24, '#d9a43a', { rx: 4, sw: 4 }) + path('M-8 -66 v-8 a8 8 0 0 1 16 0 v8', 'none', { sw: 4, stroke: '#555' });
+  if (old) {
+    g += path('M-140 -6 l38 -10 l6 8 l-36 10 Z M-120 -2 l40 -4 l2 8 l-40 4 Z', '#f2f0ea', { sw: 3 }); // flyers
+    const gr = o.grass === undefined ? 1 : o.grass;
+    for (const [gx, gh] of [[-260, 60], [-200, 45], [-80, 55], [90, 50], [200, 62], [270, 44]]) g += grassTuft(gx, 0, gh * gr);
+    g += path('M220 -28 l26 0 l-4 26 l-18 0 Z', '#a8643f', { sw: 3.5 }) + pl([[233, -28], [226, -50], [238, -60]], '#8a7a55', 3.5);
+  } else if (!nb) {
+    for (const px of [-230, 230]) g += path(`M${px - 22} -84 L${px + 22} -84 L${px + 16} -40 L${px - 16} -40 Z`, '#c8643c', { sw: 4 }) + circ(px - 10, -98, 15, '#4fae5a', { sw: 3.5 }) + circ(px + 10, -102, 16, '#4fae5a', { sw: 3.5 }) + circ(px, -116, 7, '#f25f7a', { sw: 3 });
+  }
+  return g;
+}
+function house(o) {
+  let g = '';
+  g += G('translate(-600 0)', tamanUnit(o, true, o.state === 'old' ? '#cbd9db' : '#cfe7ee'));
+  g += G('translate(600 0)', tamanUnit(o, true, o.state === 'old' ? '#ddd0d9' : '#f1dbe8'));
+  g += tamanUnit(o, false);
+  for (const wx of [-300, 300, -900, 900]) g += rect(wx - 10, -470, 20, 140, '#ebe4d6', { sw: 4.5 });
   return G(`translate(${n(o.x)} ${n(o.y)}) scale(${o.s})`, g);
+}
+function streetLamp(x, y) {
+  return rect(x - 8, y - 560, 16, 560, '#8d96a0', { sw: 4 }) + path(`M${x} ${y - 556} q0 -40 -60 -40 l-20 0`, 'none', { sw: 10, stroke: INK }) + path(`M${x} ${y - 556} q0 -40 -60 -40 l-20 0`, 'none', { sw: 4, stroke: '#8d96a0' }) + path(`M${x - 110} ${y - 600} l60 0 l-8 20 l-44 0 Z`, '#ffe9a0', { sw: 4 });
 }
 function coin(x, y, s = 1, op = 1) {
   return `<g opacity="${op.toFixed(3)}" transform="translate(${n(x)} ${n(y)}) scale(${s})">${circ(0, 0, 34, '#f6c343', { sw: 5 })}${circ(0, 0, 24, 'none', { sw: 3, stroke: '#c9971f' })}${txt(0, 10, 'RM', { size: 26, weight: 700, anchor: 'middle', font: 'Baloo' })}</g>`;
 }
 function badge() {
-  return rect(40, 150, 300, 58, INK, { rx: 29, sw: 0 }) + txt(190, 189, 'RUMAH KAMPUNG', { size: 28, weight: 700, fill: '#fff', anchor: 'middle', font: 'Fredoka' });
+  return rect(40, 150, 300, 58, INK, { rx: 29, sw: 0 }) + txt(190, 189, 'RUMAH TAMAN', { size: 28, weight: 700, fill: '#fff', anchor: 'middle', font: 'Fredoka' });
 }
 function bgIndoor(t, warm, deco = true) {
   const wall = warm ? '#fff3dd' : '#efebe4';
@@ -345,7 +343,7 @@ function phone(x, y) { return rect(x - 34, y - 12, 68, 14, '#333', { rx: 4, sw: 
 function papers(x, y, rot = 0) { return G(`rotate(${rot} ${x} ${y})`, rect(x - 50, y - 8, 100, 10, '#fff', { sw: 3.5 })); }
 
 function wallFrame(cx, cy) {
-  return rect(cx - 110, cy - 85, 220, 170, '#8a5a3a', { sw: 5 }) + rect(cx - 92, cy - 67, 184, 134, '#e6e0cf', { sw: 3 }) + house({ x: cx, y: cy + 55, s: .19, state: 'old', grass: .6 });
+  return rect(cx - 110, cy - 85, 220, 170, '#8a5a3a', { sw: 5 }) + rect(cx - 92, cy - 67, 184, 134, '#e6e0cf', { sw: 3 }) + `<clipPath id="wf${cx}"><rect x="${cx - 92}" y="${cy - 67}" width="184" height="134"/></clipPath><g clip-path="url(#wf${cx})">${house({ x: cx, y: cy + 62, s: .26, state: 'old', grass: .6 })}</g>` + rect(cx - 92, cy - 67, 184, 134, 'none', { sw: 3 });
 }
 // option card (scene 3)
 function optCard(cx, cy, label, icon) {
@@ -360,7 +358,7 @@ function checkMark(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, c
 function crossMark(x, y, s = 1) { return G(`translate(${x} ${y}) scale(${s})`, circ(0, 0, 24, '#e5484d', { sw: 4.5 }) + line(-9, -9, 9, 9, '#fff', 6) + line(9, -9, -9, 9, '#fff', 6)); }
 
 // ---------- captions ----------
-const CAPS = [[0, "*WEH!*"], [0.38, "Rumah kosong ni"], [1.11, "tengah *curi duit* kau..."], [2.26, "*SETIAP BULAN!*"], [4.25, "*Cukai tanah,*"], [5.24, "*bil,*"], [5.87, "*atap bocor.*"], [6.95, "Belum lagi risiko"], [7.9, "kena *pecah masuk!*"], [9.55, "Nak *jual?*"], [10.24, "Tak tahu mula"], [10.9, "dari mana."], [11.7, "Nak *baiki?*"], [12.47, "Takde masa."], [13.4, "Nak *sewa?*"], [14.26, "Penat urus."], [15.25, "Akhirnya..."], [16.07, "biar je."], [16.9, "Rumah *makin teruk.*"], [19.05, "Sebab tu"], [19.63, "*kami* ada."], [20.44, "Kami bantu"], [21.19, "*cari pembeli,*"], [22.27, "*repair rumah,*"], [23.32, "dan *percepatkan jualan!*"], [25.75, "Dah tak larat?"], [26.7, "Klik *link di bio,*"], [28.02, "jom *berbincang!*"]];
+const CAPS = [[0, "*WEH!*"], [0.38, "Rumah kosong ni"], [1.11, "tengah *curi duit* kau..."], [2.26, "*SETIAP BULAN!*"], [4.25, "*Cukai tanah,*"], [5.24, "*bil,*"], [5.87, "*atap bocor.*"], [6.95, "Belum lagi risiko"], [7.9, "kena *pecah masuk!*"], [9.55, "Nak *jual?*"], [10.24, "Tak tahu mula"], [10.9, "dari mana."], [11.7, "Nak *baiki?*"], [12.47, "Takde masa."], [13.4, "Nak *sewa?*"], [14.26, "Penat urus."], [15.25, "Akhirnya..."], [16.07, "biar je."], [16.9, "Rumah *makin teruk.*"], [19.05, "Sebab tu"], [19.63, "*kami* ada."], [20.44, "Kami bantu"], [21.19, "*cari pembeli,*"], [22.27, "*repair rumah,*"], [23.32, "dan *percepatkan jualan!*"], [25.7, "Rumah taman?"], [26.36, "*Kami utamakan!*"], [27.35, "Klik *link di bio,*"], [28.52, "jom *berbincang!*"]];
 function captions(t) {
   let idx = -1;
   for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0]) idx = i;
@@ -393,14 +391,13 @@ function note(x, y, rot) {
 function houseFace(HX, HS, t, mouth) {
   let g = '';
   const glow = .55 + .25 * Math.sin(t * 10);
-  for (const wx of [-215, 215]) {
-    g += rect(wx - 50, -388, 100, 136, `rgba(229,72,77,${glow.toFixed(2)})`, { stroke: 'none' });
-    g += ell(wx, -312, 36, 42, '#fff', { sw: 5 }) + circ(wx + 12, -306, 15, INK, { stroke: 'none' }) + circ(wx + 17, -312, 4, '#fff', { stroke: 'none' });
-    const inner = wx < 0 ? 1 : -1; // toward centre
-    g += line(wx - inner * 56, -392, wx + inner * 44, -352, INK, 14);
+  for (const wx of [-170, 170]) {
+    g += rect(wx - 78, -248, 156, 121, `rgba(229,72,77,${glow.toFixed(2)})`, { stroke: 'none' });
+    g += ell(wx, -186, 38, 44, '#fff', { sw: 5 }) + circ(wx + 13, -180, 16, INK, { stroke: 'none' }) + circ(wx + 18, -186, 4, '#fff', { stroke: 'none' });
+    const inner = wx < 0 ? 1 : -1;
+    g += line(wx - inner * 70, -262, wx + inner * 50, -222, INK, 15);
   }
-  // mouth on the door
-  const h = 18 + mouth * 120, cy = -262;
+  const h = 18 + mouth * 120, cy = -140;
   if (mouth < .05) g += path(`M-46 ${cy} Q0 ${cy + 26} 46 ${cy - 12}`, 'none', { sw: 9 });
   else {
     g += rect(-56, cy - h / 2, 112, h, '#2a0f0f', { rx: 22, sw: 6 });
@@ -411,7 +408,7 @@ function houseFace(HX, HS, t, mouth) {
   return G(`translate(${HX} ${FLOOR}) scale(${HS})`, g);
 }
 function scene1(t) { // 0–4.2  HOOK
-  const HX = 345, HS = .95, MX = HX, MY = FLOOR - 262 * HS, WX = 712, WY = 1062;
+  const HX = 330, HS = 1.3, MX = HX, MY = FLOOR - 140 * HS, WX = 712, WY = 1062;
   sfx(0, 'thud'); sfx(0, 'whoosh'); sfx(2.26, 'thud'); sfx(3.1, 'boing');
   const items = []; for (let i = 0; i < 9; i++) items.push(1.1 + i * .2);
   items.forEach(st => { sfx(st, 'coin'); sfx(st + .45, 'chomp'); });
@@ -455,20 +452,20 @@ function scene2(t) { // 4.2–9.5 (local)
   const T0 = 4.2;
   sfx(T0, 'whoosh'); sfx(T0 + 0.05, 'pop'); sfx(T0 + 1.04, 'pop'); sfx(T0 + 1.67, 'pop'); sfx(T0 + 3.88, 'alarm');
   for (let k = 0; k < 6; k++) sfx(T0 + 1.6 + k * .55, 'drip');
-  let g = bgOutdoor(t + T0) + coconut(960, FLOOR, 1, t + T0) + house({ x: 470, y: FLOOR, s: 1, state: 'old', lock: true, grass: 1 + .5 * eout(P(t, 2.4, 1.2)) });
+  let g = bgOutdoor(t + T0) + house({ x: 470, y: FLOOR, s: 1.35, state: 'old', lock: true, grass: 1 + .5 * eout(P(t, 2.4, 1.2)) }) + streetLamp(1010, FLOOR + 30);
   // pail + drips
   g += path(`M600 ${FLOOR - 70} L670 ${FLOOR - 70} L660 ${FLOOR - 4} L610 ${FLOOR - 4} Z`, '#7aa6c7', { sw: 5 }) + line(596, FLOOR - 70, 674, FLOOR - 70, INK, 7);
   for (let k = 0; k < 6; k++) {
     const st = 1.6 + k * .55, p = P(t, st, .5);
-    if (t >= st && p < 1) g += path(`M635 ${n(960 + p * 320)} q11 16 0 26 q-11 -10 0 -26 Z`, '#5fb8f0', { sw: 3.5 });
+    if (t >= st && p < 1) g += path(`M635 ${n(925 + p * 355)} q11 16 0 26 q-11 -10 0 -26 Z`, '#5fb8f0', { sw: 3.5 });
   }
   // warning
-  if (t > 3.6) { const sh = Math.sin(t * 40) * 4 * (1 - P(t, 3.6, .8)); g += popAt(t, 3.6, 470, 860, G(`translate(${n(sh)} 0)`, path('M470 790 L540 910 L400 910 Z', '#ffcf3a', { sw: 6 }) + txt(470, 900, '!', { size: 90, weight: 800, anchor: 'middle', font: 'Baloo' }))); }
+  if (t > 3.6) { const sh = Math.sin(t * 40) * 4 * (1 - P(t, 3.6, .8)); g += popAt(t, 3.6, 470, 680, G(`translate(${n(sh)} 0)`, path('M470 610 L540 730 L400 730 Z', '#ffcf3a', { sw: 6 }) + txt(470, 720, '!', { size: 90, weight: 800, anchor: 'middle', font: 'Baloo' }))); }
   // owner
   g += actor({ x: 1200, s: 1.25, outfit: 'owner', shirt: '#e07a3f', blinkOff: .4, keys: [{ at: 0, x: 860, dur: 1.3, face: -1 }, { at: 1.4, expr: 'worried' }, { at: 3.6, pose: 'surprised', expr: 'surprised', sweat: true }] }, t);
   g += badge();
   // problem list card
-  const items = [[0.05, 'Cukai tanah'], [1.04, 'Bil air & elektrik'], [1.67, 'Atap bocor'], [3.88, 'Risiko pecah masuk']];
+  const items = [[0.05, 'Cukai pintu & tanah'], [1.04, 'Bil air & elektrik'], [1.67, 'Atap bocor'], [3.88, 'Risiko pecah masuk']];
   let inner = rect(64, 250, 200, 52, '#ffe1e1', { rx: 16, sw: 0 }) + txt(164, 288, 'MASALAH', { size: 32, weight: 700, fill: '#e5484d', anchor: 'middle' });
   items.forEach(([at, s], i) => { const y = 350 + i * 68; inner += popAt(t, at, 100, y - 12, crossMark(100, y - 12, .9) + txt(140, y, s, { size: 40, weight: 600 })); });
   g += popAt(t, 0.05, 300, 420, card(40, 230, 540, 380, inner), .3);
@@ -498,7 +495,7 @@ function miniHouseCard(t) {
   const deg = eio(P(t, .8, 2.4));
   let ph = rect(-160, -150, 320, 260, '#e9e4d6', { sw: 4 });
   ph += `<clipPath id="pc"><rect x="-160" y="-150" width="320" height="260"/></clipPath>`;
-  let inner = rect(-160, 60, 320, 60, '#d4ddc0', { stroke: 'none' }) + house({ x: 0, y: 80, s: .32, state: 'old', lock: true, grass: 1 + deg * 1.6, sag: deg });
+  let inner = rect(-160, 60, 320, 60, '#d4ddc0', { stroke: 'none' }) + house({ x: 0, y: 80, s: .4, state: 'old', lock: true, grass: 1 + deg * 1.6, sag: deg });
   if (deg > 0) inner += `<g opacity="${(deg * .5).toFixed(3)}">${rect(-160, -150, 320, 260, '#5a4a3a', { stroke: 'none' })}</g>`;
   ph += `<g clip-path="url(#pc)">${inner}</g>`;
   return G('translate(700 400) rotate(5)', rect(-190, -180, 380, 400, '#fff', { sw: 5 }) + ph + txt(0, 175, 'Makin teruk...', { size: 40, weight: 600, anchor: 'middle', fill: '#e5484d' }));
@@ -534,7 +531,7 @@ function scene5(t) { // 19.0–25.6
   sfx(T0, 'whoosh'); sfx(T0 + 1.5, 'pop'); sfx(T0 + 1.7, 'pop'); [2.19, 3.27, 4.6].forEach(x => sfx(T0 + x, 'ding'));
   let g = bgIndoor(t + T0, true, false);
   // frame of renewed house on wall
-  g += rect(400, 760, 260, 190, '#fff', { sw: 5 }) + `<g>${rect(412, 772, 236, 166, '#dff0ff', { sw: 3 })}${house({ x: 530, y: 930, s: .22, state: 'new' })}</g>`;
+  g += rect(400, 760, 260, 190, '#fff', { sw: 5 }) + `<clipPath id="s5f"><rect x="412" y="772" width="236" height="166"/></clipPath>${rect(412, 772, 236, 166, '#dff0ff', { sw: 3 })}<g clip-path="url(#s5f)">${house({ x: 530, y: 938, s: .3, state: 'new' })}</g>${rect(412, 772, 236, 166, 'none', { sw: 3 })}`;
   g += actor({ x: 290, s: 1.4, outfit: 'owner', shirt: '#e07a3f', expr: 'worried', blinkOff: .9, keys: [{ at: 1.2, expr: 'neutral' }, { at: 1.5, pose: 'shake', expr: 'happy' }, { at: 2.4, pose: 'stand', expr: 'happy' }] }, t);
   g += actor({ x: 1260, s: 1.4, outfit: 'consultant', shirt: '#f6d28b', face: -1, expr: 'happy', keys: [{ at: 0, x: 768, dur: 1.4, face: -1 }, { at: 1.5, pose: 'shake' }, { at: 2.4, pose: 'point_up' }, { at: 3.4, pose: 'explain' }] }, t);
   g += badge();
@@ -560,11 +557,11 @@ function scene6(t) { // 25.6–30
   for (let i = 0; i < 18; i++) { const a = rad(i * 20), b = rad(i * 20 + 10); rays += `<path d="M0 0 L${n(Math.cos(a) * 1800)} ${n(Math.sin(a) * 1800)} L${n(Math.cos(b) * 1800)} ${n(Math.sin(b) * 1800)} Z" fill="#ffe28a"/>`; }
   g += G(`translate(540 820) rotate(${n(rot)})`, rays);
   g += rect(-10, FLOOR, W + 20, H - FLOOR + 10, '#f3e3bb', { sw: 6 });
-  g += house({ x: 540, y: FLOOR, s: .62, state: 'new' });
+  g += house({ x: 540, y: FLOOR, s: .78, state: 'new' });
   g += actor({ x: 190, s: 1.2, outfit: 'owner', shirt: '#e07a3f', expr: 'happy', pose: 'wave' }, t);
   g += actor({ x: 890, s: 1.2, outfit: 'consultant', shirt: '#f6d28b', face: -1, expr: 'happy', pose: 'point_up', blinkOff: 1.2 }, t);
   g += badge();
-  g += popAt(t, .15, 540, 330, txt(540, 310, 'Dah tak larat urus', { size: 62, weight: 700, anchor: 'middle', fill: INK }) + txt(540, 410, 'RUMAH LAMA?', { size: 104, weight: 800, anchor: 'middle', fill: '#1f9d55', font: 'Baloo', stroke: '#fff', sw: 12 }));
+  g += popAt(t, .15, 540, 330, txt(540, 310, 'Kami utamakan', { size: 62, weight: 700, anchor: 'middle', fill: INK }) + txt(540, 410, 'RUMAH TAMAN', { size: 104, weight: 800, anchor: 'middle', fill: '#1f9d55', font: 'Baloo', stroke: '#fff', sw: 12 }));
   const bob = Math.sin(t * 6) * 6;
   g += popAt(t, .5, 540, 580, G(`translate(0 ${n(bob)})`, rect(150, 500, 780, 160, 'rgba(0,0,0,.18)', { rx: 80, stroke: 'none', extra: 'transform="translate(8 12)"' }) + rect(150, 500, 780, 160, '#22c55e', { rx: 80, sw: 6 }) + txt(540, 588, 'KLIK LINK DI BIO', { size: 66, weight: 800, anchor: 'middle', fill: '#fff', font: 'Baloo', stroke: INK, sw: 10 }) + txt(540, 636, 'JOM BERBINCANG', { size: 32, weight: 700, anchor: 'middle', fill: '#fff4a8' })));
   if (t > 1.0) for (const ax of [110, 970]) { const yy = 580 - Math.abs(Math.sin(t * 5)) * 30; g += popAt(t, 1.0, ax, yy, path(`M${ax} ${n(yy - 50)} L${ax + 34} ${n(yy - 8)} L${ax + 13} ${n(yy - 8)} L${ax + 13} ${n(yy + 40)} L${ax - 13} ${n(yy + 40)} L${ax - 13} ${n(yy - 8)} L${ax - 34} ${n(yy - 8)} Z`, '#ffd43b', { sw: 5 })); }
