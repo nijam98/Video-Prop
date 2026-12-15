@@ -16,8 +16,8 @@ os.makedirs(f"{PROJ}/assets/clips", exist_ok=True)
 os.makedirs(f"{PROJ}/assets/audio", exist_ok=True)
 os.makedirs(f"{PROJ}/data", exist_ok=True)
 
-def load(name):
-    w = wave.open(f"{AUD}/{name}_48k.wav")
+def load(name, suf="_dr"):
+    w = wave.open(f"{AUD}/{name}_48k{suf}.wav")
     a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
     return a.reshape(-1, 2)
 AUDIO = {k: load(v) for k, v in SRC.items()}
@@ -26,7 +26,8 @@ def rms_env(a, hop=0.01):
     m = a.mean(1); n = int(hop * SR)
     k = len(m) // n
     return np.sqrt((m[:k * n].reshape(k, n) ** 2).mean(1) + 1e-12)
-ENV = {k: rms_env(v) for k, v in AUDIO.items()}
+# cut points are snapped on the original audio (dereverbed audio is only used for the VO sound)
+ENV = {k: rms_env(load(v, "")) for k, v in SRC.items()}
 
 def snap(src, t, lo, hi):
     e = ENV[src]; i0 = max(0, int((t + lo) * 100)); i1 = min(len(e) - 1, int((t + hi) * 100))
@@ -129,7 +130,8 @@ for vid, V in VIDEOS.items():
     w = wave.open(raw, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(buf, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
-                    "highpass=f=85,afftdn=nf=-28,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=2,"
+                    "highpass=f=90,afftdn=nf=-30:nr=14,equalizer=f=320:t=q:w=1.0:g=-3,equalizer=f=3000:t=q:w=1.2:g=2,"
+                    "agate=threshold=0.012:ratio=1.6:range=0.35:attack=5:release=180,acompressor=threshold=-22dB:ratio=3:attack=4:release=90:makeup=2,"
                     "loudnorm=I=-15:TP=-1.5:LRA=8", "-ar", "48000", "-ac", "2",
                     f"{PROJ}/assets/audio/v{vid}_vo.wav"], check=True)
     data = {"id": vid, "title": V["title"], "duration": total, "shots": shots_out, "captions": caps_out}

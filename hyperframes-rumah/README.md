@@ -48,7 +48,8 @@ masalah. Isi sahaja [borang] kat bawah ni."
 - **SFX: DIBUANG atas permintaan** (`SFX_ON = False` dalam `scripts/gen.py`; fail asal masih di `assets/sfx/`). Dulu: whoosh (setiap cut), impact (tajuk hook), ding (harga/point utama),
   swish (label bilik), tick (kad point), riser + snap + shimmer (end card). `assets/sfx/`.
 - **Warna:** HDR iPhone (HLG) → SDR tonemap Hable + grade ringan.
-- **Suara:** high-pass, denoise, EQ kejelasan, compressor, loudness ≈ −15 LUFS.
+- **Suara:** buang gema dulu (`scripts/dereverb.py`: WPE 2-mic + penindasan gema lewat), kemudian high-pass, denoise,
+  potong 'boom' bilik (−3 dB @ 320 Hz), EQ kejelasan (+2 dB @ 3 kHz), expander lembut, compressor, loudness ≈ −15 LUFS.
 - **Safe zone:** semua teks dalam zon selamat TikTok + IG Reels (disemak `hyperframes check`: atas ≥ y288,
   bawah ≤ y1248, kanan ≤ x780 di bahagian bawah kerana ikon TikTok).
 - **Poster:** 1080×1920, teks utama dalam potongan 3:4 grid profil (y 240–1680).
@@ -58,7 +59,7 @@ masalah. Isi sahaja [borang] kat bawah ni."
 video1..video5/index.html   komposisi HyperFrames (satu projek setiap video)
 posters/poster1..5.html     poster hook (snapshot → PNG)
 previews/                   PREVIEW_videoN.mp4 (draft) + POSTER_videoN.png
-scripts/                    transcribe / build (cut + grade + VO) / gen (HTML) / sfx / posters
+scripts/                    transcribe / dereverb / build (cut + grade + VO) / gen (HTML) / sfx / posters
 data/                       timeline setiap video + transkrip mentah
 ```
 
