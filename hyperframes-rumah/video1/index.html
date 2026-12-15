@@ -38,7 +38,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .hline .shine{position:relative;display:inline-block}
 .hsub{margin-top:30px;display:inline-flex;align-items:center;gap:14px;padding:16px 24px;border-radius:18px;background:var(--glass);border:1px solid var(--line);
  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 32px/1.1 "Inter Display",sans-serif;opacity:0}
-.hsub b{color:var(--gold1);font-weight:800}
+.hsub b{color:var(--gold1);font-weight:900}
+.hsub svg{color:var(--gold1);flex:none}
+.hsub s,.end s{text-decoration:line-through;text-decoration-color:var(--gold1);text-decoration-thickness:3px;color:rgba(255,255,255,.8)}
 .rule{height:3px;width:0;margin:22px 0 0;background:linear-gradient(90deg,var(--gold1),rgba(247,213,138,0))}
 /* 3D wireframe house */
 .h3d{position:absolute;left:690px;top:300px;width:200px;height:200px;perspective:900px;opacity:0}
@@ -78,7 +80,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .lrow{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
 .lrow .lk{width:150px;flex:none;font:600 28px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.7)}
 .lrow b{font:800 40px/1.1 "Inter Display",sans-serif;letter-spacing:-.01em}
-.end .eloc{margin-top:18px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
+.end .eloc{margin-top:14px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
 .end .eloc svg{flex:none;color:var(--gold1);margin-top:2px}
 /* captions */
 .cap{position:absolute;left:128px;width:644px;bottom:684px;text-align:center;opacity:0;
@@ -88,7 +90,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  -webkit-box-decoration-break:clone;box-decoration-break:clone;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .cap .hl{color:var(--gold1)}
 /* end card */
-.endwrap{position:absolute;left:128px;top:400px;width:644px;perspective:1800px}
+.endwrap{position:absolute;left:128px;top:330px;width:644px;perspective:1800px}
 .end{opacity:0;padding:40px 38px 36px;border-radius:36px;transform-origin:50% 0;
  background:linear-gradient(160deg,rgba(22,26,36,.82),rgba(10,12,18,.66));border:1px solid rgba(255,255,255,.2);
  backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
@@ -96,9 +98,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .end .et{font:900 62px/1 "Inter Display",sans-serif;letter-spacing:-.02em}
 .end .ep{margin-top:22px;display:flex;align-items:baseline;gap:14px}
 .end .ep b{font:900 88px/1 "Inter Display",sans-serif;letter-spacing:-.03em;color:var(--gold1);text-shadow:0 4px 0 #8a601c,0 14px 30px rgba(0,0,0,.4)}
-.end .ep span{font:600 34px/1 "Inter Display",sans-serif;color:rgba(255,255,255,.75)}
-.end .facts{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
-.end .fact{display:flex;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 29px/1 "Inter Display",sans-serif;opacity:0}
+.end .ep{align-items:center;gap:20px}
+.end .mv{display:flex;flex-direction:column;gap:6px;font:600 28px/1 "Inter Display",sans-serif;color:rgba(255,255,255,.72)}
+.end .mv s{font:800 40px/1 "Inter Display",sans-serif}
+.end .emo{margin-top:16px;font:600 30px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.85)}
+.end .emo b{color:var(--gold1);font-weight:800}
+.end .facts{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.end .fact{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 28px/1 "Inter Display",sans-serif;opacity:0}
 .end .fact svg{color:var(--gold1)}
 .end .btn{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:16px;padding:26px 0;border-radius:20px;
  background:linear-gradient(135deg,var(--gold1),var(--gold2));color:#15110a;font:900 36px/1 "Inter Display",sans-serif;letter-spacing:.06em;
@@ -132,7 +138,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="lk9" class="leak" data-layout-allow-overflow></div>
 <div id="hscrim" class="hookscrim"></div>
 <div id="kick" class="kicker"><i></i>DIJUAL · TAMAN SAMUDERA</div>
-<div class="hookwrap"><div id="hk"><span id="hl0" class="hline">BULANAN</span><span id="hl1" class="hline gold">RM1,100</span><span id="hl2" class="hline">JE?</span><div id="rule" class="rule"></div><div id="hsub" class="hsub"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Rumah teres 3 bilik · Taman Samudera</span></div></div></div>
+<div class="hookwrap"><div id="hk"><span id="hl0" class="hline">BULANAN</span><span id="hl1" class="hline gold">RM1,100</span><span id="hl2" class="hline">JE?</span><div id="rule" class="rule"></div><div id="hsub" class="hsub"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Harga <b>RM225K</b> · Market value <s>RM250K</s></span></div></div></div>
 <div id="h3d" class="h3d"><div class="glow"></div><div id="hrot" class="rot"><div class="f fr"><div class="door"></div><div class="win" style="left:14px"></div><div class="win" style="right:14px"></div></div><div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="f bt"></div><div class="f rf1"></div><div class="f rf2"></div><div class="f gb gb1"></div><div class="f gb gb2"></div></div></div>
 <div id="ch1" class="chip"><span class="n">01</span><span class="t">Ujana Peremba</span></div>
 <div id="ch2" class="chip"><span class="n">02</span><span class="t">Market Billion</span></div>
@@ -154,34 +160,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="cp6" class="cap"><span class="ln">Bilik yang kedua</span></div>
 <div id="cp7" class="cap"><span class="ln">Dan ni bilik yang ketiga</span></div>
 <div id="cp8" class="cap"><span class="ln">Berminat? Isi <span class="hl">borang</span> dekat <span class="hl">bawah</span> ni</span></div>
-<div class="endwrap"><div id="end" class="end"><div class="et">BERMINAT?</div><div class="ep"><b>± RM1,100</b><span>/ bulan</span></div><div class="eloc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Taman Samudera · dekat Ujana Peremba &amp; Market Billion</span></div><div class="facts"><div class="fact"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>3 Bilik</div><div class="fact"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1+1 Tandas</div><div class="fact"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Full Loan</div></div><div id="btn" class="btn"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>ISI BORANG DI BAWAH</div></div></div>
+<div class="endwrap"><div id="end" class="end"><div class="et">BERMINAT?</div><div class="ep"><b>RM225K</b><div class="mv"><span>Market value</span><s>RM250K</s></div></div><div class="emo">Bulanan lebih kurang <b>RM1,100</b></div><div class="eloc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Taman Samudera · dekat Ujana Peremba &amp; Market Billion</span></div><div class="facts"><div class="fact"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>3 Bilik</div><div class="fact"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1+1 Tandas</div><div class="fact"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Full Loan</div></div><div id="btn" class="btn"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>ISI BORANG DI BAWAH</div></div></div>
 <div id="arw" class="arrow"><svg viewBox="0 0 24 24" width="74" height="74" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m5.5 12.5 6.5 6.5 6.5-6.5"/></svg></div>
 <audio id="vo" src="assets/audio/v1_vo.wav" data-start="0" data-duration="24.970" data-volume="1"></audio>
-<audio id="sfx0" class="sfx" src="assets/sfx/whoosh.wav" data-start="3.610" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx1" class="sfx" src="assets/sfx/whoosh.wav" data-start="6.000" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx2" class="sfx" src="assets/sfx/whoosh.wav" data-start="10.280" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx3" class="sfx" src="assets/sfx/whoosh.wav" data-start="11.680" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx4" class="sfx" src="assets/sfx/whoosh.wav" data-start="13.120" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx5" class="sfx" src="assets/sfx/whoosh.wav" data-start="14.760" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx6" class="sfx" src="assets/sfx/whoosh.wav" data-start="16.520" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx7" class="sfx" src="assets/sfx/whoosh.wav" data-start="18.080" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx8" class="sfx" src="assets/sfx/whoosh.wav" data-start="20.930" data-duration="0.645" data-volume="0.134"></audio>
-<audio id="sfx9" class="sfx" src="assets/sfx/impact.wav" data-start="0.200" data-duration="1.995" data-volume="0.231"></audio>
-<audio id="sfx10" class="sfx" src="assets/sfx/ding.wav" data-start="0.840" data-duration="2.395" data-volume="0.126"></audio>
-<audio id="sfx11" class="sfx" src="assets/sfx/swish.wav" data-start="3.990" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx12" class="sfx" src="assets/sfx/swish.wav" data-start="6.380" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx13" class="sfx" src="assets/sfx/swish.wav" data-start="10.660" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx14" class="sfx" src="assets/sfx/swish.wav" data-start="12.060" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx15" class="sfx" src="assets/sfx/swish.wav" data-start="13.500" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx16" class="sfx" src="assets/sfx/swish.wav" data-start="15.140" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx17" class="sfx" src="assets/sfx/swish.wav" data-start="16.900" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx18" class="sfx" src="assets/sfx/swish.wav" data-start="18.460" data-duration="0.345" data-volume="0.092"></audio>
-<audio id="sfx19" class="sfx" src="assets/sfx/tick.wav" data-start="4.410" data-duration="0.745" data-volume="0.168"></audio>
-<audio id="sfx20" class="sfx" src="assets/sfx/tick.wav" data-start="15.560" data-duration="0.745" data-volume="0.168"></audio>
-<audio id="sfx21" class="sfx" src="assets/sfx/tick.wav" data-start="18.880" data-duration="0.745" data-volume="0.168"></audio>
-<audio id="sfx22" class="sfx" src="assets/sfx/riser.wav" data-start="20.480" data-duration="1.195" data-volume="0.126"></audio>
-<audio id="sfx23" class="sfx" src="assets/sfx/snap.wav" data-start="21.430" data-duration="0.175" data-volume="0.147"></audio>
-<audio id="sfx24" class="sfx" src="assets/sfx/shimmer.wav" data-start="21.630" data-duration="2.595" data-volume="0.134"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });

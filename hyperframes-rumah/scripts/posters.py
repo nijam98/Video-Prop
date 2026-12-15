@@ -6,15 +6,15 @@ import gen
 PROJ = "/home/user/Video-Prop/hyperframes-rumah/posters"
 P = {
  1: {"bg": 1, "eyebrow": "RUMAH TERES DIJUAL", "lines": ["BULANAN", "RM1,100", "JE?"], "gold": 1,
-     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BAYARAN BULANAN", "± RM1,100"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("HARGA", "RM225K"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
  2: {"bg": 2, "eyebrow": "PELUANG JARANG ADA", "lines": ["HARGA", "BAWAH", "MARKET VALUE"], "gold": 2,
-     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("HARGA", "BAWAH MV"), "chips": ["3 Bilik", "1+1 Tandas", "Strategik"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("HARGA", "RM225K"), "chips": ["3 Bilik", "1+1 Tandas", "Strategik"]},
  3: {"bg": 3, "eyebrow": "RUMAH TERES LOW COST", "lines": ["BOLEH", "FULL LOAN", "TAK ADA MASALAH"], "gold": 1,
-     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BULANAN", "± RM1,100"), "chips": ["Full Loan", "3 Bilik", "Low Cost"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("HARGA", "RM225K"), "chips": ["Full Loan", "3 Bilik", "Low Cost"]},
  4: {"bg": 4, "eyebrow": "LOKASI STRATEGIK", "lines": ["CARI RUMAH", "MAMPU BELI?"], "gold": 1,
-     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BULANAN", "± RM1,100"), "chips": ["Dekat Billion", "3 Bilik", "1+1 Tandas"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("HARGA", "RM225K"), "chips": ["Dekat Billion", "3 Bilik", "1+1 Tandas"]},
  5: {"bg": 5, "eyebrow": "TAMAN SAMUDERA", "lines": ["RUMAH TERES", "PALING MURAH?"], "gold": 1,
-     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BULANAN", "± RM1,100"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("HARGA", "RM225K"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
 }
 
 CSS = gen.CSS + r"""
@@ -31,11 +31,13 @@ CSS = gen.CSS + r"""
  border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);font:700 31px/1.1 "Inter Display",sans-serif}
 .p-sub svg{color:var(--gold1)}
 .p-h3d{position:absolute;left:760px;top:1225px;width:240px;height:240px;transform:scale(1.1);opacity:1}
-.p-badgewrap{position:absolute;left:90px;top:1260px;perspective:1200px}
+.p-badgewrap{position:absolute;left:90px;top:1230px;perspective:1200px}
 .p-badge{transform:rotateY(18deg) rotateX(6deg);transform-origin:0 50%;padding:26px 34px 24px;border-radius:26px;
  background:linear-gradient(140deg,var(--gold1),var(--gold2));color:#15110a;box-shadow:-18px 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6),12px 0 0 #9a6f22}
 .p-badge small{display:block;font:800 26px/1 "Inter Display",sans-serif;letter-spacing:.18em;opacity:.8}
 .p-badge b{display:block;margin-top:10px;font:900 92px/1 "Inter Display",sans-serif;letter-spacing:-.03em}
+.p-badge em{display:block;margin-top:10px;font:800 30px/1 "Inter Display",sans-serif;font-style:normal;opacity:.85}
+.p-badge em s{text-decoration-thickness:3px}
 .p-chips{position:absolute;left:90px;top:1500px;display:flex;gap:14px}
 .p-chip{display:flex;align-items:center;gap:10px;padding:16px 22px;border-radius:16px;background:rgba(12,15,22,.7);border:1px solid rgba(255,255,255,.22);
  backdrop-filter:blur(12px);font:800 32px/1 "Inter Display",sans-serif}
@@ -73,7 +75,7 @@ def build(n):
 <div class="p-eyebrow"><i></i>{html.escape(c['eyebrow'])}</div>
 <div class="p-head">{''.join(lines)}</div>
 <div class="p-sub" style="top:{sub_top}px">{gen.icon("pin", 36)}<span>{html.escape(c['sub'])}</span></div>
-<div class="p-badgewrap"><div class="p-badge"><small>{html.escape(c['badge'][0])}</small><b>{html.escape(c['badge'][1])}</b></div></div>
+<div class="p-badgewrap"><div class="p-badge"><small>{html.escape(c['badge'][0])}</small><b>{html.escape(c['badge'][1])}</b><em>Market value <s>RM250K</s></em></div></div>
 <div class="p-chips">{chips}</div>
 <div class="p-foot"></div>
 </div>

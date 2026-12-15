@@ -34,7 +34,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .hline .shine{position:relative;display:inline-block}
 .hsub{margin-top:30px;display:inline-flex;align-items:center;gap:14px;padding:16px 24px;border-radius:18px;background:var(--glass);border:1px solid var(--line);
  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 32px/1.1 "Inter Display",sans-serif;opacity:0}
-.hsub b{color:var(--gold1);font-weight:800}
+.hsub b{color:var(--gold1);font-weight:900}
+.hsub svg{color:var(--gold1);flex:none}
+.hsub s,.end s{text-decoration:line-through;text-decoration-color:var(--gold1);text-decoration-thickness:3px;color:rgba(255,255,255,.8)}
 .rule{height:3px;width:0;margin:22px 0 0;background:linear-gradient(90deg,var(--gold1),rgba(247,213,138,0))}
 /* 3D wireframe house */
 .h3d{position:absolute;left:690px;top:300px;width:200px;height:200px;perspective:900px;opacity:0}
@@ -74,7 +76,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .lrow{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
 .lrow .lk{width:150px;flex:none;font:600 28px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.7)}
 .lrow b{font:800 40px/1.1 "Inter Display",sans-serif;letter-spacing:-.01em}
-.end .eloc{margin-top:18px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
+.end .eloc{margin-top:14px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
 .end .eloc svg{flex:none;color:var(--gold1);margin-top:2px}
 /* captions */
 .cap{position:absolute;left:128px;width:644px;bottom:684px;text-align:center;opacity:0;
@@ -84,7 +86,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  -webkit-box-decoration-break:clone;box-decoration-break:clone;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .cap .hl{color:var(--gold1)}
 /* end card */
-.endwrap{position:absolute;left:128px;top:400px;width:644px;perspective:1800px}
+.endwrap{position:absolute;left:128px;top:330px;width:644px;perspective:1800px}
 .end{opacity:0;padding:40px 38px 36px;border-radius:36px;transform-origin:50% 0;
  background:linear-gradient(160deg,rgba(22,26,36,.82),rgba(10,12,18,.66));border:1px solid rgba(255,255,255,.2);
  backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
@@ -92,9 +94,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .end .et{font:900 62px/1 "Inter Display",sans-serif;letter-spacing:-.02em}
 .end .ep{margin-top:22px;display:flex;align-items:baseline;gap:14px}
 .end .ep b{font:900 88px/1 "Inter Display",sans-serif;letter-spacing:-.03em;color:var(--gold1);text-shadow:0 4px 0 #8a601c,0 14px 30px rgba(0,0,0,.4)}
-.end .ep span{font:600 34px/1 "Inter Display",sans-serif;color:rgba(255,255,255,.75)}
-.end .facts{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
-.end .fact{display:flex;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 29px/1 "Inter Display",sans-serif;opacity:0}
+.end .ep{align-items:center;gap:20px}
+.end .mv{display:flex;flex-direction:column;gap:6px;font:600 28px/1 "Inter Display",sans-serif;color:rgba(255,255,255,.72)}
+.end .mv s{font:800 40px/1 "Inter Display",sans-serif}
+.end .emo{margin-top:16px;font:600 30px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.85)}
+.end .emo b{color:var(--gold1);font-weight:800}
+.end .facts{margin-top:22px;display:flex;gap:10px;flex-wrap:nowrap}
+.end .fact{display:flex;align-items:center;gap:8px;padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 28px/1 "Inter Display",sans-serif;opacity:0}
 .end .fact svg{color:var(--gold1)}
 .end .btn{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:16px;padding:26px 0;border-radius:20px;
  background:linear-gradient(135deg,var(--gold1),var(--gold2));color:#15110a;font:900 36px/1 "Inter Display",sans-serif;letter-spacing:.06em;
@@ -115,11 +121,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);font:700 31px/1.1 "Inter Display",sans-serif}
 .p-sub svg{color:var(--gold1)}
 .p-h3d{position:absolute;left:760px;top:1225px;width:240px;height:240px;transform:scale(1.1);opacity:1}
-.p-badgewrap{position:absolute;left:90px;top:1260px;perspective:1200px}
+.p-badgewrap{position:absolute;left:90px;top:1230px;perspective:1200px}
 .p-badge{transform:rotateY(18deg) rotateX(6deg);transform-origin:0 50%;padding:26px 34px 24px;border-radius:26px;
  background:linear-gradient(140deg,var(--gold1),var(--gold2));color:#15110a;box-shadow:-18px 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6),12px 0 0 #9a6f22}
 .p-badge small{display:block;font:800 26px/1 "Inter Display",sans-serif;letter-spacing:.18em;opacity:.8}
 .p-badge b{display:block;margin-top:10px;font:900 92px/1 "Inter Display",sans-serif;letter-spacing:-.03em}
+.p-badge em{display:block;margin-top:10px;font:800 30px/1 "Inter Display",sans-serif;font-style:normal;opacity:.85}
+.p-badge em s{text-decoration-thickness:3px}
 .p-chips{position:absolute;left:90px;top:1500px;display:flex;gap:14px}
 .p-chip{display:flex;align-items:center;gap:10px;padding:16px 22px;border-radius:16px;background:rgba(12,15,22,.7);border:1px solid rgba(255,255,255,.22);
  backdrop-filter:blur(12px);font:800 32px/1 "Inter Display",sans-serif}
@@ -136,7 +144,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div class="p-eyebrow"><i></i>RUMAH TERES LOW COST</div>
 <div class="p-head"><span class="hline">BOLEH</span><span class="hline gold small">FULL LOAN</span><span class="hline xsmall">TAK ADA MASALAH</span></div>
 <div class="p-sub" style="top:778px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Taman Samudera · dekat Ujana Peremba &amp; Billion</span></div>
-<div class="p-badgewrap"><div class="p-badge"><small>BULANAN</small><b>± RM1,100</b></div></div>
+<div class="p-badgewrap"><div class="p-badge"><small>HARGA</small><b>RM225K</b><em>Market value <s>RM250K</s></em></div></div>
 <div class="p-chips"><div class="p-chip"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Full Loan</div><div class="p-chip"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>3 Bilik</div><div class="p-chip"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Low Cost</div></div>
 <div class="p-foot"></div>
 </div>

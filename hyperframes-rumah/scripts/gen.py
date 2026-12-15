@@ -1,6 +1,7 @@
 """Generate HyperFrames compositions (v1..v5.html) from data/v*.json + creative copy below."""
 import json, html, re, os, shutil, wave
 SFXLEN = {}
+SFX_ON = False    # sound effects removed at client request
 SFX_GAIN = 0.42   # keep effects subtle under the voice
 
 PROJ = "/home/user/Video-Prop/hyperframes-rumah"
@@ -58,6 +59,8 @@ CREATIVE = {
 HL = ["Ujana\u00a0Peremba", "Market\u00a0Billion", "Taman\u00a0Samudera", "RM1,100", "full loan", "market value", "bawah", "Billion", "tiga bilik", "satu tambah satu tandas",
       "berbaloi", "murah", "strategik", "WhatsApp", "borang", "mampu beli", "low cost", "semua kemudahan", "Taman Samudera"]
 
+PRICE = "RM225K"
+MV = "RM250K"
 LOCROWS = [("Taman", "Taman Samudera"), ("Belakang", "Ujana Peremba"), ("Dekat", "Market Billion")]
 
 def hl(text):
@@ -101,7 +104,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .hline .shine{position:relative;display:inline-block}
 .hsub{margin-top:30px;display:inline-flex;align-items:center;gap:14px;padding:16px 24px;border-radius:18px;background:var(--glass);border:1px solid var(--line);
  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 32px/1.1 "Inter Display",sans-serif;opacity:0}
-.hsub b{color:var(--gold1);font-weight:800}
+.hsub b{color:var(--gold1);font-weight:900}
+.hsub svg{color:var(--gold1);flex:none}
+.hsub s,.end s{text-decoration:line-through;text-decoration-color:var(--gold1);text-decoration-thickness:3px;color:rgba(255,255,255,.8)}
 .rule{height:3px;width:0;margin:22px 0 0;background:linear-gradient(90deg,var(--gold1),rgba(247,213,138,0))}
 /* 3D wireframe house */
 .h3d{position:absolute;left:690px;top:300px;width:200px;height:200px;perspective:900px;opacity:0}
@@ -141,7 +146,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .lrow{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
 .lrow .lk{width:150px;flex:none;font:600 28px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.7)}
 .lrow b{font:800 40px/1.1 "Inter Display",sans-serif;letter-spacing:-.01em}
-.end .eloc{margin-top:18px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
+.end .eloc{margin-top:14px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
 .end .eloc svg{flex:none;color:var(--gold1);margin-top:2px}
 /* captions */
 .cap{position:absolute;left:128px;width:644px;bottom:684px;text-align:center;opacity:0;
@@ -151,7 +156,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  -webkit-box-decoration-break:clone;box-decoration-break:clone;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .cap .hl{color:var(--gold1)}
 /* end card */
-.endwrap{position:absolute;left:128px;top:400px;width:644px;perspective:1800px}
+.endwrap{position:absolute;left:128px;top:330px;width:644px;perspective:1800px}
 .end{opacity:0;padding:40px 38px 36px;border-radius:36px;transform-origin:50% 0;
  background:linear-gradient(160deg,rgba(22,26,36,.82),rgba(10,12,18,.66));border:1px solid rgba(255,255,255,.2);
  backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
@@ -159,9 +164,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .end .et{font:900 62px/1 "Inter Display",sans-serif;letter-spacing:-.02em}
 .end .ep{margin-top:22px;display:flex;align-items:baseline;gap:14px}
 .end .ep b{font:900 88px/1 "Inter Display",sans-serif;letter-spacing:-.03em;color:var(--gold1);text-shadow:0 4px 0 #8a601c,0 14px 30px rgba(0,0,0,.4)}
-.end .ep span{font:600 34px/1 "Inter Display",sans-serif;color:rgba(255,255,255,.75)}
-.end .facts{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
-.end .fact{display:flex;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 29px/1 "Inter Display",sans-serif;opacity:0}
+.end .ep{align-items:center;gap:20px}
+.end .mv{display:flex;flex-direction:column;gap:6px;font:600 28px/1 "Inter Display",sans-serif;color:rgba(255,255,255,.72)}
+.end .mv s{font:800 40px/1 "Inter Display",sans-serif}
+.end .emo{margin-top:16px;font:600 30px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.85)}
+.end .emo b{color:var(--gold1);font-weight:800}
+.end .facts{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.end .fact{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font:700 28px/1 "Inter Display",sans-serif;opacity:0}
 .end .fact svg{color:var(--gold1)}
 .end .btn{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:16px;padding:26px 0;border-radius:20px;
  background:linear-gradient(135deg,var(--gold1),var(--gold2));color:#15110a;font:900 36px/1 "Inter Display",sans-serif;letter-spacing:.06em;
@@ -182,7 +191,7 @@ def link_assets(vid, D):
         for c in sh["clips"]:
             _ln(f"{PROJ}/{c['file']}", f"{PROJ}/video{vid}/{c['file']}")
     _ln(f"{PROJ}/assets/audio/v{vid}_vo.wav", f"{root}/audio/v{vid}_vo.wav")
-    for sub in ("sfx", "fonts"):
+    for sub in (("sfx", "fonts") if SFX_ON else ("fonts",)):
         for f in os.listdir(f"{PROJ}/assets/{sub}"):
             _ln(f"{PROJ}/assets/{sub}/{f}", f"{root}/{sub}/{f}")
 
@@ -194,6 +203,7 @@ def build(vid):
     A = lambda s: tl.append(s)
 
     def sfx(name, t, vol, dur=2.0):
+        if not SFX_ON: return
         if t < 0: t = 0
         d = min(SFXLEN[name], T - t)
         vol = round(vol * SFX_GAIN, 3)
@@ -237,7 +247,7 @@ def build(vid):
         cls = "hline" + (" gold" if i == C["gold"] else "") + (" xsmall" if len(ln) > 10 else " small" if len(ln) > 8 else "")
         lines.append(f'<span id="hl{i}" class="{cls}">{html.escape(ln)}</span>')
     els.append(f'<div class="hookwrap"><div id="hk">{"".join(lines)}<div id="rule" class="rule"></div>'
-               f'<div id="hsub" class="hsub">{icon("pin", 34)}<span>{html.escape(C["sub"])}</span></div></div></div>')
+               f'<div id="hsub" class="hsub">{icon("tag", 34)}<span>Harga <b>{PRICE}</b> · Market value <s>{MV}</s></span></div></div></div>')
     t0 = 0.18
     for i in range(len(C["hook"])):
         A(f'tl.fromTo("#hl{i}",{{opacity:0,rotationX:-88,z:-260,y:40,filter:"blur(10px)"}},'
@@ -315,7 +325,8 @@ def build(vid):
     E = C["end"]
     facts = "".join(f'<div class="fact">{icon("check", 30)}{html.escape(f)}</div>' for f in E["facts"])
     els.append(f'<div class="endwrap"><div id="end" class="end"><div class="et">{html.escape(E["title"])}</div>'
-               f'<div class="ep"><b>{html.escape(E["price"])}</b><span>{html.escape(E["per"])}</span></div>'
+               f'<div class="ep"><b>{PRICE}</b><div class="mv"><span>Market value</span><s>{MV}</s></div></div>'
+               f'<div class="emo">Bulanan lebih kurang <b>RM1,100</b></div>'
                f'<div class="eloc">{icon("pin", 30)}<span>Taman Samudera · dekat Ujana Peremba &amp; Market Billion</span></div>'
                f'<div class="facts">{facts}</div>'
                f'<div id="btn" class="btn">{icon(E["ci"], 44)}{html.escape(E["cta"])}</div></div></div>')
