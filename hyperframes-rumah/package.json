@@ -1,0 +1,13 @@
+{
+  "name": "rumah-teres-taman-samudera",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "for d in video1 video2 video3 video4 video5; do (cd $d && npx --yes hyperframes@0.10.46 check); done",
+    "render:v1": "npx --yes hyperframes@0.10.46 render video1 -q delivery -o renders/video1.mp4",
+    "render:v2": "npx --yes hyperframes@0.10.46 render video2 -q delivery -o renders/video2.mp4",
+    "render:v3": "npx --yes hyperframes@0.10.46 render video3 -q delivery -o renders/video3.mp4",
+    "render:v4": "npx --yes hyperframes@0.10.46 render video4 -q delivery -o renders/video4.mp4",
+    "render:v5": "npx --yes hyperframes@0.10.46 render video5 -q delivery -o renders/video5.mp4"
+  }
+}
