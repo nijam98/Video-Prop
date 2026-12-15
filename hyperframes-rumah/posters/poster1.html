@@ -67,6 +67,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  background:linear-gradient(145deg,var(--gold1),var(--gold2));box-shadow:0 10px 24px rgba(214,163,67,.35),inset 0 1px 0 rgba(255,255,255,.6)}
 .card .tt{font:800 44px/1.05 "Inter Display",sans-serif;letter-spacing:-.01em}
 .card .st{margin-top:8px;font:600 30px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.78)}
+.card.loc{display:block;padding:24px 28px 18px}
+.card.loc .lhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.card.loc .ic{width:64px;height:64px;border-radius:18px}
+.card.loc .lt{font:800 28px/1 "Inter Display",sans-serif;letter-spacing:.24em;color:var(--gold1)}
+.lrow{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+.lrow .lk{width:150px;flex:none;font:600 28px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.7)}
+.lrow b{font:800 40px/1.1 "Inter Display",sans-serif;letter-spacing:-.01em}
+.end .eloc{margin-top:18px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
+.end .eloc svg{flex:none;color:var(--gold1);margin-top:2px}
 /* captions */
 .cap{position:absolute;left:128px;width:644px;bottom:684px;text-align:center;opacity:0;
  font:800 52px/1.38 "Inter Display",sans-serif;letter-spacing:-.01em;
@@ -103,7 +112,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .p-head .hline{opacity:1;font-size:168px;transform:rotateX(10deg) rotateY(-8deg);transform-origin:0 50%}
 .p-head .hline.small{font-size:122px} .p-head .hline.xsmall{font-size:94px}
 .p-sub{position:absolute;left:90px;display:inline-flex;align-items:center;gap:14px;padding:18px 26px;border-radius:18px;background:rgba(12,15,22,.66);
- border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);font:700 34px/1.1 "Inter Display",sans-serif}
+ border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);font:700 31px/1.1 "Inter Display",sans-serif}
 .p-sub svg{color:var(--gold1)}
 .p-h3d{position:absolute;left:760px;top:1225px;width:240px;height:240px;transform:scale(1.1);opacity:1}
 .p-badgewrap{position:absolute;left:90px;top:1260px;perspective:1200px}
@@ -126,7 +135,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div class="h3d p-h3d"><div class="glow"></div><div class="rot" style="transform:rotateX(-16deg) rotateY(-32deg)"><div class="f fr"><div class="door"></div><div class="win" style="left:14px"></div><div class="win" style="right:14px"></div></div><div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="f bt"></div><div class="f rf1"></div><div class="f rf2"></div><div class="f gb gb1"></div><div class="f gb gb2"></div></div></div>
 <div class="p-eyebrow"><i></i>RUMAH TERES DIJUAL</div>
 <div class="p-head"><span class="hline">BULANAN</span><span class="hline gold">RM1,100</span><span class="hline">JE?</span></div>
-<div class="p-sub" style="top:895px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>3 bilik · 1+1 tandas · Taman Samudera</span></div>
+<div class="p-sub" style="top:895px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Taman Samudera · dekat Ujana Peremba &amp; Billion</span></div>
 <div class="p-badgewrap"><div class="p-badge"><small>BAYARAN BULANAN</small><b>± RM1,100</b></div></div>
 <div class="p-chips"><div class="p-chip"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>3 Bilik</div><div class="p-chip"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1+1 Tandas</div><div class="p-chip"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Full Loan</div></div>
 <div class="p-foot"></div>

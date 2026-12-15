@@ -36,8 +36,8 @@ def snap(src, t, lo, hi):
     best = min(range(len(seg)), key=lambda j: (round(float(20 * np.log10(seg[j])), 0), abs((i0 + j) / 100 - t)))
     return (i0 + best) / 100
 
-NOSNAP_IN = {'cta4', 'murah'}
-NOSNAP_OUT = {'cta1'}
+NOSNAP_IN = {'cta4', 'murah', 'loc1b', 'loc2b'}
+NOSNAP_OUT = {'cta1', 'loc1b', 'loc2a'}
 SN = {}
 for key, (src, a, b, caps) in LINES.items():
     sa = snap(src, a, -0.12, 0.04) if a > 0.05 and key not in NOSNAP_IN else a

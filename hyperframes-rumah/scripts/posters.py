@@ -6,15 +6,15 @@ import gen
 PROJ = "/home/user/Video-Prop/hyperframes-rumah/posters"
 P = {
  1: {"bg": 1, "eyebrow": "RUMAH TERES DIJUAL", "lines": ["BULANAN", "RM1,100", "JE?"], "gold": 1,
-     "sub": "3 bilik · 1+1 tandas · Taman Samudera", "badge": ("BAYARAN BULANAN", "± RM1,100"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BAYARAN BULANAN", "± RM1,100"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
  2: {"bg": 2, "eyebrow": "PELUANG JARANG ADA", "lines": ["HARGA", "BAWAH", "MARKET VALUE"], "gold": 2,
-     "sub": "Teres setingkat · dekat Billion", "badge": ("HARGA", "BAWAH MV"), "chips": ["3 Bilik", "1+1 Tandas", "Strategik"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("HARGA", "BAWAH MV"), "chips": ["3 Bilik", "1+1 Tandas", "Strategik"]},
  3: {"bg": 3, "eyebrow": "RUMAH TERES LOW COST", "lines": ["BOLEH", "FULL LOAN", "TAK ADA MASALAH"], "gold": 1,
-     "sub": "Berbaloi dengan harga · Taman Samudera", "badge": ("BULANAN", "± RM1,100"), "chips": ["Full Loan", "3 Bilik", "Low Cost"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BULANAN", "± RM1,100"), "chips": ["Full Loan", "3 Bilik", "Low Cost"]},
  4: {"bg": 4, "eyebrow": "LOKASI STRATEGIK", "lines": ["CARI RUMAH", "MAMPU BELI?"], "gold": 1,
-     "sub": "Dekat Billion · dekat semua kemudahan", "badge": ("BULANAN", "± RM1,100"), "chips": ["Dekat Billion", "3 Bilik", "1+1 Tandas"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BULANAN", "± RM1,100"), "chips": ["Dekat Billion", "3 Bilik", "1+1 Tandas"]},
  5: {"bg": 5, "eyebrow": "TAMAN SAMUDERA", "lines": ["RUMAH TERES", "PALING MURAH?"], "gold": 1,
-     "sub": "Ada porch · 3 bilik · 1+1 tandas", "badge": ("BULANAN", "± RM1,100"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
+     "sub": "Taman Samudera · dekat Ujana Peremba & Billion", "badge": ("BULANAN", "± RM1,100"), "chips": ["3 Bilik", "1+1 Tandas", "Full Loan"]},
 }
 
 CSS = gen.CSS + r"""
@@ -28,7 +28,7 @@ CSS = gen.CSS + r"""
 .p-head .hline{opacity:1;font-size:168px;transform:rotateX(10deg) rotateY(-8deg);transform-origin:0 50%}
 .p-head .hline.small{font-size:122px} .p-head .hline.xsmall{font-size:94px}
 .p-sub{position:absolute;left:90px;display:inline-flex;align-items:center;gap:14px;padding:18px 26px;border-radius:18px;background:rgba(12,15,22,.66);
- border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);font:700 34px/1.1 "Inter Display",sans-serif}
+ border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);font:700 31px/1.1 "Inter Display",sans-serif}
 .p-sub svg{color:var(--gold1)}
 .p-h3d{position:absolute;left:760px;top:1225px;width:240px;height:240px;transform:scale(1.1);opacity:1}
 .p-badgewrap{position:absolute;left:90px;top:1260px;perspective:1200px}

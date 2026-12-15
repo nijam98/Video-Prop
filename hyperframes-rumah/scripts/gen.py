@@ -1,6 +1,7 @@
 """Generate HyperFrames compositions (v1..v5.html) from data/v*.json + creative copy below."""
 import json, html, re, os, shutil, wave
 SFXLEN = {}
+SFX_GAIN = 0.42   # keep effects subtle under the voice
 
 PROJ = "/home/user/Video-Prop/hyperframes-rumah"
 W, H = 1080, 1920
@@ -33,34 +34,36 @@ def icon(name, size=40):
 KICKER = "DIJUAL · TAMAN SAMUDERA"
 CREATIVE = {
  1: {"hook": ["BULANAN", "RM1,100", "JE?"], "gold": 1, "sub": "Rumah teres 3 bilik · Taman Samudera",
-     "cards": [(1, "home", "Teres Setingkat", "Taman Samudera"), (3, "bed", "3 Bilik Tidur", "Bilik 1 · 2 · 3"),
-               (5, "bath", "1 + 1 Tandas", "Depan & belakang")],
+     "cards": [(1, "loc", 3, None), (6, "bed", "3 Bilik Tidur", "Bilik 1 · 2 · 3"), (8, "bath", "1 + 1 Tandas", "Depan & belakang")],
      "end": {"title": "BERMINAT?", "price": "± RM1,100", "per": "/ bulan",
              "facts": ["3 Bilik", "1+1 Tandas", "Full Loan"], "cta": "ISI BORANG DI BAWAH", "ci": "check"}},
  2: {"hook": ["HARGA", "BAWAH", "MARKET VALUE"], "gold": 2, "sub": "Teres setingkat · Taman Samudera",
-     "cards": [(1, "pin", "Dekat Billion", "Pasar raya berdekatan"), (2, "bath", "1 + 1 Tandas", "Dua bilik air"),
-               (4, "star", "Lokasi Strategik", "Kawasan yang sangat best")],
+     "cards": [(1, "loc", 2, None), (3, "bath", "1 + 1 Tandas", "Dua bilik air"), (5, "star", "Lokasi Strategik", "Kawasan yang sangat best")],
      "end": {"title": "HARGA BAWAH MV", "price": "± RM1,100", "per": "/ bulan",
              "facts": ["3 Bilik", "1+1 Tandas", "Dekat Billion"], "cta": "ISI BORANG DI BAWAH", "ci": "check"}},
  3: {"hook": ["BOLEH", "FULL LOAN", "TAK ADA MASALAH"], "gold": 1, "sub": "Teres low cost · Taman Samudera",
-     "cards": [(1, "home", "Teres Low Cost", "Mampu milik"), (2, "bed", "3 Bilik · 1+1 Tandas", "Taman Samudera"),
+     "cards": [(1, "loc", 1, None), (2, "bed", "3 Bilik · 1+1 Tandas", "Teres low cost"),
                (3, "tag", "Berbaloi Dengan Harga", "Sangat-sangat berbaloi")],
      "end": {"title": "BOLEH FULL LOAN", "price": "± RM1,100", "per": "/ bulan",
              "facts": ["3 Bilik", "1+1 Tandas", "Low Cost"], "cta": "ISI BORANG DI BAWAH", "ci": "check"}},
  4: {"hook": ["CARI RUMAH", "MAMPU BELI?"], "gold": 1, "sub": "Dekat dengan semua kemudahan",
-     "cards": [(1, "pin", "Dekat Billion", "Belah kanan je"), (2, "star", "Lokasi Strategik", "Dekat semua kemudahan")],
+     "cards": [(1, "loc", 1, None), (2, "star", "Lokasi Strategik", "Dekat semua kemudahan")],
      "end": {"title": "LOKASI STRATEGIK", "price": "± RM1,100", "per": "/ bulan",
              "facts": ["3 Bilik", "1+1 Tandas", "Dekat Billion"], "cta": "KLIK WHATSAPP", "ci": "chat"}},
  5: {"hook": ["RUMAH TERES", "PALING MURAH?"], "gold": 1, "sub": "Teres setingkat · Taman Samudera",
-     "cards": [(1, "dish", "Ruang Makan & Dapur", "Bahagian belakang"), (3, "home", "Ada Porch", "Depan rumah")],
+     "cards": [(1, "dish", "Ruang Makan & Dapur", "Bahagian belakang"), (2, "loc", 3, None)],
      "end": {"title": "PALING MURAH", "price": "± RM1,100", "per": "/ bulan",
              "facts": ["3 Bilik", "1+1 Tandas", "Full Loan"], "cta": "ISI BORANG / WHATSAPP", "ci": "chat"}},
 }
-HL = ["RM1,100", "full loan", "market value", "bawah", "Billion", "tiga bilik", "satu tambah satu tandas",
+HL = ["Ujana\u00a0Peremba", "Market\u00a0Billion", "Taman\u00a0Samudera", "RM1,100", "full loan", "market value", "bawah", "Billion", "tiga bilik", "satu tambah satu tandas",
       "berbaloi", "murah", "strategik", "WhatsApp", "borang", "mampu beli", "low cost", "semua kemudahan", "Taman Samudera"]
+
+LOCROWS = [("Taman", "Taman Samudera"), ("Belakang", "Ujana Peremba"), ("Dekat", "Market Billion")]
 
 def hl(text):
     out = html.escape(text)
+    for nm in ("Ujana Peremba", "Market Billion", "Taman Samudera"):
+        out = re.sub(re.escape(nm), nm.replace(" ", "\u00a0"), out, flags=re.I)
     for k in sorted(HL, key=len, reverse=True):
         out = re.sub(rf"(?<![\w>])({re.escape(k)})(?![\w<])", r'<span class="hl">\1</span>', out, flags=re.I)
     return out
@@ -131,6 +134,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  background:linear-gradient(145deg,var(--gold1),var(--gold2));box-shadow:0 10px 24px rgba(214,163,67,.35),inset 0 1px 0 rgba(255,255,255,.6)}
 .card .tt{font:800 44px/1.05 "Inter Display",sans-serif;letter-spacing:-.01em}
 .card .st{margin-top:8px;font:600 30px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.78)}
+.card.loc{display:block;padding:24px 28px 18px}
+.card.loc .lhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.card.loc .ic{width:64px;height:64px;border-radius:18px}
+.card.loc .lt{font:800 28px/1 "Inter Display",sans-serif;letter-spacing:.24em;color:var(--gold1)}
+.lrow{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+.lrow .lk{width:150px;flex:none;font:600 28px/1.1 "Inter Display",sans-serif;color:rgba(255,255,255,.7)}
+.lrow b{font:800 40px/1.1 "Inter Display",sans-serif;letter-spacing:-.01em}
+.end .eloc{margin-top:18px;display:flex;align-items:flex-start;gap:10px;font:700 28px/1.25 "Inter Display",sans-serif;color:rgba(255,255,255,.9)}
+.end .eloc svg{flex:none;color:var(--gold1);margin-top:2px}
 /* captions */
 .cap{position:absolute;left:128px;width:644px;bottom:684px;text-align:center;opacity:0;
  font:800 52px/1.38 "Inter Display",sans-serif;letter-spacing:-.01em;
@@ -184,6 +196,7 @@ def build(vid):
     def sfx(name, t, vol, dur=2.0):
         if t < 0: t = 0
         d = min(SFXLEN[name], T - t)
+        vol = round(vol * SFX_GAIN, 3)
         aud.append(f'<audio id="sfx{len(aud)}" class="sfx" src="assets/sfx/{name}.wav" data-start="{t:.3f}" data-duration="{d:.3f}" data-volume="{vol}"></audio>')
 
     # ---- footage
@@ -262,9 +275,19 @@ def build(vid):
     for k, (si, ic, title, sub) in enumerate(cards):
         s = shots[si]["start"] + 0.45
         nxt = shots[cards[k + 1][0]]["start"] + 0.45 if k + 1 < len(cards) else endin
-        e = min(s + 2.6, nxt - 0.15, endin - 0.1)
-        els.append(f'<div class="cardwrap"><div id="cd{k}" class="card"><div class="ic">{icon(ic, 46)}</div>'
-                   f'<div><div class="tt">{html.escape(title)}</div><div class="st">{html.escape(sub)}</div></div></div></div>')
+        if ic == "loc":   # location card: Taman Samudera / Ujana Peremba / Market Billion
+            last = shots[title]
+            e = min(last["start"] + last["dur"] - 0.1, nxt - 0.15, endin - 0.1)
+            e = max(e, s + 2.4)
+            rows = "".join(f'<div class="lrow"><span class="lk">{html.escape(a)}</span><b>{html.escape(b)}</b></div>' for a, b in LOCROWS)
+            els.append(f'<div class="cardwrap"><div id="cd{k}" class="card loc"><div class="lhead"><div class="ic">{icon("pin", 40)}</div>'
+                       f'<div class="lt">LOKASI</div></div>{rows}</div></div>')
+            for r in range(len(LOCROWS)):
+                A(f'tl.fromTo("#cd{k} .lrow:nth-of-type({r + 2})",{{opacity:0,x:-24}},{{opacity:1,x:0,duration:0.4,ease:"power3.out"}},{s + 0.35 + r * 0.18:.3f});')
+        else:
+            e = min(s + 2.6, nxt - 0.15, endin - 0.1)
+            els.append(f'<div class="cardwrap"><div id="cd{k}" class="card"><div class="ic">{icon(ic, 46)}</div>'
+                       f'<div><div class="tt">{html.escape(title)}</div><div class="st">{html.escape(sub)}</div></div></div></div>')
         A(f'tl.fromTo("#cd{k}",{{opacity:0,rotationY:-95,x:-40,z:-120}},{{opacity:1,rotationY:0,x:0,z:0,duration:0.75,ease:"expo.out"}},{s:.3f});')
         A(f'tl.fromTo("#cd{k} .ic",{{rotationY:-180,scale:0.6}},{{rotationY:0,scale:1,duration:0.8,ease:"back.out(1.6)"}},{s + 0.1:.3f});')
         A(f'tl.to("#cd{k}",{{opacity:0,rotationY:60,x:30,duration:0.32,ease:"power2.in"}},{e - 0.32:.3f});')
@@ -293,6 +316,7 @@ def build(vid):
     facts = "".join(f'<div class="fact">{icon("check", 30)}{html.escape(f)}</div>' for f in E["facts"])
     els.append(f'<div class="endwrap"><div id="end" class="end"><div class="et">{html.escape(E["title"])}</div>'
                f'<div class="ep"><b>{html.escape(E["price"])}</b><span>{html.escape(E["per"])}</span></div>'
+               f'<div class="eloc">{icon("pin", 30)}<span>Taman Samudera · dekat Ujana Peremba &amp; Market Billion</span></div>'
                f'<div class="facts">{facts}</div>'
                f'<div id="btn" class="btn">{icon(E["ci"], 44)}{html.escape(E["cta"])}</div></div></div>')
     els.append(f'<div id="arw" class="arrow"><svg viewBox="0 0 24 24" width="74" height="74" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="m5.5 12.5 6.5 6.5 6.5-6.5"/></svg></div>')
