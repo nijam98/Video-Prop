@@ -16,3 +16,6 @@ cd <out>/<slug> && npx hyperframes render -q delivery -o video.mp4
 
 Penyediaan footage (sudah dibuat): HDR HLG iPhone ditukar ke SDR bt709 (tone-map mobius),
 teks asal yang terbakar pada video A dibuang dengan AI inpainting (LaMa ONNX, frame demi frame) dan diganti dengan title animasi baharu, dan audio dinormalkan ke -14 LUFS.
+
+
+Shot slow-motion (kelajuan < 1x) dirender dulu sebagai klip 30 fps sendiri (ffmpeg, motion interpolation kecuali tepat 0.5x) supaya renderer memainkannya pada 1x. Ini mengelakkan frame berulang/melompat (lag) dalam slow-mo.
