@@ -100,14 +100,16 @@ tl.fromTo("#ov-ttl-sp",{{scale:0,rotation:-90}},{{scale:1,rotation:0,duration:0.
         last = t + ROT >= total - 0.3
         if last: d = total - t
         ri = f"#ov-ri{k % len(TAGS)}"
-        js.append(f'tl.fromTo("{ri}",{{yPercent:105,opacity:0,filter:"blur(6px)"}},{{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.45,ease:"expo.out"}},{t:.3f});')
-        js.append(f'tl.fromTo("#ov-ttl-pb",{{scaleX:0}},{{scaleX:1,duration:{d:.3f},ease:"none"}},{t:.3f});')
+        ir = "" if k < len(TAGS) else ",immediateRender:false"   # later repeats keep the first baseline
+        js.append(f'tl.fromTo("{ri}",{{yPercent:105,opacity:0,filter:"blur(6px)"}},{{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.45,ease:"expo.out"{ir}}},{t:.3f});')
+        irp = "" if k == 0 else ",immediateRender:false"
+        js.append(f'tl.fromTo("#ov-ttl-pb",{{scaleX:0}},{{scaleX:1,duration:{d:.3f},ease:"none"{irp}}},{t:.3f});')
         if k:
-            js.append(f'tl.fromTo("#ov-ttl-sp",{{rotation:0}},{{rotation:180,duration:0.5,ease:"expo.out"}},{t:.3f});')
+            js.append(f'tl.fromTo("#ov-ttl-sp",{{rotation:0}},{{rotation:180,duration:0.5,ease:"expo.out",immediateRender:false}},{t:.3f});')
         if not last:
             js.append(f'tl.to("{ri}",{{yPercent:-105,opacity:0,filter:"blur(6px)",duration:0.3,ease:"power3.in"}},{t + d - 0.3:.3f});')
         if k % 2 == 1:   # gold shine across the name on every other change
-            js.append(f'tl.fromTo("#ov-ttl-sh",{{x:-160}},{{x:620,duration:0.9,ease:"power2.inOut"}},{t:.3f});')
+            js.append(f'tl.fromTo("#ov-ttl-sh",{{x:-160}},{{x:620,duration:0.9,ease:"power2.inOut"{"" if k == 1 else ",immediateRender:false"}}},{t:.3f});')
         t += d; k += 1
     # KEY POINTS (lower-left of the safe zone)
     kps = [(i, b) for i, b in enumerate(blocks) if b.get("kp")]
