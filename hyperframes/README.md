@@ -15,4 +15,4 @@ cd <out>/<slug> && npx hyperframes render -q delivery -o video.mp4
 ```
 
 Penyediaan footage (sudah dibuat): HDR HLG iPhone ditukar ke SDR bt709 (tone-map mobius),
-teks asal yang terbakar pada video A dibuang dengan inpainting, dan audio dinormalkan ke -14 LUFS.
+teks asal yang terbakar pada video A dibuang dengan AI inpainting (LaMa ONNX, frame demi frame) dan diganti dengan title animasi baharu, dan audio dinormalkan ke -14 LUFS.

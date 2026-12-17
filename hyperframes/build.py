@@ -12,6 +12,8 @@ GAP = 0.08          # breath between blocks (pauses are cut to this)
 VO_GAP = 0.14       # between phrases inside a voice-over block
 LEAD = 0.10         # first voice starts 0.1 s in (frame 0 already shows the hook)
 CTA_HOLD = 1.5      # end card hold after the last word
+ROT = 2.4           # seconds per tagline in the title lockup
+TAGS = ["DESIGN YANG CANTIK", "PROMOSI MENARIK", "4 BILIK \u00b7 3 BILIK AIR", "TERES 2 TINGKAT", "MAMPU MILIK"]
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -67,15 +69,46 @@ def overlay(v, blocks, total):
     js.append(f'''tl.fromTo("#ov-hook-rule",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"expo.out"}},0.15);
 tl.fromTo("#ov-hook-big",{{backgroundPosition:"120% 0"}},{{backgroundPosition:"-20% 0",duration:1.1,ease:"power2.inOut"}},0.35);
 tl.to("#ov-hook-card",{{opacity:0,scale:0.96,filter:"blur(8px)",duration:0.22,ease:"power3.in"}},{h_end-0.24:.3f});''')
-    # BRAND CHIP (after the hook, stays to the end: covers the old burned-in title spot)
+    # TITLE LOCKUP (replaces the old burned-in title: AYRA @ YARRA PARK / TYPE A2 /
+    # DESIGN YANG CANTIK / PROMOSI MENARIK) - stays from the end of the hook to the end
     bd = total - h_end
-    els.append(f'''<div id="ov-brand" class="clip" data-start="{h_end:.3f}" data-duration="{bd:.3f}" data-track-index="1">
-  <div class="card brand" id="ov-brand-card">
-    <div class="bname">AYRA <span class="at">@</span> YARRA PARK</div>
-    <div class="bmeta">TERES 2 TINGKAT &middot; TYPE A2</div>
-    <div class="bchips"><span>4 BILIK</span><span>3 BILIK AIR</span><span>MAMPU MILIK</span></div>
+    t0 = h_end
+    name = "AYRA @ YARRA PARK"
+    chars = "".join(
+        f'<span class="ch{" at" if c == "@" else ""}">{"&nbsp;" if c == " " else esc(c)}</span>' for c in name)
+    els.append(f'''<div id="ov-ttl" class="clip" data-start="{t0:.3f}" data-duration="{bd:.3f}" data-track-index="1">
+  <div class="ttl" id="ov-ttl-w">
+    <div class="tbg" id="ov-ttl-bg"></div>
+    <div class="trow1"><i class="tl" id="ov-ttl-l1"></i><div class="tname" id="ov-ttl-n">{chars}<i class="shine" id="ov-ttl-sh"></i></div><i class="tl tr" id="ov-ttl-l2"></i></div>
+    <div class="trow2" id="ov-ttl-r2">
+      <div class="tbadge" id="ov-ttl-b">TYPE A2</div>
+      <svg class="spark" id="ov-ttl-sp" viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="#E9C57E"/></svg>
+      <div class="rot" id="ov-ttl-rot">{"".join(f'<div class="ri" id="ov-ri{k}">{esc(s)}</div>' for k, s in enumerate(TAGS))}</div>
+    </div>
+    <div class="tprog"><b id="ov-ttl-pb"></b></div>
   </div></div>''')
-    js.append(f'''tl.fromTo("#ov-brand-card",{{opacity:0,y:-14,filter:"blur(10px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"}},{h_end:.3f});''')
+    js.append(f'''tl.fromTo("#ov-ttl-bg",{{scaleX:0.18,opacity:0}},{{scaleX:1,opacity:1,duration:0.6,ease:"expo.out"}},{t0:.3f});
+tl.fromTo("#ov-ttl-n .ch",{{yPercent:110,opacity:0}},{{yPercent:0,opacity:1,duration:0.5,stagger:0.025,ease:"expo.out"}},{t0+0.08:.3f});
+tl.fromTo("#ov-ttl-l1",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"expo.out"}},{t0+0.25:.3f});
+tl.fromTo("#ov-ttl-l2",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"expo.out"}},{t0+0.25:.3f});
+tl.fromTo("#ov-ttl-b",{{scale:0.5,opacity:0}},{{scale:1,opacity:1,duration:0.5,ease:"back.out(2.2)"}},{t0+0.45:.3f});
+tl.fromTo("#ov-ttl-sp",{{scale:0,rotation:-90}},{{scale:1,rotation:0,duration:0.5,ease:"back.out(2)"}},{t0+0.55:.3f});''')
+    # rotating tagline + progress bar, one item every ROT seconds until the end
+    t, k = t0 + 0.6, 0
+    while t < total - 0.3:
+        d = min(ROT, total - t)
+        last = t + ROT >= total - 0.3
+        if last: d = total - t
+        ri = f"#ov-ri{k % len(TAGS)}"
+        js.append(f'tl.fromTo("{ri}",{{yPercent:105,opacity:0,filter:"blur(6px)"}},{{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.45,ease:"expo.out"}},{t:.3f});')
+        js.append(f'tl.fromTo("#ov-ttl-pb",{{scaleX:0}},{{scaleX:1,duration:{d:.3f},ease:"none"}},{t:.3f});')
+        if k:
+            js.append(f'tl.fromTo("#ov-ttl-sp",{{rotation:0}},{{rotation:180,duration:0.5,ease:"expo.out"}},{t:.3f});')
+        if not last:
+            js.append(f'tl.to("{ri}",{{yPercent:-105,opacity:0,filter:"blur(6px)",duration:0.3,ease:"power3.in"}},{t + d - 0.3:.3f});')
+        if k % 2 == 1:   # gold shine across the name on every other change
+            js.append(f'tl.fromTo("#ov-ttl-sh",{{x:-160}},{{x:620,duration:0.9,ease:"power2.inOut"}},{t:.3f});')
+        t += d; k += 1
     # KEY POINTS (lower-left of the safe zone)
     kps = [(i, b) for i, b in enumerate(blocks) if b.get("kp")]
     for n, (i, b) in enumerate(kps):
@@ -165,13 +198,25 @@ CSS = r"""
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .hook .rule{width:120px;height:4px;border-radius:4px;background:#E9C57E;margin:18px auto 16px;transform-origin:50% 50%}
 .hook .sub{font:600 31px/1.25 "Inter";color:#fff}
-/* brand chip after the hook */
-.brand{left:160px;top:292px;width:700px;padding:22px 24px 24px;text-align:center}
-.bname{font:800 40px/1 "Montserrat";letter-spacing:.05em;white-space:nowrap}
-.bname .at{color:#E9C57E}
-.bmeta{margin-top:12px;font:800 24px/1 "Inter";letter-spacing:.12em;color:#E9C57E;white-space:nowrap}
-.bchips{margin-top:16px;display:flex;justify-content:center;gap:10px}
-.bchips span{font:700 24px/1 "Inter";letter-spacing:.06em;padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+/* title lockup (replaces the old burned-in title) */
+.ttl{position:absolute;left:190px;top:300px;width:700px;height:150px}
+.tbg{position:absolute;inset:0;border-radius:28px;background:rgba(14,16,20,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(233,197,126,.35);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.trow1{position:absolute;left:0;right:0;top:24px;display:flex;align-items:center;justify-content:center;gap:18px}
+.tl{display:block;width:44px;height:3px;border-radius:3px;background:#E9C57E;transform-origin:100% 50%}
+.tl.tr{transform-origin:0 50%}
+.tname{position:relative;font:800 44px/1.05 "Montserrat";letter-spacing:.06em;white-space:nowrap;overflow:hidden;padding:2px 0;color:#fff}
+.tname .ch{display:inline-block}
+.tname .shine{position:absolute;top:-10px;bottom:-10px;left:0;width:90px;transform:translateX(-160px) skewX(-18deg);mix-blend-mode:overlay;
+  background:linear-gradient(90deg,rgba(255,236,190,0),rgba(255,236,190,.95) 50%,rgba(255,236,190,0))}
+.tname .ch.at{color:#E9C57E}
+.trow2{position:absolute;left:0;right:0;top:84px;height:40px;display:flex;align-items:center;justify-content:center;gap:14px}
+.tbadge{font:900 22px/1 "Inter";letter-spacing:.12em;color:#14161a;background:#E9C57E;padding:9px 13px;border-radius:9px;white-space:nowrap}
+.spark{width:24px;height:24px;flex:0 0 24px}
+.rot{position:relative;width:360px;height:40px;overflow:hidden}
+.ri{position:absolute;left:0;top:0;height:40px;line-height:40px;font:700 27px/40px "Inter";letter-spacing:.1em;color:#fff;white-space:nowrap;opacity:0}
+.tprog{position:absolute;left:28px;right:28px;bottom:0;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.tprog b{display:block;height:100%;background:#E9C57E;transform-origin:0 50%;transform:scaleX(0)}
 /* key point */
 .kp{left:120px;bottom:700px;max-width:640px;padding:22px 30px 24px 44px;border-radius:22px}
 .kp .bar{position:absolute;left:20px;top:22px;bottom:22px;width:5px;border-radius:4px;background:#E9C57E;transform-origin:50% 0}
