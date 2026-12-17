@@ -6,14 +6,14 @@ import os, sys, html
 POSTERS = {
  "v1-ruang-bawah":   dict(still=("A", 0.55), kicker="KERJA DI", big=["KULIM &", "PENANG?"],
                           sub="Teres 2 tingkat, mampu milik", chips=["4 BILIK", "3 BILIK AIR", "TYPE A2"]),
- "v2-laman-belakang": dict(still=("A", 26.9), kicker="RUMAH BERLAMAN, DEKAT", big=["KULIM &", "PENANG"],
-                          sub="Sliding door terus ke laman belakang", chips=["LAMAN SENDIRI", "2 TINGKAT", "MAMPU MILIK"]),
- "v3-master-bedroom": dict(still=("B", 12.6), kicker="PILIHAN WARGA KERJA", big=["KULIM /", "PENANG"],
-                          sub="Master bedroom luas, bilik air fully tiled", chips=["MASTER BEDROOM", "FULLY TILED", "TYPE A2"]),
- "v4-bilik-anak":    dict(still=("A", 49.6), kicker="RUMAH KELUARGA DI", big=["KULIM &", "PENANG"],
+ "v2-laman-belakang": dict(still=("A", 23.8), kicker="PALING CANTIK RUMAH NI", big=["SLIDING", "KE LAMAN"],
+                          sub="Teres 2 tingkat di Ayra @ Yarra Park", chips=["LAMAN SENDIRI", "2 TINGKAT", "MAMPU MILIK"]),
+ "v3-master-bedroom": dict(still=("B", 12.6), kicker="DEKAT SEMUA KEMUDAHAN", big=["YARRA", "PARK"],
+                          sub="Tangga estetik, master bedroom luas", chips=["MASTER BEDROOM", "FULLY TILED", "TYPE A2"]),
+ "v4-bilik-anak":    dict(still=("A", 49.6), kicker="TYPE A2 \u00b7 TERES 2 TINGKAT", big=["UNIT", "TERHAD!"],
                           sub="4 bilik, selesa untuk anak-anak", chips=["4 BILIK", "3 BILIK AIR", "2 TINGKAT"]),
- "v5-6-lot-bumi":    dict(still=("A", 31.0), kicker="KERJA DI KULIM & PENANG?", big=["HANYA", "6 LOT BUMI"],
-                          sub="Semua boleh beli. Unit pun tak banyak dah.", chips=["6 LOT BUMI", "SEMUA BOLEH BELI", "UNIT TERHAD"]),
+ "v5-6-lot-bumi":    dict(still=("A", 31.0), kicker="TERES 2 TINGKAT MAMPU MILIK", big=["HANYA", "6 LOT BUMI"],
+                          sub="Semua boleh beli, tak ada masalah", chips=["6 LOT BUMI", "SEMUA BOLEH BELI", "UNIT TERHAD"]),
 }
 e = lambda s: html.escape(s, quote=True)
 

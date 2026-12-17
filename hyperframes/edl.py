@@ -25,6 +25,8 @@ UNIT_B = ("B", 51.38, 52.68)
 CTA_A = ("A", 78.77, 82.25)      # "Berminat? Isi saja borang biru ataupun boleh tekan link di bio"
 CTA_B = ("B", 53.71, 57.12)
 BUMI_A = [("A", 4.00, 7.50)]     # "6 lot bumi sahaja yang ada. Jadi semua boleh beli. Tak ada masalah"
+SLIDING_A = [("A", 22.10, 25.00)]  # "Yang paling cantik ni, sliding ada dekat belakang"
+UNIT_A2 = ("A", 1.58, 2.50)      # "Yang ni unit A2"
 
 # Front-of-house opening slices (one per video, never shared)
 FRONT = {1: ("A", 0.00, 1.50), 2: ("A", 1.50, 3.00), 3: ("A", 3.00, 4.55),
@@ -50,21 +52,19 @@ VIDEOS = {
   ]),
  2: dict(
   slug="v2-laman-belakang", title="Laman Belakang",
-  hook=dict(kicker="KERJA DI KULIM ATAU PENANG?", big="TERES 2 TINGKAT", sub="Siap laman belakang sendiri"),
+  hook=dict(kicker="PALING CANTIK RUMAH NI", big="SLIDING KE LAMAN", sub="Teres 2 tingkat di Ayra @ Yarra Park"),
   blocks=[
-   dict(kind="vo", audio=HOOK_B, video=[front(2, 0.45), ("A", 17.81, 19.15, 0.38)], sweep=False),
-   dict(kind="native", src="A", a=19.18, b=20.95, kp=("TINGKAT BAWAH", "Bilik air bawah")),
-   dict(kind="native", src="A", a=22.10, b=25.00, kp=("HIGHLIGHT", "Sliding door ke laman")),
+   dict(kind="vo", audio=SLIDING_A, video=[front(2, 0.48)], sweep=False),
+   dict(kind="native", src="A", a=19.18, b=20.95, kp=("TINGKAT BAWAH", "Bilik air bawah"), sweep=True),
+   dict(kind="vo", audio=NEAR_B, video=[("A", 22.10, 25.00, 0.73)], kp=("HIGHLIGHT", "Sliding door ke laman")),
    dict(kind="native", src="A", a=25.62, b=28.26, kp=("LAMAN BELAKANG", "Tanah lebih \u00b111 kaki")),
-   dict(kind="vo", audio=NEAR_A, video=[("A", 28.35, 29.95, 0.4)], sweep=True,
-        place=("BERDEKATAN SEMUA KEMUDAHAN", "Ayra @ Yarra Park")),
-   dict(kind="vo", audio=[UNIT_A, CTA_A], video=[("B", 38.40, 43.20, 0.75)], cta=True),
+   dict(kind="vo", audio=[UNIT_A, CTA_A], video=[("A", 28.35, 29.95, 0.45), ("B", 38.40, 43.20, 0.75)], cta=True, sweep=True),
   ]),
  3: dict(
   slug="v3-master-bedroom", title="Tingkat Atas & Master",
-  hook=dict(kicker="PILIHAN WARGA KERJA", big="KULIM / PENANG", sub="Master bedroom luas, bilik air fully tiled"),
+  hook=dict(kicker="DEKAT SEMUA KEMUDAHAN", big="AYRA @ YARRA PARK", sub="Tangga estetik, master bedroom luas"),
   blocks=[
-   dict(kind="vo", audio=[KULIM_B, YARRA_A_SHORT], video=[front(3, 0.40), ("A", 13.33, 13.78, 0.38)], sweep=False),
+   dict(kind="vo", audio=NEAR_A, video=[front(3, 0.40), ("A", 13.33, 13.78, 0.38)], sweep=False),
    dict(kind="native", src="B", a=0.30, b=4.25, kp=("TANGGA", "Reka bentuk estetik"), sweep=True),
    dict(kind="native", src="B", a=5.10, b=8.15, kp=("TINGKAT ATAS", "Ruang keluarga")),
    dict(kind="native", src="B", a=9.40, b=11.16),
@@ -75,10 +75,10 @@ VIDEOS = {
   ]),
  4: dict(
   slug="v4-bilik-anak", title="Bilik Anak & Bilik Ketiga",
-  hook=dict(kicker="CARI RUMAH KELUARGA DI", big="KULIM & PENANG?", sub="4 bilik, sesuai untuk anak-anak"),
+  hook=dict(kicker="TYPE A2 \u00b7 TERES 2 TINGKAT", big="UNIT TINGGAL SEDIKIT", sub="4 bilik, sesuai untuk anak-anak"),
   blocks=[
-   dict(kind="vo", audio=HOOK_A, video=[front(4, 0.47), ("A", 44.42, 45.75, 0.45)], sweep=False),
-   dict(kind="native", src="A", a=47.46, b=48.86, kp=("BILIK KEDUA", "Cantik & luas")),
+   dict(kind="vo", audio=[UNIT_A2, UNIT_A], video=[front(4, 0.58)], sweep=False),
+   dict(kind="native", src="A", a=47.46, b=48.86, kp=("BILIK KEDUA", "Cantik & luas"), sweep=True),
    dict(kind="native", src="A", a=49.10, b=50.52),
    dict(kind="native", src="A", a=51.20, b=51.76),
    dict(kind="native", src="A", a=52.08, b=53.64, kp=("BILIK KEDUA", "Sesuai untuk anak-anak")),
@@ -87,15 +87,16 @@ VIDEOS = {
    dict(kind="native", src="A", a=60.80, b=61.85, kp=("TINGKAT ATAS", "Bilik ketiga")),
    dict(kind="vo", audio=NEAR_A, video=[("A", 61.94, 64.00, 0.6), ("A", 68.35, 69.00, 0.75)], sweep=True,
         place=("BERDEKATAN SEMUA KEMUDAHAN", "Ayra @ Yarra Park")),
-   dict(kind="vo", audio=[UNIT_B, CTA_B], video=[("A", 69.00, 74.50, 0.75)], cta=True),
+   dict(kind="vo", audio=[CTA_B], video=[("A", 69.00, 74.50, 0.75)], cta=True),
   ]),
  5: dict(
   slug="v5-6-lot-bumi", title="6 Lot Bumi",
-  hook=dict(kicker="KERJA DI KULIM & PENANG?", big="HANYA 6 LOT BUMI", sub="Semua boleh beli di Ayra @ Yarra Park"),
+  hook=dict(kicker="AYRA @ YARRA PARK", big="HANYA 6 LOT BUMI", sub="Semua boleh beli, tak ada masalah"),
   blocks=[
-   dict(kind="vo", audio=HOOK_B, video=[front(5, 0.5), ("A", 30.40, 32.20, 0.56)], sweep=False),
-   dict(kind="vo", audio=BUMI_A, video=[("A", 32.20, 36.20, 1.0)], stat=("6", "LOT BUMI SAHAJA", "Semua boleh beli")),
-   dict(kind="native", src="A", a=37.25, b=38.75, kp=("MASTER BEDROOM", "Sangat luas"), sweep=True),
+   dict(kind="vo", audio=BUMI_A, video=[front(5, 0.39)], sweep=False),
+   dict(kind="native", src="A", a=30.38, b=33.14, kp=("TINGKAT ATAS", "Ruang keluarga"), sweep=True),
+   dict(kind="native", src="A", a=34.62, b=36.18),
+   dict(kind="native", src="A", a=37.25, b=38.75, kp=("MASTER BEDROOM", "Sangat luas")),
    dict(kind="native", src="A", a=39.18, b=41.14, kp=("BILIK AIR MASTER", "Fully tiled hingga siling")),
    dict(kind="native", src="A", a=42.02, b=44.32),
    dict(kind="vo", audio=NEAR_B, video=[("B", 19.37, 22.40, 0.76)], sweep=True,
