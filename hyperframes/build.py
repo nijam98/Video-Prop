@@ -3,7 +3,8 @@
 usage: python build.py <out_dir> <assets_dir>
 assets_dir must hold A.mp4, B.mp4 (60 fps, 1080x1920), A.m4a, B.m4a, whoosh.wav
 """
-import json, os, sys, html
+import json, os, sys, html, subprocess
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from edl import VIDEOS
 
@@ -47,6 +48,26 @@ def plan(v):
         blocks.append(dict(start=start, end=start + dur, **b))
         t = start + dur
     return shots, audios, blocks, round(t, 3)
+
+def bake_name(s):
+    return f'{s["src"]}_{s["ms"]:.3f}_{s["rate"]}.mp4'
+
+def bake(s, assets, dst):
+    """Slow-motion shots are pre-rendered to their own clip at 30 fps with evenly
+    spaced frames (motion-interpolated unless the rate is exactly 0.5 of the 60 fps
+    source). The renderer then plays them at 1x: seeking a 60 fps file at a
+    fractional rate made it show frames in pairs, which read as lag."""
+    if os.path.exists(dst):
+        return
+    r = s["rate"]
+    vf = f"setpts=(PTS-STARTPTS)/{r}," + ("fps=30" if abs(r - 0.5) < 1e-6 else
+          "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f'{s["ms"]:.3f}', "-t", f'{s["dur"] * r + 0.25:.3f}',
+                    "-i", os.path.join(assets, s["src"] + ".mp4"), "-vf", vf, "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-g", "15", "-pix_fmt", "yuv420p",
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", dst + ".tmp.mp4"],
+                   check=True)
+    os.replace(dst + ".tmp.mp4", dst)
 
 def used_ranges(shots):
     return [(s["src"], s["ms"], s["ms"] + s["dur"] * s["rate"]) for s in shots]
@@ -256,17 +277,25 @@ CSS = r"""
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.32) 45%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.32) 55%,rgba(255,255,255,0))}
 """
 
-def build(n, out_root):
+def build(n, out_root, assets=None):
     v = VIDEOS[n]
     shots, audios, blocks, total = plan(v)
     d = os.path.join(out_root, v["slug"])
     os.makedirs(os.path.join(d, "compositions"), exist_ok=True)
     os.makedirs(os.path.join(d, "assets"), exist_ok=True)
     vids, auds, root_js = [], [], []
+    slow = [s for s in shots if s["rate"] < 1]
+    if assets:
+        with ThreadPoolExecutor(4) as ex:
+            list(ex.map(lambda s: bake(s, assets, os.path.join(d, "assets", bake_name(s))), slow))
     for i, s in enumerate(shots):
         z = i + 1
-        vids.append(f'''    <div class="vw" id="vw{i}" style="z-index:{z}"><video id="v{i}" class="clip" src="assets/{s["src"]}.mp4" muted playsinline
-      data-start="{s["at"]:.3f}" data-duration="{s["dur"]:.3f}" data-media-start="{s["ms"]:.3f}" data-playback-rate="{s["rate"]}" data-track-index="0"></video></div>''')
+        if s["rate"] < 1:
+            src, ms, rate = bake_name(s), 0.0, 1.0
+        else:
+            src, ms, rate = s["src"] + ".mp4", s["ms"], 1.0
+        vids.append(f'''    <div class="vw" id="vw{i}" style="z-index:{z}"><video id="v{i}" class="clip" src="assets/{src}" muted playsinline
+      data-start="{s["at"]:.3f}" data-duration="{s["dur"]:.3f}" data-media-start="{ms:.3f}" data-playback-rate="{rate}" data-track-index="0"></video></div>''')
         if s["rate"] < 1:   # slow-motion: gentle camera push
             root_js.append(f'tl.fromTo("#vw{i}",{{scale:1.0}},{{scale:1.06,duration:{s["dur"]:.3f},ease:"none"}},{s["at"]:.3f});')
         else:               # cut lands slightly large and settles
@@ -327,7 +356,7 @@ if __name__ == "__main__":
     out = sys.argv[1]
     allr = []
     for n in VIDEOS:
-        d, total, shots = build(n, out)
+        d, total, shots = build(n, out, sys.argv[2] if len(sys.argv) > 2 else None)
         print(f"V{n} {VIDEOS[n]['slug']}: {total:.2f}s, {len(shots)} shots")
         allr += [(n,) + r for r in used_ranges(shots)]
     # no footage may appear in two videos (or twice in one)
