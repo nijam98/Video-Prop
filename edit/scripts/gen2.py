@@ -118,6 +118,66 @@ tl.fromTo(q('{s} .nm'), {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration:
     return scene(cid, LABEL_CSS[style], "\n".join(els), js)
 
 
+# ---------------------------------------------------------------- highlight: Langkawi sesuai untuk investment
+def sig_invest(cid, t):
+    """Gold-edged card: LANGKAWI (letter rise) / SESUAI UNTUK / *investment* (underline + trend arrow) / proof pills."""
+    css = """
+  .inv { position:absolute; left:120px; top:330px; width:720px; padding:28px 32px 28px; border-radius:30px; overflow:hidden;
+         box-shadow: inset 0 0 0 2px rgba(233,194,122,.55), 0 24px 60px rgba(0,0,0,.4); opacity:0; }
+  .inv .glow { position:absolute; right:-140px; top:-160px; width:420px; height:420px; border-radius:50%;
+               background: radial-gradient(circle, rgba(233,194,122,.45) 0%, rgba(233,194,122,0) 65%); opacity:0; }
+  .inv .k { position:relative; display:flex; align-items:center; gap:12px; font: 800 30px 'Inter'; letter-spacing:.3em; color:#E9C27A; }
+  .inv .k .ic { width:34px; height:34px; display:block; }
+  .inv .k .ch { display:inline-block; }
+  .inv .t1 { position:relative; margin-top:14px; font: 900 56px/1 'Inter'; letter-spacing:-.03em; text-transform:uppercase; }
+  .inv .t2 { position:relative; display:inline-flex; align-items:flex-end; gap:16px; margin-top:2px; }
+  .inv .w { position:relative; font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:98px; line-height:1.08; color:#E9C27A; }
+  .inv .ul { position:absolute; left:0; bottom:2px; width:100%; height:22px; overflow:visible; }
+  .inv .ul path { fill:none; stroke:#E9C27A; stroke-width:7; stroke-linecap:round; stroke-dasharray:100 120; stroke-dashoffset:110; }
+  .inv .tr { width:86px; height:70px; margin-bottom:22px; overflow:visible; }
+  .inv .tr path { fill:none; stroke:#4FD1C1; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100 120; stroke-dashoffset:110; }
+  .inv .pills { position:relative; margin-top:18px; display:flex; gap:12px; }
+  .inv .pill { display:flex; align-items:center; gap:10px; padding:10px 18px 10px 12px; border-radius:999px; background:rgba(255,255,255,.1);
+               font: 800 28px 'Inter'; white-space:nowrap; }
+  .inv .pill .ib { width:34px; height:34px; border-radius:50%; background:#4FD1C1; color:#111; display:grid; place-items:center; }
+  .inv .pill .ib .ic { width:22px; height:22px; display:block; }
+  .inv .shine { position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:30px; }
+  .inv .shine i { position:absolute; top:-20%; left:-30%; width:18%; height:140%; transform:skewX(-20deg);
+                  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.28), rgba(255,255,255,0)); }
+"""
+    pills = t.get("pills", ["2 unit sewa", "Freehold", "CCC siap"])
+    body = f"""<div class="inv glass" data-layout-allow-overflow>
+  <div class="glow"></div>
+  <div class="k"><span class="ic">{ICON['pin']}</span><span>{''.join(f'<span class="ch">{c}</span>' for c in 'LANGKAWI')}</span></div>
+  <div class="t1">Sesuai untuk</div>
+  <div class="t2"><span class="w">investment<svg class="ul" viewBox="0 0 300 22" preserveAspectRatio="none"><path pathLength="100" d="M4 14 C 90 4, 210 4, 296 12"/></svg></span>
+    <svg class="tr" viewBox="0 0 86 70"><path pathLength="100" d="M4 62 L28 38 L44 50 L80 10 M58 10 H80 V32"/></svg></div>
+  <div class="pills">{''.join(f'<span class="pill"><span class="ib"><span class="ic">{ICON["check"]}</span></span>{p}</span>' for p in pills)}</div>
+  <div class="shine"><i data-layout-ignore></i></div>
+</div>"""
+    a, w = t["in"], t["word"]
+    js = f"""
+tl.fromTo(q('.inv'), {{ opacity: 0, y: 44, scale: .94, clipPath: 'inset(0 0 100% 0 round 30px)' }},
+  {{ opacity: 1, y: 0, scale: 1, clipPath: 'inset(0 0 0% 0 round 30px)', duration: 0.65, ease: 'expo.out' }}, {f3(a)});
+tl.fromTo(q('.glow'), {{ opacity: 0, scale: .6 }}, {{ opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' }}, {f3(a + 0.1)});
+tl.fromTo(q('.k .ic'), {{ opacity: 0, y: -14 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: 'back.out(2.4)' }}, {f3(a + 0.15)});
+tl.fromTo(qa('.k .ch'), {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.4, stagger: 0.035, ease: 'expo.out' }}, {f3(a + 0.2)});
+tl.fromTo(q('.t1'), {{ opacity: 0, x: -24 }}, {{ opacity: 1, x: 0, duration: 0.45, ease: 'expo.out' }}, {f3(a + 0.35)});
+tl.fromTo(q('.w'), {{ opacity: 0, y: 34, scale: .9, transformOrigin: '0% 100%' }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }}, {f3(min(w - 0.35, a + 0.6))});
+tl.to(q('.ul path'), {{ strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut', autoRound: false }}, {f3(w)});
+tl.to(q('.tr path'), {{ strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', autoRound: false }}, {f3(w + 0.15)});
+tl.fromTo(q('.shine i'), {{ x: 0 }}, {{ x: 1100, duration: 0.9, ease: 'power2.inOut' }}, {f3(w + 0.1)});
+tl.fromTo(qa('.pill'), {{ opacity: 0, y: 16, scale: .85 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.12, ease: 'back.out(2)' }}, {f3(t.get('pills_t', w + 0.3))});
+tl.to(q('.glow'), {{ opacity: 0.45, duration: 0.8, ease: 'sine.inOut' }}, {f3(a + 1.05)});
+"""
+    if t.get("out") is not None:
+        js += f"tl.to(q('.inv'), {{ opacity: 0, y: -24, filter: 'blur(8px)', duration: 0.3, ease: 'power3.in' }}, {f3(t['out'] - 0.32)});\n"
+    return scene(cid, css, body, js)
+
+
+SIG["invest"] = sig_invest
+
+
 # ---------------------------------------------------------------- '@beat+0.3' / '@beat$-0.2' time references
 REF = re.compile(r"^@([a-z0-9_]+)(\$?)([+-][0-9.]+)?$")
 

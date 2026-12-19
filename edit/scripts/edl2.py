@@ -72,7 +72,7 @@ RAW = {
     "fulldetail_atas": ("v2", 8.94, 10.24), "master": ("v2", 11.80, 12.86), "luas": ("v2", 13.76, 14.76),
     "rtamu_a": ("v2", 15.00, 18.90), "balkoni": ("v2", 19.36, 20.98), "endlot": ("v2", 21.46, 23.14),
     "tengah": ("v2", 23.60, 24.86), "bilik2a": ("v2", 33.04, 34.36), "cantik": ("v2", 34.44, 36.02),
-    "bilik3": ("v2", 36.98, 40.54), "toilet_fd": ("v2", 42.06, 43.26), "cantik_invest": ("v2", 44.16, 47.78),
+    "bilik3": ("v2", 36.98, 40.54), "toilet_fd": ("v2", 42.06, 43.26), "cantik_invest": ("v2", 44.16, 47.78), "sesuai_invest": ("v2", 45.66, 47.78),
     "cta": ("v2", 55.86, 60.42), "nakcari": ("v2", 66.39, 67.08), "rumah2t": ("v2", 68.52, 69.70),
     "konsep": ("v2", 70.62, 74.54, "raw"), "langkawi": ("v2", 75.02, 76.92), "bye": ("v2", 77.20, 78.58),
 }
@@ -148,7 +148,7 @@ VIDEOS = {
  # V1 — "paling rare": front door story -> dual-key diagram -> ground -> connecting door -> upstairs -> balcony close
  "v1_rare": [
   B("front", ["rare", "takpernah"], mn=0),
-  B("dualkey", ["dualkey", "pintu_ba"], [("v1", 17.57, 1.1), ("v1", 20.6)], mn=0, pad=0.25),
+  B("dualkey", ["dualkey", "pintu_ba"], [("v1", 17.57, 1.1), ("v1", 20.6)], mn=0, pad=0.15),
   B("rtamu_b", "rtamu_b", lab="Ruang tamu", fl=BA),
   B("rmakan", "rmakan", [("v1", 31.9)], lab="Ruang makan", fl=BA, lead=0.15),
   B("bilik1", "bilik1", [("v1", 38.8)], lab="Bilik 1", fl=BA, lead=0.15),
@@ -162,7 +162,7 @@ VIDEOS = {
   B("bilik2a", "bilik2a", lab="Bilik 2", fl=AT, lead=0.2),
   B("bilik3", "bilik3", lab="Bilik 3", note="Connecting toilet", fl=AT),
   B("balkoni", "endlot", [("v2", 19.8)], lab="Balkoni", note="End lot", fl=AT),
-  B("close", ["konsep"], [("v2", 23.6, 2.0), ("v2", 26.0)], pad=1.3),
+  B("close", ["konsep", "sesuai_invest"], [("v2", 23.6, 2.0), ("v2", 25.8, 2.4), ("v2", 75.6)], pad=1.0),
  ],
  # V2 — price / investment angle, counter labels 01/12
  "v2_500k": [
@@ -200,7 +200,7 @@ VIDEOS = {
   B("bilik2a", ["bilik2a", "cantik"], pad=0.15),
   B("bilik3", "bilik3", pad=0.15),
   B("balkoni", "endlot", [("v2", 20.6)], pad=0.15),
-  B("cta", ["bye"], [("v2", 17.8)], pad=2.2),
+  B("cta", ["sesuai_invest", "bye"], [("v2", 17.8)], pad=1.6),
  ],
  # V4 — upstairs first ("unit atas sendiri"), then the ground floor montage
  "v4_atas": [
@@ -212,14 +212,14 @@ VIDEOS = {
   B("master", ["master", "luas"], [("v2", 12.0)]),
   B("balkoni", "endlot", [("v2", 21.0)], lab="Balkoni", note="End lot", fl=AT),
   B("bilik2a", ["bilik2a", "cantik"], [("v2", 32.0)], lab="Bilik 2", fl=AT),
-  B("bilik3", "bilik3", [("v2", 36.6, 2.0), ("v2", 41.2)], lab="Bilik 3", note="Connecting toilet", fl=AT),
+  B("bilik3", "bilik3", [("v2", 36.6, 2.0), ("v2", 41.2)], lab="Bilik 3", note="Toilet dalam", fl=AT),
   B("rtamu_b", "rtamu_b", [("v1", 71.35, 1.85), ("v1", 64.0)], lab="Ruang tamu", fl=BA),
   B("rmakan", "rmakan", [("v1", 56.4)], lab="Ruang makan", fl=BA, lead=0.3),
   B("bilik1", "bilik1", [("v1", 36.6)], lab="Bilik 1", fl=BA, lead=0.3),
   B("bilik2", "bilik2", [("v1", 41.0)], lab="Bilik 2", fl=BA),
   B("tandas_b", "fullytile", [("v1", 48.9)], lab="Tandas", note="Fully tiled", fl=BA),
   B("dapur", "dapur_laundry", [("v1", 52.4)], lab="Dapur & laundry", fl=BA),
-  B("close", "konsep", [("v2", 74.0)], pad=1.3),
+  B("close", ["konsep", "sesuai_invest"], [("v2", 15.2, 5.0), ("v2", 44.6)], pad=1.0),
  ],
  # V5 — fact sheet + "Bilik No." editorial index
  "v5_fakta": [
@@ -239,7 +239,7 @@ VIDEOS = {
   B("balkoni", ["balkoni"], [("v2", 21.0)], lab="Balkoni", fl=AT, mn=1.8),
   B("bilik2a", ["cantik"], [("v2", 32.4)], lab="Bilik 2", fl=AT, mn=1.8),
   B("bilik3", ["bilik3"], [("v2", 41.0, 1.9), ("v2", 45.6)], lab="Bilik 3", fl=AT),
-  B("cta", ["bye"], [("v2", 49.8)], pad=2.2),
+  B("cta", ["invest", "bye"], [("v2", 49.8)], pad=1.6),
  ],
 }
 
