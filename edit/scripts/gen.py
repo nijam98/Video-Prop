@@ -295,7 +295,7 @@ tl.to(q('.sewa'), {{ opacity: 0, x: -40, filter: 'blur(8px)', duration: 0.3, eas
 def sig_floorlist(cid, t):
     """V3: ground-floor tracker — rooms tick off as the tour reaches them."""
     css = """
-  .panel { position:absolute; left:120px; top:740px; width:500px; padding:22px 22px 14px; border-radius:26px; }
+  .panel { position:absolute; left:120px; top:%dpx; width:500px; padding:22px 22px 14px; border-radius:26px; }
   .hd { display:flex; align-items:center; gap:14px; font: 900 34px 'Inter'; letter-spacing:.02em; }
   .hd .fl { width:56px; height:56px; border-radius:14px; background:#E9C27A; color:#111; display:grid; place-items:center; font: 900 32px 'Inter'; }
   .hd small { display:block; font: 700 28px 'Inter'; letter-spacing:.1em; color:rgba(255,255,255,.65); }
@@ -308,8 +308,9 @@ def sig_floorlist(cid, t):
   .hi { position:absolute; left:0; top:0; width:100%; height:58px; border-radius:14px; background:rgba(233,194,122,.18); border:1.5px solid rgba(233,194,122,.6); opacity:0; }
 """
     rows = t["rows"]
+    css = css.replace("%dpx", f'{t.get("top", 740)}px')
     body = f"""<div class="panel glass" data-layout-allow-overflow>
-  <div class="hd"><span class="fl">G</span><span>TINGKAT BAWAH<small>{len(rows)} RUANG • TOUR</small></span></div>
+  <div class="hd"><span class="fl">{t.get("letter","G")}</span><span>{t.get("title","TINGKAT BAWAH")}<small>{t.get("sub", str(len(rows)) + " RUANG • TOUR")}</small></span></div>
   <div class="rows"><div class="hi"></div>
   {''.join(f'<div class="r" id="fl-r{i}"><span class="ck"><i></i><span class="ic">{ICON["check"]}</span></span><span>{r["name"]}</span>' + (f'<span class="note" id="fl-n{i}">{r["note"]}</span>' if r.get("note") else "") + '</div>' for i, r in enumerate(rows))}
   </div>
@@ -320,7 +321,7 @@ tl.fromTo(qa('.r'), {{ opacity: 0, x: -16 }}, {{ opacity: 1, x: 0, duration: 0.3
 """
     for i, r in enumerate(rows):
         js += f"""
-tl.fromTo(q('.hi'), {{ opacity: {0 if i == 0 else 1}, y: {max(0, i - 1) * 58} }}, {{ opacity: 1, y: {i * 58}, duration: 0.4, ease: 'power3.inOut' }}, {f3(r['t'] - 0.05)});
+tl.fromTo(q('.hi'), {{ opacity: {0 if i == 0 else 1}, y: {max(0, i - 1) * 58} }}, {{ opacity: 1, y: {i * 58}, duration: 0.4, ease: 'power3.inOut', immediateRender: false }}, {f3(r['t'] - 0.05)});
 tl.to(q('#fl-r{i}'), {{ color: '#ffffff', duration: 0.2 }}, {f3(r['t'])});
 tl.fromTo(q('#fl-r{i} .ck i'), {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: 'back.out(2.2)' }}, {f3(r['t'] + 0.15)});
 tl.fromTo(q('#fl-r{i} .ck .ic'), {{ opacity: 0, scale: .5 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }}, {f3(r['t'] + 0.22)});

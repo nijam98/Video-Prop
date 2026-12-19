@@ -1,0 +1,121 @@
+
+v1_rare: 46.23s
+  V @  0.00 + 1.37 v1      14.57  [v1 14.57-15.93] DEPAN-pintu                  front
+  V @  1.37 + 1.70 v1      16.13  [v1 16.13-17.83] DEPAN-pintu                  front
+  V @  3.07 + 1.10 v1      17.57  [v1 17.57-18.67] DEPAN-pintu                  dualkey
+  V @  4.17 + 2.80 v1      20.60  [v1 20.60-23.40] DEPAN-pintu                  dualkey
+  V @  6.97 + 2.60 v1      28.57  [v1 28.57-31.17] rmakan,rtamu_b               rtamu_b
+  V @  9.57 + 1.80 v1      31.90  [v1 31.90-33.70] rmakan                       rmakan
+  V @ 11.37 + 1.80 v1      38.80  [v1 38.80-40.60] bilik1                       bilik1
+  V @ 13.17 + 2.40 v1      41.93  [v1 41.93-44.33] bilik2,tandas_b              bilik2
+  V @ 15.57 + 1.80 v1      47.40  [v1 47.40-49.20] tandas_b                     tandas_b
+  V @ 17.37 + 1.00 v1      52.10  [v1 52.10-53.10] dapur                        dapur
+  V @ 18.37 + 1.67 v1      53.90  [v1 53.90-55.57] dapur,rmakan/koridor         dapur
+  V @ 20.03 + 1.80 v1      67.20  [v1 67.20-69.00] pintu-conn                   conn
+  V @ 21.83 + 1.87 v1      69.20  [v1 69.20-71.07] tangga                       conn
+  V @ 23.70 + 4.27 v2      14.97  [v2 14.97-19.23] master,rtamu_a               rtamu_a
+  V @ 27.97 + 1.80 v2      12.40  [v2 12.40-14.20] master                       master
+  V @ 29.77 + 2.53 v2       7.60  [v2  7.60-10.13] tandas_master                tandas1
+  V @ 32.30 + 2.17 v2      32.73  [v2 32.73-34.90] bilik2a                      bilik2a
+  V @ 34.47 + 3.97 v2      36.97  [v2 36.97-40.93] bilik3/toilet                bilik3
+  V @ 38.43 + 2.37 v2      19.80  [v2 19.80-22.17] balkoni,rtamu_a              balkoni
+  V @ 40.80 + 2.00 v2      23.60  [v2 23.60-25.60] balkoni                      close
+  V @ 42.80 + 3.43 v2      26.00  [v2 26.00-29.43] balkoni,lorong               close
+  voice: rare@0.00 takpernah@1.37 dualkey@3.07 pintu_ba@4.33 rtamu_b@6.97 rmakan@9.73 bilik1@11.53 bilik2@13.17 fullytile@15.57 dapur_laundry@17.37 rare_conn@20.03 rtamu_a@23.70 luas@27.97 tandas1@29.77 bilik2a@32.50 bilik3@34.47 endlot@38.43 konsep@40.80
+
+v2_500k: 47.13s
+  V @  0.00 + 6.27 slow_a   0.00  [v1  0.00- 2.85] DEPAN                        hook
+  V @  6.27 + 2.60 v1      61.20  [v1 61.20-63.80] rtamu_b2                     rtamu_b
+  V @  8.87 + 1.80 v1      55.60  [v1 55.60-57.40] rmakan/koridor               rmakan
+  V @ 10.67 + 1.80 v1      35.90  [v1 35.90-37.70] bilik1                       bilik1
+  V @ 12.47 + 2.40 v1      42.30  [v1 42.30-44.70] bilik2,tandas_b              bilik2
+  V @ 14.87 + 1.80 v1      47.60  [v1 47.60-49.40] tandas_b                     tandas_b
+  V @ 16.67 + 2.67 v1      53.30  [v1 53.30-55.97] dapur,rmakan/koridor         dapur
+  V @ 19.33 + 3.20 v1      58.60  [v1 58.60-61.80] rmakan/koridor,rtamu_b2      sewa
+  V @ 22.53 + 1.57 v1      69.80  [v1 69.80-71.37] tangga                       naik
+  V @ 24.10 + 2.60 v2      55.70  [v2 55.70-58.30] rtamu_a2                     rtamu_a
+  V @ 26.70 + 1.67 v2      18.00  [v2 18.00-19.67] rtamu_a                      rtamu_a
+  V @ 28.37 + 1.00 v2      59.00  [v2 59.00-60.00] master2                      master
+  V @ 29.37 + 0.80 v2      62.00  [v2 62.00-62.80] master2                      master
+  V @ 30.17 + 2.53 v2       9.00  [v2  9.00-11.53] tandas_master                tandas1
+  V @ 32.70 + 1.97 v2      34.20  [v2 34.20-36.17] bilik2a                      bilik2a
+  V @ 34.67 + 1.60 v2      38.40  [v2 38.40-40.00] bilik3/toilet                bilik3
+  V @ 36.27 + 2.30 v2      44.40  [v2 44.40-46.70] bilik3                       bilik3
+  V @ 38.57 + 2.37 v2      24.60  [v2 24.60-26.97] balkoni                      balkoni
+  V @ 40.93 + 6.20 v2      64.50  [v2 64.50-70.70] lorong2,master2              cta
+  voice: bawah500@0.00 taman@2.80 rtamu_b@6.27 rmakan2@8.97 bilik1@10.77 bilik2@12.47 tandas_b@14.87 dapur_laundry@16.67 sewa@19.33 tengokatas@22.73 rtamu_a@24.10 luas@28.37 tandas1@30.17 bilik2a@32.70 cantik_invest@34.67 endlot@38.57 cta@40.93
+
+v3_bawah: 45.13s
+  V @  0.00 + 2.60 v1       3.20  [v1  3.20- 5.80] DEPAN                        hook
+  V @  2.60 + 2.77 v1      28.43  [v1 28.43-31.20] rmakan,rtamu_b               rtamu_b
+  V @  5.37 + 1.60 v1      32.33  [v1 32.33-33.93] rmakan                       rmakan
+  V @  6.97 + 1.97 v1      37.00  [v1 37.00-38.97] bilik1                       bilik1
+  V @  8.93 + 2.40 v1      41.93  [v1 41.93-44.33] bilik2,tandas_b              bilik2
+  V @ 11.33 + 1.30 v1      46.83  [v1 46.83-48.13] tandas_b                     tandas_b
+  V @ 12.63 + 1.53 v1      48.37  [v1 48.37-49.90] tandas_b                     tandas_b
+  V @ 14.17 + 2.67 v1      52.60  [v1 52.60-55.27] dapur                        dapur
+  V @ 16.83 + 1.20 v1      67.40  [v1 67.40-68.60] pintu-conn                   naik
+  V @ 18.03 + 1.27 v1      69.90  [v1 69.90-71.17] tangga                       naik
+  V @ 19.30 + 3.67 v2       1.57  [v2  1.57- 5.23] balkoni_dpn,cermin/balkoni_m,master atas
+  V @ 22.97 + 1.60 v2      64.00  [v2 64.00-65.60] master2                      master
+  V @ 24.57 + 2.50 v2       6.77  [v2  6.77- 9.27] cermin/balkoni_m,tandas_master tandas1
+  V @ 27.07 + 2.00 v2      15.60  [v2 15.60-17.60] rtamu_a                      rtamu_a
+  V @ 29.07 + 2.27 v2      56.60  [v2 56.60-58.87] master2,rtamu_a2             rtamu_a
+  V @ 31.33 + 1.83 v2      32.93  [v2 32.93-34.77] bilik2a                      bilik2a
+  V @ 33.17 + 1.97 v2      34.37  [v2 34.37-36.33] bilik2a                      bilik2a
+  V @ 35.13 + 3.90 v2      36.97  [v2 36.97-40.87] bilik3/toilet                bilik3
+  V @ 39.03 + 2.33 v2      20.60  [v2 20.60-22.93] balkoni                      balkoni
+  V @ 41.37 + 3.77 v2      17.80  [v2 17.80-21.57] balkoni,rtamu_a              cta
+  voice: teres5b3t@0.00 rtamu_b@2.73 rmakan@5.47 bilik1@7.27 bilik2@8.93 tandas_b@11.33 fullytile@12.63 dapur_laundry@14.17 inipintu@16.83 tangga@18.00 atas3b2t@19.30 master@22.97 tandas1@24.57 rtamu_a@27.07 bilik2a@31.33 cantik@33.17 bilik3@35.13 endlot@39.03 bye@41.37
+
+v4_atas: 45.90s
+  V @  0.00 + 4.17 slow_b   0.00  [v1 11.65-14.15] DEPAN-pintu                  hook
+  V @  4.17 + 2.53 v1      24.30  [v1 24.30-26.83] MASUK                        pintu
+  V @  6.70 + 1.30 v1      70.30  [v1 70.30-71.60] rtamu_b3,tangga              naik
+  V @  8.00 + 1.60 v2       0.00  [v2  0.00- 1.60] balkoni_dpn                  atas
+  V @  9.60 + 2.10 v2       2.00  [v2  2.00- 4.10] master                       atas
+  V @ 11.70 + 2.53 v2       7.00  [v2  7.00- 9.53] cermin/balkoni_m,tandas_master tandas1
+  V @ 14.23 + 2.83 v2      12.00  [v2 12.00-14.83] master                       master
+  V @ 17.07 + 2.37 v2      21.00  [v2 21.00-23.37] balkoni                      balkoni
+  V @ 19.43 + 3.83 v2      32.00  [v2 32.00-35.83] bilik2a                      bilik2a
+  V @ 23.27 + 2.00 v2      36.60  [v2 36.60-38.60] bilik3/toilet                bilik3
+  V @ 25.27 + 1.97 v2      41.20  [v2 41.20-43.17] bilik3/toilet                bilik3
+  V @ 27.23 + 1.87 v1      71.33  [v1 71.33-73.20] rtamu_b3                     rtamu_b
+  V @ 29.10 + 0.73 v1      64.00  [v1 64.00-64.73] rtamu_b2                     rtamu_b
+  V @ 29.83 + 1.80 v1      56.40  [v1 56.40-58.20] rmakan/koridor               rmakan
+  V @ 31.63 + 1.97 v1      36.60  [v1 36.60-38.57] bilik1                       bilik1
+  V @ 33.60 + 2.40 v1      41.00  [v1 41.00-43.40] bilik2                       bilik2
+  V @ 36.00 + 1.80 v1      48.90  [v1 48.90-50.70] DINDING!,tandas_b            tandas_b
+  V @ 37.80 + 2.67 v1      52.40  [v1 52.40-55.07] dapur                        dapur
+  V @ 40.47 + 5.43 v2      74.00  [v2 74.00-79.43] ?,lorong2                    close
+  voice: rtamu_a@0.00 pintu_ba@4.17 tengokatas@6.70 atas3b2t@8.00 tandas1@11.70 master@14.23 luas@15.70 endlot@17.07 bilik2a@19.43 cantik@21.27 bilik3@23.27 rtamu_b@27.23 rmakan@30.13 bilik1@31.93 bilik2@33.60 fullytile@36.00 dapur_laundry@37.80 konsep@40.47
+
+v5_fakta: 46.03s
+  V @  0.00 + 5.03 v1       6.47  [v1  6.47-11.50] DEPAN,DEPAN-jalan            hook
+  V @  5.03 + 3.00 v1      26.00  [v1 26.00-29.00] MASUK,rtamu_b                fakta
+  V @  8.03 + 2.60 v1      29.40  [v1 29.40-32.00] rmakan,rtamu_b               rtamu_b
+  V @ 10.63 + 1.80 v1      32.00  [v1 32.00-33.80] rmakan                       rmakan
+  V @ 12.43 + 1.87 v1      39.60  [v1 39.60-41.47] bilik1,bilik2                bilik1
+  V @ 14.30 + 2.40 v1      43.00  [v1 43.00-45.40] bilik2,tandas_b              bilik2
+  V @ 16.70 + 1.80 v1      46.60  [v1 46.60-48.40] tandas_b                     tandas_b
+  V @ 18.50 + 2.67 v1      54.20  [v1 54.20-56.87] dapur,rmakan/koridor         dapur
+  V @ 21.17 + 1.40 v1      69.60  [v1 69.60-71.00] tangga                       naik
+  V @ 22.57 + 1.40 v2       0.30  [v2  0.30- 1.70] balkoni_dpn                  atas
+  V @ 23.97 + 2.30 v2       3.00  [v2  3.00- 5.30] cermin/balkoni_m,master      atas
+  V @ 26.27 + 1.00 v2      60.50  [v2 60.50-61.50] master2                      master
+  V @ 27.27 + 0.80 v2      66.00  [v2 66.00-66.80] master2                      master
+  V @ 28.07 + 1.87 v2       9.60  [v2  9.60-11.47] tandas_master                tandas1
+  V @ 29.93 + 4.27 v2      16.20  [v2 16.20-20.47] rtamu_a                      rtamu_a
+  V @ 34.20 + 2.10 v2      21.00  [v2 21.00-23.10] balkoni                      balkoni
+  V @ 36.30 + 2.00 v2      32.40  [v2 32.40-34.40] bilik2a                      bilik2a
+  V @ 38.30 + 1.90 v2      41.00  [v2 41.00-42.90] bilik3/toilet                bilik3
+  V @ 40.20 + 2.07 v2      45.60  [v2 45.60-47.67] bilik3                       bilik3
+  V @ 42.27 + 3.77 v2      49.80  [v2 49.80-53.57] lorong/tangga                cta
+  voice: nakcari@0.00 avail@1.10 ccc@5.03 free_bumi@6.47 rtamu_b@8.03 rmakan@10.83 bilik1@12.63 bilik2@14.30 tandas_b@16.70 dapur_laundry@18.50 tangga@21.17 atas3b2t@22.57 master@26.27 toilet_fd@28.07 rtamu_a@29.93 balkoni@34.20 cantik@36.30 bilik3@38.30 bye@42.27
+
+opening shots:
+  v1_rare: v1 14.57-15.93  clashes: none
+  v2_500k: v1 0.00-2.85  clashes: none
+  v3_bawah: v1 3.20-5.80  clashes: none
+  v4_atas: v1 11.65-14.15  clashes: none
+  v5_fakta: v1 6.47-11.50  clashes: none
