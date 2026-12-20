@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #frame svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+    <g id="bg"></g>
+    <g id="cam"><rect id="floor" x="-400" width="1520" height="900" /><g id="fg"></g></g>
+  </svg>
+  <svg id="ui" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+    <g id="header"></g>
+    <g id="subs"></g>
+    <g id="mark"></g>
+  </svg>
+</div>
+<script type="application/json" id="storyboard-data">__STORYBOARD__</script>
+<script type="application/json" id="library-data">__LIBRARY__</script>
+<script type="application/json" id="extras-data">__EXTRAS__</script>
+<script>
+__RUNTIME__
+</script>
+<script>
+(function () {
+  "use strict";
+  var sb = JSON.parse(document.getElementById("storyboard-data").textContent);
+  var lib = JSON.parse(document.getElementById("library-data").textContent);
+  var ex = JSON.parse(document.getElementById("extras-data").textContent);
+  var RT = window.StickRT;
+  var style = lib.styles[sb.style];
+  var total = RT.total(sb);
+  var G = lib.stage.ground;
+  var FONT = "Inter, 'Arial Black', sans-serif";
+  var col = { ink: style.ink, accent: style.accent, accent2: style.accent2, white: "#ffffff" };
+
+  document.getElementById("bg").innerHTML = RT.background(lib, sb.style);
+  var floor = document.getElementById("floor");
+  floor.setAttribute("y", G);
+  floor.setAttribute("fill", "#f2b705");
+
+  var fg = document.getElementById("fg");
+  var cam = document.getElementById("cam");
+  var header = document.getElementById("header");
+  var subs = document.getElementById("subs");
+
+  function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function camAt(i, t) {
+    var k = ex.camera[i];
+    if (t <= k[0][0]) return k[0];
+    for (var j = 1; j < k.length; j++) {
+      if (t <= k[j][0]) {
+        var a = k[j - 1], b = k[j], u = ease((t - a[0]) / (b[0] - a[0]));
+        return [t, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u];
+      }
+    }
+    return k[k.length - 1];
+  }
+
+  // Back-out bounce used for pops.
+  function pop(x) { x = clamp01(x); var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+
+  function drawHeader(i, t) {
+    var txt = ex.headers[i] || "";
+    var s = pop(t / 0.35);
+    var fs = 46, w = Math.min(680, txt.length * fs * 0.66 + 80);
+    header.innerHTML =
+      '<g transform="translate(360 150) scale(' + s.toFixed(3) + ')">' +
+      '<rect x="' + (-w / 2) + '" y="-48" width="' + w + '" height="96" rx="48" fill="' + style.ink + '"/>' +
+      '<text y="16" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="' + fs + '" fill="#ffffff">' + esc(txt) + '</text></g>';
+  }
+
+  function drawSubs(T) {
+    var c = null;
+    for (var i = 0; i < ex.chunks.length; i++) {
+      var ch = ex.chunks[i];
+      if (T >= ch.start && T < ch.end) { c = ch; break; }
+    }
+    if (!c) { subs.innerHTML = ""; return; }
+    var s = 0.82 + 0.18 * pop((T - c.start) / 0.18);
+    var spans = c.words.map(function (w, j) {
+      var active = T >= w.t && (j === c.words.length - 1 || T < c.words[j + 1].t);
+      var fill = w.color ? col[w.color] : (active ? col.accent : "#ffffff");
+      if (active && w.color === "accent") fill = "#ffffff";
+      var extra = active ? ' font-size="66"' : "";
+      return '<tspan fill="' + fill + '"' + extra + ">" + esc(w.w) + "</tspan>";
+    }).join(" ");
+    subs.innerHTML =
+      '<g transform="translate(360 950) scale(' + s.toFixed(3) + ')">' +
+      '<text id="subtext" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="58" ' +
+      'stroke="#151515" stroke-width="13" stroke-linejoin="round" paint-order="stroke" letter-spacing="1">' + spans + "</text></g>";
+    var el = document.getElementById("subtext");
+    var bw = el.getComputedTextLength();
+    if (bw > 640) el.parentNode.setAttribute("transform", "translate(360 950) scale(" + (s * 640 / bw).toFixed(3) + ")");
+  }
+
+  if (ex.preview) {
+    document.getElementById("mark").innerHTML =
+      '<text x="700" y="1262" text-anchor="end" font-family="' + FONT + '" font-weight="700" font-size="20" fill="#151515" fill-opacity="0.55">PREVIEW · suara sementara</text>';
+  }
+
+  window.TOTAL = total;
+  window.setTime = function (T) {
+    var loc = RT.locate(sb, Math.min(T, total - 0.001));
+    fg.innerHTML = RT.frame(sb, lib, sb.style, loc.index, loc.t, { T: T });
+    var c = camAt(loc.index, loc.t);
+    // A quick zoom-in punch on every cut.
+    var cut = loc.index > 0 ? 1 + 0.08 * (1 - ease(clamp01(loc.t / 0.35))) : 1;
+    var z = c[1] * cut;
+    cam.setAttribute("transform",
+      "translate(" + c[2] + " " + c[3] + ") scale(" + z.toFixed(4) + ") translate(" + (-c[2]) + " " + (-c[3]) + ")");
+    drawHeader(loc.index, loc.t);
+    drawSubs(T);
+  };
+  window.setTime(0);
+})();
+</script>
+</body>
+</html>
