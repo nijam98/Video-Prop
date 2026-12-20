@@ -1,4 +1,4 @@
-# Kitsui Belloz – iklan stickman 30s (TikTok 9:16)
+# Kitsui Belloss Fiber – iklan stickman 30s (TikTok 9:16)
 
 Gaya sama macam iklan stickman Rumah Kampung: watak lidi SVG, kapsyen bold ikut suara, SFX & muzik dijana sendiri.
 
@@ -24,4 +24,4 @@ NODE_PATH=$(npm root -g) node render.js out/kitsui-belloz-30s.html out/PREVIEW.m
 
 ## Untuk final
 - Suara ElevenLabs: ganti vo/s1..5.mp3 (guna endpoint with-timestamps untuk words.json), kemudian ulang dari vo_fit.py.
-- Pembungkusan sebenar: letak gambar produk sebagai data URI dalam `PRODUCT_IMG` (anim.js). Kotak sekarang ialah placeholder.
+- Pembungkusan: `product.webp` (gambar sebenar Kitsui Belloss Fiber), dimasukkan oleh build.py.

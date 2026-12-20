@@ -17,6 +17,9 @@ for li, (words, text) in enumerate(zip(fit, lines)):
     if count: cid += 1
 fonts = open(f"{here}/fonts.css").read()
 js = open(f"{here}/anim.js").read().replace("/*CAPW*/[]", json.dumps(capw, ensure_ascii=False))
+import base64
+if os.path.exists(f"{here}/product.webp"):
+    js = js.replace("/*PRODUCT_IMG*/null", '"data:image/webp;base64,' + base64.b64encode(open(f"{here}/product.webp", "rb").read()).decode() + '"')
 html = f"""<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kitsui Belloz – Animasi Stickman 30s</title>
 <style>
 {fonts}

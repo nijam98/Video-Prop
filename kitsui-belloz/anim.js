@@ -196,7 +196,7 @@ function actor(a, t) {
 }
 
 // ---------- props ----------
-const PRODUCT_IMG = null; // set to a data: URI of the real Kitsui Belloz packaging for the final render
+const PRODUCT_IMG = /*PRODUCT_IMG*/null; // real Kitsui Belloss Fiber box, injected by build.py from product.webp
 // box with fake 3D turn. rot in degrees (-60..60)
 function productBox(cx, cy, s, rot = 0, glow = 0) {
   const bw = 300, bh = 430, dep = 110;
@@ -206,8 +206,11 @@ function productBox(cx, cy, s, rot = 0, glow = 0) {
   let g = '';
   if (glow > 0) g += op(glow, circ(0, 0, 330, 'url(#glow)', { stroke: 'none' }));
   g += ell(0, bh / 2 + 18, tot * .62, 26, 'rgba(0,0,0,.18)', { stroke: 'none' });
-  if (PRODUCT_IMG) {
-    g += G(`scale(${Math.max(.08, Math.abs(c)).toFixed(3)} 1)`, `<image href="${PRODUCT_IMG}" x="${-bw / 2 - 40}" y="${-bh / 2 - 40}" width="${bw + 80}" height="${bh + 80}" preserveAspectRatio="xMidYMid meet"/>`);
+  if (PRODUCT_IMG) { // real packaging photo: gentle tilt, scaleX only during the intro spin
+    const ih = 470, iw = ih * 631 / 821, ar = Math.abs(rot);
+    const tilt = clamp(rot, -30, 30) * .2, spin = Math.max(.04, Math.abs(Math.cos(rad(Math.max(0, ar - 30)))));
+    g = (glow > 0 ? op(glow, circ(0, 0, 360, 'url(#glow)', { stroke: 'none' })) : '') + ell(0, ih / 2 + 16, iw * .55 * spin, 26, 'rgba(0,0,0,.2)', { stroke: 'none' });
+    g += G(`rotate(${n(tilt)}) scale(${spin.toFixed(3)} 1)`, `<image href="${PRODUCT_IMG}" x="${n(-iw / 2)}" y="${-ih / 2}" width="${n(iw)}" height="${ih}" style="filter:drop-shadow(10px 14px 0 rgba(0,0,0,.22))"/>`);
     return G(`translate(${n(cx)} ${n(cy)}) scale(${s})`, g);
   }
   const fx = sn > 0 ? x0 : x0 + sw;          // front face left x
@@ -410,14 +413,14 @@ function scene3(t) { // 11–19 product reveal
   g += rect(-10, FLOOR, W + 20, H - FLOOR + 10, '#9fe3cf', { sw: 6 });
   // podium
   const mv = eio(P(t, 2.6, .7));
-  const px = lerp(540, 330, mv), py = lerp(980, 1040, mv), ps = lerp(1.45, 1.0, mv);
+  const px = lerp(540, 330, mv), py = lerp(980, 1040, mv), ps = lerp(1.45, 1.1, mv);
   const rise = back(P(t, 0, .7));
   const rot = Math.sin(t * 1.3) * 28 + (1 - eout(P(t, 0, 1.2))) * 200;
   g += G(`translate(0 ${n((1 - rise) * 600)})`, productBox(px, py, ps, rot, .9));
   for (const [sx, sy, ph] of [[180, 760, 0], [900, 700, 1.1], [860, 1160, 2.2], [200, 1180, 3.1]]) if (t > .3) g += sparkle(sx * (1 - mv * .15), sy, 1.1, t, ph);
   // title
   g += popAt(t, .1, 540, 250, txt(540, 268, 'JOM KENALI', { size: 72, weight: 800, fill: '#fff', anchor: 'middle', font: 'Baloo', stroke: INK, sw: 12 }));
-  g += slamAt(t, 1.0, 540, 380, txt(540, 420, 'KITSUI BELLOZ', { size: 134, weight: 800, fill: '#0f9d8a', anchor: 'middle', font: 'Baloo', stroke: '#fff', sw: 16, extra: 'style="filter:drop-shadow(6px 8px 0 rgba(0,0,0,.25))"' }));
+  g += slamAt(t, 1.0, 540, 380, txt(540, 420, 'KITSUI BELLOSS', { size: 128, weight: 800, fill: '#0f9d8a', anchor: 'middle', font: 'Baloo', stroke: '#fff', sw: 16, extra: 'style="filter:drop-shadow(6px 8px 0 rgba(0,0,0,.25))"' }));
   // routine strip
   if (t > 2.6) {
     const days = ['I', 'S', 'R', 'K', 'J', 'S', 'A'];
@@ -445,7 +448,7 @@ function scene4(t) { // 19–25 urgency
   let world = rect(-200, 1450, W + 400, 700, '#e8742a', { sw: 6 });
   world += actor({
     x: 330, y: 1450, s: 1.85, face: 1, front: true, expr: 'serious', pose: 'hold_up', blinkOff: 1.3, shirt: '#2f7fd8',
-    holdR: (hx, hy) => productBox(hx + 34, hy - 40, .34, Math.sin(t * 1.5) * 14),
+    holdR: (hx, hy) => productBox(hx + 50, hy - 60, .44, Math.sin(t * 1.5) * 14),
     keys: [{ at: 2.0, pose: 'hold_talk' }, { at: 3.3, expr: 'happy' }]
   }, t);
   g += G(`translate(540 1150) scale(${z.toFixed(4)}) translate(-540 -1150)`, world);
@@ -472,7 +475,7 @@ function scene5(t) { // 25–30 CTA
   const rise = back(P(t, 0, .6));
   g += G(`translate(0 ${n((1 - rise) * 500)})`, productBox(540, 1010, 1.35, Math.sin(t * 1.1) * 32 + (1 - eout(P(t, 0, 1))) * -180, 1));
   g += popAt(t, .15, 540, 230, txt(540, 240, 'NAK TAHU LEBIH LANJUT?', { size: 60, weight: 800, fill: '#fff', anchor: 'middle', font: 'Baloo', stroke: INK, sw: 10 }));
-  g += slamAt(t, .25, 540, 380, txt(540, 420, 'KITSUI BELLOZ', { size: 140, weight: 800, fill: '#ffd43b', anchor: 'middle', font: 'Baloo', stroke: INK, sw: 14 }));
+  g += slamAt(t, .25, 540, 380, txt(540, 420, 'KITSUI BELLOSS', { size: 132, weight: 800, fill: '#ffd43b', anchor: 'middle', font: 'Baloo', stroke: INK, sw: 14 }));
   if (t > 3.2) g += slamAt(t, 3.2, 860, 560, G('rotate(-10 860 560)', rect(690, 500, 330, 110, '#e5262d', { rx: 18, sw: 7 }) + txt(855, 580, 'HARI INI!', { size: 70, weight: 800, fill: '#fff', anchor: 'middle', font: 'Baloo' })));
   // CTA button
   const bob = Math.sin(t * 7) * 6, pul = 1 + .04 * Math.sin(t * 9);
