@@ -91,7 +91,7 @@ def hook_scene(cid, h, dur):
     sub = f'<div class="sub glass"><span class="ic gold">{ICON[h.get("sub_icon","spark")]}</span><span>{h["sub"]}</span></div>' if h.get("sub") else ""
     css = """
   .scrim { position:absolute; left:0; top:0; width:1080px; height:900px;
-           background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.38) 45%, rgba(0,0,0,0) 100%); }
+           background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 50%, rgba(0,0,0,0) 100%); }
   .wrap { position:absolute; left:120px; top:318px; width:768px; }
   .kick { display:inline-flex; align-items:center; gap:12px; padding:10px 22px 10px 16px; border-radius:999px;
           font: 700 28px 'Inter'; letter-spacing:.14em; text-transform:uppercase; }

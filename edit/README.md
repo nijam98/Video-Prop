@@ -10,3 +10,8 @@
   Jalankan: `python3 -I edl2.py v1_a.wav v2_a.wav edl2.json` kemudian `PYTHONPATH=. python3 gen2.py <folder projek>`
 - `scripts/posters.py` + `shoot.cjs`: 5 poster hook 1080x1920
 - Poster: `output/poster/`. Video MP4 (draf/akhir) disimpan di `output/preview/`, tidak dimasukkan dalam git kerana saiznya besar.
+- **Pencahayaan & suara (versi akhir):** `scripts/regrade.sh` jana semula footage daripada sumber 4K HDR dengan tonemap lebih terang
+  (mobius + kontras/saturasi + penajaman). `scripts/voice_clean.sh` bersihkan suara daripada audio asal 48 kHz: potong frekuensi rendah yang
+  "bergema", tambah kejelasan 3–6 kHz, buang bunyi latar, expander untuk pendekkan gema bilik, dan kompresor; kelantangan −15 LUFS.
+  `scripts/render_final.sh` render akhir (`-q delivery`) ke `output/final/`.
+

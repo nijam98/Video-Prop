@@ -34,19 +34,21 @@ LABEL_CSS = {
   .lb .nt { margin-left:6px; padding:8px 14px; border-radius:12px; background:#4FD1C1; color:#0d1114; font: 800 28px 'Inter'; letter-spacing:.02em; }
 """,
  "counter": """
-  .lb { position:absolute; left:120px; top:1096px; display:flex; align-items:flex-end; gap:20px; opacity:0; white-space:nowrap;
-        text-shadow: 0 2px 6px rgba(0,0,0,.7), 0 8px 30px rgba(0,0,0,.55); }
-  .lb .num { height:92px; overflow:hidden; display:flex; align-items:flex-end; }
-  .lb .num span { display:block; font: 900 100px/92px 'Inter'; letter-spacing:-.06em; color:#E9C27A; }
+  .lb { position:absolute; left:120px; top:1090px; display:flex; align-items:flex-end; gap:16px; opacity:0; white-space:nowrap;
+        padding:12px 22px 12px 18px; border-radius:22px; background:rgba(10,12,16,.62); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+        text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  .lb .num { height:80px; overflow:hidden; display:flex; align-items:flex-end; }
+  .lb .num span { display:block; font: 900 86px/80px 'Inter'; letter-spacing:-.06em; color:#E9C27A; }
   .lb .tot { font: 800 30px 'Inter'; color:rgba(255,255,255,.8); margin-left:6px; padding-bottom:8px; }
-  .lb .bar { width:4px; height:84px; border-radius:2px; background:#fff; transform-origin:50% 100%; }
+  .lb .bar { width:4px; height:72px; border-radius:2px; background:#fff; transform-origin:50% 100%; }
   .lb .tx small { display:block; font: 700 28px/1.1 'Inter'; letter-spacing:.14em; text-transform:uppercase; color:#4FD1C1; }
-  .lb .tx b { display:block; font: 900 44px/1.05 'Inter'; letter-spacing:-.02em; text-transform:uppercase; }
+  .lb .tx b { display:block; font: 900 38px/1.05 'Inter'; letter-spacing:-.02em; text-transform:uppercase; }
   .lb .nt { color:#E9C27A; }
 """,
  "serif": """
-  .lb { position:absolute; left:120px; top:1080px; width:660px; opacity:0; white-space:nowrap;
-        text-shadow: 0 2px 6px rgba(0,0,0,.75), 0 10px 34px rgba(0,0,0,.6); }
+  .lb { position:absolute; left:120px; top:1070px; width:660px; opacity:0; white-space:nowrap; padding:14px 26px 16px 22px; border-radius:20px;
+        background:linear-gradient(90deg, rgba(8,10,14,.7) 0%, rgba(8,10,14,.5) 70%, rgba(8,10,14,0) 100%);
+        text-shadow: 0 2px 6px rgba(0,0,0,.6); }
   .lb .ey { display:flex; align-items:center; gap:14px; font: 800 28px 'Inter'; letter-spacing:.18em; text-transform:uppercase; color:#E9C27A; }
   .lb .ey i { display:block; width:64px; height:4px; border-radius:2px; background:#E9C27A; transform-origin:0 50%; }
   .lb .nm { margin-top:4px; font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:72px; line-height:1.08; letter-spacing:-.01em; }
@@ -97,7 +99,7 @@ tl.fromTo(q('{s} .ib'), {{ scale: 0.3, rotation: -45 }}, {{ scale: 1, rotation: 
         elif style == "counter":
             js += f"""
 tl.fromTo(q('{s}'), {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2, ease: 'none' }}, {f3(a)});
-tl.fromTo(q('{s} .num span'), {{ y: 92 }}, {{ y: 0, duration: 0.55, ease: 'expo.out' }}, {f3(a)});
+tl.fromTo(q('{s} .num span'), {{ y: 80 }}, {{ y: 0, duration: 0.55, ease: 'expo.out' }}, {f3(a)});
 tl.fromTo(q('{s} .bar'), {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.4, ease: 'power3.out' }}, {f3(a + 0.1)});
 tl.fromTo(q('{s} .tx'), {{ opacity: 0, x: -18 }}, {{ opacity: 1, x: 0, duration: 0.45, ease: 'expo.out' }}, {f3(a + 0.18)});
 """
@@ -319,9 +321,9 @@ def build(name, spec):
   #cam {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; overflow:hidden; transform-origin:50% 45%; }}
   .shot {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; object-fit:cover; }}
   #grade {{ position:absolute; inset:0; pointer-events:none;
-           background: radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.28) 100%); z-index:5; }}
+           background: radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 62%, rgba(0,0,0,.12) 100%); z-index:5; }}
   #lowfade {{ position:absolute; left:0; bottom:0; width:{W}px; height:900px; pointer-events:none; z-index:5;
-             background: linear-gradient(0deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,0) 100%); }}
+             background: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.32) 45%, rgba(0,0,0,0) 100%); }}
   #flash {{ position:absolute; inset:0; background:#FFF6E6; opacity:0; z-index:30; pointer-events:none; }}
 </style>
 </head>
