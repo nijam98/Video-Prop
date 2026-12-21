@@ -1,0 +1,16 @@
+[
+ {"scene": 1, "who": "E", "rate": "+12%", "pitch": "+8Hz", "text": "Hah?! Apa benda ni?!"},
+ {"scene": 1, "who": "E", "rate": "+10%", "pitch": "+6Hz", "text": "Aku order dress, yang sampai kain langsir!"},
+ {"scene": 1, "who": "E", "rate": "+12%", "pitch": "+5Hz", "text": "Seller ni memang nak kena dengan aku!"},
+ {"scene": 2, "who": "E", "rate": "-10%", "pitch": "-2Hz", "text": "Malam ni aku nak jumpa bakal mak mentua...", "pause": 0.4},
+ {"scene": 2, "who": "E", "rate": "-12%", "pitch": "-3Hz", "text": "Dua minggu aku tunggu... sampai hati kau, seller...", "pause": 0.4},
+ {"scene": 3, "who": "E", "rate": "-4%", "pitch": "+0Hz", "text": "Kejap... kenapa ada zip kat sini?", "pause": 0.4},
+ {"scene": 3, "who": "E", "rate": "-6%", "pitch": "+0Hz", "text": "Ada lengan... ada butang...", "pause": 0.4},
+ {"scene": 3, "who": "E", "rate": "+12%", "pitch": "+8Hz", "text": "Eh! Rupanya ni memang dress lah!"},
+ {"scene": 4, "who": "E", "rate": "+8%", "pitch": "+5Hz", "text": "Okay, semua tengok sini!"},
+ {"scene": 4, "who": "E", "rate": "+6%", "pitch": "+4Hz", "text": "Cantik, anggun, macam artis! Mak mentua confirm terpikat!"},
+ {"scene": 5, "who": "E", "rate": "-6%", "pitch": "+4Hz", "text": "Hai abang... Ecah cantik tak malam ni?", "pause": 0.4},
+ {"scene": 5, "who": "BF", "rate": "+2%", "pitch": "-2Hz", "text": "Eh, sayang? Sayang kat mana? Abang tak nampak pun!"},
+ {"scene": 5, "who": "E", "rate": "+12%", "pitch": "+8Hz", "text": "Abang! Ecah kat depan langsir ni lah!"},
+ {"scene": 5, "who": "E", "rate": "+10%", "pitch": "+6Hz", "text": "Ya Allah! Baju aku sama dengan langsir mak!"}
+]
