@@ -556,8 +556,8 @@ function scene3(t, s0) { // the gift
   g += G(`translate(540 ${FLOOR}) scale(1.3) translate(-540 ${-FLOOR})`, w);
   if (t > l9 && t < l10) { g += popAt(t, l9, 790, 640, BIG(790, 660, 'AWWW!', 110, '#ff4f93', { stroke: '#fff', sw: 14 })); for (let i = 0; i < 5; i++) { const p = P(t, l9 + i * .06, .8); g += op(1 - p, heartPath(820 + Math.cos(i * 1.3) * 220 * p, 760 - 200 * p + Math.sin(i) * 60, .6, '#ff3d7f', { sw: 4 })); } }
   // product reveal
-  if (t > l10 + .45 && t < l11 + .3) {
-    const k = back(P(t, l10 + .45, .45)) * (1 - eio(P(t, l11, .3)));
+  if (t > l10 + .25 && t < l11 + .5) {
+    const k = back(P(t, l10 + .25, .4)) * (1 - eio(P(t, l11 + .2, .3)));
     g += op(.6 * Math.min(1, k), rect(0, 0, W, H, '#4a1030', { stroke: 'none' }));
     for (const [sx, sy, ph] of [[150, 700, 0], [930, 640, 1], [880, 1280, 2], [190, 1250, 3]]) g += op(k, sparkle(sx, sy, 1.4, t, ph, '#ffd43b'));
     g += G(`translate(540 920) scale(${Math.max(0, k).toFixed(3)}) translate(-540 -920)`, productCard(540, 920, .95, Math.sin(t * 2) * 2, 1));
@@ -571,7 +571,7 @@ function scene3(t, s0) { // the gift
 }
 
 function scene4(t, s0) { // plot twist
-  const l13 = LS(13, s0), l14 = LS(14, s0), l15 = LS(15, s0), end = WS(12, 'berakhir', s0);
+  const l13 = LS(13, s0), l14 = LS(14, s0), l15 = LS(15, s0), end = WS(12, 'putus', s0);
   sfx(0, 'scratch'); sfx(.05, 'thunder'); sfx(.15, 'slam'); sfx(end, 'crack'); sfx(l13, 'whoosh'); sfx(l13 + .1, 'stomp'); sfx(l14, 'gasp'); sfx(l15, 'flex'); sfx(l15 + .1, 'cash'); sfx(l15 + .5, 'pop'); sfx(l15 + .9, 'pop');
   let g;
   if (t < l13) {

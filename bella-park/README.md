@@ -10,7 +10,7 @@ Gaya sama macam iklan stickman Kitsui Belloz: watak lidi SVG, kapsyen bold ikut 
 | 4 Plot twist | "PLOT TWIST!" + hati pecah, boyfriend baru sado + kaya, duit jatuh |
 | 5 Punchline + CTA | Boyfriend lama sedih bawah awan hujan, kemudian hero shot Bella Park "TETAP SETIA" + butang "DAPATKAN SEKARANG" |
 
-Panjang video ikut suara (sekarang ~70 s). Skrip penuh tak muat 45 s tanpa suara jadi terlalu laju.
+Panjang video ikut suara (sekarang ~48 s). Ayat dalam `lines.json` dipendekkan supaya video bawah 1 minit.
 
 ## Jana semula
 ```
