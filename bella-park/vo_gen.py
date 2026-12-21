@@ -20,7 +20,7 @@ EDGE = {  # who: (voice, rate, pitch)
 ELEVEN = {
     "N":  "LkSPBLr5WF7APTCqF4ZJ",  # Hafiz - Energetic Cartoon Character (Malay)
     "BF": "NHFTLozDZneDWyQjRGAO",  # Ashraf - Conversational Malay
-    "E":  "cgSgspJ2msm6clMCkdW9",  # Jessica - Playful (placeholder: add a Malay female voice from the library)
+    "E":  "INmScOFtmeMGA4p0XRr1",  # Nurin - Friendly, Youthful and Cheerful (Malay; add to My Voices first)
 }
 ELEVEN_MODEL = "eleven_multilingual_v2"
 SETTINGS = {"N": (0.35, 0.8, 0.55), "BF": (0.4, 0.8, 0.5), "E": (0.35, 0.8, 0.6)}  # stability, similarity, style

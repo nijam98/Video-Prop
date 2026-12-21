@@ -26,6 +26,6 @@ NODE_PATH=$(npm root -g) node render.js out/bella-park.html out/PREVIEW.mp4 out/
 ```
 
 ## Suara ElevenLabs
-ID suara untuk setiap watak ada dalam `vo_gen.py` (`ELEVEN`): narator Hafiz, boyfriend Ashraf. Untuk Ecah perlu tambah suara perempuan Melayu dari Voice Library dan letak ID-nya. Semua animasi, kapsyen dan SFX ikut masa perkataan dari endpoint `with-timestamps`, jadi tukar suara tak perlu ubah animasi.
+ID suara untuk setiap watak ada dalam `vo_gen.py` (`ELEVEN`): narator Hafiz, boyfriend Ashraf. Ecah: Nurin dari Voice Library (perlu tambah ke My Voices dulu). Contoh suara: `out/CONTOH-Suara-ElevenLabs.mp3`. Semua animasi, kapsyen dan SFX ikut masa perkataan dari endpoint `with-timestamps`, jadi tukar suara tak perlu ubah animasi.
 
 `product.webp` dipotong dari gambar listing produk (botol + kotak).
