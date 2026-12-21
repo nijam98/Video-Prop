@@ -18,7 +18,7 @@ EDGE = {  # who: (voice, rate, pitch)
 }
 # ---- ElevenLabs voices (final). Change ids here. ----
 ELEVEN = {
-    "N":  "LkSPBLr5WF7APTCqF4ZJ",  # Hafiz - Energetic Cartoon Character (Malay)
+    "N":  "1uDSnuWUOvbosqTWAzfW",  # Shahrul - Energetic Social Media Creator (Malay)
     "BF": "NHFTLozDZneDWyQjRGAO",  # Ashraf - Conversational Malay
     "E":  "INmScOFtmeMGA4p0XRr1",  # Nurin - Friendly, Youthful and Cheerful (Malay; add to My Voices first)
 }
