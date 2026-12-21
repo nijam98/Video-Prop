@@ -225,8 +225,9 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[3], "-f", "f32le",
 vo = np.frombuffer(raw, np.float32)[:N]; vo = np.pad(vo, (0, N - len(vo)))
 env = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), mode='same')
 duck = 1 - .55 * np.clip(env / .05, 0, 1)
-MUSIC_GAIN = .72  # background music level (lowered for the final)
-mix = music * duck[:, None] * MUSIC_GAIN + sfx_bus + np.stack([vo, vo], 1) * 1.05
+MUSIC_GAIN = .38  # background music level (halved for the final)
+SFX_GAIN = .5     # sound effects level (halved for the final)
+mix = music * duck[:, None] * MUSIC_GAIN + sfx_bus * SFX_GAIN + np.stack([vo, vo], 1) * 1.05
 mix /= max(1e-6, np.max(np.abs(mix))) / .97
 with wave.open(sys.argv[4], "wb") as f:
     f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix * 32767).astype(np.int16).tobytes())
