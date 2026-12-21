@@ -1,0 +1,17 @@
+[
+ {"scene": 1, "who": "E", "rate": "+12%", "pitch": "+8Hz", "text": "Alamak! Perfume aku dah habis?!"},
+ {"scene": 1, "who": "E", "rate": "+10%", "pitch": "+5Hz", "text": "Malam ni nak jumpa mak mertua, badan pulak bau peluh!"},
+ {"scene": 2, "who": "E", "rate": "-10%", "pitch": "-2Hz", "pause": 0.4, "text": "Mesti mak mertua tak suka aku..."},
+ {"scene": 2, "who": "E", "rate": "-12%", "pitch": "-3Hz", "pause": 0.4, "text": "Habislah... tak jadi kahwin..."},
+ {"scene": 3, "who": "E", "rate": "-4%", "pitch": "+0Hz", "pause": 0.4, "text": "Eh... parcel siapa pulak ni?"},
+ {"scene": 3, "who": "E", "rate": "-6%", "pitch": "+0Hz", "pause": 0.4, "text": "Kotak pink... bau wangi..."},
+ {"scene": 3, "who": "E", "rate": "+12%", "pitch": "+8Hz", "text": "Bella Park! Aku beli masa flash sale hari tu!"},
+ {"scene": 4, "who": "E", "rate": "+6%", "pitch": "+5Hz", "text": "Soft, powerful, unforgettable!"},
+ {"scene": 4, "who": "E", "rate": "+6%", "pitch": "+4Hz", "text": "Wangi tahan lama, mak mertua confirm suka!"},
+ {"scene": 5, "who": "E", "rate": "-6%", "pitch": "+4Hz", "pause": 0.35, "text": "Assalamualaikum mak... Ecah dah sampai..."},
+ {"scene": 5, "who": "M", "rate": "-6%", "pitch": "-9Hz", "text": "Wanginya menantu mak! Pakai perfume apa ni?"},
+ {"scene": 5, "who": "E", "rate": "+4%", "pitch": "+6Hz", "text": "Bella Park, mak!"},
+ {"scene": 5, "who": "M", "rate": "+4%", "pitch": "-8Hz", "text": "Mak nak! Bagi mak yang ni!"},
+ {"scene": 5, "who": "E", "rate": "+14%", "pitch": "+8Hz", "text": "Mak! Itu Ecah punya!"},
+ {"scene": 5, "who": "E", "rate": "+6%", "pitch": "+5Hz", "text": "Nak mak mertua sayang? Dapatkan Bella Park sekarang!"}
+]
