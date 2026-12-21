@@ -11,10 +11,10 @@ out, engine = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "edge")
 os.makedirs(out, exist_ok=True)
 
 # ---- temporary preview voices (edge-tts) ----
-EDGE = {  # who: (voice, rate, pitch)
-    "N":  ("ms-MY-OsmanNeural",  "+14%", "+4Hz"),   # narrator: cheerful storyteller
-    "BF": ("ms-MY-OsmanNeural",  "+6%",  "-9Hz"),   # boyfriend: lower, flustered
-    "E":  ("ms-MY-YasminNeural", "+8%",  "+16Hz"),  # Ecah: bright, manja
+EDGE = {  # who: (voice, rate, pitch). No big pitch shifts: they make the voice sound synthetic.
+    "N":  ("ms-MY-OsmanNeural",  "+6%",  "+0Hz"),   # narrator
+    "BF": ("ms-MY-OsmanNeural",  "-2%",  "-3Hz"),   # boyfriend: a touch slower and lower
+    "E":  ("ms-MY-YasminNeural", "+4%",  "+3Hz"),   # Ecah
 }
 # ---- ElevenLabs voices (final). Change ids here. ----
 ELEVEN = {
