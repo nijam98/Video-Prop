@@ -1,0 +1,1 @@
+ffmpeg -v error -y -i src/raw.mov -map 0:v:0 -map 0:a:0 -vf "fps=30,$(cat vf.txt)" -c:v libx264 -preset veryfast -crf 14 -g 15 -bf 0 -c:a pcm_s16le -ac 2 -ar 48000 -map_metadata -1 mezz.part.mov && mv mezz.part.mov mezz.mov && echo done
