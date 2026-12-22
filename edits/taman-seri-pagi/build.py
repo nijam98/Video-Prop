@@ -96,7 +96,7 @@ def comp(n):
   for c in cl:
     for k,(s,txt) in enumerate(c["cap"]):
       st=c["t"]+max(0,s-c["a"])/SP; en=c["t"]+((c["cap"][k+1][0]-c["a"])/SP if k+1<len(c["cap"]) else c["d"])
-      ws=txt.split(); i=clip("cap",st,en,"<p>"+" ".join(f"<b>{html.escape(w)}</b>" for w in ws)+"</p>")
+      ws=txt.split(); i=clip("cap",st,en,f'<p style="font-size:{dict([("daripada Taman Dahlia Lama",41),("Nak pergi ke Alor Setar Mall",42),("Jadi yang mana berminat",47),("Setiap rumah akan dapat",47)]).get(txt,50)}px">'+" ".join(f"<b>{html.escape(w)}</b>" for w in ws)+"</p>")
       J.append(f'tl.from("#{i} p",{{scale:.86,y:14,duration:.14,ease:"power3.out"}},{st:.3f});')
       tot=sum(len(w)+1 for w in ws); x=0; span=min(en-st,len(txt)*.065)
       for q,w in enumerate(ws):
