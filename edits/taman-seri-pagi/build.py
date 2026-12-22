@@ -39,25 +39,26 @@ AO=(108.50,111.95,[(108.5,"Ataupun macam biasa"),(109.95,"tekan link di bio"),(1
 )
 # clip list: name or (name, video_in override)
 V={
-1:dict(acc="#FFD02E",clips=["B","A","G",("L",24.72),"M1",("P",35.1),"R",("X",57.92),"W",("Y",61.0),"AM","AN","AO"],whip=["L","R","X","AM"]),
+1:dict(acc="#FFD02E",clips=["B","A","F","G",("L",24.72),"M1",("P",35.1),("X",57.92),"W",("Y",61.0),"AM","AN","AO"],whip=["F","L","X","AM"]),
 2:dict(acc="#FF6A3D",clips=["D","E",("AM",0.9),("S"),"U",("Z",73.95),("AC",77.1),("AE",78.53),"AH",("AN",86.6),"AO"],whip=["S","Z","AH","AN"]),
 3:dict(acc="#B9F24B",clips=["F","G","H","I","J",("L",24.72),"M","N",("P",35.1),"S","AO"],whip=["H","L","S","AO"]),
 4:dict(acc="#5CCBFF",clips=[("AI",0.2),("AI2",4.6),"AJ","AK","AL",("B",18.2),"R","AN","AO"],whip=["AJ","B","AN"]),
 }
 FPS=30
+SP=1.15  # playback speed, pitch preserved
 def plan(n):
   t=0;out=[]
   for c in V[n]["clips"]:
     nm,vi=(c if isinstance(c,tuple) else (c,None)); a,b,cap=C[nm]
-    d=round((b-a)*FPS)/FPS
+    d=round((b-a)/SP*FPS)/FPS
     out.append(dict(n=nm,a=a,v=a if vi is None else vi,d=d,t=round(t,4),cap=cap)); t+=d
   return out,round(t,4)
 def base(n):
   cl,T=plan(n); f=[];k=len(cl)
   inp=[]
   for i,c in enumerate(cl):
-    inp+=["-ss",f"{c['v']:.3f}","-t",f"{c['d']+.2:.3f}","-i","../mezz.mov","-ss",f"{c['a']:.3f}","-t",f"{c['d']+.05:.3f}","-i","../mezz.mov"]
-    f.append(f"[{2*i}:v]fps=30,trim=end_frame={round(c['d']*FPS)},setpts=PTS-STARTPTS[v{i}];[{2*i+1}:a]atrim=0:{c['d']:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={c['d']-.02:.4f}:d=0.02[a{i}]")
+    inp+=["-ss",f"{c['v']:.3f}","-t",f"{c['d']*SP+.2:.3f}","-i","../mezz60.mov","-ss",f"{c['a']:.3f}","-t",f"{c['d']*SP+.1:.3f}","-i","../mezz60.mov"]
+    f.append(f"[{2*i}:v]setpts=(PTS-STARTPTS)/{SP},fps=30,trim=end_frame={round(c['d']*FPS)},setpts=PTS-STARTPTS[v{i}];[{2*i+1}:a]atempo={SP},atrim=0:{c['d']:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={c['d']-.02:.4f}:d=0.02[a{i}]")
   f.append("".join(f"[v{i}][a{i}]" for i in range(k))+f"concat=n={k}:v=1:a=1[v][a0x];[a0x]highpass=f=80,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120,loudnorm=I=-15:TP=-2:LRA=7,aresample=48000[a]")
   os.makedirs(f"v{n}/assets",exist_ok=True)
   subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(f),"-map","[v]","-map","[a]","-t",str(T),"-c:v","libx264","-preset","veryfast","-crf","15","-g","15","-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-color_range","tv","-c:a","aac","-b:a","256k",f"v{n}/assets/base.mp4"],check=True)
@@ -72,7 +73,7 @@ def ic(k): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 def comp(n):
   cl,T=plan(n); at={c["n"]:c for c in cl}; H=[];J=[];S=[]; acc=V[n]["acc"]; ids=[0]
-  def src(nm,s): c=at[nm]; return round(c["t"]+s-c["a"],3)      # source time -> film time
+  def src(nm,s): c=at[nm]; return round(c["t"]+(s-c["a"])/SP,3)      # source time -> film time
   def end(nm): return round(at[nm]["t"]+at[nm]["d"],3)
   def clip(cls,s,e,inner,style=""):
     ids[0]+=1;i=f"g{ids[0]}"; H.append(f'<div id="{i}" class="clip {cls}" data-start="{s:.3f}" data-duration="{e-s:.3f}" data-track-index="2" style="{style}">{inner}</div>'); return i
@@ -94,10 +95,10 @@ def comp(n):
   # --- captions
   for c in cl:
     for k,(s,txt) in enumerate(c["cap"]):
-      st=c["t"]+max(0,s-c["a"]); en=c["t"]+(c["cap"][k+1][0]-c["a"] if k+1<len(c["cap"]) else c["d"])
+      st=c["t"]+max(0,s-c["a"])/SP; en=c["t"]+((c["cap"][k+1][0]-c["a"])/SP if k+1<len(c["cap"]) else c["d"])
       ws=txt.split(); i=clip("cap",st,en,"<p>"+" ".join(f"<b>{html.escape(w)}</b>" for w in ws)+"</p>")
       J.append(f'tl.from("#{i} p",{{scale:.86,y:14,duration:.14,ease:"power3.out"}},{st:.3f});')
-      tot=sum(len(w)+1 for w in ws); x=0; span=min(en-st,len(txt)*.075)
+      tot=sum(len(w)+1 for w in ws); x=0; span=min(en-st,len(txt)*.065)
       for q,w in enumerate(ws):
         a=st+span*x/tot; x+=len(w)+1; b=en if q==len(ws)-1 else st+span*x/tot
         J.append(f'tl.set("#{i} b:nth-child({q+1})",{{color:"{acc}"}},{a:.3f});'+(f'tl.set("#{i} b:nth-child({q+1})",{{color:"#fff"}},{b:.3f});' if q<len(ws)-1 else ""))
@@ -110,11 +111,16 @@ def comp(n):
     i=hook([("a","4 BILIK"),("b","2 TANDAS")],end("A"),"Taman Seri Pagi Fasa 2")
     J.append(f'tl.from("#{i} .b",{{x:-160,opacity:0,duration:.22,ease:"power4.out"}},{src("B",4.87):.3f});tl.from("#{i} .sub",{{y:30,opacity:0,duration:.25,ease:"back.out(1.8)"}},{src("A",1.15):.3f});')
     sfx("impact-bass-2",src("B",4.87),.45); sfx("pop",src("A",1.15),.45)
+    s=at["F"]["t"]; k=clip("hook",s,end("F"),'<div class="ln a g1"><span>DAPAT AUTOGATE</span></div><div class="ln w g2"><span>SIAP SEMUA DAH</span></div>',"--h:110px")
+    inn(f"#{k} .g1",s+.1,"xPercent:-120",.26,"power4.out"); inn(f"#{k} .g2",src("F",13.12),"scale:1.4,opacity:0",.22,"power4.out"); sfx("pop",s+.1,.5); sfx("impact-bass-2",src("F",13.12),.5)
     s=at["L"]["t"]; e=at["AM"]["t"]
     i=clip("tally",s,e,'<div class="row">'+"".join(f'<i class="k{q}">{ic("bed")}</i>' for q in range(4))+'<u></u>'+"".join(f'<i class="k{4+q}">{ic("bath")}</i>' for q in range(2))+'</div>')
     inn(f"#{i} .row",s+.1); out(f"#{i} .row",e)
-    for q,(nm,lab) in enumerate([("L","MASTER BEDROOM"),("R","BILIK KEDUA"),("X","BILIK KETIGA"),("W","BILIK KEEMPAT"),("P","TANDAS MASTER"),("Y","TANDAS KEDUA")]):
-      t=at[nm]["t"]+.3; J.append(f'tl.to("#{i} .k{q}",{{backgroundColor:"{acc}",color:"#14171A",duration:.08}},{t:.3f});tl.fromTo("#{i} .k{q}",{{scale:1}},{{scale:1.22,duration:.1,yoyo:true,repeat:1,ease:"power2.out",immediateRender:false}},{t:.3f});')
+    for q,(nm,lab) in enumerate([("L","MASTER BEDROOM"),("X","BILIK KETIGA"),("W","BILIK KEEMPAT"),("P","TANDAS MASTER"),("Y","TANDAS KEDUA")]):
+      q=[0,2,3,4,5][q]
+      t=at[nm]["t"]+.3
+      if q==2: J.append(f'tl.to("#{i} .k1",{{backgroundColor:"{acc}",color:"#14171A",duration:.08}},{t:.3f});')
+      J.append(f'tl.to("#{i} .k{q}",{{backgroundColor:"{acc}",color:"#14171A",duration:.08}},{t:.3f});tl.fromTo("#{i} .k{q}",{{scale:1}},{{scale:1.22,duration:.1,yoyo:true,repeat:1,ease:"power2.out",immediateRender:false}},{t:.3f});')
       sfx("pop",t,.5)
       l=clip("label",t,end("M1") if nm=="L" else end(nm),f'<span>{lab}</span>'); inn(f"#{l} span",t,"xPercent:-108",.26,"power4.out")
     i=clip("slam",at["AM"]["t"],end("AM"),'<div><span>UNIT TAK</span><br><span>BANYAK DAH</span></div>'); inn(f"#{i} div",at["AM"]["t"],"scale:1.5,rotation:-5,opacity:0",.22,"power4.out"); sfx("impact-bass-2",at["AM"]["t"]+.05,.55)
@@ -155,7 +161,7 @@ def comp(n):
     J.append(f'tl.fromTo("#{k} svg",{{y:-6}},{{y:12,duration:.28,yoyo:true,repeat:3,ease:"sine.inOut"}},{t+.3:.3f});')
   t=src("AO",109.9); k=clip("cta",t,T,'<div><span>TEKAN LINK DI BIO</span></div>'); inn(f"#{k} div",t,"scale:.6,opacity:0",.26); sfx("notification",t,.4)
   J.append(f'tl.fromTo("#{k} div",{{scale:1}},{{scale:1.06,duration:.22,yoyo:true,repeat:3,ease:"sine.inOut",immediateRender:false}},{t+.5:.3f});')
-  css=open("style.css").read().replace("ACC",acc)+{1:".ln span{font-size:196px}",2:".ln span{font-size:158px}",3:".ln span{font-size:110px}",4:".ln span{font-size:124px}"}[n]
+  css=open("style.css").read().replace("ACC",acc)+{1:".ln span{font-size:var(--h,196px)}",2:".ln span{font-size:158px}",3:".ln span{font-size:110px}",4:".ln span{font-size:124px}"}[n]
   doc=f'''<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>Taman Seri Pagi {n}</title><style>{css}</style><script src="assets/gsap.min.js"></script></head><body>
 <div id="root" data-composition-id="v{n}" data-start="0" data-duration="{T:.3f}" data-width="1080" data-height="1920" data-fps="30">
 <div id="cam" data-layout-allow-overflow><video id="base" src="assets/base.mp4" data-start="0" data-duration="{T:.3f}" data-track-index="0" data-has-audio="true" playsinline></video></div>
