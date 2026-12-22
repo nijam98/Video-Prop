@@ -1,0 +1,7 @@
+node_modules/
+v[1-4]/
+*.mp4
+poster/*.jpg
+poster/*.png
+poster/*.html
+poster/*.woff2
