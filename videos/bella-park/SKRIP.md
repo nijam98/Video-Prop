@@ -194,7 +194,7 @@ Model: `eleven_v3` (menyokong tag emosi). Bahasa: Malay (`ms`). Jana setiap bari
 | Watak | Suara cadangan | Voice ID | Gaya |
 |---|---|---|---|
 | ECAH | Aisyah - Relatable Gen Z Female | `OKXs3meiBjKES3o87ubz` | Muda, tinggi, laju, dramatik |
-| MIRA | Endun - Pleasant | `hkB0af0Ndz1TEYfNMMLJ` | Lebih rendah, menyindir, yakin |
+| MIRA | Aisyah - Energetic Anime Character | `AHZrC3koSCQHU4zbOI0Z` | Lebih rendah, menyindir, yakin |
 | BOYFRIEND | Ashraf - Conversational Malay | `NHFTLozDZneDWyQjRGAO` | Lembut, blur, mudah panik |
 
 Suara di atas daripada Voice Library dan **perlu pelan berbayar** kalau dijana melalui API.

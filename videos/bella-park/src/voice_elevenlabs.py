@@ -6,7 +6,7 @@
 Perlu ELEVENLABS_API_KEY dan ffmpeg."""
 import argparse, json, os, subprocess, sys, urllib.request, urllib.error
 B = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); API = 'https://api.elevenlabs.io/v1'
-MELAYU = {'ecah': ('OKXs3meiBjKES3o87ubz', 'Aisyah - Relatable Gen Z Female'), 'kawan': ('hkB0af0Ndz1TEYfNMMLJ', 'Endun - Pleasant'), 'bf': ('NHFTLozDZneDWyQjRGAO', 'Ashraf - Conversational Malay')}
+MELAYU = {'ecah': ('OKXs3meiBjKES3o87ubz', 'Aisyah - Relatable Gen Z Female'), 'kawan': ('AHZrC3koSCQHU4zbOI0Z', 'Aisyah - Energetic Anime Character'), 'bf': ('NHFTLozDZneDWyQjRGAO', 'Ashraf - Conversational Malay')}
 PREMADE = {'ecah': ('cgSgspJ2msm6clMCkdW9', 'Jessica'), 'kawan': ('FGY2WhTYpPnrIDTdsKH5', 'Laura'), 'bf': ('bIHbv24MWmeRgasZH58o', 'Will')}
 p = argparse.ArgumentParser(); p.add_argument('--check', action='store_true'); p.add_argument('--premade', action='store_true'); p.add_argument('--only', default=''); p.add_argument('--model', default='eleven_v3'); a = p.parse_args()
 def call(path, body=None):
