@@ -8,7 +8,7 @@ B=(3.86,5.80,[(3.86,"Rumah 4 bilik"),(4.87,"2 tandas")]),
 C=(5.97,7.62,[(5.97,"Kita ada dekat"),(6.55,"rumah show house ni")]),
 D=(7.88,9.52,[(7.88,"Corner lot pun"),(8.4,"masih available lagi")]),
 E=(9.64,11.15,[(9.64,"Banglo"),(10.16,"masih available lagi")]),
-F=(11.36,14.25,[(11.36,"Dapat dengan satu"),(12.3,"autogate"),(13.15,"Siap semua dah")]),
+F=(11.36,14.25,[(11.36,"Dapat dengan satu"),(12.3,"point autogate"),(13.15,"Siap semua dah")]),
 G=(14.81,15.52,[(14.81,"Jom kita masuk")]),
 H=(15.88,17.45,[(15.88,"Sini ruang tamu"),(16.82,"Nampak tak?")]),
 I=(17.98,19.43,[(17.98,"Konsep yang Muji")]),
@@ -108,10 +108,10 @@ def comp(n):
     J.append(f'tl.from("#{i} .ln:not(.c)",{{scale:1.1,rotation:-1.5,duration:.3,ease:"power4.out"}},0);'); out("#"+i+" .ln,#"+i+" .sub",e)
     sfx("impact-bass-1",0,.55); return i
   def gate():
-    s=at["F"]["t"]; k=clip("hook",s,end("F"),'<div class="ln a g1"><span>DAPAT AUTOGATE</span></div><div class="ln w g2"><span>SIAP SEMUA DAH</span></div>',"--h:110px")
-    inn(f"#{k} .g1",s+.1,"xPercent:-120",.26,"power4.out"); inn(f"#{k} .g2",src("F",13.12),"scale:1.4,opacity:0",.22,"power4.out"); sfx("pop",s+.1,.5); sfx("impact-bass-2",src("F",13.12),.5)
+    s=at["F"]["t"]; k=clip("hook",s,end("F"),'<div class="ln a g1"><span>POINT AUTOGATE</span></div>',"--h:112px")
+    inn(f"#{k} .g1",s+.1,"xPercent:-120",.26,"power4.out"); J.append(f'tl.fromTo("#{k} .g1",{{scale:1}},{{scale:1.05,duration:.12,yoyo:true,repeat:1,immediateRender:false}},{src("F",12.3):.3f});'); sfx("pop",s+.1,.5); sfx("impact-bass-2",src("F",12.3),.45)
   if n==1:
-    i=hook([("a","4 BILIK"),("b","2 TANDAS"),("c","AUTOGATE")],end("A"),"Taman Seri Pagi Fasa 2")
+    i=hook([("a","4 BILIK"),("b","2 TANDAS"),("c","POINT AUTOGATE")],end("A"),"Taman Seri Pagi Fasa 2")
     J.append(f'tl.from("#{i} .b",{{x:-160,opacity:0,duration:.22,ease:"power4.out"}},{src("B",4.87):.3f});tl.from("#{i} .sub",{{y:30,opacity:0,duration:.25,ease:"back.out(1.8)"}},{src("A",1.15):.3f});')
     sfx("impact-bass-2",src("B",4.87),.45); sfx("pop",src("A",1.15),.45)
     t=at["A"]["t"]+.1; J.append(f'tl.from("#{i} .c",{{x:-160,opacity:0,duration:.22,ease:"power4.out"}},{t:.3f});'); sfx("pop",t,.55)
@@ -140,7 +140,7 @@ def comp(n):
     J.append(f'tl.from("#{k} .bar",{{scaleX:0,duration:.9,ease:"power2.inOut"}},{at["AH"]["t"]+.2:.3f});'); inn(f"#{k} .num",t,"scale:1.4,opacity:0",.22,"power4.out"); sfx("impact-bass-2",t,.4)
     for q in range(5): sfx("click",at["AH"]["t"]+.3+q*.15,.35)
   if n==3:
-    i=hook([("a","DAPAT AUTOGATE"),("w","SIAP SEMUA DAH")],end("F"),"Taman Seri Pagi Fasa 2")
+    i=hook([("a","POINT AUTOGATE"),("w","SIAP SEMUA DAH")],end("F"),"Taman Seri Pagi Fasa 2")
     J.append(f'tl.from("#{i} .w",{{scale:1.6,opacity:0,duration:.22,ease:"power4.out"}},{src("F",13.12):.3f});tl.from("#{i} .sub",{{y:30,opacity:0,duration:.25,ease:"back.out(1.8)"}},.45);'); sfx("impact-bass-2",src("F",13.12),.55); sfx("pop",.45,.4)
     for nm,a,e,l in [("H",16.1,end("H"),"RUANG TAMU"),("I",18.1,end("J"),"KONSEP MUJI"),("L",24.3,end("L"),"MASTER BEDROOM"),("N",32.0,end("N"),"RUANG WARDROBE"),("P",35.7,end("P"),"TANDAS DALAM BILIK"),("S",46.5,end("S"),"MAKAN + DAPUR")]:
       t=src(nm,a); k=clip("label",t,e,f"<span>{l}</span>"); inn(f"#{k} span",t,"xPercent:-108",.26,"power4.out"); sfx("sparkle" if nm=="I" else "pop",t,.4 if nm=="I" else .5)
@@ -165,7 +165,7 @@ def comp(n):
     J.append(f'tl.fromTo("#{k} svg",{{y:-6}},{{y:12,duration:.28,yoyo:true,repeat:3,ease:"sine.inOut"}},{t+.3:.3f});')
   t=src("AO",109.9); k=clip("cta",t,T,'<div><span>TEKAN LINK DI BIO</span></div>'); inn(f"#{k} div",t,"scale:.6,opacity:0",.26); sfx("notification",t,.4)
   J.append(f'tl.fromTo("#{k} div",{{scale:1}},{{scale:1.06,duration:.22,yoyo:true,repeat:3,ease:"sine.inOut",immediateRender:false}},{t+.5:.3f});')
-  css=open("style.css").read().replace("ACC",acc)+{1:".ln span{font-size:var(--h,146px)}",2:".ln span{font-size:var(--h,158px)}",3:".ln span{font-size:110px}",4:".ln span{font-size:124px}"}[n]
+  css=open("style.css").read().replace("ACC",acc)+{1:".ln span{font-size:var(--h,146px)}.ln.c span{font-size:108px}",2:".ln span{font-size:var(--h,158px)}",3:".ln span{font-size:110px}",4:".ln span{font-size:124px}"}[n]
   doc=f'''<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>Taman Seri Pagi {n}</title><style>{css}</style><script src="assets/gsap.min.js"></script></head><body>
 <div id="root" data-composition-id="v{n}" data-start="0" data-duration="{T:.3f}" data-width="1080" data-height="1920" data-fps="30">
 <div id="cam" data-layout-allow-overflow><video id="base" src="assets/base.mp4" data-start="0" data-duration="{T:.3f}" data-track-index="0" data-has-audio="true" playsinline></video></div>

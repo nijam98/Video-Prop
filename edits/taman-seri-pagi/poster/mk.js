@@ -4,7 +4,7 @@ const loc=`<div class="loc">${pin}Taman Seri Pagi Fasa 2, Alor Setar</div>`;
 const P={
 1:['#FFD02E',`<div class="blk" style="top:290px"><div class="h a" style="font-size:236px">4 BILIK</div><div class="h k" style="font-size:190px">2 TANDAS</div></div><div class="blk" style="top:1140px"><div class="q" style="font-size:60px">Cari semi-D di Alor Setar?</div>${loc}</div>`],
 2:['#FF6A3D',`<div class="blk" style="top:300px"><div class="h a" style="font-size:216px">CORNER LOT</div><div class="h k" style="font-size:234px">MASIH ADA</div></div><div class="blk" style="top:1140px"><div class="h w" style="font-size:124px">UNIT TAK BANYAK DAH</div>${loc}</div>`],
-3:['#B9F24B',`<div class="blk" style="top:290px"><div class="h a" style="font-size:228px">KONSEP MUJI</div></div><div class="blk" style="top:1130px"><div class="h k" style="font-size:136px">DAPAT AUTOGATE</div>${loc}</div>`],
+3:['#B9F24B',`<div class="blk" style="top:290px"><div class="h a" style="font-size:228px">KONSEP MUJI</div></div><div class="blk" style="top:1130px"><div class="h k" style="font-size:136px">POINT AUTOGATE</div>${loc}</div>`],
 4:['#5CCBFF',`<div class="blk" style="top:290px"><div class="h a" style="font-size:240px">DEKAT TOL</div><div class="h k" style="font-size:224px">DEKAT MALL</div></div><div class="blk" style="top:1150px"><div class="h w" style="font-size:136px">SEMI-D 4 BILIK</div>${loc}</div>`]};
 (async()=>{const b=await chromium.launch();
 await Promise.all(Object.entries(P).map(async([n,[acc,h]])=>{const p=await b.newPage({viewport:{width:1080,height:1920}});
