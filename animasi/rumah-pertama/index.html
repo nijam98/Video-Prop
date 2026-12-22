@@ -1,0 +1,5 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Rumah Pertama: animasi</title>
+<style>@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2);font-weight:200 800}@font-face{font-family:Jakarta;src:url(fonts/jakarta.woff2);font-weight:200 800}
+body{margin:0;background:#0c1330;display:grid;place-items:center;height:100vh}canvas{height:100vh;max-width:100vw;object-fit:contain}</style>
+<canvas id="c" width="1080" height="1920"></canvas><script src="teks.js"></script><script src="scene.js"></script>
+<script>if(!location.hash.includes("render"))ready.then(()=>{const s=performance.now();(function f(){render((performance.now()-s)/1000%DUR);requestAnimationFrame(f)})()})</script></html>
