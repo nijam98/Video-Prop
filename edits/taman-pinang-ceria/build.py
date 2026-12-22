@@ -5,6 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 E=os.environ.get
 SRC=E("SRC","../src/source.mp4"); VOICE=E("VOICE","../src/voice.wav"); SFXD=E("SFXD","node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx")+"/"
 FPS=30; SP=1.15  # playback speed, pitch preserved
+LIFT=0.45; SAT=1.12  # brighten the picture only: midtones up, black and white points fixed (LIFT=0, SAT=1 keeps it as shot)
+def grade(): x="(val-16)/219"; return f"lutyuv=y='16+219*clip({x}+{LIFT}*{x}*(1-{x}),0,1)':u='128+(val-128)*{SAT}':v='128+(val-128)*{SAT}'"
 # name: (in, out, [(src_time, caption)]) in seconds of the original take
 C=dict(
 taman=(0.56,4.36,[(.56,"Depan saya ni"),(1.14,"Taman Pinang Ceria"),(2.4,"Bukit Pinang"),(3.05,"Teres setingkat")]),
@@ -71,7 +73,7 @@ def base(n):
   for c in cl:
     j=len(inp)//6; inp+=["-ss",f"{c['a']:.3f}","-t",f"{c['d']*SP+.1:.3f}","-i",VOICE]
     f.append(f"[{j}:a]atempo={SP},atrim=0:{c['d']:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={c['d']-.02:.4f}:d=0.02,apad=whole_dur={c['full']:.4f}[a{j}]"); as_.append(f"[a{j}]")
-  f.append("".join(vs)+f"concat=n={len(vs)}:v=1:a=0[v]"); f.append("".join(as_)+f"concat=n={len(as_)}:v=0:a=1,highpass=f=80,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120,loudnorm=I=-15:TP=-2:LRA=7,aresample=48000[a]")
+  f.append("".join(vs)+f"concat=n={len(vs)}:v=1:a=0,{grade()}[v]"); f.append("".join(as_)+f"concat=n={len(as_)}:v=0:a=1,highpass=f=80,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120,loudnorm=I=-15:TP=-2:LRA=7,aresample=48000[a]")
   os.makedirs(f"v{n}/assets",exist_ok=True)
   subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(f),"-map","[v]","-map","[a]","-t",str(T),"-c:v","libx264","-preset","veryfast","-crf","15","-g","15","-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-color_range","tv","-c:a","aac","-b:a","256k",f"v{n}/assets/base.mp4"],check=True)
 
