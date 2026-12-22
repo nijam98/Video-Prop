@@ -1,5 +1,5 @@
 # Render Blueprint: gives the app a permanent https address for the phone's home screen.
-# Render asks for REPLICATE_API_TOKEN and APP_PIN when you create it (they are never stored in git).
+# Render asks for REPLICATE_API_TOKEN, ELEVENLABS_API_KEY and APP_PIN when you create it (they are never stored in git).
 services:
   - type: web
     name: video-prop
@@ -14,6 +14,8 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: ELEVENLABS_API_KEY
         sync: false
       - key: APP_PIN
         sync: false

@@ -159,11 +159,43 @@
         </div>
         <div id="jobs" class="jobs"></div>
       </section>
+
+      <section id="voiceView" class="view" hidden>
+        <form id="voiceForm" autocomplete="off">
+          <label class="field">
+            <span data-i18n="scriptLabel"></span>
+            <textarea id="script" rows="5" maxlength="5000" data-i18n-placeholder="scriptPlaceholder"></textarea>
+            <small class="hint" id="scriptCount"></small>
+          </label>
+          <small class="hint" data-i18n="tagHint"></small>
+          <div class="chips voice-tags" id="voiceTags"></div>
+          <div class="field">
+            <label for="voice" data-i18n="voiceLabel"></label>
+            <select id="voice"></select>
+            <button type="button" class="link self-start" id="previewVoice" data-i18n="previewVoice"></button>
+            <small class="hint" id="voiceLocked" data-i18n="voiceLocked" hidden></small>
+          </div>
+          <label class="field">
+            <span data-i18n="styleLabel"></span>
+            <select id="stability"></select>
+          </label>
+          <p class="error" id="voiceError" role="alert" hidden></p>
+          <button id="voiceBtn" class="primary big" type="submit" data-i18n="makeVoice"></button>
+        </form>
+        <div class="results-head voice-head">
+          <h2 data-i18n="voiceTitle"></h2>
+        </div>
+        <p class="muted" id="voiceEmpty" data-i18n="voiceEmpty"></p>
+        <div id="clips" class="jobs"></div>
+      </section>
     </main>
 
     <nav class="tabbar">
       <button type="button" class="tab active" data-tab="createView">
         <span class="tab-icon">✨</span><span data-i18n="tabCreate"></span>
+      </button>
+      <button type="button" class="tab" data-tab="voiceView">
+        <span class="tab-icon">🎙</span><span data-i18n="tabVoice"></span>
       </button>
       <button type="button" class="tab" data-tab="videosView">
         <span class="tab-icon">🎬</span><span data-i18n="tabVideos"></span><span id="activeBadge" class="tab-badge" hidden></span>
@@ -197,6 +229,7 @@
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="/i18n.js"></script>
+  <script src="/voice.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

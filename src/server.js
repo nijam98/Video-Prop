@@ -10,6 +10,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { getModel, publicModels } = require('./models');
 const replicate = require('./replicate');
+const elevenlabs = require('./elevenlabs');
 const { LANGS, DEFAULT_LANG, t } = require('../public/i18n');
 
 const ROOT = path.join(__dirname, '..');
@@ -20,9 +21,12 @@ loadDotEnv(path.join(ROOT, '.env'));
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 const VIDEO_DIR = path.join(DATA_DIR, 'videos');
 const HISTORY_FILE = path.join(DATA_DIR, 'history.json');
+const AUDIO_DIR = path.join(DATA_DIR, 'audio');
+const SPEECH_FILE = path.join(DATA_DIR, 'speech.json');
 const SECRET_FILE = path.join(DATA_DIR, 'secret.key');
 const MAX_BODY = 20 * 1024 * 1024; // room for a ~15 MB image as base64
 const MAX_PROMPT = 4000;
+const MAX_SCRIPT = 5000; // characters in one voice clip
 const MAX_PROMPTS = 6; // different prompts in one go
 const MAX_COUNT = 4; // variations of each prompt
 const MAX_TOTAL = 12; // videos in one go
@@ -42,6 +46,7 @@ const MIME = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.mp4': 'video/mp4',
+  '.mp3': 'audio/mpeg',
   '.webm': 'video/webm',
   '.mov': 'video/quicktime',
 };
@@ -117,6 +122,9 @@ function tokenFor(req) {
   return token;
 }
 
+// The ElevenLabs key lives only on the server and is never sent to the phone.
+const elevenKey = () => (process.env.ELEVENLABS_API_KEY || '').trim();
+
 // ---------- PIN lock ----------
 
 const PIN = () => (process.env.APP_PIN || '').trim();
@@ -190,28 +198,38 @@ async function login(req, res) {
   sendJson(res, 200, { ok: true }, { 'Set-Cookie': sessionCookie(req, `${exp}.${sign(exp)}`, SESSION_DAYS * 86400) });
 }
 
-// ---------- history (a JSON file) ----------
+// ---------- history (JSON files) ----------
 
-let history = [];
+let history = []; // videos
+let speech = []; // voice clips
 let saveChain = Promise.resolve();
 
 function loadHistory() {
   fs.mkdirSync(VIDEO_DIR, { recursive: true });
+  fs.mkdirSync(AUDIO_DIR, { recursive: true });
+  history = readList(HISTORY_FILE);
+  speech = readList(SPEECH_FILE);
+}
+
+function readList(file) {
   try {
-    history = JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf8'));
-    if (!Array.isArray(history)) history = [];
+    const list = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Array.isArray(list) ? list : [];
   } catch {
-    history = [];
+    return [];
   }
 }
 
-function saveHistory() {
-  const snapshot = JSON.stringify(history, null, 2);
+const saveHistory = () => saveList(HISTORY_FILE, history);
+const saveSpeech = () => saveList(SPEECH_FILE, speech);
+
+function saveList(file, list) {
+  const snapshot = JSON.stringify(list, null, 2);
   saveChain = saveChain
     .then(async () => {
-      const tmp = HISTORY_FILE + '.tmp';
+      const tmp = file + '.tmp';
       await fsp.writeFile(tmp, snapshot);
-      await fsp.rename(tmp, HISTORY_FILE);
+      await fsp.rename(tmp, file);
     })
     .catch((err) => console.error('Gagal simpan sejarah:', err));
   return saveChain;
@@ -446,6 +464,62 @@ async function refreshJob(req, job) {
   return job;
 }
 
+// ---------- voice (ElevenLabs) ----------
+
+function requireElevenKey() {
+  if (!elevenKey()) throw new HttpError(503, 'e_voiceNoKey');
+  return elevenKey();
+}
+
+// Voices for the picker, Malay ones first, plus the credits left this month.
+async function voiceOptions() {
+  const key = requireElevenKey();
+  const [voices, plan] = await Promise.all([
+    elevenlabs.listVoices(key),
+    // A restricted key may not be allowed to read the plan; the picker still works without it.
+    elevenlabs.getSubscription(key).catch(() => null),
+  ]);
+  const free = plan?.tier === 'free';
+  const list = voices.map((v) => ({
+    id: v.voice_id,
+    name: v.name,
+    malay: v.labels?.language === 'ms',
+    // The free plan refuses library voices through the API.
+    locked: free && v.category === 'professional',
+    preview: v.preview_url || null,
+  }));
+  list.sort((a, b) => a.locked - b.locked || b.malay - a.malay || a.name.localeCompare(b.name));
+  return { voices: list, creditsLeft: plan ? Math.max(0, plan.character_limit - plan.character_count) : null };
+}
+
+async function createSpeech(body) {
+  const key = requireElevenKey();
+  const text = String(body.text ?? '').trim();
+  const voiceId = String(body.voiceId ?? '');
+  if (!text) throw new HttpError(400, 'errNoScript');
+  if (text.length > MAX_SCRIPT) throw new HttpError(400, 'e_scriptTooLong', { n: MAX_SCRIPT });
+  if (!/^[A-Za-z0-9]{1,64}$/.test(voiceId)) throw new HttpError(400, 'e_badVoice');
+  const stability = body.stability == null ? 0.5 : Number(body.stability);
+  if (!(stability >= 0 && stability <= 1)) throw new HttpError(400, 'e_badJson');
+
+  const audio = await elevenlabs.speak(key, voiceId, { text, stability });
+  const id = crypto.randomUUID();
+  await fsp.writeFile(path.join(AUDIO_DIR, `${id}.mp3`), audio);
+  const clip = {
+    id,
+    text,
+    voiceId,
+    voiceName: String(body.voiceName || '').slice(0, 100),
+    stability,
+    model: elevenlabs.MODEL,
+    audio: `/audio/${id}.mp3`,
+    createdAt: new Date().toISOString(),
+  };
+  speech.unshift(clip);
+  await saveSpeech();
+  return clip;
+}
+
 // ---------- routes ----------
 
 async function handleApi(req, res, pathname) {
@@ -479,6 +553,25 @@ async function handleApi(req, res, pathname) {
   if (req.method === 'POST' && pathname === '/api/suggest') {
     const body = await readJson(req);
     return sendJson(res, 200, { prompts: await suggestPrompts(req, body) });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/voices') {
+    return sendJson(res, 200, await voiceOptions());
+  }
+  if (req.method === 'GET' && pathname === '/api/speech') {
+    return sendJson(res, 200, { clips: speech });
+  }
+  if (req.method === 'POST' && pathname === '/api/speech') {
+    return sendJson(res, 201, { clip: await createSpeech(await readJson(req)) });
+  }
+  const s = pathname.match(/^\/api\/speech\/([0-9a-f-]{36})$/);
+  if (s && req.method === 'DELETE') {
+    const clip = speech.find((c) => c.id === s[1]);
+    if (!clip) throw new HttpError(404, 'e_notFound');
+    speech = speech.filter((c) => c !== clip);
+    await fsp.rm(path.join(AUDIO_DIR, `${clip.id}.mp3`), { force: true });
+    await saveSpeech();
+    return sendJson(res, 200, { ok: true });
   }
 
   const m = pathname.match(/^\/api\/jobs\/([0-9a-f-]{36})(\/cancel)?$/);
@@ -524,7 +617,7 @@ function serveFile(req, res, baseDir, relPath) {
       return;
     }
     const type = MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
-    const cache = baseDir === VIDEO_DIR ? 'private, max-age=31536000, immutable' : 'no-cache';
+    const cache = baseDir !== PUBLIC_DIR ? 'private, max-age=31536000, immutable' : 'no-cache';
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     // Range support lets the phone seek inside videos (Safari needs it to play at all).
     if (range && (range[1] || range[2])) {
@@ -560,6 +653,14 @@ function errorResponse(req, res, err) {
     const status = err.status >= 400 && err.status < 500 && err.status !== 401 ? err.status : 502;
     return sendJson(res, status, { error: `Replicate: ${err.message}${hint}` });
   }
+  if (err instanceof elevenlabs.ElevenLabsError) {
+    // As above, 401 must not reach the app: ElevenLabs also uses it for "out of credits".
+    const key = err.code === 'quota_exceeded' ? 'e_voiceQuota'
+      : err.status === 402 ? 'e_voicePaid'
+      : err.status === 401 ? 'e_voiceKey'
+      : 'e_voiceFailed';
+    return sendJson(res, 502, { error: t(lang, key, { msg: err.message }), code: key });
+  }
   if (err instanceof HttpError) {
     return sendJson(res, err.status, { error: t(lang, err.key, err.vars), code: err.key });
   }
@@ -584,6 +685,10 @@ function createServer() {
       if (pathname.startsWith('/videos/')) {
         if (!isAuthed(req)) return res.writeHead(401).end();
         return serveFile(req, res, VIDEO_DIR, pathname.slice('/videos/'.length));
+      }
+      if (pathname.startsWith('/audio/')) {
+        if (!isAuthed(req)) return res.writeHead(401).end();
+        return serveFile(req, res, AUDIO_DIR, pathname.slice('/audio/'.length));
       }
       return serveFile(req, res, PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
     } catch (err) {
@@ -619,6 +724,7 @@ if (require.main === module) {
     if (!process.env.REPLICATE_API_TOKEN) {
       console.log('Tiada REPLICATE_API_TOKEN dalam .env. Masukkan token di Tetapan dalam aplikasi.');
     }
+    if (!elevenKey()) console.log('Tiada ELEVENLABS_API_KEY dalam .env. Tab Suara tidak aktif.');
   });
 }
 

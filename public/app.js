@@ -82,6 +82,7 @@ function applyI18n() {
   refreshPromptList();
   updateTotal();
   renderInstallCard();
+  Voice.applyI18n();
   // Redraw cards so status words follow the dialect.
   for (const [id, card] of cards) {
     card.key = null;
@@ -373,6 +374,8 @@ function switchTab(viewId) {
   for (const tab of document.querySelectorAll('.tab')) tab.classList.toggle('active', tab.dataset.tab === viewId);
   $('createView').hidden = viewId !== 'createView';
   $('videosView').hidden = viewId !== 'videosView';
+  $('voiceView').hidden = viewId !== 'voiceView';
+  if (viewId === 'voiceView') Voice.open();
 }
 
 function updateActiveBadge() {
@@ -413,10 +416,10 @@ function statusWord(status) {
   return tr(`status_${status}`) || status;
 }
 
-async function shareVideo(job, src) {
+async function shareFile(src, filename, type) {
   try {
     const blob = await (await fetch(src, { credentials: 'same-origin' })).blob();
-    const file = new File([blob], `video-${job.id.slice(0, 8)}.mp4`, { type: blob.type || 'video/mp4' });
+    const file = new File([blob], filename, { type: blob.type || type });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file] });
     } else {
@@ -512,7 +515,7 @@ function renderJob(job) {
     dl.download = `video-${job.id.slice(0, 8)}.mp4`;
     dl.textContent = `⬇ ${tr('download')}`;
     actions.append(dl);
-    if (navigator.share) actions.append(button(`↗ ${tr('share')}`, '', () => shareVideo(job, src)));
+    if (navigator.share) actions.append(button(`↗ ${tr('share')}`, '', () => shareFile(src, dl.download, 'video/mp4')));
   }
   actions.append(
     button(`↺ ${tr('reuse')}`, '', () => {
@@ -715,6 +718,7 @@ function wireEvents() {
   $('image').addEventListener('change', (e) => setImage(e.target.files[0]));
   $('clearImage').addEventListener('click', clearImage);
   $('settingsBtn').addEventListener('click', openSettings);
+  Voice.wire();
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-open-settings]')) openSettings();
   });

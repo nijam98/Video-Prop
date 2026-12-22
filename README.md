@@ -30,6 +30,18 @@ Anda boleh tulis prompt dalam loghat sendiri. Aplikasi akan terjemahkan ke Engli
 
 Contoh: 3 prompt × 2 variasi = 6 video. Had sekali jalan ialah 12 video. Setiap video dicaj berasingan oleh Replicate, jadi jumlahnya dipaparkan sebelum anda tekan butang.
 
+## Suara Melayu (ElevenLabs Eleven v4)
+
+Tab **Suara** menukar skrip Melayu kepada MP3 dengan model `eleven_v4`, bahasa ditetapkan kepada Melayu.
+
+1. Isi `ELEVENLABS_API_KEY` dalam `.env` (atau tetapan Render). Key kekal di pelayan dan tidak dihantar ke phone.
+2. Tulis skrip, pilih suara dan gaya, kemudian tekan **Jana suara**.
+3. Butang emosi memasukkan tag seperti `[whispering]` atau `[laughing]` ke dalam skrip.
+
+- Setiap aksara (termasuk tag) menggunakan kredit ElevenLabs. Baki kredit dipaparkan di bawah skrip. Had satu klip: 5000 aksara.
+- Pelan percuma ElevenLabs tidak membenarkan suara dari Voice Library melalui API, termasuk suara Melayu seperti Ashraf dan Zain. Suara itu ditanda 🔒. Suara asas masih boleh bertutur Melayu.
+- Klip disimpan dalam `data/audio/`.
+
 ## Ciri-ciri
 
 - Reka untuk skrin phone: tab bawah, butang besar, boleh dipasang ke Skrin Utama seperti app
@@ -80,7 +92,7 @@ Cara paling mudah untuk dapat shortcut di skrin utama yang berfungsi walaupun an
 
 1. Daftar di [render.com](https://render.com) dengan akaun GitHub anda.
 2. Pilih **New → Blueprint**, kemudian pilih repo `Video-Prop`. Render akan membaca fail `render.yaml`.
-3. Isi `REPLICATE_API_TOKEN` dan `APP_PIN` bila diminta, kemudian tekan **Apply**.
+3. Isi `REPLICATE_API_TOKEN`, `ELEVENLABS_API_KEY` dan `APP_PIN` bila diminta, kemudian tekan **Apply**.
 4. Selepas beberapa minit, anda dapat alamat seperti `https://video-prop-xxxx.onrender.com`. Buka di phone dan letak di skrin utama (lihat bawah).
 
 Pelan percuma Render:
@@ -109,7 +121,10 @@ npm test   # ujian menggunakan pelayan Replicate palsu, tiada token diperlukan
 - `src/server.js`: pelayan HTTP, kunci PIN, terjemahan, cadangan dari gambar, API `/api/jobs` dan `/api/suggest`
 - `src/models.js`: senarai model dan pemetaan input. Tambah model baharu di sini.
 - `src/replicate.js`: klien API Replicate
+- `src/elevenlabs.js`: klien API ElevenLabs (suara)
+- `public/voice.js`: tab Suara
+- `.mcp.json`: MCP rasmi ElevenLabs untuk Claude Code. Perlu [uv](https://docs.astral.sh/uv/) dan `ELEVENLABS_API_KEY` dalam persekitaran terminal (bukan `.env`). Fail disimpan dalam `data/mcp/`
 - `public/i18n.js`: semua teks dalam empat loghat. Betulkan perkataan loghat di sini.
 - `public/`: antara muka web, manifest PWA dan service worker
 
-Pembolehubah persekitaran: `REPLICATE_API_TOKEN`, `APP_PIN`, `PORT` (lalai 3000), `HOST` (lalai 127.0.0.1), `DATA_DIR` (lalai `./data`), `TRANSLATE_MODEL` (lalai `anthropic/claude-4.5-haiku`).
+Pembolehubah persekitaran: `REPLICATE_API_TOKEN`, `ELEVENLABS_API_KEY`, `APP_PIN`, `PORT` (lalai 3000), `HOST` (lalai 127.0.0.1), `DATA_DIR` (lalai `./data`), `TRANSLATE_MODEL` (lalai `anthropic/claude-4.5-haiku`).

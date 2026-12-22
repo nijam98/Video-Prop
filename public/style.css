@@ -79,7 +79,7 @@ h2 { margin: 0 0 12px; font-size: 18px; }
 
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: repeat(3, 1fr);
   height: calc(var(--tabbar) + var(--safe-bottom)); padding-bottom: var(--safe-bottom);
   background: rgba(21, 24, 33, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
@@ -99,7 +99,7 @@ h2 { margin: 0 0 12px; font-size: 18px; }
 
 /* ---------- form ---------- */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-.field > span { font-size: 14px; color: var(--muted); font-weight: 600; }
+.field > span, .field > label { font-size: 14px; color: var(--muted); font-weight: 600; }
 .field em { font-weight: 400; font-style: normal; }
 .hint { color: var(--muted); font-size: 13px; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; }
@@ -244,3 +244,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
   border: 0; background: none; color: var(--muted); font-size: 16px;
 }
 .ghost.full { width: 100%; margin: 4px 0 16px; }
+
+/* ---------- voice ---------- */
+.voice-tags { margin-top: 6px; }
+.self-start { align-self: flex-start; }
+.voice-head { margin-top: 28px; }
+.job audio { width: 100%; display: block; }

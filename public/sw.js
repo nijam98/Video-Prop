@@ -1,7 +1,7 @@
 // Service worker: lets the app open from the home screen and keeps the shell cached.
-// API calls and videos always go to the network (they need the PIN cookie and fresh data).
-const CACHE = 'video-prop-v4';
-const SHELL = ['/', '/style.css', '/app.js', '/i18n.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
+// API calls, videos and voice clips always go to the network (they need the PIN cookie and fresh data).
+const CACHE = 'video-prop-v5';
+const SHELL = ['/', '/style.css', '/app.js', '/voice.js', '/i18n.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -18,7 +18,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/videos/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/videos/') || url.pathname.startsWith('/audio/')) return;
   // Network first, so updates show up straight away; cache only when offline.
   event.respondWith(
     fetch(event.request)
