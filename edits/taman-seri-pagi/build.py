@@ -39,9 +39,9 @@ AO=(108.50,111.95,[(108.5,"Ataupun macam biasa"),(109.95,"tekan link di bio"),(1
 )
 # clip list: name or (name, video_in override)
 V={
-1:dict(acc="#FFD02E",clips=["B","A","G","L","M1","P","R","X","W","Y","AM","AN","AO"],whip=["L","R","X","AM"]),
+1:dict(acc="#FFD02E",clips=["B","A","G",("L",24.72),"M1",("P",35.1),"R",("X",57.92),"W",("Y",61.0),"AM","AN","AO"],whip=["L","R","X","AM"]),
 2:dict(acc="#FF6A3D",clips=["D","E",("AM",0.9),("S"),"U",("Z",73.95),("AC",77.1),("AE",78.53),"AH",("AN",86.6),"AO"],whip=["S","Z","AH","AN"]),
-3:dict(acc="#B9F24B",clips=["F","G","H","I","J","L","M","N","P","S","AO"],whip=["H","L","S","AO"]),
+3:dict(acc="#B9F24B",clips=["F","G","H","I","J",("L",24.72),"M","N",("P",35.1),"S","AO"],whip=["H","L","S","AO"]),
 4:dict(acc="#5CCBFF",clips=[("AI",0.2),("AI2",4.6),"AJ","AK","AL",("B",18.2),"R","AN","AO"],whip=["AJ","B","AN"]),
 }
 FPS=30
@@ -174,5 +174,5 @@ window.__timelines=window.__timelines||{{}};window.__timelines["v{n}"]=tl;
   print(n,round(T,2),[(c["n"],round(c["t"],2)) for c in cl])
 if __name__=="__main__":
   if "base" in sys.argv:
-    with ThreadPoolExecutor(2) as p: list(p.map(base,V))
+    with ThreadPoolExecutor(2) as p: list(p.map(base,[int(x) for x in sys.argv[2:]] or V))
   for n in V: comp(n)
