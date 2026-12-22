@@ -40,7 +40,7 @@ AO=(108.50,111.95,[(108.5,"Ataupun macam biasa"),(109.95,"tekan link di bio"),(1
 # clip list: name or (name, video_in override)
 V={
 1:dict(acc="#FFD02E",clips=["B","A","F","G",("L",24.72),"M1",("P",35.1),("X",57.92),"W",("Y",61.0),"AM","AN","AO"],whip=["F","L","X","AM"]),
-2:dict(acc="#FF6A3D",clips=["D","E",("AM",0.9),("S"),"U",("Z",73.95),("AC",77.1),("AE",78.53),"AH",("AN",86.6),"AO"],whip=["S","Z","AH","AN"]),
+2:dict(acc="#FF6A3D",clips=["D","E","F",("AM",0.9),("S"),"U",("Z",73.95),("AC",77.1),("AE",78.53),"AH",("AN",86.6),"AO"],whip=["S","Z","AH","AN"]),
 3:dict(acc="#B9F24B",clips=["F","G","H","I","J",("L",24.72),"M","N",("P",35.1),"S","AO"],whip=["H","L","S","AO"]),
 4:dict(acc="#5CCBFF",clips=[("AI",0.2),("AI2",4.6),"AJ","AK","AL",("B",18.2),"R","AN","AO"],whip=["AJ","B","AN"]),
 }
@@ -105,14 +105,17 @@ def comp(n):
   # --- hook + film specific graphics
   def hook(lines,e,sub=None):
     i=clip("hook",0,e,"".join(f'<div class="ln {k}"><span>{x}</span></div>' for k,x in lines)+(f'<div class="sub">{ic("pin")}<span>{sub}</span></div>' if sub else ""))
-    J.append(f'tl.from("#{i} .ln",{{scale:1.1,rotation:-1.5,duration:.3,ease:"power4.out"}},0);'); out("#"+i+" .ln,#"+i+" .sub",e)
+    J.append(f'tl.from("#{i} .ln:not(.c)",{{scale:1.1,rotation:-1.5,duration:.3,ease:"power4.out"}},0);'); out("#"+i+" .ln,#"+i+" .sub",e)
     sfx("impact-bass-1",0,.55); return i
-  if n==1:
-    i=hook([("a","4 BILIK"),("b","2 TANDAS")],end("A"),"Taman Seri Pagi Fasa 2")
-    J.append(f'tl.from("#{i} .b",{{x:-160,opacity:0,duration:.22,ease:"power4.out"}},{src("B",4.87):.3f});tl.from("#{i} .sub",{{y:30,opacity:0,duration:.25,ease:"back.out(1.8)"}},{src("A",1.15):.3f});')
-    sfx("impact-bass-2",src("B",4.87),.45); sfx("pop",src("A",1.15),.45)
+  def gate():
     s=at["F"]["t"]; k=clip("hook",s,end("F"),'<div class="ln a g1"><span>DAPAT AUTOGATE</span></div><div class="ln w g2"><span>SIAP SEMUA DAH</span></div>',"--h:110px")
     inn(f"#{k} .g1",s+.1,"xPercent:-120",.26,"power4.out"); inn(f"#{k} .g2",src("F",13.12),"scale:1.4,opacity:0",.22,"power4.out"); sfx("pop",s+.1,.5); sfx("impact-bass-2",src("F",13.12),.5)
+  if n==1:
+    i=hook([("a","4 BILIK"),("b","2 TANDAS"),("c","AUTOGATE")],end("A"),"Taman Seri Pagi Fasa 2")
+    J.append(f'tl.from("#{i} .b",{{x:-160,opacity:0,duration:.22,ease:"power4.out"}},{src("B",4.87):.3f});tl.from("#{i} .sub",{{y:30,opacity:0,duration:.25,ease:"back.out(1.8)"}},{src("A",1.15):.3f});')
+    sfx("impact-bass-2",src("B",4.87),.45); sfx("pop",src("A",1.15),.45)
+    t=at["A"]["t"]+.1; J.append(f'tl.from("#{i} .c",{{x:-160,opacity:0,duration:.22,ease:"power4.out"}},{t:.3f});'); sfx("pop",t,.55)
+    gate()
     s=at["L"]["t"]; e=at["AM"]["t"]
     i=clip("tally",s,e,'<div class="row">'+"".join(f'<i class="k{q}">{ic("bed")}</i>' for q in range(4))+'<u></u>'+"".join(f'<i class="k{4+q}">{ic("bath")}</i>' for q in range(2))+'</div>')
     inn(f"#{i} .row",s+.1); out(f"#{i} .row",e)
@@ -128,6 +131,7 @@ def comp(n):
     i=hook([("a","CORNER LOT"),("w","MASIH ADA")],end("D"))
     e=end("E"); s=at["E"]["t"]; j=clip("hook",s,e,'<div class="ln a"><span>BANGLO PUN</span></div><div class="ln w"><span>MASIH ADA</span></div>')
     inn(f"#{j} .ln",s,"scale:1.3,rotation:2,opacity:0",.24,"power4.out"); sfx("impact-bass-2",s,.45)
+    gate()
     s=at["AM"]["t"]; i=clip("slam",s,end("AM"),'<div><span>UNIT TAK</span><br><span>BANYAK DAH</span></div>'); inn(f"#{i} div",s,"scale:1.5,rotation:-5,opacity:0",.22,"power4.out"); sfx("impact-bass-1",s+.03,.6)
     for nm,a,e,l in [("S",46.5,end("S"),"MAKAN + DAPUR"),("U",48.1,end("U"),"SLIDING DOOR TEPI"),("Z",64.5,src("Z",66.4),"TERES BELAKANG"),("AE",76.0,end("AE"),"LAUNDRY SIAP")]:
       t=src(nm,a); k=clip("label",t,e,f"<span>{l}</span>"); inn(f"#{k} span",t,"xPercent:-108",.26,"power4.out"); sfx("pop",t,.5)
@@ -161,7 +165,7 @@ def comp(n):
     J.append(f'tl.fromTo("#{k} svg",{{y:-6}},{{y:12,duration:.28,yoyo:true,repeat:3,ease:"sine.inOut"}},{t+.3:.3f});')
   t=src("AO",109.9); k=clip("cta",t,T,'<div><span>TEKAN LINK DI BIO</span></div>'); inn(f"#{k} div",t,"scale:.6,opacity:0",.26); sfx("notification",t,.4)
   J.append(f'tl.fromTo("#{k} div",{{scale:1}},{{scale:1.06,duration:.22,yoyo:true,repeat:3,ease:"sine.inOut",immediateRender:false}},{t+.5:.3f});')
-  css=open("style.css").read().replace("ACC",acc)+{1:".ln span{font-size:var(--h,196px)}",2:".ln span{font-size:158px}",3:".ln span{font-size:110px}",4:".ln span{font-size:124px}"}[n]
+  css=open("style.css").read().replace("ACC",acc)+{1:".ln span{font-size:var(--h,146px)}",2:".ln span{font-size:var(--h,158px)}",3:".ln span{font-size:110px}",4:".ln span{font-size:124px}"}[n]
   doc=f'''<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>Taman Seri Pagi {n}</title><style>{css}</style><script src="assets/gsap.min.js"></script></head><body>
 <div id="root" data-composition-id="v{n}" data-start="0" data-duration="{T:.3f}" data-width="1080" data-height="1920" data-fps="30">
 <div id="cam" data-layout-allow-overflow><video id="base" src="assets/base.mp4" data-start="0" data-duration="{T:.3f}" data-track-index="0" data-has-audio="true" playsinline></video></div>

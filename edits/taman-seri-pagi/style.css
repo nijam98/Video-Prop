@@ -7,12 +7,13 @@ body{background:#000;overflow:hidden}
 svg{width:1em;height:1em;flex:none;display:block}
 .clip{position:absolute}
 .cap{left:120px;width:768px;top:1090px;height:150px;display:flex;align-items:flex-end;justify-content:center;text-align:center;z-index:9}
-.cap p{background:#14171A;border-radius:14px;padding:12px 26px 14px;font-size:52px;line-height:1.12;font-weight:800;font-stretch:88%}
+.cap p{background:#14171A;border-radius:14px;padding:12px 26px 14px;font-size:50px;line-height:1.12;font-weight:800;font-stretch:88%}
 .cap b{font-weight:800;color:#fff}
 .hook{left:120px;top:300px;width:768px;z-index:6}
 .ln{transform-origin:0 50%;width:max-content;font-weight:900;font-stretch:62%;line-height:.94}
 .ln span{display:block;padding:12px 24px 16px;font-size:152px}
 .ln.a{background:ACC;color:#14171A}.ln.b,.ln.w{background:#14171A;color:#fff}
+.ln.c{background:#fff;color:#14171A}
 .sub{margin-top:18px;display:inline-flex;gap:12px;align-items:center;background:#fff;color:#14171A;font-size:42px;font-weight:700;padding:12px 24px;border-radius:12px}
 .label{left:120px;top:300px;width:768px;height:112px;overflow:hidden;z-index:5}
 .label span{display:inline-block;background:ACC;color:#14171A;font-weight:900;font-stretch:68%;font-size:82px;line-height:1;padding:13px 24px 15px;white-space:nowrap}
