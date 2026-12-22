@@ -7,6 +7,7 @@ npm install                                   # three.js, esbuild, font (perlu P
 python3 src/voice_elevenlabs.py --check       # semak kredit
 python3 src/voice_elevenlabs.py               # jana 18 baris dialog ke audio/vo/
 python3 src/audio.py                          # muzik + SFX + mix, dan data gerak mulut (perlu numpy, scipy)
+python3 src/audio.py --tanpa-suara            # pilihan: mix tanpa dialog
 npm run video -- out/bella-park.mp4 4         # render (4 = bilangan proses)
 npm run still -- 0.6,21.4,42.9 out/still      # gambar pegun pada saat tertentu
 ```

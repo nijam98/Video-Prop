@@ -1,5 +1,5 @@
 """audio/vo/*.wav -> audio/env.json (gerak mulut) + audio/mix.wav (dialog + SFX + muzik asal). Semua SFX & muzik disintesis di sini."""
-import json, os
+import json, os, sys
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -98,9 +98,12 @@ for l in TL['lines']:
     if len(w) / SR > l['slot'] + .08: print('AMARAN: baris', l['id'], round(len(w) / SR, 2), 's melebihi slot', l['slot'])
     x = rev(w, .035); x = x * (.62 if l['id'] == '18' else 1); put(vo, x, l['start'], .95, {'ecah': -.08, 'kawan': .08, 'bf': 0}[l['who']]); duck[i:i + len(w)] = 1
     n = int(np.ceil(len(w) / SR * FPS)); r = np.array([np.sqrt((w[int(k * SR / FPS):int((k + 1) * SR / FPS)] ** 2).mean() + 1e-9) for k in range(n)]); r = np.clip(r / np.percentile(r, 92), 0, 1.1) ** .8; env[l['id']] = [round(float(v), 3) for v in np.maximum(r, .6 * np.concatenate([[0], r[:-1]]))]
+NOVO = '--tanpa-suara' in sys.argv  # muzik + SFX sahaja -> audio/mix_tanpa_suara.wav
+if NOVO: vo[:] = 0; duck[:] = 0
+OUT = 'mix_tanpa_suara' if NOVO else 'mix'
 k = int(.09 * SR); duck = np.convolve(np.pad(duck, k), np.ones(k) / k, 'same')[k:-k][:N, None]
 out = vo + sfx * (1 - .42 * duck) * .8 + mus * (1 - .55 * duck) * .95; out[-int(.08 * SR):] *= np.linspace(1, 0, int(.08 * SR))[:, None]
 out = np.tanh(out / np.abs(out).max() * 1.7) / np.tanh(1.7) * .93
 json.dump(env, open(f'{B}/audio/env.json', 'w')); wavfile.write(f'{B}/audio/mix_raw.wav', SR, (out * 32767).astype(np.int16))
-db = lambda x: round(10 * np.log10((x ** 2).mean() + 1e-12), 1); m = duck[:, 0] > .9; print('semasa dialog  VO', db(vo[m]), 'muzik+sfx', db((sfx * .464 + mus * .43)[m]))
-os.system(f'ffmpeg -y -loglevel error -i {B}/audio/mix_raw.wav -af loudnorm=I=-14:TP=-1:LRA=11 -ar 44100 {B}/audio/mix.wav'); os.remove(f'{B}/audio/mix_raw.wav')
+db = lambda x: round(10 * np.log10((x ** 2).mean() + 1e-12), 1); m = duck[:, 0] > .9; NOVO or print('semasa dialog  VO', db(vo[m]), 'muzik+sfx', db((sfx * .464 + mus * .43)[m]))
+os.system(f'ffmpeg -y -loglevel error -i {B}/audio/mix_raw.wav -af loudnorm=I=-14:TP=-1:LRA=11 -ar 44100 {B}/audio/{OUT}.wav'); os.remove(f'{B}/audio/mix_raw.wav')
