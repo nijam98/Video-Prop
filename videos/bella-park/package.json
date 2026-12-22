@@ -1,0 +1,16 @@
+{
+  "name": "bella-park-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "still": "node src/render.mjs still",
+    "video": "node src/render.mjs video"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.0.0",
+    "@fontsource/lilita-one": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
