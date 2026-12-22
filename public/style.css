@@ -250,3 +250,12 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
 .self-start { align-self: flex-start; }
 .voice-head { margin-top: 28px; }
 .job audio { width: 100%; display: block; }
+
+.lab { margin-top: 20px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.lab summary { cursor: pointer; font-weight: 700; }
+.lab p.hint { margin: 10px 0 14px; }
+.lab .chips { margin: -6px -14px 16px; padding: 0 14px; }
+#labResults { margin-top: 20px; }
+.lab-previews { display: grid; gap: 12px; }
+.lab-preview { display: grid; gap: 8px; }
+.lab-preview audio { width: 100%; }

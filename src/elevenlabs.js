@@ -3,6 +3,7 @@
 
 const API_BASE = () => (process.env.ELEVENLABS_API_BASE || 'https://api.elevenlabs.io').replace(/\/$/, '');
 const MODEL = 'eleven_v4';
+const DESIGN_MODEL = 'eleven_ttv_v4';
 
 class ElevenLabsError extends Error {
   constructor(message, status, code) {
@@ -66,4 +67,31 @@ async function speak(key, voiceId, { text, stability }) {
   return Buffer.from(await res.arrayBuffer());
 }
 
-module.exports = { listVoices, getSubscription, speak, ElevenLabsError, MODEL };
+const postJson = (body) => ({
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
+
+// VoiceLab: three sample voices from a written description. Nothing is kept until saveDesign.
+async function designVoices(key, { description, text }) {
+  const body = { voice_description: description, text, model_id: DESIGN_MODEL };
+  const res = await call(key, '/v1/text-to-voice/design?output_format=mp3_44100_128', postJson(body), 180000);
+  return (await res.json()).previews;
+}
+
+async function saveDesign(key, { generatedId, name, description }) {
+  const body = {
+    generated_voice_id: generatedId,
+    voice_name: name,
+    voice_description: description,
+    labels: { language: 'ms' },
+  };
+  return (await call(key, '/v1/text-to-voice', postJson(body), 60000)).json();
+}
+
+async function deleteVoice(key, voiceId) {
+  await call(key, `/v1/voices/${encodeURIComponent(voiceId)}`, { method: 'DELETE' });
+}
+
+module.exports = { listVoices, getSubscription, speak, designVoices, saveDesign, deleteVoice, ElevenLabsError, MODEL };

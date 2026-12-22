@@ -9,6 +9,7 @@ const { LANGS } = require('../public/i18n');
 
 const MP3 = Buffer.from('fake-mp3-bytes');
 const sent = [];
+const deleted = [];
 let subscriptionStatus = 200;
 
 const fake = http.createServer((req, res) => {
@@ -30,7 +31,20 @@ const fake = http.createServer((req, res) => {
     }
     if (req.url === '/v1/user/subscription') {
       if (subscriptionStatus !== 200) return json(subscriptionStatus, { detail: { status: 'missing_permissions' } });
-      return json(200, { tier: 'free', character_count: 9000, character_limit: 10000 });
+      return json(200, { tier: 'free', character_count: 9000, character_limit: 10000, voice_limit: 3, voice_slots_used: 1 });
+    }
+    if (req.method === 'DELETE') {
+      deleted.push(req.url);
+      return json(200, { status: 'ok' });
+    }
+    if (req.url.startsWith('/v1/text-to-voice')) {
+      const input = JSON.parse(body);
+      sent.push({ url: req.url, body: input });
+      if (req.url.includes('/design')) {
+        return json(200, { previews: ['g1', 'g2', 'g3'].map((id) => ({ generated_voice_id: id, media_type: 'audio/mpeg', audio_base_64: MP3.toString('base64') })) });
+      }
+      if (input.generated_voice_id === 'full') return json(400, { detail: { status: 'voice_limit_reached', message: 'limit' } });
+      return json(200, { voice_id: 'new1', name: input.voice_name, category: 'generated' });
     }
     sent.push({ url: req.url, key: req.headers['xi-api-key'], body: JSON.parse(body) });
     if (req.url.includes('/broke1')) return json(401, { detail: { status: 'quota_exceeded', message: '5 credits remaining' } });
@@ -66,7 +80,8 @@ const post = (body, headers = {}) =>
   fetch(`${base}/api/speech`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
 
 test('lists Malay voices first and locks library voices on the free plan', async () => {
-  const { voices, creditsLeft } = await (await fetch(`${base}/api/voices`)).json();
+  const { voices, creditsLeft, slotsLeft } = await (await fetch(`${base}/api/voices`)).json();
+  assert.equal(slotsLeft, 2);
   assert.deepEqual(voices.map((v) => [v.name, v.malay, v.locked]), [
     ['Suara Saya', true, false], ['Sarah', false, false], ['Ashraf', true, true],
   ]);
@@ -121,6 +136,44 @@ test('ElevenLabs errors are explained and never look like a PIN problem', async 
   res = await post({ text: 'x', voiceId: 'ashraf1' });
   assert.equal(res.status, 502);
   assert.equal((await res.json()).code, 'e_voicePaid');
+});
+
+const send = (method, url, body) =>
+  fetch(base + url, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+
+test('VoiceLab designs voices with eleven_ttv_v4 and saves the chosen one as Malay', async () => {
+  const description = 'Wanita mesra 30-an';
+  const text = 'a'.repeat(100);
+  const res = await send('POST', '/api/voices/design', { description, text });
+  assert.equal(res.status, 200);
+  const { previews } = await res.json();
+  assert.equal(previews.length, 3);
+  assert.equal(previews[0].audio, `data:audio/mpeg;base64,${MP3.toString('base64')}`);
+  const fullDescription = `${description}\nNative Malay speaker from Malaysia.`;
+  assert.deepEqual(sent.at(-1).body, { voice_description: fullDescription, text, model_id: 'eleven_ttv_v4' });
+
+  const saved = await send('POST', '/api/voices', { id: 'g2', name: ' Kak Long ', description });
+  assert.equal(saved.status, 201);
+  assert.deepEqual((await saved.json()).voice, { id: 'new1', name: 'Kak Long', malay: true, own: true, locked: false, preview: null });
+  assert.deepEqual(sent.at(-1).body, {
+    generated_voice_id: 'g2', voice_name: 'Kak Long', voice_description: fullDescription, labels: { language: 'ms' },
+  });
+});
+
+test('VoiceLab checks input before using credits and explains full slots', async () => {
+  const before = sent.length;
+  assert.equal((await send('POST', '/api/voices/design', { description: 'Wanita mesra', text: 'pendek' })).status, 400);
+  assert.equal((await send('POST', '/api/voices/design', { description: 'x', text: 'a'.repeat(100) })).status, 400);
+  assert.equal((await send('POST', '/api/voices', { id: 'g1', name: '', description: 'Wanita mesra' })).status, 400);
+  assert.equal(sent.length, before);
+  const full = await send('POST', '/api/voices', { id: 'full', name: 'A', description: 'Wanita mesra' });
+  assert.equal((await full.json()).code, 'e_labSlots');
+});
+
+test('only voices the owner made can be deleted', async () => {
+  assert.equal((await send('DELETE', '/api/voices/sarah1')).status, 404);
+  assert.equal((await send('DELETE', '/api/voices/mine1')).status, 200);
+  assert.deepEqual(deleted, ['/v1/voices/mine1']);
 });
 
 test('says so when the server has no key', async () => {

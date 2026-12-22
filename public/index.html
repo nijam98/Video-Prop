@@ -173,6 +173,7 @@
             <label for="voice" data-i18n="voiceLabel"></label>
             <select id="voice"></select>
             <button type="button" class="link self-start" id="previewVoice" data-i18n="previewVoice"></button>
+            <button type="button" class="link self-start danger-link" id="deleteVoice" data-i18n="deleteVoice" hidden></button>
             <small class="hint" id="voiceLocked" data-i18n="voiceLocked" hidden></small>
           </div>
           <label class="field">
@@ -182,6 +183,33 @@
           <p class="error" id="voiceError" role="alert" hidden></p>
           <button id="voiceBtn" class="primary big" type="submit" data-i18n="makeVoice"></button>
         </form>
+
+        <details class="lab" id="lab">
+          <summary data-i18n="labTitle"></summary>
+          <form id="labForm" autocomplete="off">
+            <p class="hint" data-i18n="labIntro"></p>
+            <label class="field">
+              <span data-i18n="labDescLabel"></span>
+              <textarea id="labDesc" rows="3" maxlength="900" data-i18n-placeholder="labDescPlaceholder"></textarea>
+            </label>
+            <div class="chips" id="labIdeas"></div>
+            <label class="field">
+              <span data-i18n="labTextLabel"></span>
+              <textarea id="labText" rows="3" maxlength="1000"></textarea>
+              <small class="hint" id="labCost"></small>
+            </label>
+            <p class="error" id="labError" role="alert" hidden></p>
+            <button id="labBtn" class="secondary" type="submit" data-i18n="labBtn"></button>
+          </form>
+          <div id="labResults" hidden>
+            <label class="field">
+              <span data-i18n="labNameLabel"></span>
+              <input type="text" id="labName" maxlength="60" data-i18n-placeholder="labNamePlaceholder" />
+            </label>
+            <div id="labPreviews" class="lab-previews"></div>
+          </div>
+        </details>
+
         <div class="results-head voice-head">
           <h2 data-i18n="voiceTitle"></h2>
         </div>

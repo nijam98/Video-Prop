@@ -27,6 +27,7 @@ const SECRET_FILE = path.join(DATA_DIR, 'secret.key');
 const MAX_BODY = 20 * 1024 * 1024; // room for a ~15 MB image as base64
 const MAX_PROMPT = 4000;
 const MAX_SCRIPT = 5000; // characters in one voice clip
+const DESIGN_TEXT = { min: 100, max: 1000 }; // ElevenLabs' limits for the sample text
 const MAX_PROMPTS = 6; // different prompts in one go
 const MAX_COUNT = 4; // variations of each prompt
 const MAX_TOTAL = 12; // videos in one go
@@ -480,16 +481,65 @@ async function voiceOptions() {
     elevenlabs.getSubscription(key).catch(() => null),
   ]);
   const free = plan?.tier === 'free';
-  const list = voices.map((v) => ({
+  const list = voices.map((v) => publicVoice(v, free));
+  list.sort((a, b) => a.locked - b.locked || b.malay - a.malay || a.name.localeCompare(b.name));
+  return {
+    voices: list,
+    creditsLeft: plan ? Math.max(0, plan.character_limit - plan.character_count) : null,
+    slotsLeft: plan?.voice_limit == null ? null : Math.max(0, plan.voice_limit - (plan.voice_slots_used || 0)),
+  };
+}
+
+// Voices the owner made, as opposed to ElevenLabs' own. Only these can be deleted from the app.
+const isOwnVoice = (v) => v.category === 'generated' || v.category === 'cloned';
+
+function publicVoice(v, free) {
+  return {
     id: v.voice_id,
     name: v.name,
     malay: v.labels?.language === 'ms',
+    own: isOwnVoice(v),
     // The free plan refuses library voices through the API.
     locked: free && v.category === 'professional',
     preview: v.preview_url || null,
+  };
+}
+
+// VoiceLab, step 1: describe a voice and get samples to listen to.
+async function designVoice(body) {
+  const key = requireElevenKey();
+  const description = designDescription(body);
+  const text = String(body.text ?? '').trim();
+  if (text.length < DESIGN_TEXT.min || text.length > DESIGN_TEXT.max) throw new HttpError(400, 'e_labText', DESIGN_TEXT);
+  const previews = await elevenlabs.designVoices(key, { description, text });
+  return previews.map((p) => ({
+    id: p.generated_voice_id,
+    audio: `data:${p.media_type || 'audio/mpeg'};base64,${p.audio_base_64}`,
   }));
-  list.sort((a, b) => a.locked - b.locked || b.malay - a.malay || a.name.localeCompare(b.name));
-  return { voices: list, creditsLeft: plan ? Math.max(0, plan.character_limit - plan.character_count) : null };
+}
+
+function designDescription(body) {
+  const description = String(body.description ?? '').trim();
+  if (description.length < 10 || description.length > 900) throw new HttpError(400, 'e_labDescription');
+  return `${description}\nNative Malay speaker from Malaysia.`;
+}
+
+// Step 2: keep one sample as a voice. This uses one of the plan's voice slots.
+async function saveVoice(body) {
+  const key = requireElevenKey();
+  const name = String(body.name ?? '').trim().slice(0, 60);
+  const generatedId = String(body.id ?? '');
+  if (!name) throw new HttpError(400, 'e_labName');
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(generatedId)) throw new HttpError(400, 'e_badVoice');
+  const saved = await elevenlabs.saveDesign(key, { generatedId, name, description: designDescription(body) });
+  return { ...publicVoice(saved, false), name, malay: true, own: true };
+}
+
+async function removeVoice(voiceId) {
+  const key = requireElevenKey();
+  const voice = (await elevenlabs.listVoices(key)).find((v) => v.voice_id === voiceId);
+  if (!voice || !isOwnVoice(voice)) throw new HttpError(404, 'e_notFound');
+  await elevenlabs.deleteVoice(key, voiceId);
 }
 
 async function createSpeech(body) {
@@ -557,6 +607,17 @@ async function handleApi(req, res, pathname) {
 
   if (req.method === 'GET' && pathname === '/api/voices') {
     return sendJson(res, 200, await voiceOptions());
+  }
+  if (req.method === 'POST' && pathname === '/api/voices/design') {
+    return sendJson(res, 200, { previews: await designVoice(await readJson(req)) });
+  }
+  if (req.method === 'POST' && pathname === '/api/voices') {
+    return sendJson(res, 201, { voice: await saveVoice(await readJson(req)) });
+  }
+  const v = pathname.match(/^\/api\/voices\/([A-Za-z0-9]{1,64})$/);
+  if (v && req.method === 'DELETE') {
+    await removeVoice(v[1]);
+    return sendJson(res, 200, { ok: true });
   }
   if (req.method === 'GET' && pathname === '/api/speech') {
     return sendJson(res, 200, { clips: speech });
@@ -656,6 +717,7 @@ function errorResponse(req, res, err) {
   if (err instanceof elevenlabs.ElevenLabsError) {
     // As above, 401 must not reach the app: ElevenLabs also uses it for "out of credits".
     const key = err.code === 'quota_exceeded' ? 'e_voiceQuota'
+      : err.code === 'voice_limit_reached' ? 'e_labSlots'
       : err.status === 402 ? 'e_voicePaid'
       : err.status === 401 ? 'e_voiceKey'
       : 'e_voiceFailed';

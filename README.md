@@ -42,6 +42,14 @@ Tab **Suara** menukar skrip Melayu kepada MP3 dengan model `eleven_v4`, bahasa d
 - Pelan percuma ElevenLabs tidak membenarkan suara dari Voice Library melalui API, termasuk suara Melayu seperti Ashraf dan Zain. Suara itu ditanda 🔒. Suara asas masih boleh bertutur Melayu.
 - Klip disimpan dalam `data/audio/`.
 
+### VoiceLab: cipta suara sendiri
+
+Dalam tab Suara, buka **VoiceLab**, terangkan suara yang anda mahu (Melayu atau English), dengar contoh yang dijana model `eleven_ttv_v4`, kemudian simpan satu. Suara itu terus boleh dipilih untuk skrip.
+
+- Setiap kali cipta menggunakan kredit mengikut panjang ayat contoh (minimum 100 aksara).
+- Setiap suara yang disimpan mengambil satu slot suara akaun ElevenLabs anda (3 slot untuk pelan percuma). Suara ciptaan sendiri boleh dipadam dari app.
+- Klon suara daripada rakaman tidak disokong dalam app, dan tidak dibenarkan pada pelan percuma ElevenLabs.
+
 ## Ciri-ciri
 
 - Reka untuk skrin phone: tab bawah, butang besar, boleh dipasang ke Skrin Utama seperti app

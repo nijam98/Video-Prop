@@ -8,7 +8,18 @@ const Voice = (() => {
   const TAGS = ['[excited]', '[whispering]', '[laughing]', '[sigh]', '[sad]', '[angry]'];
   const STABILITY = [0.3, 0.5, 0.8]; // same order as styles in i18n.js
 
+  // Voice descriptions work best in English. Same order as labIdeas in i18n.js.
+  const LAB_IDEAS = [
+    'A warm Malay woman in her late 20s with a friendly, natural conversational tone and clear studio audio.',
+    'A confident Malay man in his 30s with a deep, smooth voice for advertisements, steady pace, studio quality.',
+    'A gentle Malay grandmother in her 70s with a soft, slightly raspy voice, telling a story slowly and lovingly.',
+    'An energetic Malay man in his early 20s, fast and playful, like a social media creator talking to fans.',
+    'A calm Malay male news reader in his 40s with a formal, authoritative voice and precise pronunciation.',
+  ];
+
   let voices = [];
+  let slotsLeft = null;
+  let labSample = ''; // the sample text we filled in, so the owner's own text is never replaced
   let clips = [];
   let creditsLeft = null;
   let loaded = false;
@@ -25,6 +36,11 @@ const Voice = (() => {
     const parts = [tr('scriptCount', { n: $('script').value.trim().length })];
     if (creditsLeft !== null) parts.push(tr('creditsLeft', { n: creditsLeft }));
     $('scriptCount').textContent = parts.join(' · ');
+
+    const lab = [tr('labCost', { n: $('labText').value.trim().length })];
+    if (creditsLeft !== null) lab.push(tr('creditsLeft', { n: creditsLeft }));
+    if (slotsLeft !== null) lab.push(tr('labSlotsLeft', { n: slotsLeft }));
+    $('labCost').textContent = lab.join(' · ');
   }
 
   function renderVoices() {
@@ -61,6 +77,7 @@ const Voice = (() => {
   function updatePreview() {
     preview.pause();
     $('previewVoice').hidden = !currentVoice()?.preview;
+    $('deleteVoice').hidden = !currentVoice()?.own;
   }
 
   function insertTag(tag) {
@@ -81,6 +98,14 @@ const Voice = (() => {
     $('stability').innerHTML = '';
     tr('styles').forEach((label, i) => $('stability').append(new Option(label, STABILITY[i])));
     $('stability').value = chosen;
+
+    const ideas = $('labIdeas');
+    ideas.innerHTML = '';
+    tr('labIdeas').forEach((label, i) => ideas.append(button(label, 'chip', () => ($('labDesc').value = LAB_IDEAS[i]))));
+    if ($('labText').value === labSample) {
+      labSample = tr('labSample');
+      $('labText').value = labSample;
+    }
 
     $('voiceBtn').textContent = tr(busy ? 'makingVoice' : 'makeVoice');
     renderVoices();
@@ -147,7 +172,7 @@ const Voice = (() => {
   }
 
   async function loadVoices() {
-    ({ voices, creditsLeft } = await api('/api/voices'));
+    ({ voices, creditsLeft, slotsLeft } = await api('/api/voices'));
     renderVoices();
     updateCount();
   }
@@ -202,13 +227,100 @@ const Voice = (() => {
     }
   }
 
+  // ---------- VoiceLab ----------
+
+  function showLabError(message) {
+    $('labError').textContent = message || '';
+    $('labError').hidden = !message;
+  }
+
+  async function onDesign(event) {
+    event.preventDefault();
+    if ($('labBtn').disabled) return;
+    showLabError('');
+    const description = $('labDesc').value.trim();
+    const text = $('labText').value.trim();
+    if (description.length < 10) return showLabError(tr('e_labDescription'));
+    if (text.length < 100) return showLabError(tr('e_labText', { min: 100, max: 1000 }));
+    $('labBtn').disabled = true;
+    $('labBtn').textContent = tr('labWorking');
+    try {
+      const { previews } = await api('/api/voices/design', { method: 'POST', body: JSON.stringify({ description, text }) });
+      $('labPreviews').replaceChildren(...previews.map((p, i) => renderPreview(p, i, description)));
+      $('labResults').hidden = false;
+      $('labResults').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      loadVoices().catch(() => {}); // refresh the credits
+    } catch (err) {
+      showLabError(err.message);
+    } finally {
+      $('labBtn').disabled = false;
+      $('labBtn').textContent = tr('labBtn');
+    }
+  }
+
+  function renderPreview(sample, i, description) {
+    const el = document.createElement('div');
+    el.className = 'lab-preview';
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.src = sample.audio;
+    const save = button(tr('labSave', { n: i + 1 }), 'secondary', async () => {
+      const name = $('labName').value.trim();
+      if (!name) {
+        $('labName').focus();
+        return alert(tr('e_labName'));
+      }
+      save.disabled = true;
+      try {
+        const { voice } = await api('/api/voices', {
+          method: 'POST',
+          body: JSON.stringify({ id: sample.id, name, description }),
+        });
+        await loadVoices().catch(() => {});
+        // ElevenLabs may take a moment to list a new voice.
+        if (!voices.some((v) => v.id === voice.id)) voices.unshift(voice);
+        renderVoices();
+        selectVoice(voice.id);
+        $('labResults').hidden = true;
+        $('labName').value = '';
+        $('lab').open = false;
+        toast(tr('labSaved', { name }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        alert(err.message);
+        save.disabled = false;
+      }
+    });
+    el.append(audio, save);
+    return el;
+  }
+
+  function selectVoice(id) {
+    $('voice').value = id;
+    localStorage.setItem(VOICE_KEY, id);
+    updatePreview();
+  }
+
+  async function onDeleteVoice() {
+    const voice = currentVoice();
+    if (!voice?.own || !confirm(tr('confirmDeleteOwnVoice', { name: voice.name }))) return;
+    try {
+      await api(`/api/voices/${voice.id}`, { method: 'DELETE' });
+      voices = voices.filter((v) => v !== voice);
+      renderVoices();
+      loadVoices().catch(() => {});
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
   function wire() {
+    $('labForm').addEventListener('submit', onDesign);
+    $('labText').addEventListener('input', updateCount);
+    $('deleteVoice').addEventListener('click', onDeleteVoice);
     $('voiceForm').addEventListener('submit', onSubmit);
     $('script').addEventListener('input', updateCount);
-    $('voice').addEventListener('change', () => {
-      localStorage.setItem(VOICE_KEY, $('voice').value);
-      updatePreview();
-    });
+    $('voice').addEventListener('change', () => selectVoice($('voice').value));
     $('previewVoice').addEventListener('click', () => {
       const voice = currentVoice();
       if (!voice?.preview) return;
