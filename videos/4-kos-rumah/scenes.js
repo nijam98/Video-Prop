@@ -128,13 +128,13 @@ function s2(t, w) {                         // yuran guaman
   return s;
 }
 function s3(t, w) {                         // duti setem: cop besar, kemudian RM0
-  const ex = w(13);
+  const ex = w(15);
   let s = planks(0, 0, 1080, 1180, '#DCE6F0', '#C9D6E3', 90) + floorBoards(1180, '#B8A58C', '#A3917A');
   s += `<rect x="610" y="470" width="360" height="92" rx="18" fill="${BLUE}" stroke="${INK}" stroke-width="7"/>` + T(790, 535, 'KAUNTER LHDN', 44, '#fff');
   s += `<rect x="470" y="1040" width="580" height="240" rx="14" fill="#8FA7C2" stroke="${INK}" stroke-width="7"/><rect x="446" y="1012" width="628" height="44" rx="12" fill="#B9CADD" stroke="${INK}" stroke-width="7"/>`;
   // dokumen
   const land = w(5);
-  s += `<g transform="translate(760,${f(870 + shake(t, land, 8))})"><rect x="-170" y="-150" width="340" height="296" rx="14" fill="#fff" stroke="${INK}" stroke-width="7"/>` + T(0, -88, 'PERJANJIAN', 42) +
+  s += `<g transform="translate(760,${f(870 + shake(t, land, 8))})"><rect x="-170" y="-150" width="340" height="296" rx="14" fill="#fff" stroke="${INK}" stroke-width="7"/>` + (t < w(9) ? T(0, -88, 'PERJANJIAN', 42) : '') +
     [-54, -26].map(k => `<line x1="-126" y1="${k}" x2="126" y2="${k}" stroke="#C9C1B4" stroke-width="8" stroke-linecap="round"/>`).join('') +
     (t >= land ? `<g transform="translate(0,62) rotate(-8)"><circle r="66" fill="none" stroke="${RED}" stroke-width="9"/><circle r="50" fill="none" stroke="${RED}" stroke-width="4"/>${T(0, 14, 'SETEM', 36, RED)}</g>` : '') + `</g>`;
   // cop
@@ -145,11 +145,10 @@ function s3(t, w) {                         // duti setem: cop besar, kemudian R
   s += woman({ x: 225, y: 1290, expr: joy > 0 ? 'grin' : hope ? 'smile' : t > land ? 'sad' : 'surprised', look: [.8, -.1],
     front: joy > 0 ? [lerp(60, 110, joy), lerp(100, -150, joy) + Math.sin(t * 12) * 10, -1] : [90, 60, -1],
     back: joy > 0 ? [-110, -150 - Math.sin(t * 12) * 10, 1] : [-26, 188, 1] }).svg;
-  s += badge(640, 660, pop(t, w(7)) * (1 - seg(t, ex - .1, ex)), ['RUMAH PERTAMA?', 'Ada pengecualian!'], BLUE, '#fff', 480, -3, 50);
-  const z = pop(t, ex, .4), m = easeIO(seg(t, w(14) - .1, w(14) + .3));   // kad RM0 naik, beri ruang kad kedua
-  s += G(lerp(690, 700, m), lerp(725, 625, m), z * lerp(1, .72, m), `<rect x="-260" y="-165" width="520" height="310" rx="34" fill="#E7F8EE" stroke="${GREEN}" stroke-width="13"/>` + T(0, -92, 'SAMPAI RM500K', 54, INK) + T(0, 42, 'RM0*', 150, GREEN) + T(0, 112, 'PERCUMA!', 60, GREEN), -4);
-  s += badge(700, 880, pop(t, w(14) + .1), ['RM500K – RM750K', 'BAKI DISKAUN 50%*'], BLUE, '#fff', 560, 3, 56);
-  if (z > 0 && m < 1) [[400, 560, 0], [1000, 590, 1.5], [420, 900, 2.7], [1000, 860, 3.6]].forEach(([x, y, k]) => { const r = 20 + 12 * Math.sin(t * 8 + k); if (r > 9) s += star(x, y, r); });
+  s += G(700, 625, pop(t, w(9), .4), `<rect x="-265" y="-125" width="530" height="250" rx="32" fill="#fff" stroke="${BLUE}" stroke-width="12"/>` + T(0, -62, 'RUMAH PERTAMA', 50) + T(0, 22, 'SAMPAI RM750K', 61, BLUE) + T(0, 90, 'ADA PENGECUALIAN*', 46, BLUE), -3);
+  const z = pop(t, w(17), .4), big = pop(t, w(21), .35);
+  s += G(700, 890, z, `<rect x="-265" y="-125" width="530" height="250" rx="32" fill="#E7F8EE" stroke="${GREEN}" stroke-width="13"/>` + T(0, -58, 'RM500K PERTAMA', 52) + G(0, 34, big, T(0, 0, 'PERCUMA!', 96, GREEN)) + (big > 0 ? T(0, 96, 'baki: diskaun 50%*', 42, BLUE) : ''), 3);
+  if (big > 0) [[400, 560, 0], [1010, 760, 1.5], [410, 860, 2.7], [1010, 1000, 3.6]].forEach(([x, y, k]) => { const r = 20 + 12 * Math.sin(t * 8 + k); if (r > 9) s += star(x, y, r); });
   return s;
 }
 function s4(t, w) {                         // yuran penilaian
@@ -176,8 +175,8 @@ function s5(t, w) {                         // MRTA/MLTA: premium naik ikut umur
   let s = planks(0, 0, 1080, 1180, '#F7E3EA', '#EBD0DA', 90) + floorBoards(1180, '#C9A08F', '#B48A79');
   // carta (ilustrasi)
   s += `<rect x="400" y="500" width="640" height="660" rx="28" fill="#fff" stroke="${INK}" stroke-width="7"/>` + T(720, 566, 'PREMIUM IKUT UMUR', 44);
-  const LIM = 800, base = 1070, bars = [[500, 110, '25', w(5)], [690, 215, '35', w(6)], [880, 420, '45', w(7)]];
-  const over = w(9);
+  const LIM = 800, base = 1070, bars = [[500, 110, '25', w(7)], [690, 215, '35', w(8)], [880, 420, '45', w(9)]];
+  const over = w(20), loan = t >= w(11) && t < w(20) - .1;
   for (const [x, h, age, t0] of bars) {
     const p = backOut(seg(t, t0, t0 + .5)); if (t < t0) continue;
     const hh = Math.max(2, h * p);
@@ -190,12 +189,23 @@ function s5(t, w) {                         // MRTA/MLTA: premium naik ikut umur
     s += `<rect x="818" y="${base - 420}" width="124" height="${LIM - base + 420}" fill="${RED}" stroke="${INK}" stroke-width="6" opacity="${f(lp * 100) / 100}"/>`;
     s += `<line x1="430" y1="${LIM}" x2="${f(430 + 580 * lp)}" y2="${LIM}" stroke="${INK}" stroke-width="8" stroke-dasharray="22 16"/>` + (lp > .6 ? T(560, LIM - 20, 'HAD BANK', 44, BLUE) : '');
   }
-  s += woman({ x: 205, y: 1290, expr: t < w(5) ? 'smile' : t < w(8) ? 'surprised' : 'tired', look: [.8, -.4],
-    front: t < w(5) ? [120, -40, -1] : t < w(12) ? [140, -80, -1] : [36, -92, 1], back: t > w(12) ? [-36, -92, -1] : [-26, 188, 1] }).svg;
+  s += woman({ x: 205, y: 1290, expr: t < w(7) ? 'smile' : loan ? 'grin' : t < w(10) ? 'surprised' : 'tired', look: [.8, -.4],
+    front: t < w(7) ? [120, -40, -1] : t < w(24) ? [140, -80, -1] : [36, -92, 1], back: t > w(24) ? [-36, -92, -1] : [-26, 188, 1] }).svg;
   // payung perlindungan
-  const u = pop(t, w(1)) * (1 - seg(t, w(5) - .2, w(5)));
+  const u = pop(t, w(1)) * (1 - seg(t, w(7) - .2, w(7)));
   s += G(710, 850, u, `<rect x="-290" y="-255" width="610" height="560" fill="#fff"/><path d="M0,-150 V210 q0,40 -36,40 q-34,0 -34,-34" stroke="${INK}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-240,-10 Q-220,-210 0,-215 Q220,-210 240,-10 Q200,-50 160,-10 Q120,-50 80,-10 Q40,-50 0,-10 Q-40,-50 -80,-10 Q-120,-50 -160,-10 Q-200,-50 -240,-10 Z" fill="#9B6FC4" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>` + house(130, 250, .42));
-  s += badge(650, 900, pop(t, w(12), .3), ['LEBIHAN?', 'BAYAR SENDIRI!'], RED, '#FFF1EE', 510, -5, 58);
+  // insurans dan kos penilai jatuh ke dalam kotak loan
+  if (loan) {
+    const fall = [w(17), w(17) + .22], bump = 1 + .06 * fall.reduce((m, h) => Math.max(m, Math.sin(Math.PI * seg(t, h + .28, h + .5))), 0);
+    s += `<rect x="404" y="504" width="632" height="652" rx="25" fill="#fff"/><path d="M500,900 L920,900 L900,960 L520,960 Z" fill="#23385C" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+    [['MRTT / MLTT', '#9B6FC4', 575, w(12)], ['KOS PENILAI', '#F08A3C', 868, w(14)]].forEach(([txt, col, x, t0], i) => {
+      const p = easeIn(seg(t, fall[i], fall[i] + .32));
+      if (p < 1) s += G(lerp(x, 710, p), lerp(670, 960, p), pop(t, t0) * lerp(1, .6, p), `<rect x="-138" y="-62" width="276" height="124" rx="20" fill="${col}" stroke="${INK}" stroke-width="7"/>` + T(0, 14, txt, 40, '#fff'), lerp(i ? 4 : -4, 0, p));
+    });
+    s += `<g transform="translate(710,1120) scale(${f(bump * 100) / 100})"><path d="M-220,-190 L220,-190 L196,0 L-196,0 Z" fill="${BLUE}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>` + T(0, -72, 'LOAN RUMAH', 62, '#fff') + `</g>`;
+    s += badge(715, 690, pop(t, w(19)), ['MASUK LOAN ✓', 'kebanyakan bank*'], GREEN, '#E7F8EE', 570, -4, 58);
+  }
+  s += badge(650, 900, pop(t, w(24), .3), ['LEBIHAN?', 'BAYAR SENDIRI!'], RED, '#FFF1EE', 510, -5, 58);
   return s;
 }
 // Babak 6 dan 7 berkongsi pentas yang sama supaya potongannya nampak bersambung.
@@ -233,19 +243,20 @@ function s7(t, w) {                         // boleh jimat + komen "bahagian 2"
 
 /* ---------- kad atas ---------- */
 const kos = (n, title, amt, col = INK) => `<div><span class="num">${n}</span><span style="vertical-align:middle">${title}</span></div><div class="amt" style="color:${col}">${amt}</div>`;
+const PILL = `<span style="background:${GREEN};color:#fff;font-size:28px;border-radius:20px;padding:4px 14px;vertical-align:middle">MASUK LOAN</span>`;
 const LIST = at => {
-    const rows = [['Legal fees', 'RM11,875'], ['Stamp duty', 'RM11,250*'], ['Valuation', 'RM1,500'], ['MRTA / MLTA', 'ikut umur']];
+    const rows = [['Legal fees', 'RM11,875'], ['Stamp duty', 'RM11,250*'], [`Valuation ${PILL}`, 'RM1,500'], [`MRTT / MLTT ${PILL}`, 'ikut umur']];
     return rows.map(([a, b], i) => `<div class="li" style="opacity:${at >= i * .2 ? 1 : .12}"><span>${a}</span><span style="color:${RED}">${b}</span></div>`).join('') +
       `<div class="li" style="border-top:6px solid ${INK};padding-top:10px;font-size:60px;opacity:${at >= .85 ? 1 : .12}"><span>JUMLAH</span><span style="color:${RED}">± RM24,600++</span></div>` +
-      `<div style="font-size:32px;color:#7E7468;opacity:${at >= .85 ? 1 : 0}">belum termasuk deposit &amp; insurans</div>`;
+      `<div style="font-size:32px;color:#7E7468;opacity:${at >= .85 ? 1 : 0}">belum termasuk deposit &amp; MRTT/MLTT</div>`;
 };
 const HEAD = [
   () => `<div style="font-size:104px;color:${RED};line-height:1">4 KOS</div><div style="font-size:70px">TERSEMBUNYI BELI RUMAH</div>`,
   (t, w) => kos(1, 'LEGAL FEES', '± ' + count(t, w(1), 1.0, 11875), RED),
-  (t, w) => t < w(13) ? kos(2, 'STAMP DUTY', '± ' + count(t, w(1), 1.0, 11250), RED)
+  (t, w) => t < w(21) ? kos(2, 'STAMP DUTY', '± ' + count(t, w(1), 1.0, 11250), RED)
     : kos(2, 'STAMP DUTY', `<span style="text-decoration:line-through;text-decoration-thickness:12px;opacity:.55">RM11,250</span>`, INK),
   (t, w) => kos(3, 'VALUATION FEE', '± ' + count(t, w(1), 1.0, 1500), RED),
-  () => kos(4, 'MRTA / MLTA', '<span style="font-size:70px">ikut umur &amp; loan</span>', RED),
+  () => kos(4, 'MRTT / MLTT', '<span style="font-size:70px">ikut umur &amp; loan</span>', RED),
   (t, w) => LIST(t - w(3)),
   (t, w) => t < w(4) ? LIST(9)
     : t < w(13) ? `<div style="font-size:62px">RUMAH PERTAMA?</div><div style="font-size:104px;color:${GREEN};line-height:1.05">BOLEH JIMAT!</div>`
@@ -255,16 +266,16 @@ const HEAD = [
 const CAPS = [
   [[0, 'Nak beli <b>rumah?</b>'], [3, '<b>Jangan</b> tengok'], [5, 'harga je!'], [7, 'Ada <b>4 kos</b> lagi'], [11, 'yang ramai orang'], [14, '<b>terlupa!</b>']],
   [[0, 'Satu, <b>yuran guaman.</b>'], [3, 'Bayar peguam'], [5, 'untuk <b>SPA</b> &amp; <b>loan.</b>'], [9, 'Rumah <b>developer,</b>'], [11, 'kadang-kadang'], [12, '<b>dia tanggung.</b>']],
-  [[0, 'Dua, <b>duti setem.</b>'], [3, 'Cukai pada <b>LHDN.</b>'], [6, 'Tapi rumah pertama'], [9, 'sampai <b>RM500 ribu,</b>'], [13, '<b>PERCUMA!</b>'], [14, 'Sampai <b>RM750 ribu?</b>'], [20, 'Baki <b>diskaun 50%!</b>']],
+  [[0, 'Dua, <b>duti setem.</b>'], [3, 'Cukai pada <b>LHDN.</b>'], [6, 'Tapi rumah pertama'], [9, 'sampai <b>RM750 ribu,</b>'], [15, 'dapat <b>pengecualian!</b>'], [17, '<b>RM500 ribu</b> pertama,'], [21, '<b>PERCUMA!</b>']],
   [[0, 'Tiga, <b>yuran penilaian.</b>'], [3, 'Beli <b>subsale,</b>'], [5, 'bank lantik penilai.'], [8, 'Tapi yang bayar?'], [11, '<b>KITA!</b>']],
-  [[0, 'Empat, <b>insurans loan</b>'], [3, 'macam <b>MRTA.</b>'], [5, 'Makin berumur,'], [7, '<b>makin mahal.</b>'], [9, 'Lebih had bank?'], [12, '<b>Bayar sendiri!</b>']],
+  [[0, 'Empat, <b>insurans loan</b>'], [3, '<b>MRTT</b> dan <b>MLTT.</b>'], [7, 'Makin berumur,'], [9, '<b>makin mahal.</b>'], [11, 'Tapi <b>insurans</b>'], [13, 'dan <b>kos penilai,</b>'], [16, 'kebanyakannya'], [17, '<b>masuk dalam loan!</b>'], [20, 'Lebih had bank?'], [23, 'Baru <b>bayar sendiri.</b>']],
   [[0, 'Jadi sebelum <b>booking,</b>'], [3, 'kira <b>semua kos</b>'], [6, 'ni dulu.'], ],
   [[0, 'Tapi <b>semua ini</b>'], [3, '<b>boleh jimat</b>'], [5, 'untuk <b>rumah pertama!</b>'], [8, 'Komen <b>"bahagian dua"</b>'], [11, 'saya bagi cara'], [14, '<b>penjimatan</b>'], [15, 'membeli rumah pertama']],
 ];
 const EST = '*Anggaran: rumah RM500k, loan 90%, belum SST.';
-const DISC = [EST, EST, '*Rumah pertama, tertakluk syarat LHDN.<br>Kadar RM750k: SPA mulai 1 Jan 2027, semak warta.', EST, '*Carta ilustrasi. Had pembiayaan ikut bank.', '*RM0 jika layak pengecualian rumah pertama.<br>' + EST.slice(1), '*Jumlah jimat ikut syarat, kelayakan, bank dan projek.'];
+const DISC = [EST, EST, '*Rumah pertama, tertakluk syarat LHDN.<br>Kadar RM750k: SPA mulai 1 Jan 2027, semak warta.', EST, '*Ikut polisi, had dan kelulusan bank.<br>Carta ilustrasi sahaja.', '*RM0 jika layak pengecualian rumah pertama.<br>' + EST.slice(1), '*Jumlah jimat ikut syarat, kelayakan, bank dan projek.'];
 const FN = [s1, s2, s3, s4, s5, s6, s7];
-const WORDS = [15, 14, 23, 12, 14, 8, 18];
+const WORDS = [15, 14, 22, 12, 26, 8, 18];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
 
 const $ = id => document.getElementById(id);
