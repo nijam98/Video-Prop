@@ -74,7 +74,7 @@ function s4(t, w) {                         // kereta RM600 langgar kelayakan
   s += kereta(lerp(1500, 775, inn) - 110 * ram + 80 * back, 1330 + hop(t, 16, 6), 1, -t);
   s += G(760, 1020, pop(t, w(3), .22) * (1 - seg(t, hit - .05, hit)), kotak(360, 120, YEL, INK, 26, 10) + T(0, 26, 'RM600/bln', 70, INK), -4);
   s += G(560, 940, pop(t, hit, .18) * (1 - seg(t, w(7) - .02, w(7) + .1)) * 1.28, `<path d="M0,-190 L46,-92 L150,-136 L112,-34 L206,12 L104,56 L132,160 L36,108 L-24,196 L-58,98 L-168,130 L-118,34 L-206,-22 L-104,-56 L-128,-158 L-40,-98 Z" fill="${YEL}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>${T(-2, 30, 'BOOM!', 82, '#D62839')}`, -8) + burst(560, 940, t, hit, '#fff', 240, 22);
-  s += badge(690, 800, pop(t, w(8) - .04, .22) * (1 + .05 * Math.sin(t * 13)), ['HILANG RM130,000!'], '#D62839', '#FFF1EE', 650, -3, 61) + burst(690, 800, t, w(8), YEL, 340, 18);
+  s += badge(665, 800, pop(t, w(8) - .04, .22) * (1 + .03 * Math.sin(t * 13)), ['HILANG RM130,000!'], '#D62839', '#FFF1EE', 600, -3, 57) + burst(690, 800, t, w(8), YEL, 340, 18);
   const wag = Math.sin(t * 17) * 26;
   s += orang(t, { x: 190, y: 1290 + shake(t, hit, 20) + (hilang ? 0 : hop(t, 11, 20)), s: .95, expr: hilang ? (t > w(8) ? 'sad' : 'surprised') : 'grin', look: [.9, -.2], ...(hilang ? { front: [38, -100, 1], back: [-38, -100, -1] } : { front: [130, -80 + wag, -1], back: [-80, 30, 1] }), tilt: Math.sin(t * 9) * 4 }).svg;
   return s;
