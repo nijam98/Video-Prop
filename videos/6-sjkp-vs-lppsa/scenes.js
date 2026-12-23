@@ -100,15 +100,28 @@ function s7(t, w) {                         // berita baru: LPPSA kali kedua
 }
 function s8(t, w) {                         // undi: team mana?
   let s = split(t);
-  const a = w(2), b = w(5), c = w(6), pul = (h) => 1 + .14 * punch(t, h, 1, 6) + .035 * Math.sin(t * 10 + h);
+  const a = w(2), b = w(5), pul = (h) => 1 + .14 * punch(t, h, 1, 6) + .035 * Math.sin(t * 10 + h);
   s += kad(285, 500, pop(t, .02, .24) * pul(a), 'SJKP', 'TEAM MERAH', MERAH, -6) + kad(795, 500, pop(t, .08, .24) * pul(b), 'LPPSA', 'TEAM BIRU', BIRU, 6) + vs(540, 668, pop(t, .12, .24) * .78, t);
   s += burst(268, 500, t, a, YEL, 250, 18) + burst(812, 500, t, b, YEL, 250, 18);
   const wv = Math.sin(t * 14) * 24;
   s += woman({ x: 240, y: 1300 + (t > a ? hop(t, 11, 40) : 0), s: .92, expr: 'grin', look: [.3, -.4], sway: Math.sin(t * 9) * 10, front: [90, -150 + wv, -1], back: [-90, -150 - wv, 1], tilt: Math.sin(t * 9) * 5 }).svg;
   s += orang(t, { x: 840, y: 1300 + (t > b ? hop(t + .1, 11, 40) : 0), s: .92, expr: 'grin', look: [-.3, -.4], front: [90, -150 - wv, -1], back: [-90, -150 + wv, 1], tilt: -Math.sin(t * 9) * 5 }).svg;
-  s += G(540, 925, .86 * pop(t, c, .24) * (1 + .05 * Math.sin(t * 12)), `<path d="M-180,-86 H180 q36,0 36,36 V50 q0,36 -36,36 H40 L0,142 L-40,86 H-180 q-36,0 -36,-36 V-50 q0,-36 36,-36 Z" fill="#fff" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>${T(0, 28, 'KOMEN!', 92, INK)}`, -3) + burst(540, 925, t, c, YEL, 250, 18);
-  s += G(540, 1205 + Math.abs(Math.sin(t * 7)) * 34, pop(t, w(7), .24), `<path d="M-46,-90 H46 V6 H94 L0,94 L-94,6 H-46 Z" fill="${YEL}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>`);
-  return s + confetti(t, c, 50, 540, 760);
+  return s + confetti(t, b, 44, 540, 760);
+}
+function s9(t, w) {                         // ajakan: follow, kemudian komen
+  const tap = w(2) + .12, on = t > tap, c = w(8);
+  let s = rays(t * 4) + wau(160, 440 + Math.sin(t * 2.2) * 18, .5, Math.sin(t * 2) * 12) + wau(930, 450 - Math.sin(t * 2.2) * 18, .5, -Math.sin(t * 2) * 12) + confetti(t, tap, 60, 540, 640);
+  s += G(540, 510, pop(t, 0, .26), `<circle r="122" fill="#fff" stroke="${INK}" stroke-width="10"/><circle r="104" fill="#BFE6FF" stroke="${on ? GREEN : MERAH}" stroke-width="10"/>` + house(0, 74, .34));
+  s += G(540, 722, pop(t, .08, .26) * (1 + .2 * punch(t, tap, 1, 7) + (on ? 0 : .04 * Math.sin(t * 13))), `<rect x="-235" y="-62" width="470" height="124" rx="62" fill="${on ? GREEN : MERAH}" stroke="${INK}" stroke-width="10"/>${T(0, 26, on ? '✓ FOLLOWING' : '+ FOLLOW', on ? 58 : 76, '#fff')}`);
+  s += burst(540, 700, t, tap, YEL, 250, 20);
+  const tp = seg(t, tap - .35, tap), hv = 1 - seg(t, tap + .25, tap + .45);     // jari menekan butang
+  if (tp > 0 && hv > 0) s += `<g transform="translate(${f(lerp(760, 610, easeOut(tp)))},${f(lerp(1000, 760, easeOut(tp)) + (on ? 0 : 6))}) rotate(-18)" opacity="${f(hv * 10) / 10}"><path d="M-20,0 q0,-26 20,-26 q20,0 20,26 V76 l44,10 q26,8 22,36 l-12,70 H-28 L-66,118 q-12,-22 8,-30 q16,-4 38,16 Z" fill="#fff" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/></g>`;
+  [['TIPS', MERAH, w(11)], ['ILMU', BIRU, w(13)], ['PROPERTY', GREEN, w(15)]].forEach(([n, col, h], i) => { s += G(540, 888 + i * 122, pop(t, h - .03, .24) * (1 + .03 * Math.sin(t * 11 + i)), `<rect x="-190" y="-52" width="380" height="104" rx="30" fill="#fff" stroke="${col}" stroke-width="11"/>${T(0, 25, n, 70, col)}`, i % 2 ? 3 : -3) + burst(540, 888 + i * 122, t, h, YEL, 200, 14); });
+  s += G(540, 1262 + Math.abs(Math.sin(t * 7)) * 18, .66 * pop(t, w(15) + .35, .24), `<path d="M-46,-90 H46 V6 H94 L0,94 L-94,6 H-46 Z" fill="${MERAH}" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>`);
+  const wv = Math.sin(t * 13) * 22, H = o => hop(t + o, 10, on ? 34 : 14);
+  s += woman({ x: 180, y: 1305 + H(0), s: .86, expr: 'grin', look: [.6, -.3], sway: Math.sin(t * 9) * 10, ...(t > c ? { front: [110, 30 + wv, -1], back: [-90, -140 + wv, 1] } : { front: [120, -110 + wv, -1], back: [-80, 30, 1] }), tilt: Math.sin(t * 9) * 4 }).svg;
+  s += orang(t, { x: 900, y: 1305 + H(.15), s: .86, expr: 'grin', look: [-.6, -.3], front: t > c ? [90, -140 - wv, -1] : [70, 40, -1], back: t > c ? [-110, 30 + wv, 1] : [-120, -110 + wv, 1], tilt: -Math.sin(t * 9) * 4 }).svg;
+  return s;
 }
 
 /* ---------- kad atas: [indeks perkataan, html] ---------- */
@@ -122,6 +135,7 @@ const HEAD = [
   [[-1, () => two('⚠️ SYARAT SJKP', 'JANGAN SILAP!', MERAH, 90)]],
   [[-1, () => two('BARU! MULAI OKT 2026', 'LPPSA KALI KE-2', BIRU, 84)]],
   [[-1, () => two('UNDI SEKARANG', 'TEAM MANA?', INK)]],
+  [[-1, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH, 94)], [7, () => two('NAK TAHU APA?', 'KOMEN BAWAH!', BIRU, 90)]],
 ];
 const CAPS = [
   [[0, 'Penjawat awam,'], [2, '<b>STOP!</b>'], [3, 'Rumah pertama'], [5, 'nak guna <b>SJKP</b>'], [8, 'ke <b>LPPSA?</b>'], [10, 'Silap pilih,'], [12, '<b>MENYESAL!</b>']],
@@ -131,13 +145,14 @@ const CAPS = [
   [[0, 'Tapi nak <b>kumpul</b>'], [3, '<b>banyak rumah?</b>'], [5, 'Ini strategi dia!'], [8, 'Pertama <b>SJKP</b>'], [10, 'Kedua <b>loan bank</b>'], [13, 'Ketiga'], [14, 'baru <b>LPPSA!</b>']],
   [[0, '<b>INGAT!</b>'], [1, 'Rumah <b>SJKP</b>'], [3, 'kena <b>duduk sendiri</b>'], [6, 'Bukan beli'], [8, '<b>terus sewa!</b>']],
   [[0, '<b>BERITA BAIK!</b>'], [2, 'Sekarang <b>LPPSA</b>'], [4, 'boleh mohon'], [6, '<b>KALI KEDUA!</b>'], [8, 'walaupun yang'], [10, 'pertama <b>belum habis!</b>']],
-  [[0, 'Kau <b>team SJKP</b>'], [3, 'ke <b>team LPPSA?</b>'], [6, '<b>KOMEN SEKARANG!</b>']],
+  [[0, 'Kau <b>team SJKP</b>'], [3, 'ke <b>team LPPSA?</b>']],
+  [[0, 'Jangan lupa'], [2, '<b>FOLLOW TAU!</b>'], [4, 'untuk <b>lebih info</b>'], [7, 'Korang <b>KOMEN</b>'], [9, 'nak tahu <b>tips</b>'], [12, 'atau <b>ilmu</b>'], [14, 'tentang <b>PROPERTY!</b>']],
 ];
 const DISC = ['Info umum. Semak kelayakan dengan LPPSA dan bank.', '*Tertakluk kelayakan. Kadar 4% bagi pembiayaan sehingga RM750k.', '*Jumlah pembiayaan. Tertakluk syarat SJKP dan bank.', 'Info umum. Semak kelayakan dengan LPPSA.',
-  'Contoh strategi, bukan nasihat kewangan.<br>Setiap loan tertakluk gaji, komitmen dan kelulusan.', '*Syarat SJKP: pembelian kali pertama untuk didiami.', '*Mulai 4 Okt 2026. Sehingga 90% jika yang pertama belum selesai.<br>Tertakluk baki kelayakan LPPSA.', 'Info umum. Semak kelayakan dengan LPPSA dan bank.'];
-const HITS = [[2, 7, 9, 12], [0, 7, 11], [3, 11], [2, 9], [9, 11, 15], [0, 4, 8], [0, 6, 11], [2, 5, 6]];   // hentakan kamera
-const FN = [s1, s2, s3, s4, s5, s6, s7, s8];
-const WORDS = [13, 13, 14, 10, 16, 10, 13, 8];
+  'Contoh strategi, bukan nasihat kewangan.<br>Setiap loan tertakluk gaji, komitmen dan kelulusan.', '*Syarat SJKP: pembelian kali pertama untuk didiami.', '*Mulai 4 Okt 2026. Sehingga 90% jika yang pertama belum selesai.<br>Tertakluk baki kelayakan LPPSA.', 'Info umum. Semak kelayakan dengan LPPSA dan bank.', 'Info umum. Semak kelayakan dengan LPPSA dan bank.'];
+const HITS = [[2, 7, 9, 12], [0, 7, 11], [3, 11], [2, 9], [9, 11, 15], [0, 4, 8], [0, 6, 11], [2, 5], [2, 8, 15]];   // hentakan kamera
+const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
+const WORDS = [13, 13, 14, 10, 16, 10, 13, 6, 16];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
 
 const $ = id => document.getElementById(id);

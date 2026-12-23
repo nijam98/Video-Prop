@@ -84,8 +84,11 @@ add(sfx, ding(), w(6, 4), .22); add(sfx, pop_sfx(), w(6, 7), .24); cop(w(6, 8) +
 for i, n in enumerate((72, 72, 72, 77)): add(sfx, tone(note_hz(n), .3, decay=7, harm=(1, .6, .4, .2)), w(7, 0) + i * .11, .13)
 cop(w(7, 3), .5); cop(w(7, 6), .7); menang(w(7, 6) + .05); add(sfx, ding(), w(7, 11), .22)
 add(sfx, clang(520), w(8, 2), .32, -.5); add(sfx, clang(690), w(8, 5), .32, .5)
-for i in range(3): add(sfx, loceng(), w(8, 6) + i * .2, .22)
-cop(w(8, 6), .7)
+for i in range(3): add(sfx, loceng(), w(8, 5) + .5 + i * .18, .16)
+add(sfx, pop_sfx(), w(9, 2) + .12, .3); menang(w(9, 2) + .15)
+add(sfx, whoosh(.3), w(9, 7) - .15, .2)
+for i, k in enumerate((11, 13, 15)): add(sfx, pop_sfx(), w(9, k), .26); add(sfx, tone(note_hz(72 + 4 * i), .4, decay=7), w(9, k), .13)
+add(sfx, ding(), w(9, 15) + .35, .26)
 
 for i in range(len(FIT)):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/fit{i+1}.wav", "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
