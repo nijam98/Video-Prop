@@ -127,7 +127,7 @@ function s2(t, w) {                         // yuran guaman
   s += badge(560, 455, pop(t, w(11)), ['RUMAH BARU?', 'Developer mungkin', 'tanggung!'], GREEN, '#E7F8EE', 520, -4);
   return s;
 }
-function s3(t, w) {                         // duti setem: cop besar, kemudian RM0
+function s3(t, w) {                         // duti setem: cop besar, kemudian pengecualian
   const ex = w(15);
   let s = planks(0, 0, 1080, 1180, '#DCE6F0', '#C9D6E3', 90) + floorBoards(1180, '#B8A58C', '#A3917A');
   s += `<rect x="610" y="470" width="360" height="92" rx="18" fill="${BLUE}" stroke="${INK}" stroke-width="7"/>` + T(790, 535, 'KAUNTER LHDN', 44, '#fff');
@@ -145,10 +145,11 @@ function s3(t, w) {                         // duti setem: cop besar, kemudian R
   s += woman({ x: 225, y: 1290, expr: joy > 0 ? 'grin' : hope ? 'smile' : t > land ? 'sad' : 'surprised', look: [.8, -.1],
     front: joy > 0 ? [lerp(60, 110, joy), lerp(100, -150, joy) + Math.sin(t * 12) * 10, -1] : [90, 60, -1],
     back: joy > 0 ? [-110, -150 - Math.sin(t * 12) * 10, 1] : [-26, 188, 1] }).svg;
-  s += G(700, 625, pop(t, w(9), .4), `<rect x="-265" y="-125" width="530" height="250" rx="32" fill="#fff" stroke="${BLUE}" stroke-width="12"/>` + T(0, -62, 'RUMAH PERTAMA', 50) + T(0, 22, 'SAMPAI RM750K', 61, BLUE) + T(0, 90, 'ADA PENGECUALIAN*', 46, BLUE), -3);
-  const z = pop(t, w(17), .4), big = pop(t, w(21), .35);
-  s += G(700, 890, z, `<rect x="-265" y="-125" width="530" height="250" rx="32" fill="#E7F8EE" stroke="${GREEN}" stroke-width="13"/>` + T(0, -58, 'RM500K PERTAMA', 52) + G(0, 34, big, T(0, 0, 'PERCUMA!', 96, GREEN)) + (big > 0 ? T(0, 96, 'baki: diskaun 50%*', 42, BLUE) : ''), 3);
-  if (big > 0) [[400, 560, 0], [1010, 760, 1.5], [410, 860, 2.7], [1010, 1000, 3.6]].forEach(([x, y, k]) => { const r = 20 + 12 * Math.sin(t * 8 + k); if (r > 9) s += star(x, y, r); });
+  // satu kad sahaja: had RM750K, kemudian "ada pengecualian"
+  const big = pop(t, ex, .35);
+  s += G(705, 740, pop(t, w(9), .4), `<rect x="-275" y="-190" width="550" height="380" rx="36" fill="#E7F8EE" stroke="${GREEN}" stroke-width="13"/>` + T(0, -112, 'RUMAH PERTAMA', 56) + T(0, -48, 'SAMPAI', 44) + T(0, 66, 'RM750K', 128, GREEN) +
+    G(0, 134, big, `<rect x="-245" y="-42" width="490" height="84" rx="22" fill="${GREEN}"/>` + T(0, 17, 'ADA PENGECUALIAN*', 47, '#fff')), -3);
+  if (big > 0) [[400, 560, 0], [1015, 540, 1.5], [405, 930, 2.7], [1010, 970, 3.6]].forEach(([x, y, k]) => { const r = 20 + 12 * Math.sin(t * 8 + k); if (r > 9) s += star(x, y, r); });
   return s;
 }
 function s4(t, w) {                         // yuran penilaian
@@ -253,8 +254,7 @@ const LIST = at => {
 const HEAD = [
   () => `<div style="font-size:104px;color:${RED};line-height:1">4 KOS</div><div style="font-size:70px">TERSEMBUNYI BELI RUMAH</div>`,
   (t, w) => kos(1, 'LEGAL FEES', '± ' + count(t, w(1), 1.0, 11875), RED),
-  (t, w) => t < w(21) ? kos(2, 'STAMP DUTY', '± ' + count(t, w(1), 1.0, 11250), RED)
-    : kos(2, 'STAMP DUTY', `<span style="text-decoration:line-through;text-decoration-thickness:12px;opacity:.55">RM11,250</span>`, INK),
+  (t, w) => kos(2, 'STAMP DUTY', '± ' + count(t, w(1), 1.0, 11250), RED),
   (t, w) => kos(3, 'VALUATION FEE', '± ' + count(t, w(1), 1.0, 1500), RED),
   () => kos(4, 'MRTT / MLTT', '<span style="font-size:70px">ikut umur &amp; loan</span>', RED),
   (t, w) => LIST(t - w(3)),
@@ -266,16 +266,16 @@ const HEAD = [
 const CAPS = [
   [[0, 'Nak beli <b>rumah?</b>'], [3, '<b>Jangan</b> tengok'], [5, 'harga je!'], [7, 'Ada <b>4 kos</b> lagi'], [11, 'yang ramai orang'], [14, '<b>terlupa!</b>']],
   [[0, 'Satu, <b>yuran guaman.</b>'], [3, 'Bayar peguam'], [5, 'untuk <b>SPA</b> &amp; <b>loan.</b>'], [9, 'Rumah <b>developer,</b>'], [11, 'kadang-kadang'], [12, '<b>dia tanggung.</b>']],
-  [[0, 'Dua, <b>duti setem.</b>'], [3, 'Cukai pada <b>LHDN.</b>'], [6, 'Tapi rumah pertama'], [9, 'sampai <b>RM750 ribu,</b>'], [15, 'dapat <b>pengecualian!</b>'], [17, '<b>RM500 ribu</b> pertama,'], [21, '<b>PERCUMA!</b>']],
+  [[0, 'Dua, <b>duti setem.</b>'], [3, 'Cukai pada <b>LHDN.</b>'], [6, 'Tapi rumah pertama'], [9, 'sampai <b>RM750 ribu,</b>'], [15, 'dapat <b>pengecualian!</b>']],
   [[0, 'Tiga, <b>yuran penilaian.</b>'], [3, 'Beli <b>subsale,</b>'], [5, 'bank lantik penilai.'], [8, 'Tapi yang bayar?'], [11, '<b>KITA!</b>']],
   [[0, 'Empat, <b>insurans loan</b>'], [3, '<b>MRTT</b> dan <b>MLTT.</b>'], [7, 'Makin berumur,'], [9, '<b>makin mahal.</b>'], [11, 'Tapi <b>insurans</b>'], [13, 'dan <b>kos penilai,</b>'], [16, 'kebanyakannya'], [17, '<b>masuk dalam loan!</b>'], [20, 'Lebih had bank?'], [23, 'Baru <b>bayar sendiri.</b>']],
   [[0, 'Jadi sebelum <b>booking,</b>'], [3, 'kira <b>semua kos</b>'], [6, 'ni dulu.'], ],
   [[0, 'Tapi <b>semua ini</b>'], [3, '<b>boleh jimat</b>'], [5, 'untuk <b>rumah pertama!</b>'], [8, 'Komen <b>"bahagian dua"</b>'], [11, 'saya bagi cara'], [14, '<b>penjimatan</b>'], [15, 'membeli rumah pertama']],
 ];
 const EST = '*Anggaran: rumah RM500k, loan 90%, belum SST.';
-const DISC = [EST, EST, '*Rumah pertama, tertakluk syarat LHDN.<br>Kadar RM750k: SPA mulai 1 Jan 2027, semak warta.', EST, '*Ikut polisi, had dan kelulusan bank.<br>Carta ilustrasi sahaja.', '*RM0 jika layak pengecualian rumah pertama.<br>' + EST.slice(1), '*Jumlah jimat ikut syarat, kelayakan, bank dan projek.'];
+const DISC = [EST, EST, '*Penuh atau separa ikut harga rumah, tertakluk syarat LHDN.<br>Had RM750k: SPA mulai 1 Jan 2027, semak warta.', EST, '*Ikut polisi, had dan kelulusan bank.<br>Carta ilustrasi sahaja.', '*RM0 jika layak pengecualian rumah pertama.<br>' + EST.slice(1), '*Jumlah jimat ikut syarat, kelayakan, bank dan projek.'];
 const FN = [s1, s2, s3, s4, s5, s6, s7];
-const WORDS = [15, 14, 22, 12, 26, 8, 18];
+const WORDS = [15, 14, 17, 12, 26, 8, 18];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
 
 const $ = id => document.getElementById(id);
