@@ -1,0 +1,32 @@
+[
+ {
+  "teks": "Nak beli rumah? Jangan tengok harga je! Ada empat kos lagi, yang ramai orang terlupa.",
+  "edge_rate": "+18%",
+  "edge_pitch": "+0Hz"
+ },
+ {
+  "teks": "Satu, yuran guaman. Bayar peguam untuk S.P.A dan loan. Rumah developer, kadang-kadang dia tanggung.",
+  "edge_rate": "+20%",
+  "edge_pitch": "+0Hz"
+ },
+ {
+  "teks": "Dua, duti setem. Cukai pada LHDN. Tapi rumah pertama, sehingga lima ratus ribu, boleh dikecualikan!",
+  "edge_rate": "+20%",
+  "edge_pitch": "+0Hz"
+ },
+ {
+  "teks": "Tiga, yuran penilaian. Beli subsale, bank lantik penilai. Tapi yang bayar? Kita!",
+  "edge_rate": "+16%",
+  "edge_pitch": "+0Hz"
+ },
+ {
+  "teks": "Empat, insurans loan, macam MRTA. Makin berumur, makin mahal. Lebih had bank? Bayar sendiri!",
+  "edge_rate": "+18%",
+  "edge_pitch": "+0Hz"
+ },
+ {
+  "teks": "Jadi sebelum booking, kira semua kos ni dulu. Save video ni, dan komen: korang simpan berapa?",
+  "edge_rate": "+18%",
+  "edge_pitch": "+2Hz"
+ }
+]
