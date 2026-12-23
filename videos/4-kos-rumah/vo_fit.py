@@ -10,7 +10,7 @@ def load(i):
         else:
             ws.append([w["t"], w["d"], w["w"], len(w["w"]) == 1])
     return [x[:3] for x in ws]
-words = [load(i) for i in range(1, 7)]
+words = [load(i) for i in range(1, len(json.load(open("lines.json"))) + 1)]
 out = []
 for i, ws in enumerate(words):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/s{i+1}.mp3", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout

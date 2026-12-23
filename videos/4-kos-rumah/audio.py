@@ -36,24 +36,28 @@ for b in range(int(TOTAL / (4 * beat)) + 1):
         if k % 2: add(music, noise(.12) * np.exp(-np.arange(int(.12 * SR)) / SR * 30), t0 + k * beat, .045)
 
 # bunyi kesan ikut aksi
-for s in ST[1:]:
+for s in ST[1:-1]:
     add(sfx, whoosh(.5), s - .3, .22); add(sfx, pop_sfx(), s + .05, .16)
 add(sfx, thud(), w(1, 4), .3)
 for i in range(4): add(sfx, thud(), w(1, 8) + i * .3, .45, -.3 + .2 * i)
 add(sfx, chaching(), w(2, 1) + .9, .12)
 for i in range(3): add(sfx, coin(), w(2, 3) + i * .16, .08)
 for k in (6, 8, 11): add(sfx, pop_sfx(), w(2, k), .18)
-add(sfx, thud(), w(3, 5), .6); add(sfx, pop_sfx(), w(3, 7), .18); add(sfx, ding(), w(3, 14), .22); add(sfx, chaching(), w(3, 14), .08)
+add(sfx, thud(), w(3, 5), .6); add(sfx, pop_sfx(), w(3, 7), .18); add(sfx, ding(), w(3, 13), .22); add(sfx, chaching(), w(3, 13), .08); add(sfx, pop_sfx(), w(3, 14) + .1, .2); add(sfx, coin(), w(3, 20), .1)
 for k in (5, 6): add(sfx, pop_sfx(), w(4, k), .16)
 for i in range(4): add(sfx, coin(), w(4, 10) + i * .22, .08)
 add(sfx, thud(), w(4, 11), .5); add(sfx, sigh(), w(4, 11) + .25, .15)
 add(sfx, pop_sfx(), w(5, 1), .18)
 for i, k in enumerate((5, 6, 7)): add(sfx, tone(note_hz(64 + 5 * i), .4, decay=7), w(5, k), .10)
 add(sfx, whoosh(.45), w(5, 9), .2); add(sfx, thud(), w(5, 12), .5)
-for i in range(4): add(sfx, pop_sfx(), w(6, 3) + i * .28, .15)
-add(sfx, chaching(), w(6, 3) + 1.25, .14); add(sfx, ding(), w(6, 8), .16); add(sfx, pop_sfx(), w(6, 12), .2)
+for i in range(4): add(sfx, thud(), w(6, 3) + i * .2, .3, -.2 + .15 * i)
+add(sfx, chaching(), w(6, 3) + .85, .14)
+for i in range(4): add(sfx, coin(), w(7, 4) + i * .12, .12, -.2 + .15 * i)
+add(sfx, ding(), w(7, 4), .2); add(sfx, pop_sfx(), w(7, 8), .2)
+for i in range(10): add(sfx, pop_sfx(), w(7, 9) + i * (w(7, 10) + .3 - w(7, 9)) / 10, .05)
+add(sfx, whoosh(.35), w(7, 11), .2); add(sfx, ding(), w(7, 13), .16)
 
-for i in range(6):
+for i in range(len(FIT)):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/fit{i+1}.wav", "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.int16) / 32768
     i0 = int(ST[i] * SR); v = v[: N - i0]; vo[i0:i0 + len(v)] += v

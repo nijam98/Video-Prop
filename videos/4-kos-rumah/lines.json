@@ -10,7 +10,7 @@
   "edge_pitch": "+0Hz"
  },
  {
-  "teks": "Dua, duti setem. Cukai pada LHDN. Tapi rumah pertama, sehingga lima ratus ribu, boleh dikecualikan!",
+  "teks": "Dua, duti setem. Cukai pada LHDN. Tapi rumah pertama, sampai lima ratus ribu, percuma! Sampai tujuh ratus lima puluh ribu? Baki diskaun separuh!",
   "edge_rate": "+20%",
   "edge_pitch": "+0Hz"
  },
@@ -25,8 +25,13 @@
   "edge_pitch": "+0Hz"
  },
  {
-  "teks": "Jadi sebelum booking, kira semua kos ni dulu. Save video ni, dan komen: korang simpan berapa?",
+  "teks": "Jadi sebelum booking, kira semua kos ni dulu.",
   "edge_rate": "+18%",
-  "edge_pitch": "+2Hz"
+  "edge_pitch": "+0Hz"
+ },
+ {
+  "teks": "Tapi semua ini boleh jimat, untuk rumah pertama! Komen, bahagian dua. Saya bagi cara penjimatan membeli rumah pertama.",
+  "edge_rate": "+18%",
+  "edge_pitch": "+0Hz"
  }
 ]
