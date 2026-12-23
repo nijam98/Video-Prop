@@ -1,10 +1,10 @@
-// Bahagian 2: jimat duti setem. Setiap aksi diikat pada masa perkataan: w(i) = saat perkataan ke-i dalam babak itu.
-function s1(t, w) {                         // hook: guni besar DUTI SETEM mengecil
+// Bahagian 2: jimat duty stamp. Setiap aksi diikat pada masa perkataan: w(i) = saat perkataan ke-i dalam babak itu.
+function s1(t, w) {                         // hook: guni besar DUTY STAMP mengecil
   const cut = w(7), k = lerp(1.02, .5, backOut(seg(t, cut, cut + .3)));
   let s = rays(t * 3) + wau(860, 480 + Math.sin(t * 2.2) * 24, .72, Math.sin(t * 2) * 12);
   const on = t > cut + .06, land = t < w(4) ? 0 : easeIn(seg(t, w(4) - .02, w(4) + .16)), sq = 1 - .2 * punch(t, w(4) + .16, 1, 9) * (land >= 1);
   s += house(700, 1184, .95);
-  if (t >= w(4) - .02) s += bigSack(700, lerp(300, 1330, land), k, on ? ['JIMAT!'] : ['DUTI', 'SETEM'], on ? '#2EB872' : RED, on ? GREEN : '#C9473A', sq, on ? 92 : 84);
+  if (t >= w(4) - .02) s += bigSack(700, lerp(300, 1330, land), k, on ? ['JIMAT!'] : ['DUTY', 'STAMP'], on ? '#2EB872' : RED, on ? GREEN : '#C9473A', sq, on ? 92 : 84);
   s += burst(700, 1130, t, w(4) + .14) + burst(700, 1200, t, cut, YEL, 150, 16);
   const glad = t > cut || t < w(1);
   s += woman({ x: 215, y: 1290 + (glad ? hop(t, 10, 34) : 0), s: 1.02, expr: t < w(4) || t > cut ? 'grin' : 'surprised', look: [.8, 0], sway: Math.sin(t * 9) * 10,
@@ -14,7 +14,7 @@ function s1(t, w) {                         // hook: guni besar DUTI SETEM menge
 function doc(x, y, title, col, done, t, t0, rot) {
   return G(x, y + shake(t, t0, 10), 1, `<rect x="-140" y="-185" width="280" height="370" rx="16" fill="#fff" stroke="${INK}" stroke-width="8"/><rect x="-140" y="-185" width="280" height="86" rx="16" fill="${col}" stroke="${INK}" stroke-width="8"/>${T(0, -124, title, 44, '#fff')}
     ${[-62, -30].map(k => `<line x1="-100" y1="${k}" x2="100" y2="${k}" stroke="#C9C1B4" stroke-width="10" stroke-linecap="round"/>`).join('')}` +
-    (done ? `<g transform="translate(0,76) rotate(-10)"><circle r="82" fill="#FFF1EE" stroke="${RED}" stroke-width="11"/><circle r="64" fill="none" stroke="${RED}" stroke-width="5"/>${T(0, 17, 'SETEM', 46, RED)}</g>` : ''), rot);
+    (done ? `<g transform="translate(0,76) rotate(-10)"><circle r="82" fill="#FFF1EE" stroke="${RED}" stroke-width="11"/><circle r="64" fill="none" stroke="${RED}" stroke-width="5"/>${T(0, 17, 'STAMP', 46, RED)}</g>` : ''), rot);
 }
 function s2(t, w) {                         // dua dokumen dihentak cop
   let s = planks(0, 0, 1080, 1180, '#CFE3F5', '#BAD3EA', 90) + floorBoards(1180, '#B8A58C', '#A3917A');
@@ -134,8 +134,8 @@ function s8(t, w) {                         // ajakan: komen "bahagian 3"
 /* ---------- kad atas: [indeks perkataan, html] ---------- */
 const two = (a, b, col) => `<div style="font-size:60px">${a}</div><div style="font-size:98px;line-height:1.05;color:${col}">${b}</div>`;
 const HEAD = [
-  [[-1, () => two('RUMAH PERTAMA?', 'DUTI SETEM', RED)], [7, () => two('RUMAH PERTAMA?', 'JIMAT BELASAN RIBU!*', GREEN).replace('98px', '80px')]],
-  [[-1, () => two('DUTI SETEM ITU', 'CUKAI!', RED)], [4, () => two('DUTI SETEM KENA', '2 KALI!', RED)]],
+  [[-1, () => two('RUMAH PERTAMA?', 'DUTY STAMP', RED)], [7, () => two('RUMAH PERTAMA?', 'JIMAT BELASAN RIBU!*', GREEN).replace('98px', '80px')]],
+  [[-1, () => two('DUTY STAMP ITU', 'CUKAI!', RED)], [4, () => two('DUTY STAMP KENA', '2 KALI!', RED)]],
   [[-1, () => two('CONTOH RUMAH', 'RM750,000', BLUE)], [7, (t, w) => two('CUKAI TUKAR NAMA', t < w(10) ? 'RM ? ? ?' : count(t, w(10), .7, 16500), RED)]],
   [[-1, () => two('RUMAH PERTAMA', 'BAYAR BERAPA?', BLUE)], [5, () => two('RUMAH PERTAMA', 'RM3,750 JE!*', GREEN)]],
   [[-1, () => two('SIAPA LAYAK?', 'SYARAT DIA', BLUE)]],
@@ -144,8 +144,8 @@ const HEAD = [
   [[-1, () => two('LEPAS NI', 'YURAN GUAMAN', BLUE)], [7, () => two('KOMEN SEKARANG', 'BAHAGIAN 3', RED)]],
 ];
 const CAPS = [
-  [[0, '<b>WEH!</b>'], [1, 'Beli <b>rumah pertama?</b>'], [4, '<b>Duti setem</b>'], [6, 'boleh <b>JIMAT</b>'], [8, 'sampai <b>belasan</b>'], [10, '<b>ribu ringgit!</b>']],
-  [[0, 'Duti setem ni'], [3, '<b>CUKAI!</b>'], [4, 'Kena masa'], [6, '<b>tukar nama</b> rumah'], [9, 'dan masa'], [11, '<b>sign loan!</b>']],
+  [[0, '<b>WEH!</b>'], [1, 'Beli <b>rumah pertama?</b>'], [4, '<b>Duty stamp</b>'], [6, 'boleh <b>JIMAT</b>'], [8, 'sampai <b>belasan</b>'], [10, '<b>ribu ringgit!</b>']],
+  [[0, 'Duty stamp ni'], [3, '<b>CUKAI!</b>'], [4, 'Kena masa'], [6, '<b>tukar nama</b> rumah'], [9, 'dan masa'], [11, '<b>sign loan!</b>']],
   [[0, 'Contoh, rumah'], [2, '<b>RM750 ribu</b>'], [7, 'Cukai <b>tukar nama?</b>'], [10, '<b>RM16,500!</b>']],
   [[0, 'Tapi kalau'], [2, '<b>rumah pertama</b>'], [4, 'bayar'], [5, '<b>RM3,750 je!</b>'], [12, '<b>JIMAT</b>'], [13, '<b>RM12 ribu lebih!</b>']],
   [[0, '<b>Syarat dia?</b>'], [2, 'Warganegara'], [3, '<b>MALAYSIA</b>'], [4, 'dan <b>belum ada</b>'], [7, '<b>rumah kediaman</b>']],
@@ -153,7 +153,7 @@ const CAPS = [
   [[0, '<b>SPA</b> pula'], [2, 'kena <b>sign</b> mulai'], [5, '<b>1 JANUARI</b>'], [7, '<b>2027!</b>']],
   [[0, 'Nak tahu cara'], [3, '<b>JIMAT</b>'], [4, '<b>yuran guaman</b> pula?'], [7, 'Komen <b>"bahagian 3"</b>']],
 ];
-const EX = '*Contoh LHDN: pindah milik rumah RM750k, rumah pertama.<br>Tak termasuk duti setem loan.';
+const EX = '*Contoh LHDN: pindah milik rumah RM750k, rumah pertama.<br>Tak termasuk duty stamp loan.';
 const LAW = '*Menurut LHDN. Semak panduan rasmi sebelum beli.';
 const DISC = ['*Jumlah jimat ikut harga rumah dan syarat LHDN.', LAW, EX, EX, LAW, LAW, '*Had RM750k: SPA 1 Jan 2027 hingga 31 Dis 2030.<br>Semak warta LHDN.', LAW];
 const HITS = [[4, 7], [3, 7, 11], [2, 10], [5, 12], [2, 5], [1, 4, 6, 9], [5], [4, 7]];   // hentakan kamera
@@ -165,7 +165,7 @@ const $ = id => document.getElementById(id);
 const cache = {};
 function setHTML(id, html) { if (cache[id] !== html) { $(id).innerHTML = html; cache[id] = html; } }
 $('stage').style.background = '#FFE9A8';
-setHTML('tag', 'BAHAGIAN 2 · JIMAT DUTI SETEM');
+setHTML('tag', 'BAHAGIAN 2 · JIMAT DUTY STAMP');
 { // jalur songket
   let s = `<rect width="1080" height="46" fill="#8E2B3A"/><path d="M0,5 H1080 M0,41 H1080" stroke="#F2C14E" stroke-width="4"/>`;
   for (let x = 20; x < 1080; x += 40) s += `<path d="M${x},10 l13,13 l-13,13 l-13,-13 Z" fill="#F2C14E"/><path d="M${x},18 l5,5 l-5,5 l-5,-5 Z" fill="#8E2B3A"/><circle cx="${x + 20}" cy="23" r="3.5" fill="#F2C14E"/>`;

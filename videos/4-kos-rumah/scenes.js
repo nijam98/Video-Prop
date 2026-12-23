@@ -127,7 +127,7 @@ function s2(t, w) {                         // yuran guaman
   s += badge(560, 455, pop(t, w(11)), ['RUMAH BARU?', 'Developer mungkin', 'tanggung!'], GREEN, '#E7F8EE', 520, -4);
   return s;
 }
-function s3(t, w) {                         // duti setem: cop besar, kemudian pengecualian
+function s3(t, w) {                         // duty stamp: cop besar, kemudian pengecualian
   const ex = w(15);
   let s = planks(0, 0, 1080, 1180, '#DCE6F0', '#C9D6E3', 90) + floorBoards(1180, '#B8A58C', '#A3917A');
   s += `<rect x="610" y="470" width="360" height="92" rx="18" fill="${BLUE}" stroke="${INK}" stroke-width="7"/>` + T(790, 535, 'KAUNTER LHDN', 44, '#fff');
@@ -136,7 +136,7 @@ function s3(t, w) {                         // duti setem: cop besar, kemudian p
   const land = w(5);
   s += `<g transform="translate(760,${f(870 + shake(t, land, 8))})"><rect x="-170" y="-150" width="340" height="296" rx="14" fill="#fff" stroke="${INK}" stroke-width="7"/>` + (t < w(9) ? T(0, -88, 'PERJANJIAN', 42) : '') +
     [-54, -26].map(k => `<line x1="-126" y1="${k}" x2="126" y2="${k}" stroke="#C9C1B4" stroke-width="8" stroke-linecap="round"/>`).join('') +
-    (t >= land ? `<g transform="translate(0,62) rotate(-8)"><circle r="66" fill="none" stroke="${RED}" stroke-width="9"/><circle r="50" fill="none" stroke="${RED}" stroke-width="4"/>${T(0, 14, 'SETEM', 36, RED)}</g>` : '') + `</g>`;
+    (t >= land ? `<g transform="translate(0,62) rotate(-8)"><circle r="66" fill="none" stroke="${RED}" stroke-width="9"/><circle r="50" fill="none" stroke="${RED}" stroke-width="4"/>${T(0, 14, 'STAMP', 36, RED)}</g>` : '') + `</g>`;
   // cop
   const up = t < land ? 1 - easeIn(seg(t, land - .28, land)) : easeOut(seg(t, land + .18, land + .6));
   const sy = lerp(880, 690, up), away = easeIO(seg(t, land + .5, land + .95));
@@ -247,7 +247,7 @@ function s7(t, w) {                         // boleh jimat + komen "bahagian 2"
 const kos = (n, title, amt, col = INK) => `<div><span class="num">${n}</span><span style="vertical-align:middle">${title}</span></div><div class="amt" style="color:${col}">${amt}</div>`;
 const PILL = `<span style="background:${GREEN};color:#fff;font-size:28px;border-radius:20px;padding:4px 14px;vertical-align:middle">MASUK LOAN</span>`;
 const LIST = at => {
-    const rows = [['Legal fees', 'RM11,875'], ['Stamp duty', 'RM11,250*'], [`Valuation ${PILL}`, 'RM1,500'], [`MRTT / MLTT ${PILL}`, 'ikut umur']];
+    const rows = [['Legal fees', 'RM11,875'], ['Duty stamp', 'RM11,250*'], [`Valuation ${PILL}`, 'RM1,500'], [`MRTT / MLTT ${PILL}`, 'ikut umur']];
     return rows.map(([a, b], i) => `<div class="li" style="opacity:${at >= i * .2 ? 1 : .12}"><span>${a}</span><span style="color:${RED}">${b}</span></div>`).join('') +
       `<div class="li" style="border-top:6px solid ${INK};padding-top:10px;font-size:60px;opacity:${at >= .85 ? 1 : .12}"><span>JUMLAH</span><span style="color:${RED}">± RM24,600++</span></div>` +
       `<div style="font-size:32px;color:#7E7468;opacity:${at >= .85 ? 1 : 0}">belum termasuk deposit &amp; MRTT/MLTT</div>`;
@@ -255,7 +255,7 @@ const LIST = at => {
 const HEAD = [
   () => `<div style="font-size:104px;color:${RED};line-height:1">4 KOS</div><div style="font-size:70px">TERSEMBUNYI BELI RUMAH</div>`,
   (t, w) => kos(1, 'LEGAL FEES', '± ' + count(t, w(1), 1.0, 11875), RED),
-  (t, w) => kos(2, 'STAMP DUTY', '± ' + count(t, w(1), 1.0, 11250), RED),
+  (t, w) => kos(2, 'DUTY STAMP', '± ' + count(t, w(1), 1.0, 11250), RED),
   (t, w) => kos(3, 'VALUATION FEE', '± ' + count(t, w(1), 1.0, 1500), RED),
   () => kos(4, 'MRTT / MLTT', '<span style="font-size:70px">ikut umur &amp; loan</span>', RED),
   (t, w) => LIST(t - w(3)),
@@ -267,7 +267,7 @@ const HEAD = [
 const CAPS = [
   [[0, 'Nak beli <b>rumah?</b>'], [3, '<b>Jangan</b> tengok'], [5, 'harga je!'], [7, 'Ada <b>4 kos</b> lagi'], [11, 'yang ramai orang'], [14, '<b>terlupa!</b>']],
   [[0, 'Satu, <b>yuran guaman.</b>'], [3, 'Bayar peguam'], [5, 'untuk <b>SPA</b> &amp; <b>loan.</b>'], [9, 'Rumah <b>developer,</b>'], [11, 'kadang-kadang'], [12, '<b>dia tanggung.</b>']],
-  [[0, 'Dua, <b>duti setem.</b>'], [3, 'Cukai pada <b>LHDN.</b>'], [6, 'Tapi rumah pertama'], [9, 'sampai <b>RM750 ribu,</b>'], [15, 'dapat <b>pengecualian!</b>']],
+  [[0, 'Dua, <b>duty stamp.</b>'], [3, 'Cukai pada <b>LHDN.</b>'], [6, 'Tapi rumah pertama'], [9, 'sampai <b>RM750 ribu,</b>'], [15, 'dapat <b>pengecualian!</b>']],
   [[0, 'Tiga, <b>yuran penilaian.</b>'], [3, 'Beli <b>subsale,</b>'], [5, 'bank lantik penilai.'], [8, 'Tapi yang bayar?'], [11, '<b>KITA!</b>']],
   [[0, 'Empat, <b>insurans loan</b>'], [3, '<b>MRTT</b> dan <b>MLTT.</b>'], [7, 'Makin berumur,'], [9, '<b>makin mahal.</b>'], [11, 'Tapi <b>insurans</b>'], [13, 'dan <b>kos penilai,</b>'], [16, 'kebanyakannya'], [17, '<b>masuk dalam loan!</b>'], [20, 'Lebih had bank?'], [23, 'Baru <b>bayar sendiri.</b>']],
   [[0, 'Jadi sebelum <b>booking,</b>'], [3, 'kira <b>semua kos</b>'], [6, 'ni dulu.'], ],

@@ -65,8 +65,11 @@ for i in range(len(FIT)):
     i0 = int(ST[i] * SR); v = v[: N - i0]; vo[i0:i0 + len(v)] += v
 vo *= .9 / np.abs(vo).max()
 k = int(.25 * SR)
-env = np.convolve(np.abs(vo), np.ones(k // 5) / (k // 5), mode="same")
-talk = np.convolve(np.clip(env / .03, 0, 1), np.ones(k) / k, mode="same")[:, None]
+def purata(x, n):                               # purata bergerak, sama hasil dengan np.convolve(..., "same") tapi jauh lebih pantas
+    c = np.concatenate([[0], np.cumsum(x), np.full(n - 1, x.sum())]); m = np.arange(len(x)) + (n - 1) // 2 + 1
+    return (c[m] - c[np.maximum(m - n, 0)]) / n
+env = purata(np.abs(vo), k // 5)
+talk = purata(np.clip(env / .03, 0, 1), k)[:, None]
 mix = np.tanh(music * 1.3 * (1 - .68 * talk) + sfx * (1 - .35 * talk)) * .6 + vo[:, None]
 fo = int(1.0 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix = np.tanh(mix * 1.15); mix *= .89 / np.abs(mix).max()
