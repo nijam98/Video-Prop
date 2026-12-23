@@ -1,0 +1,988 @@
+{
+ "title": "5 langkah beli rumah pertama",
+ "style": "poster",
+ "scenes": [
+  {
+   "id": "hook",
+   "duration": 7,
+   "caption": "Sewa RM1,000 sebulan.|Lima tahun, RM60,000 lesap!|Rumah? Masih bukan nama kau.|Ini 5 langkah beli rumah pertama.",
+   "actors": [
+    {
+     "id": "a",
+     "x": 190,
+     "scale": 1.2,
+     "pose": "explain",
+     "expression": "neutral",
+     "keys": [
+      {
+       "at": 2.3,
+       "pose": "surprised",
+       "expression": "surprised"
+      },
+      {
+       "at": 3.9,
+       "pose": "sad",
+       "expression": "sad"
+      },
+      {
+       "at": 5.4,
+       "pose": "point_up",
+       "expression": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "text": "BAYAR SEWA 5 TAHUN",
+     "x": 360,
+     "y": 160,
+     "size": 54,
+     "color": "ink",
+     "appear": 0,
+     "enter": "none"
+    },
+    {
+     "type": "counter",
+     "x": 360,
+     "y": 275,
+     "size": 120,
+     "from": 1000,
+     "to": 60000,
+     "prefix": "RM",
+     "dur": 1.8,
+     "start": 0.3,
+     "color": "accent",
+     "enter": "none"
+    },
+    {
+     "type": "icon",
+     "name": "house",
+     "x": 530,
+     "size": 250,
+     "appear": 0,
+     "color": "ink",
+     "enter": "none"
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 250,
+     "size": 64,
+     "appear": 0.35,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 0.39999999999999997,
+       "x": 520,
+       "y": 730,
+       "dur": 0.6
+      }
+     ],
+     "disappear": 1.0,
+     "y": 640
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 250,
+     "size": 64,
+     "appear": 0.73,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 0.78,
+       "x": 520,
+       "y": 730,
+       "dur": 0.6
+      }
+     ],
+     "disappear": 1.3800000000000001,
+     "y": 640
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 250,
+     "size": 64,
+     "appear": 1.1099999999999999,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 1.16,
+       "x": 520,
+       "y": 730,
+       "dur": 0.6
+      }
+     ],
+     "disappear": 1.76,
+     "y": 640
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 250,
+     "size": 64,
+     "appear": 1.4900000000000002,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 1.5400000000000003,
+       "x": 520,
+       "y": 730,
+       "dur": 0.6
+      }
+     ],
+     "disappear": 2.14,
+     "y": 640
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 250,
+     "size": 64,
+     "appear": 1.87,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 1.9200000000000002,
+       "x": 520,
+       "y": 730,
+       "dur": 0.6
+      }
+     ],
+     "disappear": 2.52,
+     "y": 640
+    },
+    {
+     "type": "text",
+     "text": "BUKAN NAMA KAU!",
+     "x": 360,
+     "y": 410,
+     "size": 56,
+     "color": "accent",
+     "appear": 3.6,
+     "enter": "pop",
+     "disappear": 5.2
+    },
+    {
+     "type": "text",
+     "text": "5 LANGKAH BELI RUMAH",
+     "x": 360,
+     "y": 410,
+     "size": 52,
+     "color": "accent2",
+     "appear": 5.5,
+     "enter": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cross",
+     "x": 530,
+     "size": 200,
+     "appear": 3.6,
+     "color": "accent",
+     "y": 730
+    }
+   ]
+  },
+  {
+   "id": "ccris",
+   "duration": 6.5,
+   "caption": "Semak rekod CCRIS kau.|Bayar hutang ikut masa.|Bank tengok rekod ni dulu!",
+   "actors": [
+    {
+     "id": "a",
+     "x": 170,
+     "scale": 1.2,
+     "pose": "think",
+     "expression": "thinking",
+     "keys": [
+      {
+       "at": 1.6,
+       "pose": "point",
+       "expression": "neutral"
+      },
+      {
+       "at": 4.3,
+       "pose": "cheer",
+       "expression": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 360,
+     "y": 150,
+     "w": 300,
+     "h": 66,
+     "fill": "ink",
+     "color": "ink",
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "LANGKAH 1/5",
+     "x": 360,
+     "y": 151,
+     "size": 38,
+     "color": "bg",
+     "appear": 0,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "SEMAK CCRIS",
+     "x": 360,
+     "y": 250,
+     "size": 76,
+     "color": "ink",
+     "appear": 0.15,
+     "enter": "pop"
+    },
+    {
+     "type": "box",
+     "x": 500,
+     "y": 650,
+     "w": 320,
+     "h": 390,
+     "appear": 0.4
+    },
+    {
+     "type": "text",
+     "text": "REKOD HUTANG",
+     "x": 500,
+     "y": 500,
+     "size": 32,
+     "color": "ink",
+     "appear": 0.6,
+     "enter": "pop"
+    },
+    {
+     "type": "line",
+     "x": 370,
+     "y": 535,
+     "x2": 630,
+     "y2": 535,
+     "appear": 0.8
+    },
+    {
+     "type": "text",
+     "text": "KERETA",
+     "x": 375,
+     "y": 590,
+     "size": 32,
+     "color": "ink",
+     "appear": 1.0,
+     "enter": "pop",
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "text": "KAD",
+     "x": 375,
+     "y": 675,
+     "size": 32,
+     "color": "ink",
+     "appear": 1.15,
+     "enter": "pop",
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "text": "LOAN",
+     "x": 375,
+     "y": 760,
+     "size": 32,
+     "color": "ink",
+     "appear": 1.3,
+     "enter": "pop",
+     "align": "left"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 610,
+     "size": 60,
+     "appear": 2.0,
+     "color": "accent2",
+     "y": 590
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 610,
+     "size": 60,
+     "appear": 2.7,
+     "color": "accent2",
+     "y": 675
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 610,
+     "size": 60,
+     "appear": 3.4,
+     "color": "accent2",
+     "y": 760
+    },
+    {
+     "type": "icon",
+     "name": "magnifier",
+     "x": 560,
+     "size": 130,
+     "appear": 1.5,
+     "color": "accent",
+     "front": true,
+     "keys": [
+      {
+       "at": 2.2,
+       "y": 685,
+       "dur": 0.5
+      },
+      {
+       "at": 2.9,
+       "y": 770,
+       "dur": 0.5
+      }
+     ],
+     "disappear": 3.8,
+     "y": 600
+    }
+   ]
+  },
+  {
+   "id": "hutang",
+   "duration": 6.5,
+   "caption": "Kira semua hutang bulanan.|Kurangkan yang tak perlu.|Peluang loan lulus lagi cerah!",
+   "actors": [
+    {
+     "id": "a",
+     "x": 220,
+     "scale": 1.05,
+     "pose": "hold_up",
+     "expression": "sad",
+     "keys": [
+      {
+       "at": 3.9,
+       "pose": "cheer",
+       "expression": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 360,
+     "y": 150,
+     "w": 300,
+     "h": 66,
+     "fill": "ink",
+     "color": "ink",
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "LANGKAH 2/5",
+     "x": 360,
+     "y": 151,
+     "size": 38,
+     "color": "bg",
+     "appear": 0,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "KURANGKAN HUTANG",
+     "x": 360,
+     "y": 250,
+     "size": 58,
+     "color": "ink",
+     "appear": 0.15,
+     "enter": "pop"
+    },
+    {
+     "type": "box",
+     "w": 300,
+     "h": 130,
+     "x": 220,
+     "y": 478,
+     "label": "HUTANG",
+     "fill": "accent",
+     "color": "ink",
+     "appear": 0.3,
+     "keys": [
+      {
+       "at": 2,
+       "scale": 0.35,
+       "y": 520,
+       "dur": 1.7
+      }
+     ],
+     "disappear": 3.8
+    },
+    {
+     "type": "bar",
+     "x": 560,
+     "w": 130,
+     "h": 60,
+     "color": "accent2",
+     "label": "PELUANG",
+     "appear": 0.8,
+     "keys": [
+      {
+       "at": 2,
+       "h": 330,
+       "dur": 1.7
+      }
+     ]
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 560,
+     "size": 100,
+     "appear": 3.9,
+     "color": "accent",
+     "y": 440
+    }
+   ]
+  },
+  {
+   "id": "deposit",
+   "duration": 6.5,
+   "caption": "Simpan sikit tiap bulan.|KWSP Akaun Sejahtera boleh bantu.|Tertakluk syarat pengeluaran.",
+   "actors": [
+    {
+     "id": "a",
+     "x": 150,
+     "scale": 1.2,
+     "pose": "point",
+     "expression": "neutral",
+     "keys": [
+      {
+       "at": 4.6,
+       "pose": "cheer",
+       "expression": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 360,
+     "y": 150,
+     "w": 300,
+     "h": 66,
+     "fill": "ink",
+     "color": "ink",
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "LANGKAH 3/5",
+     "x": 360,
+     "y": 151,
+     "size": 38,
+     "color": "bg",
+     "appear": 0,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "KUMPUL DUIT MUKA",
+     "x": 360,
+     "y": 250,
+     "size": 62,
+     "color": "ink",
+     "appear": 0.15,
+     "enter": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 500,
+     "w": 196,
+     "h": 20,
+     "color": "accent2",
+     "appear": 0.5,
+     "enter": "none",
+     "keys": [
+      {
+       "at": 1.2,
+       "h": 95,
+       "dur": 1.4
+      },
+      {
+       "at": 3,
+       "h": 205,
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "type": "path",
+     "x": 500,
+     "y": 700,
+     "size": 300,
+     "d": "M38 14 L5 45 L17 45 L17 100 L83 100 L83 45 L95 45 L62 14",
+     "appear": 0.2
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 500,
+     "size": 64,
+     "appear": 1.0,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 1.05,
+       "x": 500,
+       "y": 740,
+       "dur": 0.45
+      }
+     ],
+     "disappear": 1.5,
+     "y": 430
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 500,
+     "size": 64,
+     "appear": 1.42,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 1.47,
+       "x": 500,
+       "y": 740,
+       "dur": 0.45
+      }
+     ],
+     "disappear": 1.92,
+     "y": 430
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 500,
+     "size": 64,
+     "appear": 1.8399999999999999,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 1.89,
+       "x": 500,
+       "y": 740,
+       "dur": 0.45
+      }
+     ],
+     "disappear": 2.34,
+     "y": 430
+    },
+    {
+     "type": "box",
+     "x": 500,
+     "y": 385,
+     "w": 210,
+     "h": 80,
+     "label": "KWSP",
+     "fill": "accent",
+     "color": "ink",
+     "appear": 2.5
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 500,
+     "size": 64,
+     "appear": 2.9,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 2.9499999999999997,
+       "x": 500,
+       "y": 700,
+       "dur": 0.4
+      }
+     ],
+     "disappear": 3.3499999999999996,
+     "y": 440
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 500,
+     "size": 64,
+     "appear": 3.26,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 3.3099999999999996,
+       "x": 500,
+       "y": 700,
+       "dur": 0.4
+      }
+     ],
+     "disappear": 3.7099999999999995,
+     "y": 440
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 500,
+     "size": 64,
+     "appear": 3.62,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 3.67,
+       "x": 500,
+       "y": 700,
+       "dur": 0.4
+      }
+     ],
+     "disappear": 4.07,
+     "y": 440
+    },
+    {
+     "type": "icon",
+     "name": "coin",
+     "x": 500,
+     "size": 64,
+     "appear": 3.98,
+     "color": "accent",
+     "keys": [
+      {
+       "at": 4.03,
+       "x": 500,
+       "y": 700,
+       "dur": 0.4
+      }
+     ],
+     "disappear": 4.43,
+     "y": 440
+    }
+   ]
+  },
+  {
+   "id": "sjkp",
+   "duration": 6.5,
+   "caption": "Kerja gig? Tak ada slip gaji?|Tanya bank pasal SJKP.|Skim jaminan loan rumah pertama.",
+   "actors": [
+    {
+     "id": "a",
+     "x": 170,
+     "scale": 1.2,
+     "label": "KAU",
+     "pose": "shrug",
+     "expression": "sad",
+     "say": "Tak ada slip gaji!",
+     "keys": [
+      {
+       "at": 2.3,
+       "pose": "stand",
+       "expression": "neutral"
+      },
+      {
+       "at": 4.4,
+       "pose": "cheer",
+       "expression": "happy"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "x": 550,
+     "scale": 1.2,
+     "face": "left",
+     "color": "accent2",
+     "label": "BANK",
+     "pose": "stand",
+     "keys": [
+      {
+       "at": 2.3,
+       "pose": "explain",
+       "expression": "happy",
+       "say": "Cuba SJKP!"
+      },
+      {
+       "at": 4.6,
+       "pose": "confident",
+       "expression": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 360,
+     "y": 150,
+     "w": 300,
+     "h": 66,
+     "fill": "ink",
+     "color": "ink",
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "LANGKAH 4/5",
+     "x": 360,
+     "y": 151,
+     "size": 38,
+     "color": "bg",
+     "appear": 0,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "TANYA SJKP",
+     "x": 360,
+     "y": 250,
+     "size": 76,
+     "color": "ink",
+     "appear": 0.15,
+     "enter": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "house",
+     "x": 360,
+     "size": 150,
+     "appear": 4.5,
+     "color": "accent",
+     "y": 430
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 360,
+     "size": 60,
+     "appear": 4.9,
+     "color": "accent2",
+     "y": 440
+    }
+   ]
+  },
+  {
+   "id": "duti",
+   "duration": 6.5,
+   "caption": "Rumah pertama sampai RM500,000?|Duti setem boleh dikecualikan penuh!|Semak syarat dulu.",
+   "actors": [
+    {
+     "id": "a",
+     "x": 130,
+     "scale": 1.15,
+     "pose": "push",
+     "expression": "neutral",
+     "keys": [
+      {
+       "at": 1.4,
+       "x": 480,
+       "dur": 2,
+       "walk_as": "push",
+       "pose": "push"
+      },
+      {
+       "at": 3.9,
+       "pose": "cheer",
+       "face": "left",
+       "expression": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "box",
+     "x": 360,
+     "y": 150,
+     "w": 300,
+     "h": 66,
+     "fill": "ink",
+     "color": "ink",
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "LANGKAH 5/5",
+     "x": 360,
+     "y": 151,
+     "size": 38,
+     "color": "bg",
+     "appear": 0,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "JIMAT DUTI SETEM",
+     "x": 360,
+     "y": 250,
+     "size": 62,
+     "color": "ink",
+     "appear": 0.15,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "RUMAH PERTAMA ≤ RM500,000",
+     "x": 360,
+     "y": 335,
+     "size": 36,
+     "color": "accent2",
+     "appear": 0.4,
+     "enter": "pop"
+    },
+    {
+     "type": "box",
+     "x": 350,
+     "w": 200,
+     "h": 200,
+     "label": "DUTI SETEM",
+     "fill": "accent",
+     "color": "ink",
+     "keys": [
+      {
+       "at": 1.4,
+       "x": 700,
+       "dur": 2
+      },
+      {
+       "at": 3.4,
+       "x": 900,
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "RM0",
+     "x": 240,
+     "y": 620,
+     "size": 150,
+     "color": "accent",
+     "appear": 3.9,
+     "enter": "pop"
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "duration": 5.5,
+   "caption": "Simpan video ni.|Nak senarai dokumen? Komen RUMAH!",
+   "actors": [
+    {
+     "id": "a",
+     "x": 190,
+     "scale": 1.2,
+     "pose": "hold_up",
+     "expression": "happy",
+     "keys": [
+      {
+       "at": 2.4,
+       "pose": "cheer"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "text": "KOMEN",
+     "x": 360,
+     "y": 150,
+     "size": 64,
+     "color": "ink",
+     "appear": 0.1,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "\"RUMAH\"",
+     "x": 360,
+     "y": 255,
+     "size": 124,
+     "color": "accent",
+     "appear": 0.3,
+     "enter": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "house",
+     "x": 510,
+     "size": 320,
+     "appear": 0.2,
+     "color": "ink"
+    },
+    {
+     "type": "icon",
+     "name": "key",
+     "x": 190,
+     "size": 120,
+     "appear": 0.4,
+     "color": "accent",
+     "held_by": "a",
+     "disappear": 2.3,
+     "y": 0
+    },
+    {
+     "type": "icon",
+     "name": "heart",
+     "x": 510,
+     "size": 80,
+     "appear": 2.5,
+     "color": "accent",
+     "float": 8,
+     "y": 480
+    },
+    {
+     "type": "icon",
+     "name": "star",
+     "x": 90,
+     "size": 54,
+     "appear": 0.8,
+     "color": "accent2",
+     "float": 8,
+     "y": 400
+    },
+    {
+     "type": "icon",
+     "name": "star",
+     "x": 330,
+     "size": 54,
+     "appear": 1.1,
+     "color": "accent",
+     "float": 8,
+     "y": 400
+    },
+    {
+     "type": "icon",
+     "name": "star",
+     "x": 640,
+     "size": 54,
+     "appear": 1.4,
+     "color": "accent2",
+     "float": 8,
+     "y": 420
+    },
+    {
+     "type": "text",
+     "text": "Tertakluk syarat dan kelulusan bank",
+     "x": 360,
+     "y": 1078,
+     "size": 28,
+     "color": "ink",
+     "appear": 0.3,
+     "enter": "fade"
+    }
+   ]
+  }
+ ]
+}
