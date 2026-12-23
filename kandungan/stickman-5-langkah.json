@@ -4,30 +4,23 @@
  "scenes": [
   {
    "id": "hook",
-   "duration": 7,
-   "caption": "Sewa RM1,000 sebulan.|Lima tahun, RM60,000 lesap!|Rumah? Masih bukan nama kau.|Ini 5 langkah beli rumah pertama.",
+   "duration": 5,
+   "caption": "Awak ni pembeli rumah pertama?|Biar saya terangkan cara mudah.",
    "actors": [
     {
      "id": "a",
      "x": 190,
      "scale": 1.2,
-     "pose": "explain",
-     "expression": "neutral",
+     "pose": "wave",
+     "expression": "happy",
      "keys": [
       {
-       "at": 2.3,
-       "pose": "surprised",
-       "expression": "surprised"
+       "at": 2.4,
+       "pose": "explain"
       },
       {
-       "at": 3.9,
-       "pose": "sad",
-       "expression": "sad"
-      },
-      {
-       "at": 5.4,
-       "pose": "point_up",
-       "expression": "happy"
+       "at": 3.3,
+       "pose": "point_up"
       }
      ]
     }
@@ -35,162 +28,176 @@
    "props": [
     {
      "type": "text",
-     "text": "BAYAR SEWA 5 TAHUN",
+     "text": "PEMBELI RUMAH",
      "x": 360,
      "y": 160,
-     "size": 54,
+     "size": 72,
      "color": "ink",
      "appear": 0,
-     "enter": "none"
+     "enter": "none",
+     "disappear": 2.2
     },
     {
-     "type": "counter",
+     "type": "text",
+     "text": "PERTAMA?",
      "x": 360,
      "y": 275,
-     "size": 120,
-     "from": 1000,
-     "to": 60000,
-     "prefix": "RM",
-     "dur": 1.8,
-     "start": 0.3,
+     "size": 110,
      "color": "accent",
-     "enter": "none"
+     "appear": 0,
+     "enter": "none",
+     "disappear": 2.2
     },
     {
      "type": "icon",
      "name": "house",
-     "x": 530,
-     "size": 250,
-     "appear": 0,
-     "color": "ink",
-     "enter": "none"
+     "x": 520,
+     "size": 300,
+     "appear": 0.45,
+     "color": "ink"
     },
     {
      "type": "icon",
-     "name": "coin",
-     "x": 250,
-     "size": 64,
-     "appear": 0.35,
-     "color": "accent",
-     "keys": [
-      {
-       "at": 0.39999999999999997,
-       "x": 520,
-       "y": 730,
-       "dur": 0.6
-      }
-     ],
-     "disappear": 1.0,
-     "y": 640
-    },
-    {
-     "type": "icon",
-     "name": "coin",
-     "x": 250,
-     "size": 64,
-     "appear": 0.73,
-     "color": "accent",
-     "keys": [
-      {
-       "at": 0.78,
-       "x": 520,
-       "y": 730,
-       "dur": 0.6
-      }
-     ],
-     "disappear": 1.3800000000000001,
-     "y": 640
-    },
-    {
-     "type": "icon",
-     "name": "coin",
-     "x": 250,
-     "size": 64,
-     "appear": 1.1099999999999999,
-     "color": "accent",
-     "keys": [
-      {
-       "at": 1.16,
-       "x": 520,
-       "y": 730,
-       "dur": 0.6
-      }
-     ],
-     "disappear": 1.76,
-     "y": 640
-    },
-    {
-     "type": "icon",
-     "name": "coin",
-     "x": 250,
-     "size": 64,
-     "appear": 1.4900000000000002,
-     "color": "accent",
-     "keys": [
-      {
-       "at": 1.5400000000000003,
-       "x": 520,
-       "y": 730,
-       "dur": 0.6
-      }
-     ],
-     "disappear": 2.14,
-     "y": 640
-    },
-    {
-     "type": "icon",
-     "name": "coin",
-     "x": 250,
-     "size": 64,
-     "appear": 1.87,
-     "color": "accent",
-     "keys": [
-      {
-       "at": 1.9200000000000002,
-       "x": 520,
-       "y": 730,
-       "dur": 0.6
-      }
-     ],
-     "disappear": 2.52,
-     "y": 640
-    },
-    {
-     "type": "text",
-     "text": "BUKAN NAMA KAU!",
-     "x": 360,
-     "y": 410,
-     "size": 56,
-     "color": "accent",
-     "appear": 3.6,
-     "enter": "pop",
-     "disappear": 5.2
-    },
-    {
-     "type": "text",
-     "text": "5 LANGKAH BELI RUMAH",
-     "x": 360,
-     "y": 410,
-     "size": 52,
+     "name": "question",
+     "x": 520,
+     "size": 120,
+     "appear": 1.0,
      "color": "accent2",
-     "appear": 5.5,
+     "float": 8,
+     "disappear": 2.2,
+     "y": 445
+    },
+    {
+     "type": "text",
+     "text": "CARA MUDAH",
+     "x": 360,
+     "y": 160,
+     "size": 84,
+     "color": "ink",
+     "appear": 2.5,
+     "enter": "pop"
+    },
+    {
+     "type": "text",
+     "text": "5 LANGKAH",
+     "x": 360,
+     "y": 275,
+     "size": 100,
+     "color": "accent2",
+     "appear": 2.7,
      "enter": "pop"
     },
     {
      "type": "icon",
-     "name": "cross",
-     "x": 530,
-     "size": 200,
-     "appear": 3.6,
+     "name": "key",
+     "x": 520,
+     "size": 120,
+     "appear": 3.0,
      "color": "accent",
-     "y": 730
+     "float": 8,
+     "y": 480
+    },
+    {
+     "type": "circle",
+     "x": 120,
+     "y": 395,
+     "r": 36,
+     "fill": "ink",
+     "color": "ink",
+     "appear": 3.1
+    },
+    {
+     "type": "text",
+     "text": "1",
+     "x": 120,
+     "y": 395,
+     "size": 42,
+     "color": "bg",
+     "appear": 3.1,
+     "enter": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 240,
+     "y": 395,
+     "r": 36,
+     "fill": "ink",
+     "color": "ink",
+     "appear": 3.2600000000000002
+    },
+    {
+     "type": "text",
+     "text": "2",
+     "x": 240,
+     "y": 395,
+     "size": 42,
+     "color": "bg",
+     "appear": 3.2600000000000002,
+     "enter": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 360,
+     "y": 395,
+     "r": 36,
+     "fill": "ink",
+     "color": "ink",
+     "appear": 3.42
+    },
+    {
+     "type": "text",
+     "text": "3",
+     "x": 360,
+     "y": 395,
+     "size": 42,
+     "color": "bg",
+     "appear": 3.42,
+     "enter": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 480,
+     "y": 395,
+     "r": 36,
+     "fill": "ink",
+     "color": "ink",
+     "appear": 3.58
+    },
+    {
+     "type": "text",
+     "text": "4",
+     "x": 480,
+     "y": 395,
+     "size": 42,
+     "color": "bg",
+     "appear": 3.58,
+     "enter": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 600,
+     "y": 395,
+     "r": 36,
+     "fill": "ink",
+     "color": "ink",
+     "appear": 3.74
+    },
+    {
+     "type": "text",
+     "text": "5",
+     "x": 600,
+     "y": 395,
+     "size": 42,
+     "color": "bg",
+     "appear": 3.74,
+     "enter": "pop"
     }
    ]
   },
   {
    "id": "ccris",
    "duration": 6.5,
-   "caption": "Semak rekod CCRIS kau.|Bayar hutang ikut masa.|Bank tengok rekod ni dulu!",
+   "caption": "Semak rekod CCRIS awak.|Bayar hutang ikut masa.|Bank tengok rekod ni dulu!",
    "actors": [
     {
      "id": "a",
@@ -680,7 +687,7 @@
      "id": "a",
      "x": 170,
      "scale": 1.2,
-     "label": "KAU",
+     "label": "AWAK",
      "pose": "shrug",
      "expression": "sad",
      "say": "Tak ada slip gaji!",
