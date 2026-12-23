@@ -13,7 +13,7 @@ async function open(browser, scale) {
   page.on('pageerror', e => { console.error('RALAT:', e.message); process.exitCode = 1; });
   await page.addInitScript(() => { window.__CAPTURE__ = true; });
   await page.goto('file://' + path.join(__dirname, 'index.html'));
-  await page.evaluate(() => Promise.all([document.fonts.load('700 40px Fredoka'), document.fonts.ready]));
+  await page.evaluate(() => Promise.all([document.fonts.load('700 40px Fredoka'), document.fonts.ready, ...[...document.images].map(i => i.decode())]));
   return page;
 }
 
