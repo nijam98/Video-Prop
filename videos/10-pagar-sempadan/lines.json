@@ -1,0 +1,41 @@
+[
+ {
+  "teks": "Hati satu, pagar tak payah? Silap besar! Dua puluh tahun kemudian, anak-anak pula yang bergaduh!",
+  "gaya": "[excited] "
+ },
+ {
+  "teks": "Mula-mula, anak Bongsu tanam pisang, lajak sikit je. Lepas tu, bina bangsal. Dah masuk tanah anak Uda!",
+  "gaya": "[excited] "
+ },
+ {
+  "teks": "Anak Uda marah: Ini tanah mak aku! Anak Bongsu jawab: Dah dua puluh tahun aku guna!",
+  "gaya": "[angry] "
+ },
+ {
+  "teks": "Hakikatnya, guna lama pun, tanah orang tetap tanah orang. Ikut geran, bukan ikut lama!",
+  "gaya": "[dramatic] ",
+  "laju": 1.12
+ },
+ {
+  "teks": "Cari batu sempadan, dah hilang pula! Ingat, sengaja alih atau rosakkan batu sempadan, boleh didenda sampai lima ribu ringgit!",
+  "gaya": "[excited] "
+ },
+ {
+  "teks": "Jadi, buat macam ni. Satu, lapor pejabat tanah. Dua, panggil juruukur berlesen. Tiga, semak permit majlis. Baru pasang pagar!",
+  "gaya": "[excited] "
+ },
+ {
+  "teks": "Uda yang dah tua, datang perlahan. Katanya: Pagar bukan sebab benci. Pagar, supaya anak cucu tak bergaduh.",
+  "gaya": "[sad] ",
+  "laju": 1.05
+ },
+ {
+  "teks": "Bongsu gelak: Kan aku dah cakap! Jom pasang pagar. Tapi, kita letak pintu! Pagar jaga tanah. Pintu, jaga saudara!",
+  "gaya": "[happy] ",
+  "laju": 1.1
+ },
+ {
+  "teks": "Tanah keluarga kau, dah ada pagar belum? Komen sekarang! Jangan lupa follow tau!",
+  "gaya": "[excited] "
+ }
+]
