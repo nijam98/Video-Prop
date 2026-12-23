@@ -194,7 +194,8 @@ function s5(t, w) {                         // MRTA/MLTA: premium naik ikut umur
     front: t < w(7) ? [120, -40, -1] : t < w(24) ? [140, -80, -1] : [36, -92, 1], back: t > w(24) ? [-36, -92, -1] : [-26, 188, 1] }).svg;
   // payung perlindungan
   const u = pop(t, w(1)) * (1 - seg(t, w(7) - .2, w(7)));
-  s += G(710, 850, u, `<rect x="-290" y="-255" width="610" height="560" fill="#fff"/><path d="M0,-150 V210 q0,40 -36,40 q-34,0 -34,-34" stroke="${INK}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-240,-10 Q-220,-210 0,-215 Q220,-210 240,-10 Q200,-50 160,-10 Q120,-50 80,-10 Q40,-50 0,-10 Q-40,-50 -80,-10 Q-120,-50 -160,-10 Q-200,-50 -240,-10 Z" fill="#9B6FC4" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>` + house(130, 250, .42));
+  s += G(710, 850, u, `<rect x="-290" y="-255" width="610" height="560" fill="#fff"/><g transform="rotate(${f(Math.sin(t * 3) * 5 * 100) / 100} 0 210)"><path d="M0,-150 V210 q0,40 -36,40 q-34,0 -34,-34" stroke="${INK}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-240,-10 Q-220,-210 0,-215 Q220,-210 240,-10 Q200,-50 160,-10 Q120,-50 80,-10 Q40,-50 0,-10 Q-40,-50 -80,-10 Q-120,-50 -160,-10 Q-200,-50 -240,-10 Z" fill="#9B6FC4" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></g>` + house(130, 250, .42) +
+    [['MRTT', w(4), 80], ['MLTT', w(6), 170]].map(([n, h, y]) => G(-185, y, pop(t, h), `<rect x="-82" y="-36" width="164" height="72" rx="18" fill="#9B6FC4" stroke="${INK}" stroke-width="6"/>` + T(0, 15, n, 44, '#fff'))).join(''));
   // insurans dan kos penilai jatuh ke dalam kotak loan
   if (loan) {
     const fall = [w(17), w(17) + .22], bump = 1 + .06 * fall.reduce((m, h) => Math.max(m, Math.sin(Math.PI * seg(t, h + .28, h + .5))), 0);

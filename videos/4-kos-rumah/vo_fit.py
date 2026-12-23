@@ -1,6 +1,7 @@
 # Decode each scene VO, shrink long pauses using word boundaries, write wav + timing json.
 import json, subprocess, sys, wave, numpy as np
-D = sys.argv[1]; SR = 44100; MAXGAP = 0.32; LEAD = 0.12; TAIL = 0.30
+D = sys.argv[1]; TEMPO = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0  # laju tanpa ubah nada, tanpa kredit
+SR = 44100; MAXGAP = 0.32 if TEMPO == 1 else 0.24; LEAD = 0.12; TAIL = 0.30
 def load(i):
     """s<i>.words.json -> [t, d, teks]; huruf tunggal (S P A) digabung jadi satu perkataan."""
     ws = []
@@ -9,11 +10,11 @@ def load(i):
             ws[-1][1] = w["t"] + w["d"] - ws[-1][0]; ws[-1][2] += w["w"]
         else:
             ws.append([w["t"], w["d"], w["w"], len(w["w"]) == 1])
-    return [x[:3] for x in ws]
+    return [[t / TEMPO, d / TEMPO, w] for t, d, w, _ in ws]
 words = [load(i) for i in range(1, len(json.load(open("lines.json"))) + 1)]
 out = []
 for i, ws in enumerate(words):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/s{i+1}.mp3", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/s{i+1}.mp3", "-af", f"atempo={TEMPO}", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
     a = np.frombuffer(raw, np.int16).astype(np.float32)
     # segments to keep: start..end of speech with gaps capped
     fr = int(.01 * SR); nfr = len(a) // fr

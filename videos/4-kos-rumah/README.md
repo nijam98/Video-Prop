@@ -12,8 +12,8 @@ node render.js video out/PREVIEW-4-kos-rumah.mp4 out/mix.wav 0.6667
 ```
 Final (ElevenLabs, perlu pelan berbayar):
 ```
-python3 tts_elevenlabs.py
-python3 vo_fit.py vo/final && python3 audio.py vo/final out/mix.wav
+python3 tts_elevenlabs.py               # Shahrul, eleven_v4_turbo (separuh kredit, ~155 satu skrip); baris sama dilangkau
+python3 vo_fit.py vo/final 1.12 && python3 audio.py vo/final out/mix.wav
 node render.js video out/FINAL-4-kos-rumah.mp4 out/mix.wav 1
 ```
 Angka ialah anggaran untuk rumah RM500,000 dengan pinjaman 90%, belum SST. Semak syarat duti setem terkini sebelum post.
