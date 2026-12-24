@@ -1,0 +1,44 @@
+/* Status Clear. Guna warna dan komponen asas dari style.css. */
+.status-page { padding-bottom: calc(var(--safe-bottom) + 40px); }
+.status-page h2 { margin-bottom: 6px; }
+.lang-mini { width: auto !important; padding: 8px 32px 8px 12px !important; }
+
+fieldset.field { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+fieldset.field legend { font-size: 14px; color: var(--muted); font-weight: 600; padding: 0; margin-bottom: 6px; }
+
+.pick { flex-direction: column; gap: 12px; min-height: 180px; margin-bottom: 20px; font-size: 15px; }
+.pick:focus-within, .pick.over { border-color: var(--accent); }
+/* Kekal boleh dicapai dengan papan kekunci, tidak seperti display: none. */
+.pick input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pick-empty { display: grid; gap: 6px; max-width: 34ch; }
+.pick-empty strong { color: var(--text); font-size: 18px; }
+.pick-change { color: var(--accent-2); font-weight: 600; }
+.thumbs { display: flex; gap: 8px; max-width: 100%; overflow-x: auto; }
+.thumbs img, .thumbs video { height: 200px; max-width: none; border-radius: 10px; background: #000; flex: none; pointer-events: none; }
+
+.segmented.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segmented.three button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 15px; }
+.shape { width: 12px; height: 20px; border: 1.5px solid currentColor; border-radius: 3px; flex: none; }
+.shape-original { height: 12px; }
+.shape-blur { background: linear-gradient(transparent 28%, currentColor 28% 72%, transparent 72%); }
+.shape-fill { background: currentColor; }
+
+.progress { margin-top: 16px; }
+.progress p { margin: 10px 0; font-size: 15px; }
+.bar { height: 10px; border-radius: 5px; background: var(--panel-2); overflow: hidden; }
+.bar div { height: 100%; width: 0; background: var(--accent-2); transition: width .2s; }
+
+#resultView { margin-top: 28px; scroll-margin-top: calc(var(--safe-top) + 80px); }
+.share-hint { margin: 0 0 12px; font-size: 15px; }
+#shareAll { margin-bottom: 16px; }
+.job .media img { display: block; max-width: 100%; max-height: 70vh; }
+.job .actions .main { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.job .note { margin: 0; font-size: 14px; }
+
+.tips { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+.tips ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }
+.back { display: inline-block; margin-top: 12px; padding: 10px 0; }
+
+button:focus-visible, a:focus-visible, .check input:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bar div { transition: none; } }
+@media (max-width: 350px) { .shape { display: none; } }

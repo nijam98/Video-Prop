@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Status Clear" />
+  <title>Status Clear</title>
+  <meta name="claude:search" content="Alat untuk sediakan gambar dan video supaya kurang kabur di status WhatsApp. Pilih fail, pilih susunan 9:16, kemudian simpan atau kongsi hasilnya. Video panjang dipotong ikut had status. Antara muka gelap untuk phone, dalam Bahasa Melayu dan tiga loghat." />
+  <link rel="manifest" href="status.webmanifest" />
+  <link rel="icon" href="icons/status.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/status-180.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="status.css" />
+  <script type="importmap">{ "imports": { "mediabunny": "./vendor/mediabunny.min.mjs" } }</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/status.svg" alt="" width="28" height="28" />
+      <div>
+        <strong data-i18n="scTitle"></strong>
+        <small data-i18n="scSubtitle"></small>
+      </div>
+    </div>
+    <select id="langSelect" class="lang-mini" aria-label="Loghat"></select>
+  </header>
+
+  <main class="container status-page">
+    <label class="drop pick" id="drop">
+      <input type="file" id="files" accept="image/*,video/*" multiple />
+      <span class="pick-empty" id="pickEmpty">
+        <strong data-i18n="scDrop"></strong>
+        <span data-i18n="scPrivate"></span>
+      </span>
+      <span class="thumbs" id="thumbs" hidden></span>
+      <span class="pick-change" id="pickChange" hidden></span>
+    </label>
+
+    <fieldset class="field">
+      <legend data-i18n="scLayout"></legend>
+      <div class="segmented three" id="modePicker">
+        <button type="button" data-value="original"><i class="shape shape-original"></i><span data-i18n="scOriginal"></span></button>
+        <button type="button" data-value="blur"><i class="shape shape-blur"></i><span data-i18n="scBlur"></span></button>
+        <button type="button" data-value="fill"><i class="shape shape-fill"></i><span data-i18n="scFill"></span></button>
+      </div>
+      <small class="hint" id="modeHint"></small>
+    </fieldset>
+
+    <label class="check" id="sharpenField">
+      <input type="checkbox" id="sharpen" />
+      <span data-i18n="scSharpen"></span>
+    </label>
+
+    <fieldset class="field" id="partField">
+      <legend data-i18n="scPart"></legend>
+      <div class="segmented three" id="partPicker"></div>
+      <small class="hint" data-i18n="scPartHint"></small>
+    </fieldset>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <button type="button" class="primary big" id="start" data-i18n="scStart" disabled></button>
+
+    <section id="progress" class="progress" aria-live="polite" hidden>
+      <div class="bar"><div id="barFill"></div></div>
+      <p><span id="progressText"></span> <span class="muted" data-i18n="scKeepOpen"></span></p>
+      <button type="button" class="ghost" id="cancel" data-i18n="cancel"></button>
+    </section>
+
+    <section id="resultView" hidden>
+      <div class="results-head">
+        <h2 data-i18n="scDone"></h2>
+      </div>
+      <p class="muted share-hint" id="shareHint"></p>
+      <button type="button" class="primary" id="shareAll" hidden></button>
+      <div id="results" class="jobs"></div>
+    </section>
+
+    <section class="tips">
+      <h2 data-i18n="scTipsTitle"></h2>
+      <ul id="tips"></ul>
+      <p class="muted small" data-i18n="scLimit"></p>
+    </section>
+
+    <a class="back" id="back" href="./" data-i18n="scBack"></a>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="i18n.js"></script>
+  <script type="module" src="status.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "id": "/status.html",
+  "name": "Status Clear",
+  "short_name": "Status Clear",
+  "description": "Sediakan gambar dan video supaya kurang kabur di status WhatsApp.",
+  "lang": "ms",
+  "start_url": "status.html",
+  "scope": "status.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0f14",
+  "theme_color": "#0d0f14",
+  "icons": [
+    { "src": "icons/status-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/status-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/status-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

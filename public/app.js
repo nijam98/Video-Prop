@@ -513,6 +513,12 @@ function renderJob(job) {
     dl.textContent = `⬇ ${tr('download')}`;
     actions.append(dl);
     if (navigator.share) actions.append(button(`↗ ${tr('share')}`, '', () => shareVideo(job, src)));
+    if (job.video) {
+      const clear = document.createElement('a');
+      clear.href = `/status.html?video=${encodeURIComponent(job.video)}`;
+      clear.textContent = `📱 ${tr('scTab')}`;
+      actions.append(clear);
+    }
   }
   actions.append(
     button(`↺ ${tr('reuse')}`, '', () => {
@@ -718,7 +724,7 @@ function wireEvents() {
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-open-settings]')) openSettings();
   });
-  for (const tab of document.querySelectorAll('.tab')) {
+  for (const tab of document.querySelectorAll('.tab[data-tab]')) {
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   }
 

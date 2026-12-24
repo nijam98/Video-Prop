@@ -38,6 +38,30 @@ Contoh: 3 prompt × 2 variasi = 6 video. Had sekali jalan ialah 12 video. Setiap
 - Notifikasi bila video siap, butang Simpan dan Kongsi (contohnya ke WhatsApp)
 - Video disimpan dalam `data/videos/`, kerana pautan Replicate luput selepas lebih kurang sejam
 
+## Status Clear: gambar dan video untuk status WhatsApp
+
+Buka tab **Status clear** dalam app, atau terus ke `/status.html`. Halaman ini boleh diletak di skrin utama sebagai ikon sendiri dan tidak perlukan token Replicate.
+
+1. Pilih satu atau beberapa gambar/video.
+2. Pilih susunan: **Asal** (tiada potongan), **Latar kabur** (penuhkan 9:16) atau **Penuh** (9:16, tepi terpotong).
+3. Tekan **Jadikan clear**, kemudian **Hantar ke WhatsApp** dan pilih **Status saya**.
+
+Apa yang dibuat:
+
+| | Hasil |
+|---|---|
+| Gambar | JPEG kualiti tinggi, maksimum 1080×1920, ditajamkan sedikit (boleh dimatikan) |
+| Video | MP4 H.264 + AAC, maksimum 720×1280, sehingga 30 fps, lebih kurang 4.5 Mbps |
+| Video panjang | Dipotong kepada bahagian 90, 60 atau 30 saat |
+| Video yang sudah sesuai | Tidak dimampatkan semula, jadi kualiti asal kekal |
+
+Fail diproses dalam pelayar phone dan tidak dihantar ke pelayan. Lokasi dan maklumat peranti dalam fail asal dibuang, kecuali nama fail.
+
+Had:
+
+- WhatsApp tetap memampatkan setiap status. App ini mengurangkan kesannya, bukan menghapuskannya, dan tidak boleh menambah detail yang tiada dalam fail asal.
+- Video dan butang kongsi perlukan alamat `https://` (Pilihan C) atau `localhost` (Pilihan B). Melalui `http://192.168…` (Pilihan A), hanya gambar dan butang Simpan berfungsi.
+
 ## Sediakan dahulu
 
 1. Daftar di [replicate.com](https://replicate.com), tambah kaedah bayaran, salin API token di [halaman token](https://replicate.com/account/api-tokens).
@@ -110,6 +134,8 @@ npm test   # ujian menggunakan pelayan Replicate palsu, tiada token diperlukan
 - `src/models.js`: senarai model dan pemetaan input. Tambah model baharu di sini.
 - `src/replicate.js`: klien API Replicate
 - `public/i18n.js`: semua teks dalam empat loghat. Betulkan perkataan loghat di sini.
+- `public/status.*`: Status Clear. Saiz, kadar bit dan panjang potongan ada dalam `public/status-plan.mjs`.
+- `public/vendor/`: pustaka [Mediabunny](https://mediabunny.dev) untuk membaca dan menulis video
 - `public/`: antara muka web, manifest PWA dan service worker
 
 Pembolehubah persekitaran: `REPLICATE_API_TOKEN`, `APP_PIN`, `PORT` (lalai 3000), `HOST` (lalai 127.0.0.1), `DATA_DIR` (lalai `./data`), `TRANSLATE_MODEL` (lalai `anthropic/claude-4.5-haiku`).

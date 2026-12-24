@@ -1,7 +1,9 @@
 // Service worker: lets the app open from the home screen and keeps the shell cached.
 // API calls and videos always go to the network (they need the PIN cookie and fresh data).
-const CACHE = 'video-prop-v4';
-const SHELL = ['/', '/style.css', '/app.js', '/i18n.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
+const CACHE = 'video-prop-v5';
+const SHELL = ['/', '/style.css', '/app.js', '/i18n.js', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png',
+  '/status.html', '/status.css', '/status.js', '/status-plan.mjs', '/status.webmanifest', '/icons/status.svg',
+  '/vendor/mediabunny.min.mjs'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
