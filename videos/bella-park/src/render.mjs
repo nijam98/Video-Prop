@@ -1,15 +1,16 @@
 // node src/render.mjs still 0.3,1.5 out/      -> gambar pegun
 // node src/render.mjs video out.mp4 [workers] [dari] [hingga] -> video penuh, atau julat frame tanpa audio
-import { createRequire } from 'node:module'; import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'; import { spawn } from 'node:child_process'; import path from 'node:path'; import { once } from 'node:events';
+import { createRequire } from 'node:module'; import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'; import { spawn } from 'node:child_process'; import path from 'node:path'; import { once } from 'node:events';
 const root = path.resolve(import.meta.dirname, '..'); const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const { build } = await import(require.resolve('esbuild', { paths: [root] }));
 const uri = (f, m) => `data:${m};base64,${readFileSync(f).toString('base64')}`; const nm = path.join(root, 'node_modules/@fontsource');
 const timeline = JSON.parse(readFileSync(path.join(root, 'timeline.json'))); const env = JSON.parse(readFileSync(path.join(root, 'audio/env.json')));
+const wf = path.join(root, 'audio/words.json'); const words = existsSync(wf) ? JSON.parse(readFileSync(wf)) : {};
 const js = (await build({ entryPoints: [path.join(root, 'src/main.js')], bundle: true, write: false, format: 'iife', nodePaths: [path.join(root, 'node_modules')] })).outputFiles[0].text;
 const ff = (n, w, st, f) => `@font-face{font-family:"${n}";font-weight:${w};font-style:${st};src:url(${uri(path.join(nm, f), 'font/woff2')})}`;
 const css = [ff('Lilita One', 400, 'normal', 'lilita-one/files/lilita-one-latin-400-normal.woff2'), ff('Playfair Display', 700, 'normal', 'playfair-display/files/playfair-display-latin-700-normal.woff2'), ff('Playfair Display', 600, 'italic', 'playfair-display/files/playfair-display-latin-600-italic.woff2'), ff('Fredoka', 600, 'normal', 'fredoka/files/fredoka-latin-600-normal.woff2')].join('');
-const data = { timeline, env, bottle: uri(path.join(root, 'assets/bottle.png'), 'image/png'), set: uri(path.join(root, 'assets/set.png'), 'image/png') };
+const data = { timeline, env, words, bottle: uri(path.join(root, 'assets/bottle.png'), 'image/png'), set: uri(path.join(root, 'assets/set.png'), 'image/png') };
 async function page() {
   const b = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage(); p.setDefaultTimeout(0);
   p.on('pageerror', (e) => { console.error('PAGE', e.message); process.exitCode = 1; }); p.on('console', (m) => { if (m.type() === 'error') console.error(m.text().slice(0, 400)); });

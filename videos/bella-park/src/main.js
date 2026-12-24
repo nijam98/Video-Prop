@@ -181,7 +181,7 @@ function txt(s, x, y, font, fill, stroke, lw) { g.font = font; g.lineJoin = 'rou
 function subtitle(t, yy, F) {
   for (const k in L) {
     const l = L[k]; const next = Math.min(...Object.values(L).map((q) => q.start).filter((x) => x > l.start)); if (t < l.start || t >= Math.min(next, l.start + l.dur + (next < 99 ? 0.12 : 0.5))) continue;
-    const ws = l.text.split(' '), tot = ws.reduce((a, w) => a + w.length + 1.6, 0); let acc = 0; const T0 = ws.map((w) => { const s = acc / tot; acc += w.length + 1.6; return s; }); const u = (t - l.start) / l.dur; let act = 0; T0.forEach((s, i) => { if (u >= s) act = i; });
+    const ws = l.text.split(' '), tot = ws.reduce((a, w) => a + w.length + 1.6, 0); let acc = 0; const T0 = ws.map((w) => { const s = acc / tot; acc += w.length + 1.6; return s; }); const u = (t - l.start) / l.dur; let act = 0; (D.words?.[k]?.map((s) => s / l.dur) ?? T0).forEach((s, i) => { if (u >= s) act = i; });
     const max = F < 70 ? 900 : 860, lh = F * 1.18; g.font = `${F}px "Lilita One"`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const sp = F * 0.32; const ms = ws.map((w, i) => [w, g.measureText(w).width, i]); const wd = (r) => r.reduce((q, m) => q + m[1] + sp, -sp);
     let rows = [ms]; for (let n = 1; Math.max(...rows.map(wd)) > max && n < 3; n++) { let best = 1e9; const c = ms.length; for (let i = 1; i < c; i++) for (let j = n === 1 ? c : i + 1; j <= (n === 1 ? c : c - 1); j++) { const p = [ms.slice(0, i), ms.slice(i, j), ms.slice(j)].filter((r) => r.length); const m = Math.max(...p.map(wd)); if (m < best) { best = m; rows = p; } } }
     const pop = back(l.start - 0.03, l.start + 0.16, t); g.save(); g.translate(540, yy); g.scale(0.8 + 0.2 * pop, 0.8 + 0.2 * pop);

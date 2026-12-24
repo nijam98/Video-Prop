@@ -189,36 +189,36 @@ changing face, inconsistent identity, face morphing, outfit change, hair change,
 
 ## H. ARAHAN VOICE GENERATION (ELEVENLABS)
 
-Model: `eleven_v3` (menyokong tag emosi). Bahasa: Malay (`ms`). Jana setiap baris berasingan.
+Model: `eleven_v3` atau `eleven_v4` (video ini guna campuran, ikut take yang paling jelas). Bahasa: Malay (`ms`). Stability 0 hingga 0.5. Jana setiap baris berasingan, 4 take, dan pilih yang terbaik.
 
-| Watak | Suara cadangan | Voice ID | Gaya |
+| Watak | Suara dalam video | Voice ID | Gaya |
 |---|---|---|---|
-| ECAH | Aisyah - Relatable Gen Z Female | `OKXs3meiBjKES3o87ubz` | Muda, tinggi, laju, dramatik |
-| MIRA | Aisyah - Energetic Anime Character | `AHZrC3koSCQHU4zbOI0Z` | Lebih rendah, menyindir, yakin |
-| BOYFRIEND | Ashraf - Conversational Malay | `NHFTLozDZneDWyQjRGAO` | Lembut, blur, mudah panik |
+| ECAH | Aisyah - Energetic Anime Character | `AHZrC3koSCQHU4zbOI0Z` | Tinggi, laju, dramatik |
+| MIRA | Aisyah - Relatable Gen Z Female | `OKXs3meiBjKES3o87ubz` | Lebih rendah, menyindir, yakin |
+| BOYFRIEND | Shahrul - Energetic Social Media Creator | `1uDSnuWUOvbosqTWAzfW` | Lelaki dewasa, bertenaga, mudah panik |
 
-Suara di atas daripada Voice Library dan **perlu pelan berbayar** kalau dijana melalui API.
+Suara Voice Library perlukan pelan berbayar.
 
 | # | Watak | Teks untuk ditampal |
 |---|---|---|
-| 01 | ECAH | `[gasps] [shouting, overjoyed] YA! Saya setuju kahwin dengan awak!` |
-| 02 | BOYFRIEND | `[confused] Hah? Saya tengah ikat tali kasut je...` |
-| 03 | ECAH | `[nervous laugh] [embarrassed] Eh... saya test suara je tadi.` |
-| 04 | BOYFRIEND | `[sniffs] [whispering] Sayang... awak ada bau sesuatu tak?` |
+| 01 | ECAH | `[gasps] [shouting with joy] YA!! Saya setuju kahwin dengan awak!` |
+| 02 | BOYFRIEND | `[confused] HAH?! Saya tengah ikat tali kasut je!` |
+| 03 | ECAH | `[nervously] Eh! Saya tes suara je tadi!` |
+| 04 | BOYFRIEND | `[sniffs] [suspicious] Sayang... awak ada bau sesuatu tak?` |
 | 05 | ECAH | `[panicking] Bau?! Bau apa?!` |
-| 06 | MIRA | `[sarcastic, loud] Weh Ecah! Dari parking lot aku dah bau!` |
-| 07 | ECAH | `[angry, dramatic] Kau nak cakap aku yang busuk?!` |
-| 08 | BOYFRIEND | `[deadpan, awkward] Saya tak cakap. Tapi lalat tu dah pengsan.` |
-| 09 | MIRA | `[whispering, mysterious] Tenang. Aku ada... Bella Park Perfume.` |
-| 10 | MIRA | `[elegant, soft] Feminin, elegan, sesuai pakai hari-hari.` |
-| 11 | ECAH | `[delighted] Wanginya! Okey, yakin balik!` |
-| 12 | BOYFRIEND | `[sniffs] [confused] Eh... kenapa bau tu ada lagi?` |
-| 13 | MIRA | `[whispering] Ecah, bukan kau. [shouting] Tu! Kasut dia!` |
-| 14 | BOYFRIEND | `[ashamed, tiny voice] Baru tiga bulan tak basuh...` |
+| 06 | MIRA | `[shouting] [sarcastic] Weh Ecah! Dari parking lot aku dah bau!` |
+| 07 | ECAH | `[angry] [dramatic] Kau nak cakap aku yang busuk?!` |
+| 08 | BOYFRIEND | `[nervous] Saya tak cakap! Tapi lalat tu dah pengsan.` |
+| 09 | MIRA | `[mischievously] Tenang! Aku ada... Bella Park Perfume!` |
+| 10 | MIRA | `[cheerfully] Feminin, elegan, sesuai pakai hari-hari!` |
+| 11 | ECAH | `[excited] Wanginya!! Okey, yakin balik!` |
+| 12 | BOYFRIEND | `[sniffs] [confused] Eh?! Kenapa bau tu ada lagi?` |
+| 13 | MIRA | `[whispers] Ecah, bukan kau. [shouting] TU! Kasut dia!` |
+| 14 | BOYFRIEND | `[embarrassed] Baru tiga bulan tak basuh...` |
 | 15 | ECAH | `[laughs hard] Hahaha! Nasib baik tak jadi kahwin!` |
-| 16 | ECAH | `[energetic] Jangan tunggu orang tegur, baru nak cari perfume!` |
-| 17 | MIRA | `[excited, energetic] Bella Park! Grab sekarang, sebelum orang lain grab!` |
-| 18 | BOYFRIEND | `[confused, distant] Kepala saya mana?` |
+| 16 | ECAH | `[excited] [energetic] Jangan tunggu orang tegur, baru nak cari perfume!` |
+| 17 | MIRA | `[excited] [shouting] Bella Park! Grab sekarang, sebelum orang lain grab!` |
+| 18 | BOYFRIEND | `[confused] Kepala saya mana?!` |
 
 ## I. ARAHAN EDITING CAPCUT
 
