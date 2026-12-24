@@ -12,3 +12,4 @@ Sumber (disemak 24 Dis 2026):
 - Dokumen dan pihak yang boleh sahkan surat: https://www.sjkp.com.my/skim-my/dokumen-diperlukan
 - Mohon di cawangan bank, bukan di pejabat SJKP: https://www.sjkp.com.my/soalan-lazim
 - "Peniaga pasar malam" tidak disebut khusus dalam sumber; kelayakan datang daripada kategori bekerja sendiri / pendapatan tidak tetap.
+- Income tax: sjkp.com.my menyenaraikan "Cukai Pendapatan/ Penyata KWSP Terkini" dan tidak menyebut SSM. Tiada sumber yang mengesahkan penyata bank + SSM sahaja memadai, jadi video guna ayat "masih boleh cuba" dan nota kecil bahawa bank mungkin minta dokumen lain.

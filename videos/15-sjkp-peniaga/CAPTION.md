@@ -2,11 +2,12 @@ Berniaga khemah? Pasar malam? Anda pun boleh miliki rumah pertama guna SJKP, wal
 
 ✅ Bekerja sendiri & pendapatan tak tetap boleh mohon
 💰 Loan sehingga RM500,000*, tempoh sehingga 35 tahun
-📄 Sediakan: penyata bank 6 bulan, lesen niaga (jika ada), surat pengesahan pendapatan
+📄 Tak declare income tax pun masih boleh cuba. Sediakan penyata bank 6 bulan + SSM**
 📍 Mohon di cawangan bank yang menyertai SJKP
 
-👇 Anda berniaga apa? Komen & tag kawan pasar malam anda!
+👉 Nak tahu info ilmu property yang lebih lanjut? Boleh follow!
 
 *Skim SJKP MADANI: had RM360,000. Tertakluk syarat skim dan kelulusan bank. Info rasmi: sjkp.com.my
+**Bank mungkin minta borang cukai/KWSP dan surat pengesahan pendapatan. Semak dengan bank.
 
 #sjkp #peniagapasarmalam #rumahpertama #bekerjasendiri #belanjawan2027

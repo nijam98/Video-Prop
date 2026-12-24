@@ -120,16 +120,17 @@ kira(w(5, 3), w(5, 5)); cop(w(5, 5), .9); add(sfx, chaching(), w(5, 5) + .05, .2
 for k in (2, 3, 8, 14): add(sfx, pop_sfx(), w(6, k), .28); add(sfx, ding(), w(6, k) + .05, .15)
 menang(w(6, 16))
 # 7 dokumen
-add(sfx, buzzer(.3), w(7, 2), .12); cop(w(7, 2), .6)
-for k in (5, 9, 12): add(sfx, kertas(.18), w(7, k) - .05, .3); cop(w(7, k), .5)
-cop(w(7, 13), 1); menang(w(7, 13) + .1)
+add(sfx, buzzer(.3), w(7, 2), .12); cop(w(7, 2), .6); add(sfx, kertas(.18), w(7, 4), .3); cop(w(7, 6), .5); cop(w(7, 9), .9); add(sfx, ding(), w(7, 9) + .05, .2)
+for k in (13, 18): add(sfx, kertas(.18), w(7, k) - .05, .3); cop(w(7, k), .6)
+menang(w(7, 18) + .1)
 # 8 ingat
 hit = w(8, 1); music[int((hit - .1) * SR):int((hit + .2) * SR)] *= .2; add(sfx, scratch(), hit - .1, .2); cop(hit, .8)
 cop(w(8, 5), .7); cop(w(8, 8), .7); cop(w(8, 12), .8)
 for k in range(8): add(sfx, coin(), w(8, 10) + k * .22, .09)
 menang(w(8, 14))
-# 9 komen + follow
-add(sfx, pop_sfx(), w(9, 1), .28); kira(w(9, 3), w(9, 3) + .85); cop(w(9, 5), .6); add(sfx, pop_sfx(), w(9, 12) + .1, .3); menang(w(9, 12) + .13)
+# 9 ilmu property + follow
+for k in (2, 4, 6): add(sfx, pop_sfx(), w(9, k), .28); add(sfx, ding(), w(9, k) + .05, .15)
+add(sfx, pop_sfx(), w(9, 9) + .15, .3); menang(w(9, 9) + .18)
 
 for i in range(len(FIT)):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/fit{i+1}.wav", "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout

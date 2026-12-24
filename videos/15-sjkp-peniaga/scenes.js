@@ -97,17 +97,23 @@ function s6(t, w) {                         // syarat asas
   const g = t > ck ? cheer(t, 12) : { front: [104, -150 + Math.sin(t * 7) * 10, -1] };
   return s + pakTeh({ x: 185, y: 1366 + (t > ck ? hop(t, 12, 16) : 0), s: .62, expr: 'grin', look: [.4, -.9], ...g }) + siti({ x: 895, y: 1366 + (t > ck ? hop(t + .1, 12, 16) : 0), s: .6, flip: true, expr: 'grin', look: [.4, -.9], ...g });
 }
-function s7(t, w) {                         // dokumen ganti slip gaji
-  const sd = w(4), pb = w(5), ln = w(9), sr = w(12), pg = w(13), pd = w(14);
+function s7(t, w) {                         // dokumen: tak ada slip / tak declare tax masih boleh cuba; penyata bank + SSM
+  const td = w(4), tx = w(6), ms = w(9), cb = w(11), sd = w(12), pb = w(13), bl = w(16), sm = w(18);
   let s = rays(t);
-  if (t < sd - .05) s += slip(540, 600, 1.15 * pop(t, .02, .22), -3) + silang(540, 600, pop(t, w(2), .2), 1.45) + burst(540, 600, t, w(2), YEL, 280, 18);
-  const ay = k => Math.sin(t * 3 + k) * 8;
-  s += dok(205, 620 + ay(0), 0.93 * pop(t, pb, .24), 'BANK', BIRU, [50, 80, 62, 100].map((h, i) => `<rect x="${-96 + i * 52}" y="${160 - h}" width="38" height="${h}" fill="#2EB872" stroke="${INK}" stroke-width="6"/>`).join(''), -4) + label(205, 850, pop(t, w(7), .2), '6 BULAN', BIRU, 46);
-  s += dok(540, 620 + ay(1.5), 0.93 * pop(t, ln, .24), 'LESEN', DARAH, `<g transform="translate(0,150) scale(.24)">${bumbung(740, -330, 130)}<rect x="-300" y="-150" width="600" height="150" fill="#B57B4B" stroke="${INK}" stroke-width="22"/></g>`, 0) + label(540, 850, pop(t, w(10), .2), 'JIKA ADA', DARAH, 46);
-  s += dok(875, 620 + ay(3), 0.93 * pop(t, sr, .24), 'SURAT', GREEN, `<path d="M-92,120 q18,-44 34,0 q12,22 28,-14 q16,-18 32,10" stroke="${BLUE}" stroke-width="9" fill="none" stroke-linecap="round"/>` + (t > pg ? G(66, 112, 1 + 1.4 * (1 - easeOut(clamp((t - pg) / .16))), `<circle r="54" fill="#fff" stroke="${DARAH}" stroke-width="11"/>${T(0, 16, 'SAH', 46, DARAH)}`, -14) : ''), 4) + label(872, 850, pop(t, pd, .2), 'PENDAPATAN', GREEN, 38);
-  s += burst(195, 620, t, pb, YEL, 200, 14) + burst(540, 620, t, ln, YEL, 200, 14) + burst(885, 620, t, sr, YEL, 200, 14);
-  const siap = t > pg;
-  return s + pakTeh({ x: 370, y: 1366 + (siap ? hop(t, 12, 16) : 0), s: .68, expr: t < sd ? 'tired' : 'grin', look: [.3, -.9], ...(t < sd ? pening : siap ? cheer(t, 12) : { front: [96, -150, -1] }) }) + siti({ x: 720, y: 1366 + (siap ? hop(t + .1, 12, 16) : 0), s: .66, flip: true, expr: t < sd ? 'surprised' : 'grin', look: [.3, -.9], ...(siap ? cheer(t + .1, 12) : t < sd ? {} : { front: [96, -150, -1] }) });
+  if (t < sd - .05) {
+    const q = easeIO(seg(t, td - .1, td + .25)), x = lerp(540, 290, q), k = lerp(1.15, .92, q);
+    s += slip(x, 600, k * pop(t, .02, .22), -3) + silang(x, 600, pop(t, w(2), .2), k * 1.26) + burst(540, 600, t, w(2), YEL, 280, 18);
+    if (t > td - .05) s += G(790, 600, .92 * pop(t, td + .1, .24) * (1 + .08 * punch(t, tx)), kotak(400, 300, '#fff', INK, 26, 12) + `<path d="M-200,-60 V-124 q0,-26 26,-26 H174 q26,0 26,26 V-60 Z" fill="${JINGGA}" stroke="${INK}" stroke-width="12"/>${T(0, -84, 'INCOME TAX', 56, '#fff')}${T(0, 40, 'TAK', 80, INK)}${T(0, 118, 'DECLARE', 76, INK)}`, 3);
+    if (t > ms - .05) s += cop(540, 830, t, ms, 'MASIH BOLEH CUBA!', GREEN, 78, -3) + confetti(t, cb, 40, 540, 760);
+  } else {
+    const ay = k => Math.sin(t * 3 + k) * 8;
+    s += dok(310, 610 + ay(0), 1.12 * pop(t, pb, .24), 'BANK', BIRU, [50, 80, 62, 100].map((h, i) => `<rect x="${-96 + i * 52}" y="${160 - h}" width="38" height="${h}" fill="#2EB872" stroke="${INK}" stroke-width="6"/>`).join(''), -4) + label(310, 872, pop(t, w(15), .2) * (1 + .1 * punch(t, bl)), '6 BULAN', BIRU, 54);
+    s += dok(770, 610 + ay(1.5), 1.12 * pop(t, sm, .24), 'SSM', DARAH, `<g transform="translate(0,150) scale(.24)">${bumbung(740, -330, 130)}<rect x="-300" y="-150" width="600" height="150" fill="#B57B4B" stroke="${INK}" stroke-width="22"/></g>`, 4) + label(770, 872, pop(t, sm + .15, .2), 'DAFTAR NIAGA', DARAH, 46);
+    if (t > w(17) - .05) s += G(540, 610, pop(t, w(17), .2), T(0, 40, '+', 150, INK));
+    s += burst(310, 610, t, pb, YEL, 260, 16) + burst(770, 610, t, sm, YEL, 260, 16) + confetti(t, sm, 46, 540, 800);
+  }
+  const ok = t > ms, siap = (ok && t < sd) || t > sm;
+  return s + pakTeh({ x: 370, y: 1366 + (siap ? hop(t, 12, 16) : 0), s: .62, expr: ok ? 'grin' : 'tired', look: [.3, -.9], ...(!ok ? pening : siap ? cheer(t, 12) : { front: [96, -150, -1] }) }) + siti({ x: 720, y: 1366 + (siap ? hop(t + .1, 12, 16) : 0), s: .6, flip: true, expr: ok ? 'grin' : 'surprised', look: [.3, -.9], ...(siap ? cheer(t + .1, 12) : ok ? { front: [96, -150, -1] } : {}) });
 }
 function s8(t, w) {                         // bank nilai kemampuan; simpan duit niaga dalam bank
   const ig = w(1), bn = w(2), km = w(5), jd = w(7), dt = w(10), ms = w(12), bk = w(14);
@@ -123,11 +129,10 @@ function s8(t, w) {                         // bank nilai kemampuan; simpan duit
   if (t < ms - .05) return s + cop(540, 480, t, w(8), 'MULA SEKARANG!', BIRU, 84, -3);
   return s + cop(540, 480, t, ms, 'SIMPAN DI BANK!', GREEN, 80, -4);
 }
-function s9(t, w) {                         // komen + tag + follow
-  const ap = w(2), ko = w(3), tg = w(5), pm = w(7), fo = w(12) + .1, fl = w(10), on = t > fo;
+function s9(t, w) {                         // CTA sama untuk semua video: ilmu property -> follow
+  const fl = w(8), fo = w(9) + .15, on = t > fo;
   let s = rays(t) + confetti(t, fo, 60, 540, 960);
-  const teks = 'Saya jual satay!'.slice(0, Math.max(0, Math.floor((t - ko) * 18)));
-  if (t < fl - .05) s += G(540, 560, pop(t, w(1), .24) * (1 + .05 * punch(t, tg)), `<path d="M-440,-130 q0,-36 36,-36 H404 q36,0 36,36 V100 q0,36 -36,36 H-230 L-300,206 L-318,136 H-404 q-36,0 -36,-36 Z" fill="#fff" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><circle cx="-350" cy="-20" r="58" fill="${YEL}" stroke="${INK}" stroke-width="8"/><g transform="translate(-350,24) scale(.11)">${bumbung(740, -560, 200)}<rect x="-300" y="-200" width="600" height="200" fill="#B57B4B" stroke="${INK}" stroke-width="40"/></g><text x="-262" y="-58" font-size="42" font-weight="700" fill="#8A8178" font-family="${FONT}">Komen anda</text><text x="-262" y="22" font-size="64" font-weight="700" fill="${INK}" font-family="${FONT}">${teks}${Math.floor(t * 4) % 2 || t > tg ? '' : '|'}</text>` + (t > tg ? `<text x="-262" y="96" font-size="54" font-weight="700" fill="${BIRU}" font-family="${FONT}">@kawan_pasar_malam</text>` : ''), -1);
+  if (t < fl - .05) s += [['LOAN RUMAH', w(2)], ['SKIM KERAJAAN', w(4)], ['TIP BELI RUMAH', w(6)]].map(([n, t0], i) => baris(540, 440 + i * 145, pop(t, t0, .22) * (1 + .05 * punch(t, t0)), n, true, INK)).join('');
   else s += G(540, 620, 1.35 * pop(t, fl, .24) * (1 + .2 * punch(t, fo, 1, 7) + (on ? 0 : .04 * Math.sin(t * 13))), `<rect x="-235" y="-62" width="470" height="124" rx="62" fill="${on ? GREEN : MERAH}" stroke="${INK}" stroke-width="10"/>${T(0, 26, on ? '✓ FOLLOWING' : '+ FOLLOW', on ? 58 : 76, '#fff')}`) + burst(540, 620, t, fo, YEL, 370, 20);
   s += [aiman, siti, pakTeh, mira].map((fn, i) => { const x = 180 + i * 240; return fn({ x, y: 1365 + hop(t + i * .11, 10, on ? 30 : 16), s: .6, expr: 'grin', look: [(540 - x) / 500, -.6], ...(on ? cheer(t + i * .1, 13) : { front: [112, -84 + Math.sin(t * 13 + i) * 18, -1] }) }); }).join('');
   const tpk = seg(t, fo - .35, fo), hv = 1 - seg(t, fo + .25, fo + .45);
@@ -144,9 +149,9 @@ const HEAD = [
   [[-1, () => two('BERITA', 'BAIK!', GREEN)], [8, () => two('BELANJAWAN', '2027', BIRU)]],
   [[-1, () => two('BERAPA', 'BOLEH LOAN?', BIRU)], [6, () => two('BAYAR', 'SAMPAI BILA?', GREEN)]],
   [[-1, () => two('SYARAT', 'ASAS SJKP', BIRU)]],
-  [[-1, () => two('TAK ADA', 'SLIP GAJI?', DARAH)], [4, () => two('SEDIAKAN', '3 DOKUMEN', GREEN)]],
+  [[-1, () => two('TAK ADA', 'SLIP GAJI?', DARAH)], [4, () => two('TAK DECLARE', 'INCOME TAX?', DARAH)], [12, () => two('SEDIAKAN', 'DOKUMEN ASAS', GREEN)]],
   [[-1, () => two('TAPI', 'INGAT!', DARAH)], [2, () => two('BANK NILAI', 'KEMAMPUAN', DARAH)], [7, () => two('CANTIKKAN', 'REKOD BANK', GREEN)]],
-  [[-1, () => two('GILIRAN ANDA', 'NIAGA APA?', BIRU)], [10, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH)]],
+  [[-1, () => two('NAK TAHU LAGI', 'ILMU PROPERTY?', BIRU)], [8, () => two('BOLEH', 'FOLLOW!', MERAH)]],
 ];
 const CAPS = [
   [[0, 'Yang <b>berniaga</b>'], [2, '<b>khemah?</b>'], [3, '<b>Pasar malam?</b>'], [5, 'Anda pun <b>LAYAK</b>'], [8, 'miliki <b>RUMAH</b>'], [10, 'guna <b>SJKP!</b>'], [12, 'Bukan untuk'], [14, 'yang <b>kerja tetap</b> je!']],
@@ -155,15 +160,15 @@ const CAPS = [
   [[0, '<b>Berita baik!</b>'], [2, 'Belanjawan <b>2027</b>'], [8, 'jaminan'], [9, '<b>RM20 BILION</b>'], [13, 'untuk <b>80,000</b>'], [17, 'pembeli'], [18, '<b>rumah pertama!</b>']],
   [[0, 'Loan boleh sampai'], [3, '<b>RM500,000</b>'], [6, 'tempoh sampai'], [8, '<b>35 TAHUN!</b>']],
   [[0, '<b>Syarat asas!</b>'], [2, '<b>Warganegara</b>'], [3, 'umur <b>18</b> ke atas'], [8, '<b>rumah pertama</b>'], [10, 'untuk'], [11, '<b>duduk sendiri</b>'], [13, 'dan <b>rekod kredit</b>'], [16, '<b>CANTIK!</b>']],
-  [[0, 'Tak ada <b>slip gaji?</b>'], [4, 'Sediakan'], [5, '<b>penyata bank</b>'], [7, '<b>6 bulan</b>'], [9, '<b>lesen niaga</b>'], [11, 'dan surat'], [13, '<b>pengesahan</b>'], [14, '<b>pendapatan!</b>']],
+  [[0, 'Tak ada <b>slip gaji?</b>'], [4, 'Tak <b>declare</b>'], [6, '<b>income tax</b> pun'], [9, 'masih <b>BOLEH CUBA!</b>'], [12, 'Sediakan'], [13, '<b>penyata bank</b>'], [15, '<b>6 bulan</b>'], [17, 'dan <b>SSM!</b>']],
   [[0, 'Tapi <b>INGAT!</b>'], [2, 'Bank tetap nilai'], [5, '<b>kemampuan</b> anda'], [7, 'Jadi mula'], [9, '<b>SEKARANG!</b>'], [10, '<b>duit niaga</b>'], [12, 'masukkan'], [13, '<b>dalam bank!</b>']],
-  [[0, 'Anda <b>berniaga apa?</b>'], [3, '<b>KOMEN SEKARANG!</b>'], [5, 'Tag kawan'], [7, '<b>pasar malam</b>'], [9, 'dan jangan lupa'], [12, '<b>FOLLOW TAU!</b>']],
+  [[0, 'Nak tahu info'], [3, '<b>ILMU PROPERTY</b>'], [5, 'yang lebih lanjut?'], [8, '<b>BOLEH FOLLOW!</b>']],
 ];
 const DISC = ['SJKP = Skim Jaminan Kredit Perumahan.<br>Tertakluk syarat skim dan kelulusan bank.', 'Bagi pekerja bergaji, slip gaji ialah bukti pendapatan biasa.', 'Terbuka untuk yang bekerja sendiri dan pendapatan tak tetap.<br>Sumber: sjkp.com.my',
   'Sasaran termasuk pekerja gig, bekerja sendiri dan usahawan mikro.<br>Sumber: Ucapan Belanjawan 2027.', 'Skim SJKP MADANI: rumah bawah RM300,000, had RM360,000.<br>Sumber: Ucapan Belanjawan 2027, sjkp.com.my',
-  'Tiada tunggakan CCRIS lebih 2 bulan dalam 12 bulan terkini.<br>Sumber: sjkp.com.my', 'Surat disahkan JKKK, Penghulu/Ketua Kampung, pegawai kerajaan<br>Kategori A atau Pengurus Bank. Bank mungkin minta dokumen lain.',
+  'Tiada tunggakan CCRIS lebih 2 bulan dalam 12 bulan terkini.<br>Sumber: sjkp.com.my', 'Bank mungkin minta borang cukai/KWSP dan surat pengesahan<br>pendapatan. Semak dengan bank. Sumber: sjkp.com.my',
   'Semua bayaran pinjaman ≤ 65% pendapatan kasar bulanan.<br>Kelulusan tertakluk kepada pihak bank.', 'Mohon di cawangan bank yang menyertai SJKP.<br>Info rasmi: sjkp.com.my'];
-const HITS = [[2, 4, 7, 9, 11, 16], [4, 8, 10], [3, 5, 10, 12, 15], [1, 7, 11, 16, 19], [5, 11], [2, 3, 8, 14, 16], [2, 5, 9, 12, 13], [1, 5, 9, 12, 14], [2, 3, 7, 12]];   // hentakan kamera
+const HITS = [[2, 4, 7, 9, 11, 16], [4, 8, 10], [3, 5, 10, 12, 15], [1, 7, 11, 16, 19], [5, 11], [2, 3, 8, 14, 16], [2, 6, 9, 13, 18], [1, 5, 9, 12, 14], [2, 4, 6, 9]];   // hentakan kamera
 const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
-const WORDS = [18, 12, 17, 20, 12, 17, 15, 15, 14];
+const WORDS = [18, 12, 17, 20, 12, 17, 19, 15, 10];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
