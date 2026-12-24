@@ -98,8 +98,9 @@ def tinta(t0, t1):
 for k, s in enumerate(ST[1:], 2):                # tukar babak
     add(sfx, whoosh(.45), s - .28, .3)
 nada = lambda n, t0, g=.15: add(sfx, tone(note_hz(n), .5, decay=7), t0, g)
-# 1 hook
-add(sfx, boom(.9), 0, .35); cop(.05, .5); cop(w(1, 5), .5); add(sfx, coin(), w(1, 8), .18); cop(w(1, 9), .5); nada(84, w(1, 13)); cop(w(1, 16), .9); menang(w(1, 16) + .05)
+# 1 hook amaran
+add(sfx, scratch(), 0, .24); add(sfx, boom(.9), w(1, 0), .4); cop(w(1, 0) + .02, .8); cop(w(1, 3) - .25, .5); cop(w(1, 6), .9); add(sfx, buzzer(), w(1, 9), .1)
+add(sfx, whoosh(.35), w(1, 10) - .15, .18); cop(w(1, 10), .7); cop(w(1, 15), .9); add(sfx, turun(.4), w(1, 15) + .08, .12); add(sfx, thud(), w(1, 16), .5)
 def kira(t0, t1):
     t = t0
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
@@ -125,9 +126,11 @@ add(sfx, whoosh(.35), w(7, 12), .16); cop(w(7, 16), .8); menang(w(7, 16) + .05)
 # 8 amaran
 hit = w(8, 1); music[int((hit - .1) * SR):int((hit + .2) * SR)] *= .2; add(sfx, scratch(), hit - .1, .2); cop(hit, .8)
 naik(w(8, 4), w(8, 6), .8); naik(w(8, 7), w(8, 10), 1.6); cop(w(8, 10), .7); add(sfx, boom(.6), w(8, 11), .25); cop(w(8, 14), .9); add(sfx, turun(.5), w(8, 14), .13)
-# 9 komen + follow
-for k in (3, 4, 7): cop(w(9, k), .5)
-cop(w(9, 8), .6); add(sfx, pop_sfx(), w(9, 12) + .15, .3); menang(w(9, 12) + .18)
+# 9 CTA: save, hantar, komen
+add(sfx, pop_sfx(), w(9, 0) + .3, .32); add(sfx, ding(), w(9, 0) + .32, .22); cop(w(9, 4), .6)
+cop(w(9, 7), .6); add(sfx, whoosh(.45), w(9, 7) + .1, .2); add(sfx, pop_sfx(), w(9, 9) + .15, .3); harpa(w(9, 9) + .15, [76, 79, 84], .1)
+for k in (11, 12, 15): cop(w(9, k), .5)
+cop(w(9, 16), .6); menang(w(9, 16) + .1)
 
 for i in range(len(FIT)):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/fit{i+1}.wav", "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout

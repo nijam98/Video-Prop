@@ -106,3 +106,8 @@ function jambatan(t, y) {
 // Lif dengan paparan tingkat
 const lif = (x, y, s, tk) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-150" y="-430" width="300" height="430" fill="#D9DEE6" stroke="${INK}" stroke-width="12"/><rect x="-108" y="-330" width="216" height="330" fill="#AEB8C6" stroke="${INK}" stroke-width="9"/><path d="M0,-330 V0" stroke="${INK}" stroke-width="8"/><rect x="-62" y="-408" width="124" height="60" rx="10" fill="${INK}"/>${T(0, -361, tk, 50, DARAH)}</g>`;
 const bola = (x, y) => `<circle cx="${f(x)}" cy="${f(y)}" r="30" fill="${YEL}" stroke="${INK}" stroke-width="8"/><path d="M${f(x - 28)},${f(y)} H${f(x + 28)}" stroke="${INK}" stroke-width="6"/>`;
+
+/* ---------- hook dan CTA baharu ---------- */
+const stopS = (x, y, p, rot = 0) => { const o = r => Array.from({ length: 8 }, (_, i) => { const a = Math.PI / 8 + i * Math.PI / 4; return `${f(r * Math.cos(a))},${f(r * Math.sin(a))}`; }).join(' '); return G(x, y, p, `<polygon points="${o(262)}" fill="${INK}"/><polygon points="${o(248)}" fill="#fff"/><polygon points="${o(226)}" fill="${DARAH}"/>${T(0, 58, 'STOP', 172, '#fff')}`, rot); };
+const ikonSave = (x, y, p, isi) => G(x, y, p, `<path d="M-105,-150 q0,-26 26,-26 H79 q26,0 26,26 V170 L0,86 L-105,170 Z" fill="${isi ? YEL : '#fff'}" stroke="${INK}" stroke-width="20" stroke-linejoin="round"/>`);
+const ikonHantar = (x, y, p, rot = 0) => G(x, y, p, `<path d="M-120,-10 L130,-110 L60,120 L4,34 Z" fill="#fff" stroke="${INK}" stroke-width="17" stroke-linejoin="round"/><path d="M4,34 L130,-110" stroke="${INK}" stroke-width="13"/>`, rot);
