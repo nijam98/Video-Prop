@@ -210,7 +210,7 @@ function overlay(t, s) {
     const b = back(42.0, 42.25, t); if (b > 0) { g.save(); g.translate(262, 1130); g.rotate(-0.12); g.scale(b, b); g.shadowColor = 'rgba(40,0,20,.5)'; g.shadowBlur = 24; g.fillStyle = '#ffe14a'; rr(-172, -104, 344, 208, 40); g.fill(); g.shadowBlur = 0; g.textAlign = 'center'; txt('14.8K+', 0, 4, '104px "Lilita One"', '#d81e5b'); txt('TERJUAL', 0, 48, '44px "Lilita One"', '#24101f'); txt('dalam 30 hari', 0, 84, '600 32px Fredoka', '#24101f'); g.restore(); }
     const c = back(42.4, 42.65, t); if (c > 0) { const p = 1 + Math.sin(t * 9) * 0.025; g.save(); g.translate(540, 1392); g.scale(c * p, c * p); g.shadowColor = 'rgba(40,0,20,.55)'; g.shadowBlur = 26; g.fillStyle = '#ff2f63'; rr(-330, -66, 660, 132, 66); g.fill(); g.shadowBlur = 0; g.strokeStyle = '#fff'; g.lineWidth = 7; g.stroke(); g.textAlign = 'center'; txt('GRAB SEKARANG!', 0, 28, '80px "Lilita One"', '#fff'); g.restore(); }
   }
-  subtitle(t, s.cta ? 1540 : s.title ? 1470 : 1345, s.cta ? 60 : 78);
+  subtitle(t, s.cta ? 1540 : s.title ? 1470 : s.studio ? 1560 : 1345, s.cta ? 60 : 78);
   for (const [c, d] of [[2.85, 0.1], [18.67, 0.08], [20.86, 0.22], [T_TU + 0.28, 0.1], [T_BREAK, 0.12], [41.12, 0.2]]) if (t >= c && t < c + d) { g.fillStyle = `rgba(255,255,255,${0.8 * (1 - (t - c) / d)})`; g.fillRect(0, 0, W, H); }
 }
 

@@ -77,7 +77,7 @@ for k, (ch, t) in enumerate(zip([[53, 60, 64, 69], [55, 59, 62, 67], [52, 59, 62
 S(spray(), 25.5, .5, -.1); S(spray(), 26.0, .3, -.1); S(shimmer(1.6), 25.75, .3)
 # 5 twist
 S(scratch(), 27.8, .4); pizz(28.35, 30.25, 92, -3, .17); [S(heart(), t, g) for t, g in ((30.35, .55), (30.97, .7), (31.5, .85))]; M(pad([38, 44, 50], 1.65, .5, .05), 30.3, .4)
-S(whoosh(.35), 31.85, .55); S(boom(), 32.22, .85); S(buzz(1.3), 32.25, .1)
+S(whoosh(.3), 31.62, .4); S(boom(), 31.88, .5); S(buzz(1.3), 32.25, .1)
 for i, (m, d) in enumerate([(58, .36), (57, .36), (56, .36), (55, .75)]): M(brass(m, d, .02 if i == 3 else 0), 33.62 + i * .4, .36)
 S(boom(), 35.35, .5); [S(clack(rg.uniform(.6, 1.5)), 35.36 + (i / 24) ** 1.5 * 1.35, .55 * (1 - i / 34), rg.uniform(-.6, .6)) for i in range(24)]; S(boing(), 35.8, .22); [S(flt(noise(.12), None, 420) * np.exp(-tt(.12) * 28), 35.6 + i * .08, .6, (i % 3 - 1) * .5) for i in range(5)]
 pizz(36.35, 38.3, 126, 0, .2)
@@ -90,20 +90,20 @@ for i, t in enumerate(np.arange(38.35, 44.85, q)):
     M(pluck(ch[0] - 12, .3, 7), t, .3); M(pluck(ch[0] - 12, .2, 9), t + q * .5, .22)
     for m in ch: M(flt(pluck(m + 12, .22, 13), 300), t + q * .5, .1, .2)
     for j, m in enumerate([ch[3] + 12, ch[2] + 12, ch[3] + 12, ch[1] + 24]): M(pluck(m, .25, 12), t + j * q / 4, .07, (-1) ** j * .5)
-S(whoosh(.35), 39.6, .35); S(boom(), 41.12, .7); S(shimmer(1.2), 41.15, .32); S(pop(340), 42.0, .6); S(pop(460), 42.4, .6); [S(clack(.7), 43.85 + i * .13, .35, .5 - i * .25) for i in range(5)]; S(boom(), 44.72, .4)
+S(whoosh(.35), 39.6, .35); S(boom(), 41.2, .32); S(shimmer(1.2), 41.15, .32); S(pop(340), 42.0, .6); S(pop(460), 42.4, .6); [S(clack(.7), 43.85 + i * .13, .16, .5 - i * .25) for i in range(5)]; S(boom(), 44.85, .3)
 
 env = {}; duck = np.zeros(N)
 for l in TL['lines']:
     sr, w = wavfile.read(f"{B}/audio/vo/{l['id']}.wav"); assert sr == SR; w = w.astype(float) / 32768; w = w if w.ndim == 1 else w.mean(1); i = int(l['start'] * SR)
     if len(w) / SR > l['slot'] + .08: print('AMARAN: baris', l['id'], round(len(w) / SR, 2), 's melebihi slot', l['slot'])
-    x = rev(w, .035); x = x * (.62 if l['id'] == '18' else 1); put(vo, x, l['start'], .95, {'ecah': -.08, 'kawan': .08, 'bf': 0}[l['who']]); duck[i:i + len(w)] = 1
+    x = rev(w, .035); x = x * (.9 if l['id'] == '18' else 1); put(vo, x, l['start'], .95, {'ecah': -.08, 'kawan': .08, 'bf': 0}[l['who']]); duck[i:i + len(w)] = 1
     n = int(np.ceil(len(w) / SR * FPS)); r = np.array([np.sqrt((w[int(k * SR / FPS):int((k + 1) * SR / FPS)] ** 2).mean() + 1e-9) for k in range(n)]); r = np.clip(r / np.percentile(r, 92), 0, 1.1) ** .8; env[l['id']] = [round(float(v), 3) for v in np.maximum(r, .6 * np.concatenate([[0], r[:-1]]))]
 NOVO = '--tanpa-suara' in sys.argv  # muzik + SFX sahaja -> audio/mix_tanpa_suara.wav
 if NOVO: vo[:] = 0; duck[:] = 0
 OUT = 'mix_tanpa_suara' if NOVO else 'mix'
 k = int(.09 * SR); duck = np.convolve(np.pad(duck, k), np.ones(k) / k, 'same')[k:-k][:N, None]
-out = vo + sfx * (1 - .42 * duck) * .8 + mus * (1 - .55 * duck) * .95; out[-int(.08 * SR):] *= np.linspace(1, 0, int(.08 * SR))[:, None]
+out = vo + sfx * (1 - .66 * duck) * .8 + mus * (1 - .74 * duck) * .95; out[-int(.08 * SR):] *= np.linspace(1, 0, int(.08 * SR))[:, None]
 out = np.tanh(out / np.abs(out).max() * 1.7) / np.tanh(1.7) * .93
 json.dump(env, open(f'{B}/audio/env.json', 'w')); wavfile.write(f'{B}/audio/mix_raw.wav', SR, (out * 32767).astype(np.int16))
-db = lambda x: round(10 * np.log10((x ** 2).mean() + 1e-12), 1); m = duck[:, 0] > .9; NOVO or print('semasa dialog  VO', db(vo[m]), 'muzik+sfx', db((sfx * .464 + mus * .43)[m]))
+db = lambda x: round(10 * np.log10((x ** 2).mean() + 1e-12), 1); m = duck[:, 0] > .9; NOVO or print('semasa dialog  VO', db(vo[m]), 'muzik+sfx', db((sfx * .272 + mus * .247)[m]))
 os.system(f'ffmpeg -y -loglevel error -i {B}/audio/mix_raw.wav -af loudnorm=I=-14:TP=-1:LRA=11 -ar 44100 {B}/audio/{OUT}.wav'); os.remove(f'{B}/audio/mix_raw.wav')
