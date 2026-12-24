@@ -1,0 +1,11 @@
+[
+ {"teks": "Gaji enam ribu, nak untung sepuluh, dua puluh tahun lagi. Landed ke apartment? Jom jawab!", "gaya": "[excited] "},
+ {"teks": "Kira bajet dulu! Ansuran selamat, tiga puluh peratus gaji. Seribu lapan ratus sebulan, loan dalam tiga ratus sembilan puluh ribu!", "gaya": "[excited] "},
+ {"teks": "Sekarang tengok data! Dalam lima tahun ni, harga teres naik dua puluh peratus. Apartment, tiga belas peratus je!", "gaya": "[excited] "},
+ {"teks": "Kenapa landed menang? Sebab ada tanah! Tanah terhad, dan rumah boleh besarkan.", "gaya": "[excited] "},
+ {"teks": "Apartment pula, tiap bulan kena bayar maintenance. Saingan pun banyak, unit baru naik keliling kau!", "gaya": "[dramatic] ", "laju": 1.14},
+ {"teks": "Tapi, apartment boleh menang juga! Kalau dekat tempat kerja, dekat universiti, senang nak sewakan.", "gaya": "[happy] "},
+ {"teks": "Jadi, gaji enam ribu, nak simpan lama? Aku pilih landed! Contoh di Kedah, purata teres dua ratus lapan puluh ribu je.", "gaya": "[excited] "},
+ {"teks": "Tapi ingat! Untung tak dijamin. Lokasi salah, landed pun boleh sangkut!", "gaya": "[dramatic] ", "laju": 1.12},
+ {"teks": "Gaji kau berapa, nak beli kat mana? Komen sekarang, nanti aku jawab! Jangan lupa follow tau!", "gaya": "[excited] ", "laju": 1.12}
+]
