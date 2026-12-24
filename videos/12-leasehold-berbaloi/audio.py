@@ -10,7 +10,7 @@ FIT = json.load(open(f"{D}/fit.json"))
 PAD, HOLD_END = 0.12, 1.5                       # sama dengan scenes.js
 DUR = [x["len"] + PAD for x in FIT]; DUR[-1] += HOLD_END - PAD
 ST = list(np.cumsum([0] + DUR[:-1])); TOTAL = sum(DUR); N = int(SR * TOTAL)
-w = lambda s, k: ST[s - 1] + FIT[s - 1]["words"][k][0]
+w = lambda s, k: ST[s] + FIT[s]["words"][k][0]
 music, sfx, vo = np.zeros((N, 2)), np.zeros((N, 2)), np.zeros(N)
 
 
@@ -31,7 +31,7 @@ def kompang(dum):
 CH = {"Am": [57, 60, 64], "F": [53, 57, 60], "C": [48, 52, 55], "G": [55, 59, 62], "Dm": [50, 53, 57], "E": [52, 56, 59]}
 BPM = 108; beat = 60 / BPM; BAR = 4 * beat
 # setiap babak: (tenaga dram, piano lembut, pad, progresi)
-RASA = [(1, .5, .4, "C G Am F"), (.95, .5, .3, "C G Am F"), (.85, .5, .5, "F G Am E"), (.75, .4, .8, "Am F Dm E"), (.75, .45, .8, "Am F Dm E"),
+RASA = [(1, .6, .3, "C G Am F"), (1, .5, .4, "C G Am F"), (.95, .5, .3, "C G Am F"), (.85, .5, .5, "F G Am E"), (.75, .4, .8, "Am F Dm E"), (.75, .45, .8, "Am F Dm E"),
         (1, .7, .4, "F G C Am"), (1, .5, .4, "C G Am F"), (1, .5, .3, "F G C Am"), (1, .6, .3, "C G Am F")]
 POLA = "D.ttD.t.D.ttDtDt"
 for b in range(int(TOTAL / BAR) + 1):
@@ -97,29 +97,32 @@ def tinta(t0, t1):
 
 for k, s in enumerate(ST[1:], 2):                # tukar babak
     add(sfx, whoosh(.45), s - .28, .3)
+# 0 hook: leasehold lawan freehold (babak 0; babak lain kekal bernombor 1-9)
+add(sfx, boom(.9), 0, .35); cop(w(0, 0), .7); add(sfx, loceng(.7), w(0, 1), .14); cop(w(0, 2), .8); add(sfx, ding(), w(0, 2) + .05, .2)
+add(sfx, scratch(.25), w(0, 3) - .1, .15); cop(w(0, 3), .9); add(sfx, boom(.8), w(0, 5), .3); add(sfx, pop_sfx(), w(0, 5), .25)
 # 1 hook: rumah murah, tapi leasehold
-add(sfx, boom(.9), 0, .35); harpa(.05, [72, 76, 79], .1); add(sfx, chaching(), w(1, 2), .3); harpa(w(1, 5), [79, 84, 88], .09)
+harpa(ST[1] + .05, [72, 76, 79], .1); add(sfx, chaching(), w(1, 2), .3); harpa(w(1, 5), [79, 84, 88], .09)
 hit = w(1, 6); music[int((hit - .1) * SR):int((hit + .2) * SR)] *= .15; add(sfx, scratch(), hit - .1, .22)
 cop(w(1, 10), 1); add(sfx, buzzer(), w(1, 10) + .05, .14); cop(w(1, 11), .9); add(sfx, boom(1), w(1, 11), .4)
 # 2 pajakan, tempoh, 99 tahun
-cop(ST[1] + .05, .5); add(sfx, pop_sfx(), w(2, 2), .25); cop(w(2, 3), .9); add(sfx, thud(), w(2, 4), .4); add(sfx, pop_sfx(), w(2, 9), .3)
+cop(ST[2] + .05, .5); add(sfx, pop_sfx(), w(2, 2), .25); cop(w(2, 3), .9); add(sfx, thud(), w(2, 4), .4); add(sfx, pop_sfx(), w(2, 9), .3)
 t = w(2, 11)
 while t < w(2, 14): add(sfx, tik(1200 + 500 * (t - w(2, 11))), t, .15); t += .06
 cop(w(2, 14), 1); add(sfx, boom(.9), w(2, 14), .35)
 # 3 freehold tiada tarikh tamat; jam leasehold berdetik
-harpa(ST[2] + .03, [60, 64, 67, 72], .12); add(sfx, whoosh(.35), w(3, 2), .18); cop(w(3, 5), .7); add(sfx, ding(), w(3, 5) + .05, .2)
+harpa(ST[3] + .03, [60, 64, 67, 72], .12); add(sfx, whoosh(.35), w(3, 2), .18); cop(w(3, 5), .7); add(sfx, ding(), w(3, 5) + .05, .2)
 hit = w(3, 6); music[int((hit - .1) * SR):int((hit + .2) * SR)] *= .2; add(sfx, scratch(.25), hit - .08, .16)
 t, k = w(3, 7), 0
-while t < ST[3] - .3: add(sfx, tik(1900 if k % 2 else 1400), t, .22); t += .2; k += 1
+while t < ST[4] - .3: add(sfx, tik(1900 if k % 2 else 1400), t, .22); t += .2; k += 1
 cop(w(3, 12) - .1, .8)
 # 4 tamat, balik kepada negeri, mohon + premium
-t = ST[3] + .1
+t = ST[4] + .1
 while t < w(4, 2) - .05: add(sfx, tik(1700), t, .2); t += .12
 cop(w(4, 2), 1); add(sfx, loceng(.9), w(4, 2), .2); add(sfx, boom(.8), w(4, 2), .3)
 add(sfx, whoosh(.6), w(4, 4), .26, .3); sebak(w(4, 6)); cop(w(4, 7), .6)
 add(sfx, kertas(.2), w(4, 8), .35); tinta(w(4, 11), w(4, 11) + .4); cop(w(4, 13) + .24, 1); add(sfx, chaching(), w(4, 14), .2)
 # 5 baki pendek, bank, pembeli
-add(sfx, turun(.8), ST[4] + .15, .18); cop(w(5, 2), .7); add(sfx, boom(.7), w(5, 5), .3)
+add(sfx, turun(.8), ST[5] + .15, .18); cop(w(5, 2), .7); add(sfx, boom(.7), w(5, 5), .3)
 add(sfx, thud(), w(5, 6), .5); cop(w(5, 8), .9); add(sfx, buzzer(), w(5, 8) + .05, .13)
 for k in range(3): add(sfx, whoosh(.3), w(5, 9) + .3 + k * .28, .15, .2 + k * .2)
 cop(w(5, 12), .9); add(sfx, turun(.5), w(5, 12), .14)
@@ -136,7 +139,7 @@ hit = w(7, 10); add(sfx, scratch(.25), hit - .08, .16)
 for k in (12, 15): add(sfx, buzzer(.25), w(7, k), .14); cop(w(7, k), .5)
 cop(w(7, 16), .8); cop(w(7, 17), 1); add(sfx, boom(.9), w(7, 17), .38)
 # 8 semak tiga benda
-add(sfx, kertas(.2), ST[7] + .03, .3); add(sfx, buzzer(.2), w(8, 2), .13); cop(w(8, 4), .9)
+add(sfx, kertas(.2), ST[8] + .03, .3); add(sfx, buzzer(.2), w(8, 2), .13); cop(w(8, 4), .9)
 add(sfx, kertas(.2), w(8, 6), .3); add(sfx, tone(note_hz(76), .5, decay=7), w(8, 6), .15)
 add(sfx, whoosh(.3), w(8, 10) - .15, .16); add(sfx, tone(note_hz(79), .5, decay=7), w(8, 10), .15)
 add(sfx, tone(note_hz(84), .5, decay=7), w(8, 14), .15); add(sfx, thud(), w(8, 14), .5); add(sfx, pop_sfx(), w(8, 15) - .1, .3)

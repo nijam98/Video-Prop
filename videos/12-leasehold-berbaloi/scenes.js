@@ -1,6 +1,20 @@
 // Leasehold: berbaloi ke beli? Setiap aksi diikat pada masa perkataan: w(i) = saat perkataan ke-i dalam babak itu.
 
 /* ---------- babak ---------- */
+function s0(t, w) {                         // hook: leasehold lawan freehold
+  const lh = w(0), fh = w(2), mn = w(3), kr = w(5), pilih = t > mn - .05, lk = Math.sin(t * 7);
+  let s = kampung(t);
+  s += house(270, 1186, .86 * (1 + .05 * punch(t, lh + .08))) + house(810, 1186, .86 * (1 + .05 * punch(t, fh)), '#5FAE7B');
+  s += kalendar(270, 645, .6 * (1 + .14 * punch(t, lh + .08)), 99, 'TAHUN', DARAH, -4 + Math.sin(t * 5) * 2).replace('BAKI', 'TEMPOH');
+  s += infiniti(822, 645, .56 * (1 + .16 * punch(t, fh)), Math.sin(t * 5) * 3);
+  s += label(280, 425, 1 + .16 * punch(t, lh + .08), 'LEASEHOLD', DARAH, 56) + label(812, 425, 1 + .16 * punch(t, fh), 'FREEHOLD', GREEN, 56);
+  s += burst(270, 640, t, lh + .1, YEL, 190, 18) + burst(810, 640, t, fh + .05, YEL, 190, 18);
+  s += G(540, 640, 1 + .22 * punch(t, w(1)), `<circle r="88" fill="${YEL}" stroke="${INK}" stroke-width="13"/>${T(0, 32, 'VS', 92, INK)}`, Math.sin(t * 9) * 6);
+  s += aiman({ x: 165, y: 1366 + (pilih ? hop(t, 11, 16) : 0), s: .62, expr: 'grin', look: [.3, -.9], ...(pilih ? cheer(t, 12) : { front: [112, -84 + lk * 14, -1] }) });
+  s += siti({ x: 915, y: 1366 + (pilih ? hop(t + .15, 11, 16) : 0), s: .62, flip: true, expr: 'grin', look: [.3, -.9], ...(pilih ? cheer(t + .1, 12) : { front: [112, -84 - lk * 14, -1] }) });
+  s += mira({ x: 540, y: 1366, s: .74, expr: 'surprised', look: [lk, -.5], tilt: lk * 6, front: [44, -84, 1] });
+  return s + cop(540, 1272, t, mn, 'MANA PILIHAN KORANG?', BIRU, 58, -3) + burst(540, 1272, t, kr, YEL, 420, 18);
+}
 function s1(t, w) {                         // hook: rumah murah dan cantik, tapi leasehold
   const mu = w(2), ca = w(5), tp = w(6), lh = w(10), bb = w(11);
   if (t < tp - .05) {
@@ -46,7 +60,7 @@ function s3(t, w) {                         // freehold tiada tarikh tamat; jam 
     if (t > tk - .04) s += infiniti(540, 520, pop(t, tk, .26) * (1 + .1 * punch(t, tt)), Math.sin(t * 4) * 2);
     return s + cop(540, 1090, t, tt, 'TIADA TARIKH TAMAT', GREEN, 66, -3);
   }
-  const mula = seg(t, jm - .05, DUR[2]), a = t < jm ? 0 : 360 * 5 * mula;
+  const mula = seg(t, jm - .05, DUR[3]), a = t < jm ? 0 : 360 * 5 * mula;
   let s = rays(t * 3, '#FFD9D2', '#FFC1B5') + lantai();
   s += jamD(300, 700, pop(t, tp, .24) * (1.1 + .03 * Math.sin(t * 20) * (t > jm)), a);
   s += kalendar(800, 710, pop(t, w(7), .24) * .92, Math.round(99 - 9 * mula), 'TAHUN', DARAH, 3 + Math.sin(t * 6));
@@ -178,6 +192,7 @@ function s9(t, w) {                         // komen + follow
 // Saiz huruf dikira supaya kad tidak menyentuh logo di kanan atas.
 const two = (a, b, col) => `<div style="font-size:${Math.min(56, Math.floor(860 / a.length))}px">${a}</div><div style="font-size:${Math.min(98, Math.floor(860 / b.length))}px;line-height:1.05;color:${col}">${b}</div>`;
 const HEAD = [
+  [[-1, () => two('KORANG PILIH', 'YANG MANA?', BIRU)]],
   [[-1, () => two('RUMAH NI', 'NAMPAK BEST!', GREEN)], [6, () => two('TAPI DALAM GERAN', 'LEASEHOLD?', DARAH)], [11, () => two('LEASEHOLD', 'BERBALOI KE?', BIRU)]],
   [[-1, () => two('LEASEHOLD TU', 'APA?', BIRU)], [4, () => two('KAU PEGANG TANAH', 'IKUT TEMPOH', BIRU)], [11, () => two('BIASANYA', '99 TAHUN', DARAH)]],
   [[-1, () => two('FREEHOLD', 'LAIN!', GREEN)], [6, () => two('TAPI LEASEHOLD', 'JAM BERJALAN', DARAH)]],
@@ -189,6 +204,7 @@ const HEAD = [
   [[-1, () => two('KAU', 'PILIH MANA?', BIRU)], [8, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH)]],
 ];
 const CAPS = [
+  [[0, '<b>LEASEHOLD</b>'], [1, 'atau'], [2, '<b>FREEHOLD?</b>'], [3, 'Mana <b>pilihan</b>'], [5, '<b>KORANG?</b>']],
   [[0, 'Rumah ni <b>murah</b>'], [3, 'lokasi pun <b>cantik!</b>'], [6, 'Tapi dalam geran'], [9, 'tulis'], [10, '<b>LEASEHOLD</b>'], [11, '<b>Berbaloi ke</b>'], [13, 'kalau beli?']],
   [[0, '<b>Leasehold</b> tu'], [2, 'maksudnya'], [3, '<b>PAJAKAN</b>'], [4, 'Kau pegang'], [6, 'tanah tu'], [8, 'untuk <b>tempoh</b>'], [10, '<b>tertentu</b>'], [11, 'biasanya'], [12, '<b>99 TAHUN!</b>']],
   [[0, '<b>Freehold</b> lain!'], [2, 'Tak ada'], [4, '<b>tarikh tamat</b>'], [6, 'Tapi <b>leasehold</b>'], [8, 'jam dia'], [10, '<b>BERJALAN</b>'], [11, 'setiap tahun!']],
@@ -199,10 +215,10 @@ const CAPS = [
   [[0, 'Sebelum bayar'], [2, '<b>booking</b>'], [3, 'semak <b>3 benda</b>'], [6, '<b>Baki tahun</b>'], [8, 'dalam geran'], [10, '<b>sekatan</b>'], [11, 'pindah milik'], [13, 'dan <b>tanya bank</b>'], [16, 'dulu!']],
   [[0, 'Kau pilih mana?'], [3, '<b>freehold</b>'], [4, 'ke <b>leasehold?</b>'], [6, '<b>KOMEN SEKARANG!</b>'], [8, 'Jangan lupa'], [10, '<b>FOLLOW TAU!</b>']],
 ];
-const DISC = ['Kisah dan nama rekaan untuk pengajaran.', 'KTN s.76: tempoh pemberimilikan tidak melebihi 99 tahun.<br>Ada juga geran yang lebih pendek.', 'Freehold pun masih tertakluk kepada undang-undang tanah,<br>termasuk pengambilan tanah oleh kerajaan.',
+const DISC = ['Info umum. Syarat berbeza ikut negeri dan bank.', 'Kisah dan nama rekaan untuk pengajaran.', 'KTN s.76: tempoh pemberimilikan tidak melebihi 99 tahun.<br>Ada juga geran yang lebih pendek.', 'Freehold pun masih tertakluk kepada undang-undang tanah,<br>termasuk pengambilan tanah oleh kerajaan.',
   'KTN s.46. Kelulusan tidak dijamin.<br>Kadar premium berbeza ikut negeri.', 'Had baki pajakan berbeza ikut bank.<br>Semak dengan bank anda.', 'Beza harga dan permintaan sewa bergantung pada lokasi.',
   'Info umum, bukan nasihat kewangan atau undang-undang.', 'Contoh sahaja. Ada geran perlu kebenaran negeri<br>sebelum boleh dipindah milik.', 'Jangan kongsi nombor geran atau maklumat peribadi.'];
-const HITS = [[2, 5, 10, 11], [3, 9, 14], [1, 5, 8, 12], [2, 7, 11, 13], [2, 5, 8, 12], [1, 7, 10, 12, 15], [1, 4, 6, 9, 12, 15, 17], [2, 4, 6, 10, 15], [6, 10]];   // hentakan kamera
-const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
-const WORDS = [15, 16, 13, 15, 13, 16, 19, 17, 12];
+const HITS = [[0, 2, 3, 5], [2, 5, 10, 11], [3, 9, 14], [1, 5, 8, 12], [2, 7, 11, 13], [2, 5, 8, 12], [1, 7, 10, 12, 15], [1, 4, 6, 9, 12, 15, 17], [2, 4, 6, 10, 15], [6, 10]];   // hentakan kamera
+const FN = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9];
+const WORDS = [6, 15, 16, 13, 15, 13, 16, 19, 17, 12];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
