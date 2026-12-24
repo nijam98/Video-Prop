@@ -1,0 +1,11 @@
+[
+ {"teks": "Rumah ni murah, lokasi pun cantik! Tapi dalam geran tulis, leasehold. Berbaloi ke kalau beli?", "gaya": "[excited] "},
+ {"teks": "Leasehold tu maksudnya pajakan. Kau pegang tanah tu untuk tempoh tertentu, biasanya sembilan puluh sembilan tahun!", "gaya": "[excited] "},
+ {"teks": "Freehold lain! Tak ada tarikh tamat. Tapi leasehold, jam dia berjalan setiap tahun!", "gaya": "[dramatic] ", "laju": 1.12},
+ {"teks": "Bila pajakan tamat, tanah kembali kepada kerajaan negeri. Nak sambung? Kena mohon, dan bayar premium!", "gaya": "[dramatic] ", "laju": 1.12},
+ {"teks": "Baki makin pendek, kau makin pening! Bank mula berkira, pembeli pun makin kurang.", "gaya": "[dramatic] ", "laju": 1.12},
+ {"teks": "Tapi, jangan takut dulu! Leasehold selalunya lebih murah. Kalau dekat bandar, dekat universiti, senang nak sewakan!", "gaya": "[happy] "},
+ {"teks": "Jadi, berbaloi kalau baki panjang, lokasi padu, harga lagi murah. Kalau baki pendek, harga pun sama? Fikir dua kali!", "gaya": "[excited] "},
+ {"teks": "Sebelum bayar booking, semak tiga benda. Baki tahun dalam geran, sekatan pindah milik, dan tanya bank dulu!", "gaya": "[excited] "},
+ {"teks": "Kau pilih mana, freehold ke leasehold? Komen sekarang! Jangan lupa follow tau!", "gaya": "[excited] ", "laju": 1.12}
+]
