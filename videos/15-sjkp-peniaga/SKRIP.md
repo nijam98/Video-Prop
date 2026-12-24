@@ -2,7 +2,7 @@
 
 | # | Suara | Visual |
 |---|---|---|
-| 1 Hook | Berniaga khemah? Pasar malam? Anda pun layak miliki rumah, guna SJKP! Bukan untuk yang kerja tetap je! | Gerai satay, rumah muncul, cop "GUNA SJKP!", pekerja tetap masuk |
+| 1 Hook | Yang berniaga khemah? Pasar malam? Anda pun layak miliki rumah, guna SJKP! Bukan untuk yang kerja tetap je! | Gerai satay, rumah muncul, cop "GUNA SJKP!", pekerja tetap masuk |
 | 2 Masalah | Masalah peniaga, bank minta slip gaji. Kita berniaga, mana ada slip gaji! | Kaunter bank, slip gaji dipangkah |
 | 3 Jawapan | Sebab tu ada SJKP! Kerajaan jamin loan anda dengan bank. Kerja sendiri, pendapatan tak tetap, boleh mohon! | Perisai SJKP di antara peniaga dan bank |
 | 4 Terkini | Berita baik! Belanjawan 2027, jaminan RM20 bilion, untuk 80,000 pembeli rumah pertama! | Kad RM20 bilion, deretan rumah |

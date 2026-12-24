@@ -102,8 +102,8 @@ def kira(t0, t1):
     t = t0
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 # 1 hook
-music[:int(.5 * SR)] *= .15; cop(w(1, 1), .3);   # perkataan pertama mesti jelas
-cop(w(1, 2), .6); add(sfx, whoosh(.4), w(1, 4) - .1, .18); cop(w(1, 6) - .3, .6); add(sfx, coin(), w(1, 8), .2); menang(w(1, 8) + .05); cop(w(1, 10), .9); add(sfx, whoosh(.4), w(1, 11), .16); add(sfx, pop_sfx(), w(1, 14), .28)
+music[:int(.5 * SR)] *= .15; cop(w(1, 2), .3);   # perkataan pertama mesti jelas
+cop(w(1, 3), .6); add(sfx, whoosh(.4), w(1, 5) - .1, .18); cop(w(1, 7) - .3, .6); add(sfx, coin(), w(1, 9), .2); menang(w(1, 9) + .05); cop(w(1, 11), .9); add(sfx, whoosh(.4), w(1, 12), .16); add(sfx, pop_sfx(), w(1, 15), .28)
 # 2 slip gaji
 add(sfx, kertas(.2), w(2, 4) - .1, .3); cop(w(2, 4), .5); add(sfx, turun(.4), w(2, 5), .1); cop(w(2, 8), .7); add(sfx, buzzer(), w(2, 10), .14); cop(w(2, 10), .8)
 # 3 SJKP jamin

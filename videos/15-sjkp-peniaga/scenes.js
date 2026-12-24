@@ -26,8 +26,9 @@ const dok = (x, y, p, tajuk, col, isi, rot) => G(x, y, p, `<rect x="-138" y="-17
 const syiling = (x, y, s = 1) => `<g transform="translate(${f(x)},${f(y)}) scale(${s})"><circle r="44" fill="${YEL}" stroke="${INK}" stroke-width="9"/>${T(0, 15, 'RM', 40, INK)}</g>`;
 
 /* ---------- babak ---------- */
-function s1(t, w) {                         // hook: khemah + pasar malam -> rumah guna SJKP
-  const kh = w(1), pm = w(3), an = w(4), ly = w(6), ru = w(8), sj = w(10), bk = w(11), tt = w(15);
+function s1(t, w0) {                         // hook: khemah + pasar malam -> rumah guna SJKP
+  const w = k => w0(k + 1);               // perkataan 0 = 'Yang'
+  const pm = w(3), an = w(4), ly = w(6), ru = w(8), sj = w(10), bk = w(11), tt = w(15);
   const q = easeIO(seg(t, an - .1, an + .35)), menang = t > ru;
   let s = rays(t);
   if (t > ru - .05) s += house(800, 1186, .92 * pop(t, ru, .24) * (1 + .08 * punch(t, sj))) + confetti(t, ru, 50, 760, 800);
@@ -137,7 +138,7 @@ function s9(t, w) {                         // komen + tag + follow
 /* ---------- kad atas: [indeks perkataan, html] ---------- */
 const two = (a, b, col) => `<div style="font-size:${Math.min(56, Math.floor(860 / a.length))}px">${a}</div><div style="font-size:${Math.min(98, Math.floor(860 / b.length))}px;line-height:1.05;color:${col}">${b}</div>`;
 const HEAD = [
-  [[-1, () => two('PENIAGA PUN', 'LAYAK RUMAH!', GREEN)], [11, () => two('BUKAN UNTUK', 'KERJA TETAP JE', BIRU)]],
+  [[-1, () => two('PENIAGA PUN', 'LAYAK RUMAH!', GREEN)], [12, () => two('BUKAN UNTUK', 'KERJA TETAP JE', BIRU)]],
   [[-1, () => two('MASALAH', 'PENIAGA', DARAH)], [8, () => two('KITA BERNIAGA', 'TAK ADA SLIP!', DARAH)]],
   [[-1, () => two('SKIM JAMINAN', 'KREDIT PERUMAHAN', GREEN)], [10, () => two('PENDAPATAN TAK TETAP', 'BOLEH!', GREEN)]],
   [[-1, () => two('BERITA', 'BAIK!', GREEN)], [8, () => two('BELANJAWAN', '2027', BIRU)]],
@@ -148,7 +149,7 @@ const HEAD = [
   [[-1, () => two('GILIRAN ANDA', 'NIAGA APA?', BIRU)], [10, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH)]],
 ];
 const CAPS = [
-  [[0, 'Berniaga <b>khemah?</b>'], [2, '<b>Pasar malam?</b>'], [4, 'Anda pun <b>LAYAK</b>'], [7, 'miliki <b>RUMAH</b>'], [9, 'guna <b>SJKP!</b>'], [11, 'Bukan untuk'], [13, 'yang <b>kerja tetap</b> je!']],
+  [[0, 'Yang <b>berniaga</b>'], [2, '<b>khemah?</b>'], [3, '<b>Pasar malam?</b>'], [5, 'Anda pun <b>LAYAK</b>'], [8, 'miliki <b>RUMAH</b>'], [10, 'guna <b>SJKP!</b>'], [12, 'Bukan untuk'], [14, 'yang <b>kerja tetap</b> je!']],
   [[0, 'Masalah <b>peniaga</b>'], [2, 'bank minta'], [4, '<b>SLIP GAJI</b>'], [6, 'Kita <b>berniaga</b>'], [8, '<b>MANA ADA</b>'], [10, 'slip gaji!']],
   [[0, 'Sebab tu ada'], [3, '<b>SJKP!</b>'], [4, 'Kerajaan <b>jamin</b>'], [6, 'loan anda'], [8, 'dengan <b>bank</b>'], [10, '<b>Kerja sendiri</b>'], [12, 'pendapatan'], [13, '<b>tak tetap</b>'], [15, '<b>BOLEH MOHON!</b>']],
   [[0, '<b>Berita baik!</b>'], [2, 'Belanjawan <b>2027</b>'], [8, 'jaminan'], [9, '<b>RM20 BILION</b>'], [13, 'untuk <b>80,000</b>'], [17, 'pembeli'], [18, '<b>rumah pertama!</b>']],
@@ -162,7 +163,7 @@ const DISC = ['SJKP = Skim Jaminan Kredit Perumahan.<br>Tertakluk syarat skim da
   'Sasaran termasuk pekerja gig, bekerja sendiri dan usahawan mikro.<br>Sumber: Ucapan Belanjawan 2027.', 'Skim SJKP MADANI: rumah bawah RM300,000, had RM360,000.<br>Sumber: Ucapan Belanjawan 2027, sjkp.com.my',
   'Tiada tunggakan CCRIS lebih 2 bulan dalam 12 bulan terkini.<br>Sumber: sjkp.com.my', 'Surat disahkan JKKK, Penghulu/Ketua Kampung, pegawai kerajaan<br>Kategori A atau Pengurus Bank. Bank mungkin minta dokumen lain.',
   'Semua bayaran pinjaman ≤ 65% pendapatan kasar bulanan.<br>Kelulusan tertakluk kepada pihak bank.', 'Mohon di cawangan bank yang menyertai SJKP.<br>Info rasmi: sjkp.com.my'];
-const HITS = [[1, 3, 6, 8, 10, 15], [4, 8, 10], [3, 5, 10, 12, 15], [1, 7, 11, 16, 19], [5, 11], [2, 3, 8, 14, 16], [2, 5, 9, 12, 13], [1, 5, 9, 12, 14], [2, 3, 7, 12]];   // hentakan kamera
+const HITS = [[2, 4, 7, 9, 11, 16], [4, 8, 10], [3, 5, 10, 12, 15], [1, 7, 11, 16, 19], [5, 11], [2, 3, 8, 14, 16], [2, 5, 9, 12, 13], [1, 5, 9, 12, 14], [2, 3, 7, 12]];   // hentakan kamera
 const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
-const WORDS = [17, 12, 17, 20, 12, 17, 15, 15, 14];
+const WORDS = [18, 12, 17, 20, 12, 17, 15, 15, 14];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
