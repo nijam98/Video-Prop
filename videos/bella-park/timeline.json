@@ -4,7 +4,7 @@
   "lines": [
     {"id": "01", "who": "ecah", "start": 0.25, "slot": 2.55, "text": "YA! Saya setuju kahwin dengan awak!", "say": "[gasps] [shouting with joy] YA!! Saya setuju kahwin dengan awak!"},
     {"id": "02", "who": "bf", "start": 2.95, "slot": 2.35, "text": "Hah? Saya tengah ikat tali kasut je...", "say": "[confused] HAH?! Saya tengah ikat tali kasut je!"},
-    {"id": "03", "who": "ecah", "start": 6.1, "slot": 1.95, "text": "Eh... saya test suara je tadi.", "say": "[nervously] Eh! Saya tes suara je tadi!"},
+    {"id": "03", "who": "ecah", "start": 5.9, "slot": 2.18, "text": "Eh... saya test suara je tadi.", "say": "[nervously] Eh! Saya tes suara jeh tadi!", "kekal_jeda": true},
     {"id": "04", "who": "bf", "start": 8.1, "slot": 2.2, "text": "Sayang... awak ada bau sesuatu tak?", "say": "[sniffs] [suspicious] Sayang... awak ada bau sesuatu tak?"},
     {"id": "05", "who": "ecah", "start": 10.4, "slot": 1.45, "text": "Bau?! Bau apa?!", "say": "[panicking] Bau?! Bau apa?!"},
     {"id": "06", "who": "kawan", "start": 12.1, "slot": 2.35, "text": "Weh Ecah! Dari parking lot aku dah bau!", "say": "[shouting] [sarcastic] Weh Ecah! Dari parking lot aku dah bau!"},

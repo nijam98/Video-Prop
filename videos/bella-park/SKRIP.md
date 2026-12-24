@@ -203,7 +203,7 @@ Suara Voice Library perlukan pelan berbayar.
 |---|---|---|
 | 01 | ECAH | `[gasps] [shouting with joy] YA!! Saya setuju kahwin dengan awak!` |
 | 02 | BOYFRIEND | `[confused] HAH?! Saya tengah ikat tali kasut je!` |
-| 03 | ECAH | `[nervously] Eh! Saya tes suara je tadi!` |
+| 03 | ECAH | `[nervously] Eh! Saya tes suara jeh tadi!` |
 | 04 | BOYFRIEND | `[sniffs] [suspicious] Sayang... awak ada bau sesuatu tak?` |
 | 05 | ECAH | `[panicking] Bau?! Bau apa?!` |
 | 06 | MIRA | `[shouting] [sarcastic] Weh Ecah! Dari parking lot aku dah bau!` |

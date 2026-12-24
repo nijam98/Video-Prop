@@ -60,7 +60,7 @@ for l in lines:
     for k in ([force[l['id']]] if l['id'] in force else TAKES):
         f = f"{B}/audio/takes/{l['id']}_{k}"
         if not os.path.exists(f + '.mp3'): continue
-        x = load(f + '.mp3'); s0, s1 = bounds(x); y, tmap = squeeze(x[int(s0 * SR):int(s1 * SR)]); d = len(y) / SR; h = dengar(f)
+        x = load(f + '.mp3'); s0, s1 = bounds(x); y, tmap = squeeze(x[int(s0 * SR):int(s1 * SR)], 9 if l.get('kekal_jeda') else .09); d = len(y) / SR; h = dengar(f)
         r = difflib.SequenceMatcher(None, norm(l['text']), norm(h)).ratio(); score = r - max(0, d / l['slot'] - 1.1) * 1.0
         print(f"  {l['id']} {k} jelas {r:.2f} {s1 - s0:.2f}->{d:.2f}s/{l['slot']} skor {score:.2f} |{h}")
         if best is None or score > best[0]: best = (score, k, s0, y, tmap, d)

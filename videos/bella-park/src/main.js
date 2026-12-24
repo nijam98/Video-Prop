@@ -198,7 +198,7 @@ function overlay(t, s) {
   if (t < 2.85) { const a = back(0.02, 0.22, t); g.save(); g.translate(540, 300); g.scale(a, a); g.rotate(-0.025); g.textAlign = 'center'; g.fillStyle = '#fff'; rr(-430, -92, 860, 176, 34); g.fill(); g.fillStyle = '#ff3f7a'; rr(-430, 0, 860, 84, 34); g.fill(); g.fillRect(-430, 0, 860, 40); txt('BILA DIA MELUTUT...', 0, -24, '66px "Lilita One"', '#24101f'); txt('AKU TERUS JAWAB "YA!"', 0, 64, '62px "Lilita One"', '#fff'); g.restore(); }
   if (t >= 2.85 && t < 4.15) label('EH?!', 800, 380, 170, back(2.88, 3.08, t), 0.16);
   if (t >= 4.3 && t < 5.4) label('IKAT TALI KASUT JE', 540, 330, 92, back(4.3, 4.5, t), -0.04);
-  if (t >= 5.4 && t < 6.02) label('*senyap*', 540, 1290, 110, back(5.42, 5.6, t), -0.04, '#fff');
+  if (t >= 5.4 && t < 5.88) label('*senyap*', 540, 1290, 110, back(5.42, 5.6, t), -0.04, '#fff');
   if (t >= 18.67 && t < 19.42) label('TUNG!', 770, 560, 150, back(18.67, 18.82, t), 0.14);
   if (t >= T_TU + 0.3 && t < 33.6) label('KASUT DIA!!!', 540, 380, 160, back(T_TU + 0.3, T_TU + 0.5, t), -0.05, '#c8ff4d');
   if (t >= T_BREAK && t < 36.3) label('MALU TAHAP TERBURAI', 540, 330, 88, back(35.4, 35.6, t), -0.03);
