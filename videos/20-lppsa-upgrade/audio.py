@@ -112,8 +112,8 @@ def kira(t0, t1):
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 # 1 hook: muzik putus pada STOP
 stop = w(1, 2)
-add(sfx, boom(.8), 0, .22); add(sfx, riser(max(.4, stop - .3)), .05, .1)
-i0, i1 = int((stop - .3) * SR), int((w(1, 3) - .05) * SR); music[i0:i1] *= .04
+add(sfx, boom(.8), 0, .1); add(sfx, riser(max(.4, stop - .3)), .05, .1)
+i0, i1 = int((stop - .3) * SR), int((w(1, 3) - .05) * SR); music[:i0] *= .3; music[i0:i1] *= .04   # "Penjawat awam" kekal jelas
 add(sfx, scratch(.3), stop - .3, .42); add(sfx, boom(.9), w(1, 3) - .25, .5)
 cop(w(1, 3), .7); cop(w(1, 5), .9); menang(w(1, 5) + .05); cop(w(1, 7), .8); add(sfx, pop_sfx(), w(1, 9) - .1, .24)
 add(sfx, riser(w(1, 16) - w(1, 12)), w(1, 12), .22); cop(w(1, 16), .9); menang(w(1, 16) + .05)
