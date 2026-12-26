@@ -1,0 +1,72 @@
+// Alat lukis daripada video 11 (lot lidi) + alat baru untuk video leasehold.
+const zul = o => man({ shirt: '#3FA7A0', pants: '#3B4252', ...o }).svg;                 // pembeli lot lidi
+const mira = o => woman({ hijab: '#F3B6C2', hijabD: '#DB93A3', skirt: '#3A5A8C', ...o }).svg;
+const ali = o => man({ shirt: '#4C8FD6', pants: '#3B4252', ...o }).svg;
+const siti = o => woman({ hijab: '#6CC7B4', hijabD: '#48A391', skirt: '#C98F45', ...o }).svg;
+const silang = (x, y, p, s = 1) => G(x, y, p * s, `<path d="M-80,-80 L80,80 M80,-80 L-80,80" stroke="${INK}" stroke-width="54" stroke-linecap="round"/><path d="M-80,-80 L80,80 M80,-80 L-80,80" stroke="${DARAH}" stroke-width="32" stroke-linecap="round"/>`);
+const kilat = (x, y, s, rot) => G(x, y, s, `<path d="M18,-150 L-62,20 H-8 L-34,150 L66,-34 H8 L52,-150 Z" fill="${YEL}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>`, rot);
+const lantai = () => '';                      // tanah sudah ada dalam langit()
+const pening = { front: [36, -96, 1], back: [-36, -96, -1] };           // dua tangan pegang kepala
+function pejabat(x, y, s) {                  // bangunan pejabat tanah
+  return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-270" y="-330" width="540" height="330" fill="#FFF6E3" stroke="${INK}" stroke-width="11"/><path d="M-310,-326 L-240,-440 H240 L310,-326 Z" fill="${BIRU}" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>${kotakT(0, -280, 460, 76, 'PEJABAT TANAH')}${[-180, 180].map(k => `<rect x="${k - 52}" y="-200" width="104" height="104" rx="8" fill="#BFE6FF" stroke="${INK}" stroke-width="9"/><path d="M${k},-198 V-98 M${k - 50},-148 H${k + 50}" stroke="${INK}" stroke-width="6"/>`).join('')}<rect x="-62" y="-196" width="124" height="196" fill="#B57B4B" stroke="${INK}" stroke-width="9"/><path d="M0,-192 V-4" stroke="${INK}" stroke-width="7"/><circle cx="-16" cy="-94" r="7" fill="${YEL}"/><circle cx="16" cy="-94" r="7" fill="${YEL}"/></g>`;
+}
+const kotakT = (x, y, w, h, t) => `<g transform="translate(${x},${y})">${kotak(w, h, '#fff', INK, 12, 8)}${T(0, 18, t, 50, INK)}</g>`;
+const tutup = (svg, mati) => svg.replace(/^<g/, `<g opacity="${mati ? 0 : 1}"`);
+const papanJual = `<path d="M0,40 V-60" stroke="${INK}" stroke-width="34" stroke-linecap="round"/><path d="M0,40 V-60" stroke="#B57B4B" stroke-width="16" stroke-linecap="round"/><g transform="translate(0,-160) rotate(-4)">${kotak(330, 190, YEL, INK, 20, 11)}${T(0, -14, 'UNTUK', 52, INK)}${T(0, 58, 'DIJUAL', 72, DARAH)}</g>`;
+const bank = `<path d="M-250,0 H250 V-44 H-250 Z" fill="#E9E3D6" stroke="${INK}" stroke-width="12"/>${[-170, -57, 57, 170].map(k => `<rect x="${k - 27}" y="-230" width="54" height="186" fill="#fff" stroke="${INK}" stroke-width="11"/>`).join('')}<rect x="-230" y="-290" width="460" height="62" fill="#E9E3D6" stroke="${INK}" stroke-width="12"/><path d="M-260,-290 L0,-430 L260,-290 Z" fill="${YEL}" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/>${T(0, -305, 'BANK', 74, INK)}`;
+const kanta = (x, y, s, rot = 0) => `<g transform="translate(${f(x)},${f(y)}) rotate(${f(rot)}) scale(${s})"><path d="M52,52 L128,128" stroke="${INK}" stroke-width="44" stroke-linecap="round"/><path d="M62,62 L126,126" stroke="${JINGGA}" stroke-width="22" stroke-linecap="round"/><circle r="74" fill="#D8F0FF" fill-opacity=".35" stroke="${INK}" stroke-width="30"/><circle r="74" fill="none" stroke="${YEL}" stroke-width="12"/><path d="M-40,-28 Q-26,-48 -4,-50" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></g>`;
+function geranB(x, y, s, rot, rows) {
+  const H = 230 + rows.length * 92, a = -H / 2;
+  let g = `<rect x="${-222}" y="${a + 10}" width="460" height="${H}" rx="18" fill="#000" opacity=".16"/>` + kotak(460, H, '#FFFBEF', INK, 18, 10) + `<rect x="-210" y="${a + 20}" width="420" height="${H - 40}" rx="10" fill="none" stroke="#C9A24B" stroke-width="5"/>`;
+  g += `<circle cy="${a + 66}" r="26" fill="${YEL}" stroke="${INK}" stroke-width="6"/>` + star(0, a + 66, 18, '#fff') + T(0, a + 142, 'GERAN TANAH', 52, INK) + `<path d="M-180,${a + 164} H180" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  rows.forEach((r, i) => {
+    const b = { p: 1, col: '#F3ECD9', teks: INK, v: '', ikon: '', z: 44, ...r };
+    if (b.p > 0) g += `<g transform="translate(0,${a + 222 + i * 92}) scale(${f(b.p * 100) / 100})"><rect x="-192" y="-38" width="384" height="76" rx="14" fill="${b.col}" stroke="${b.garis ? DARAH : INK}" stroke-width="${b.garis ? 7 : 5}" ${b.garis ? 'stroke-dasharray="16 11"' : ''}/>` +
+      (b.v || b.ikon ? `<text x="-170" y="${b.z * .36}" font-size="${b.z}" font-weight="700" fill="${b.teks}" font-family="${FONT}">${b.n}</text>` : T(0, b.z * .36, b.n, b.z, b.teks)) + (b.v ? T(132, 17, b.v, 50, b.vc || DARAH) : '') + (b.ikon ? `<g transform="translate(152,0)">${b.ikon}</g>` : '') + `</g>`;
+  });
+  return G(x, y, s, g, rot);
+}
+
+
+/* ---------- alat baru ---------- */
+const garisLuar = `stroke="#fff" stroke-width="22" paint-order="stroke" stroke-linejoin="round"`;
+// Kalendar koyak dengan nombor besar
+const kalendar = (x, y, p, n, bawah, col = DARAH, rot = 0) => G(x, y, p, `<rect x="-205" y="-215" width="430" height="470" rx="34" fill="#000" opacity=".15"/>` + kotak(430, 470, '#fff', INK, 34, 13) +
+  `<path d="M-215,-110 V-201 q0,-34 34,-34 H181 q34,0 34,34 V-110 Z" fill="${col}" stroke="${INK}" stroke-width="13"/>` + [-110, 110].map(k => `<rect x="${k - 15}" y="-276" width="30" height="88" rx="15" fill="#D5DCE4" stroke="${INK}" stroke-width="9"/>`).join('') +
+  T(0, -138, 'BAKI', 62, '#fff') + T(0, 98, n, 220, col) + T(0, 190, bawah, 64, INK), rot);
+// Jam dinding
+const jamD = (x, y, p, a, col = '#fff') => G(x, y, p, `<circle r="225" fill="${INK}"/><circle r="203" fill="${YEL}"/><circle r="172" fill="${col}" stroke="${INK}" stroke-width="10"/>` +
+  Array.from({ length: 12 }, (_, i) => `<path d="M0,-156 V-${i % 3 ? 140 : 122}" stroke="${INK}" stroke-width="${i % 3 ? 7 : 13}" stroke-linecap="round" transform="rotate(${i * 30})"/>`).join('') +
+  `<path d="M0,16 V-86" stroke="${INK}" stroke-width="18" stroke-linecap="round" transform="rotate(${f(a / 12)})"/><path d="M0,22 V-126" stroke="${DARAH}" stroke-width="12" stroke-linecap="round" transform="rotate(${f(a)})"/><circle r="16" fill="${INK}"/>`);
+const infiniti = (x, y, p, rot = 0) => { const d = 'M0,0 C-70,-120 -250,-120 -250,0 C-250,120 -70,120 0,0 C70,-120 250,-120 250,0 C250,120 70,120 0,0 Z'; return G(x, y, p, `<path d="${d}" stroke="${INK}" stroke-width="86" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="${GREEN}" stroke-width="58" fill="none" stroke-linejoin="round"/>`, rot); };
+// Bar baki pajakan: v = tahun
+const barBaki = (x, y, p, v) => { const q = v / 99, col = v > 60 ? '#2EB872' : v > 35 ? JINGGA : DARAH; return G(x, y, p, kotak(840, 150, '#fff', INK, 40, 14) + `<rect x="-396" y="-51" width="${f(792 * q)}" height="102" rx="24" fill="${col}"/>` + T(0, 26, `${Math.round(v)} TAHUN`, 76, INK, `stroke="#fff" stroke-width="14" paint-order="stroke" stroke-linejoin="round"`)); };
+const kunci = (x, y, s, rot = 0) => keySvg(x, y, s, rot);
+// Papan nama di atas tiang kecil / label rumah
+const label = (x, y, p, txt, col, sz = 54) => { const wd = txt.length * sz * .66 + 60; return G(x, y, p, `<rect x="${f(-wd / 2)}" y="${-sz * .8}" width="${f(wd)}" height="${sz * 1.6}" rx="22" fill="${col}" stroke="${INK}" stroke-width="9"/>` + T(0, sz * .36, txt, sz, '#fff')); };
+// Tanah berumput dengan rumah di atasnya
+const tapak = (x, y, s) => `<g transform="translate(${f(x)},${f(y)}) scale(${s})"><path d="M-330,0 V46 H330 V0 Z" fill="#8A5A3B" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/><path d="M-270,-70 H270 L330,0 H-330 Z" fill="#9BD586" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>${house(0, -28, .95)}</g>`;
+function bandar(x, y, s) {                 // bangunan bandar
+  const b = (X, W, H, c) => `<rect x="${X}" y="${-H}" width="${W}" height="${H}" fill="${c}" stroke="${INK}" stroke-width="10"/>` + Array.from({ length: Math.floor((H - 40) / 62) }, (_, i) => Array.from({ length: Math.floor((W - 24) / 44) }, (_, j) => `<rect x="${X + 20 + j * 44}" y="${-H + 28 + i * 62}" width="26" height="34" rx="4" fill="#FFF4B8" stroke="${INK}" stroke-width="4"/>`).join('')).join('');
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})">${b(-200, 130, 300, '#8FB8E8')}${b(80, 130, 360, '#F3B6A0')}${b(-80, 170, 460, '#B7A6E0')}</g>`;
+}
+function uni(x, y, s) {                    // universiti
+  return `<g transform="translate(${f(x)},${f(y)}) scale(${s})"><rect x="-230" y="-210" width="460" height="210" fill="#FFF6E3" stroke="${INK}" stroke-width="11"/>${[-165, 165].map(k => `<rect x="${k - 34}" y="-150" width="68" height="90" rx="8" fill="#BFE6FF" stroke="${INK}" stroke-width="8"/>`).join('')}
+   <path d="M-120,-206 L0,-310 L120,-206 Z" fill="${RED}" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/><rect x="-44" y="-130" width="88" height="130" fill="#B57B4B" stroke="${INK}" stroke-width="9"/>
+   <g transform="translate(0,-385)"><path d="M-105,0 L0,-48 L105,0 L0,48 Z" fill="${INK}"/><path d="M-56,20 V62 Q0,92 56,62 V20 L0,48 Z" fill="${INK}"/><path d="M92,4 V66" stroke="${YEL}" stroke-width="9"/><circle cx="92" cy="74" r="13" fill="${YEL}" stroke="${INK}" stroke-width="5"/></g></g>`;
+}
+// Baris senarai semak
+const baris = (x, y, p, txt, ok, col) => G(x, y, p, kotak(860, 122, '#fff', INK, 30, 11) + `<circle cx="-352" r="42" fill="${ok ? '#2EB872' : DARAH}" stroke="${INK}" stroke-width="8"/>` +
+  (ok ? `<path d="M-372,2 L-357,18 L-331,-16" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="M-368,-16 L-336,16 M-336,-16 L-368,16" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`) +
+  `<text x="-282" y="25" font-size="70" font-weight="700" fill="${col}" font-family="${FONT}">${txt}</text>`);
+
+/* ---------- latar tetap: langit biru muda + awan, sama untuk semua babak ---------- */
+let MASA = 0;                               // masa keseluruhan video, supaya awan tidak melompat bila tukar babak
+const awan = (x, y, k) => `<path transform="translate(${f(x)},${y}) scale(${k})" d="M-80,30 a34,34 0 0 1 10,-64 a48,48 0 0 1 88,-12 a38,38 0 0 1 62,42 a20,20 0 0 1 -6,34 Z" fill="#fff" stroke="#9CCBE8" stroke-width="5" stroke-linejoin="round"/>`;
+function langit() {
+  const aw = [[120, 400, 1.15, 13], [760, 350, 1.5, 9], [420, 620, .95, 17], [980, 720, 1.25, 11], [90, 880, 1.3, 8], [640, 960, 1, 14]];
+  return `<rect x="-200" y="-200" width="1480" height="1800" fill="#BFE6FF"/>` + aw.map(([x, y, k, v]) => awan((x + MASA * v + 200) % 1480 - 200, y, k)).join('') +
+    `<rect x="-200" y="1180" width="1480" height="420" fill="#A9D67F"/><path d="M-200,1180 H1280" stroke="${INK}" stroke-width="7"/>`;
+}
+function rays() { return langit(); }
+function kampung() { return langit(); }

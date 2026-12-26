@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover leasehold vs freehold</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Leasehold: rumah dalam jam pasir 99 tahun, masa makin habis. Freehold: tanah sendiri, tiada tarikh tamat.
+function jamPasir(x, y, s) {
+  const kaca = 'M-128,-226 C-128,-84 -20,-60 -20,0 C-20,60 -128,84 -128,226 H128 C128,84 20,60 20,0 C20,-60 128,-84 128,-226 Z', pasir = '#F2C14E';
+  const papan = Y => `<rect x="-168" y="${Y - 24}" width="336" height="48" rx="16" fill="#B57B4B" stroke="${INK}" stroke-width="11"/>`;
+  return G(x, y, s, `<clipPath id="kc"><path d="${kaca}"/></clipPath><path d="M-146,-226 V226 M146,-226 V226" stroke="${INK}" stroke-width="28"/><path d="M-146,-226 V226 M146,-226 V226" stroke="#E8C88C" stroke-width="10"/>
+   <path d="${kaca}" fill="#E4F5FF"/><g clip-path="url(#kc)"><path d="M-140,-60 Q0,-76 140,-60 V10 H-140 Z" fill="${pasir}" stroke="${INK}" stroke-width="6"/><path d="M0,-6 V230" stroke="${pasir}" stroke-width="13"/><path d="M-150,240 Q-60,150 0,104 Q60,150 150,240 Z" fill="${pasir}" stroke="${INK}" stroke-width="6"/></g>
+   ${house(0, -62, .305)}<path d="${kaca}" fill="none" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><path d="M-100,-196 Q-98,-140 -78,-104" stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none"/>${papan(-248)}${papan(248)}`);
+}
+function lukis() {
+  let s = sinar(540, 1230, '#C43470', '#CF4680') + tanah(1490, '#7E1F4B');
+  s += jamPasir(245, 1252, .98) + G(245, 1408, 1, kotak(250, 84, '#fff', INK, 24, 10) + T(0, 18, '99 TAHUN', 50, DARAH), -4);
+  s += tapak(822, 1488, .66) + infiniti(822, 1052, .5, -3);
+  s += mira({ x: 520, y: 1552, s: .6, expr: 'surprised', look: [-.9, -.2], tilt: -4, front: [36, -96, 1], back: [-36, -96, -1] });
+  s += plat(235, 905, 'LEASEHOLD', DARAH, 330, -3) + plat(822, 905, 'FREEHOLD', GREEN, 310, 3);
+  s += pil(360, 'KAU PILIH MANA?', 560);
+  s += tebal(440, 575, 'LEASEHOLD', muat('LEASEHOLD', 220, 760), '#fff');
+  let d = ''; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, r = i % 2 ? 92 : 138; d += `${i ? 'L' : 'M'}${f(Math.cos(a) * r)},${f(Math.sin(a) * r)} `; }
+  s += G(950, 536, .62, `<path d="${d}Z" fill="#fff" stroke="${INK}" stroke-width="15" stroke-linejoin="round"/>${T(0, 38, 'VS', 108, INK)}`, 8);
+  s += tebal(540, 765, 'FREEHOLD?', muat('FREEHOLD?', 220, 920), YEL);
+  return s + jalur('TANAH ADA TARIKH TAMAT?') + logo;
+}
+</script></body></html>

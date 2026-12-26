@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover gaji RM3,000: rumah berapa?</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>const FIT = [{ len: 1 }];</script><script src="rig.js"></script><script src="kit.js"></script>
+<script>
+const DARAH = '#D62839', BIRU = '#2F6FD0', UNGU = '#7A5BB5', MERAH = '#E8503E';
+const kotak = (w, h, fill, st = INK, r = 28, sw = 11) => `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${st}" stroke-width="${sw}"/>`;
+</script><script src="cover-kit.js"></script>
+<script>
+// kereta daripada scenes.js video ini
+function kereta(x, y, s, col = MERAH) {
+  const roda = X => `<g transform="translate(${X},-44)"><circle r="46" fill="${INK}"/><circle r="22" fill="#D9DEE6" stroke="#fff" stroke-width="4"/></g>`;
+  return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-240,-60 Q-250,-140 -170,-150 L-120,-228 Q-108,-246 -84,-246 H66 Q90,-246 106,-228 L166,-154 Q246,-148 246,-90 V-60 Z" fill="${col}" stroke="${INK}" stroke-width="18" stroke-linejoin="round"/>
+   <path d="M-118,-156 L-78,-216 H-12 V-156 Z M12,-156 V-216 H66 L116,-156 Z" fill="#BFE6FF" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>${roda(-140)}${roda(146)}</g>`;
+}
+const butang = (x, y, w, h, isi, col = '#fff') => `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="${-h / 2 + 9}" width="${w}" height="${h}" rx="22" fill="${INK}"/>${kotak(w, h, col, INK, 22, 8)}${isi}</g>`;
+// Kalkulator gergasi: gaji masuk, kereta dan PTPTN tolak, jawapan masih ???
+function kalkulator() {
+  let m = `<rect x="-262" y="-338" width="548" height="700" rx="52" fill="#000" opacity=".2"/>` + kotak(548, 700, '#34507F', INK, 52, 14);
+  m += `<g transform="translate(0,-222)">${kotak(470, 188, '#DDF3CF', INK, 26, 11)}${house(-158, 62, .29, '#E07A5F')}${T(66, -34, 'LAYAK LOAN', 42, '#5B7A4E')}${T(66, 58, 'RM???', 104, INK)}</g>`;
+  const X = [-184, -62, 60], Y = [-54, 60, 174, 288];
+  ['7', '8', '9', '4', '5', '6', '1', '2', '3'].forEach((n, i) => m += butang(X[i % 3], Y[Math.floor(i / 3)], 106, 92, T(0, 23, n, 66, INK)));
+  m += butang(X[0], Y[3], 106, 92, T(0, 23, '0', 66, INK)) + butang(-1, Y[3], 228, 92, T(0, 18, 'GAJI', 54, '#fff'), GREEN);
+  m += butang(188, Y[0], 118, 92, T(-36, 15, '−', 56, INK) + kereta(16, 28, .145), YEL);
+  m += butang(188, Y[1], 118, 92, T(0, 12, '−PTPTN', 26, '#fff'), UNGU);
+  return m + butang(188, 231, 118, 206, T(0, 34, '=', 116, '#fff'), DARAH);
+}
+function lukis() {
+  let s = sinar(540, 1250, '#F0812B', '#F4923F') + tanah(1490, '#B9551A');
+  s += G(540, 1200, .97, kalkulator(), -2);
+  s += woman({ x: 140, y: 1548, s: .72, expr: 'surprised', look: [.9, -.3], sway: 6, front: [36, -96, 1], back: [-36, -96, -1], tilt: 4 }).svg;
+  s += man({ x: 922, y: 1548, s: .74, flip: true, expr: 'grin', shirt: '#2E8B7A', pants: '#2E8B7A', hat: 'songkok', sampin: true, front: [156, 112, 1], back: [-84, 30, 1], tilt: -3 }).svg;
+  s += pil(330, 'GAJI SEBULAN', 500);
+  s += tebal(455, 590, 'RM3,000', muat('RM3,000', 240, 760), '#fff') + tebal(540, 770, 'RUMAH BERAPA?', muat('RUMAH BERAPA?', 180, 930), YEL);
+  return s + jalur('JANGAN TEKA, JOM KIRA!') + nota('Anggaran sahaja. Kelulusan loan bergantung pada bank') + logo;
+}
+</script></body></html>
