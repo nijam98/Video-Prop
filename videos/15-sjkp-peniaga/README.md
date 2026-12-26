@@ -13,3 +13,5 @@ Sumber (disemak 24 Dis 2026):
 - Mohon di cawangan bank, bukan di pejabat SJKP: https://www.sjkp.com.my/soalan-lazim
 - "Peniaga pasar malam" tidak disebut khusus dalam sumber; kelayakan datang daripada kategori bekerja sendiri / pendapatan tidak tetap.
 - Income tax: sjkp.com.my menyenaraikan "Cukai Pendapatan/ Penyata KWSP Terkini" dan tidak menyebut SSM. Tiada sumber yang mengesahkan penyata bank + SSM sahaja memadai, jadi video guna ayat "masih boleh cuba" dan nota kecil bahawa bank mungkin minta dokumen lain.
+
+Cover TikTok: `node cover.js` -> `out/COVER-tiktok-sjkp.png` / `.jpg` (teks utama dalam potongan 3:4 grid profil).
