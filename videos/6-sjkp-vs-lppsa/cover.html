@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover LPPSA vs SJKP</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+html, body { margin: 0; background: #111; }
+#c { display: block; width: 1080px; height: 1920px; }
+</style></head><body>
+<svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>const FIT = [{ len: 1 }];</script><script src="rig.js"></script><script src="kit.js"></script>
+<script>
+// Cover TikTok: dua team tarik tali berebut rumah. LPPSA biru, SJKP merah (warna sama dengan video).
+// Semua yang penting berada dalam y 240 hingga 1680 (potongan 3:4 di grid profil).
+const MERAH = '#E8503E', BIRU = '#2F6FD0', DARAH = '#D62839';
+const tebal = (x, y, txt, sz, col, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot})">` +
+  [32, 24, 16, 8].map(d => T(0, d, txt, sz, INK, `stroke="${INK}" stroke-width="50" stroke-linejoin="round"`)).join('') +
+  T(0, 0, txt, sz, col, `stroke="${INK}" stroke-width="40" paint-order="stroke" stroke-linejoin="round"`) + `</g>`;
+const kotak = (w, h, bg, st, r, sw) => `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}" fill="${bg}" stroke="${st}" stroke-width="${sw}"/>`;
+const LANTAI = 1535, CX = 540, CY = 1290;
+let s = `<rect width="1080" height="1920" fill="${BIRU}"/><path d="M680,0 H1080 V1920 H400 Z" fill="${MERAH}"/>`;
+for (let i = 0; i < 24; i++) { const p = i * Math.PI / 12, q = p + .13; s += `<path d="M${CX},${CY} L${f(CX + Math.cos(p) * 1900)},${f(CY + Math.sin(p) * 1900)} L${f(CX + Math.cos(q) * 1900)},${f(CY + Math.sin(q) * 1900)} Z" fill="#fff" opacity=".09"/>`; }
+s += `<path d="M680,0 L400,1920" stroke="#fff" stroke-width="18"/><rect y="1455" width="1080" height="465" fill="${INK}" opacity=".3"/>`;
+// tajuk
+s += G(385, 332, 1, kotak(610, 114, '#fff', INK, 32, 12) + T(0, 23, 'PENJAWAT AWAM!', 64, DARAH), -3);
+
+s += tebal(445, 598, 'LPPSA', 236, '#fff', -3) + tebal(655, 822, 'SJKP?', 236, YEL, -3);
+let d = ''; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, r = i % 2 ? 92 : 138; d += `${i ? 'L' : 'M'}${f(Math.cos(a) * r)},${f(Math.sin(a) * r)} `; }
+s += G(168, 788, .86, `<path d="${d}Z" fill="#fff" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>${T(0, 36, 'VS', 104, INK)}`, -10);
+// rumah dan tali
+const S = .74, SUDUT = 11, tangan = { front: [172, 74, 1], back: [128, 92, 1] };
+s += house(CX, LANTAI, .84, '#2EB872');
+const L = woman({ x: 0, y: 0, s: S, expr: 'grin', look: [.8, 0], sway: -10, tilt: -4, ...tangan });
+const R = man({ x: 0, y: 0, s: S, flip: true, expr: 'grin', shirt: '#2E8B7A', pants: '#2E8B7A', hat: 'songkok', sampin: true, tilt: -4, ...tangan });
+const pusing = ([x, y], a) => { a *= Math.PI / 180; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; };
+const XL = 205, XR = 875, hl = pusing(L.hand(L.AF), -SUDUT), hr = pusing(R.hand, SUDUT);
+const a = [XL + hl[0], LANTAI + hl[1]], b = [XR + hr[0], LANTAI + hr[1]];
+const Bk = ik(-52, -359, -52 + tangan.back[0], -359 + tangan.back[1], 1), hl2 = pusing(L.hand(L.AB), -SUDUT), hr2 = pusing([-Bk.hx * S, Bk.hy * S], SUDUT);
+const a2 = [XL + hl2[0], LANTAI + hl2[1]], b2 = [XR + hr2[0], LANTAI + hr2[1]], IKAT = 1328;
+const ekor = ([x, y], k) => `${f(x)},${f(y)} Q${f(x - k * 46)},${f(y - 4)} ${f(x - k * 50)},${f(y + 92)}`;
+const tali = `M${ekor(a2, 1)} M${f(a2[0])},${f(a2[1])} L${f(a[0])},${f(a[1])} L${CX - 168},${IKAT} H${CX + 168} L${f(b[0])},${f(b[1])} L${ekor(b2, -1)}`;
+s += `<path d="${tali}" stroke="${INK}" stroke-width="30" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${tali}" stroke="#E2B56B" stroke-width="17" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${tali}" stroke="#A87A38" stroke-width="17" stroke-dasharray="5 15" fill="none"/>`;
+s += `<g transform="translate(${XL},${LANTAI}) rotate(${-SUDUT})">${L.svg}</g><g transform="translate(${XR},${LANTAI}) rotate(${SUDUT})">${R.svg}</g>`;
+// label team
+s += G(188, 985, 1, kotak(326, 84, BIRU, INK, 24, 10) + T(0, 17, 'TEAM LPPSA', 46, '#fff'), -4);
+s += G(900, 985, 1, kotak(300, 84, DARAH, INK, 24, 10) + T(0, 17, 'TEAM SJKP', 46, '#fff'), 4);
+s += G(540, 1596, 1, kotak(960, 128, YEL, INK, 34, 13) + T(0, 26, 'SILAP PILIH, MENYESAL!', 74, INK), -1.5);
+s += `<image href="logo.png" x="856" y="256" width="182" height="182"/>`;
+document.getElementById('c').innerHTML = s;
+</script></body></html>
