@@ -5,6 +5,8 @@ Gaya, watak, suara (Shahrul), logo The Haus Property dan CTA sama dengan `16-sjk
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.04 && python3 audio.py vo/final out/mix.wav
 node render.js video out/PREVIEW-sewa-atau-beli.mp4 out/mix.wav 1
 ```
+Cover TikTok: `node cover.js` -> `out/COVER-sewa-atau-beli.png` (susun atur sama dengan cover video 21).
+
 Fakta (disemak 24 Dis 2026):
 - Tempoh maksimum 35 tahun: https://www.bnm.gov.my/news/measures-to-further-promote-a-sound-and-sustainable-household-sector/
 - Harga MRTT/MRTA naik ikut umur dan risiko kesihatan: https://www.propertyguru.com.my/property-guides/the-complete-guide-to-mrta-mlta-mrtt-mltt-25012
