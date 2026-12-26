@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover: Refinance tu apa?</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+html, body { margin: 0; } #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #BFE6FF; font-family: 'Fredoka'; }
+#cover { position: absolute; inset: 0; } #logo { position: absolute; right: 44px; top: 250px; width: 172px; height: 172px; filter: drop-shadow(0 5px 6px rgba(0,0,0,.35)); }
+</style></head><body><div id="frame"><svg id="cover" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg><img id="logo" src="logo.png" alt="The Haus Property"></div>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script>
+<script>
+// Zon selamat grid profil (3:4) = y 240 hingga 1680
+MASA = 6;
+const tajuk = (y, txt, sz, col) => T(540, y, txt, sz, col, `stroke="${INK}" stroke-width="54" paint-order="stroke" stroke-linejoin="round"`) + T(540, y, txt, sz, col, `stroke="#fff" stroke-width="26" paint-order="stroke" stroke-linejoin="round"`);
+let s = `<g transform="translate(0,320)">${langit()}</g>`;
+s += Array.from({ length: 18 }, (_, i) => `<path d="M540,1120 L${540 + Math.cos(i * Math.PI / 9) * 1500},${1120 + Math.sin(i * Math.PI / 9) * 1500} L${540 + Math.cos(i * Math.PI / 9 + .16) * 1500},${1120 + Math.sin(i * Math.PI / 9 + .16) * 1500} Z" fill="#fff" opacity=".28"/>`).join('');
+s += `<rect x="-10" y="1500" width="1100" height="430" fill="#A9D67F"/><path d="M0,1500 H1080" stroke="${INK}" stroke-width="7"/>`;
+s += tapak(540, 1480, .98) + soal(540, 1085, 1, 380, -6);
+s += soal(165, 985, 1, 150, -16, BIRU) + soal(915, 985, 1, 150, 16, JINGGA);
+s += aiman({ x: 175, y: 1700, s: .92, expr: 'surprised', look: [.6, -.7], ...pening }) + mira({ x: 905, y: 1700, s: .9, flip: true, expr: 'surprised', look: [.6, -.7], ...pening });
+s += tajuk(612, 'REFINANCE', 178, INK) + tajuk(832, 'TU APA?', 232, DARAH);
+s += label(250, 338, 1, 'ILMU PROPERTY', INK, 40).replace('fill="#fff"', `fill="${YEL}"`);
+s += cop(540, 1562, 9, 0, 'RAMAI TAK FAHAM!', DARAH, 82, -3);
+s += `<g transform="translate(0,1800)"><rect width="1080" height="46" fill="#8E2B3A"/><path d="M0,5 H1080 M0,41 H1080" stroke="#F2C14E" stroke-width="4"/>` + Array.from({ length: 27 }, (_, i) => `<path d="M${20 + i * 40},10 l13,13 l-13,13 l-13,-13 Z" fill="#F2C14E"/>`).join('') + `</g>`;
+document.getElementById('cover').innerHTML = s;
+</script></body></html>
