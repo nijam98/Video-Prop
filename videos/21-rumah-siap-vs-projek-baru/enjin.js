@@ -2,8 +2,8 @@
 const $ = id => document.getElementById(id);
 const cache = {};
 function setHTML(id, html) { if (cache[id] !== html) { $(id).innerHTML = html; cache[id] = html; } }
-$('stage').style.background = '#FFE9A8';
-setHTML('tag', 'RUMAH SIAP VS PROJEK BARU' + (devicePixelRatio < 1 ? ' · PREVIEW' : ''));
+$('stage').style.background = '#BFE6FF';
+setHTML('tag', 'SUBSALE VS PROJEK BARU' + (devicePixelRatio < 1 ? ' · PREVIEW' : ''));
 { // jalur songket
   let s = `<rect width="1080" height="46" fill="#8E2B3A"/><path d="M0,5 H1080 M0,41 H1080" stroke="#F2C14E" stroke-width="4"/>`;
   for (let x = 20; x < 1080; x += 40) s += `<path d="M${x},10 l13,13 l-13,13 l-13,-13 Z" fill="#F2C14E"/><path d="M${x},18 l5,5 l-5,5 l-5,-5 Z" fill="#8E2B3A"/><circle cx="${x + 20}" cy="23" r="3.5" fill="#F2C14E"/>`;

@@ -1,9 +1,9 @@
-# Rumah siap vs projek baru (9:16)
+# Rumah subsale vs projek baru (9:16)
 
-Gaya gelanggang merah lawan biru, suara Shahrul, muzik, logo The Haus Property dan CTA (s11) sama dengan `20-lppsa-upgrade` (branch `claude/ecstatic-ride-e0e3ip`). Idea sahaja daripada video rujukan; skrip, contoh kiraan, watak dan jalan cerita ditulis semula (`lines.json`).
+Latar langit biru muda berawan sama dengan `18-refinance`. Suara Shahrul, muzik, logo The Haus Property dan CTA (s11) sama dengan `20-lppsa-upgrade` (branch `claude/ecstatic-ride-e0e3ip`). Idea sahaja daripada video rujukan; skrip, contoh kiraan, watak dan jalan cerita ditulis semula (`lines.json`).
 ```
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.04 && python3 audio.py vo/final out/mix.wav
-node render.js video out/FINAL-rumah-siap-vs-projek-baru.mp4 out/mix.wav 1
+node render.js video out/FINAL-rumah-subsale-vs-projek-baru.mp4 out/mix.wav 1
 ```
 Kiraan (4% setahun, 35 tahun, loan RM400,000):
 - Ansuran penuh RM1,771 sebulan (disebut ±RM1,800).
