@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms"><head><meta charset="utf-8"><title>Cover: SJKP 120%</title>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover: Apa itu SJKP?</title>
 <style>
 @font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
 html, body { margin: 0; background: #BFE6FF; }
@@ -18,12 +18,12 @@ const G0 = 1184, GY = 1052;                      // garisan tanah
 document.getElementById('c').innerHTML =
   `<rect width="1080" height="1920" fill="#A9D67F"/><rect width="1080" height="${GY}" fill="#BFE6FF"/><g transform="translate(0,${GY - G0})">${langit()}</g>` +
   awan(170, 150, 1.5) + awan(640, 90, 1) + awan(80, 700, 1.1) +
-  besar(425, 400, 'RUMAH RM300K', 104, INK, -3) + besar(540, 590, 'LOAN RM360K?!', 134, DARAH, -3) +
-  `<g transform="translate(790,1190) scale(.94)">${[0, 1, 2, 3, 4].map(i => bungkah(i % 2 ? 5 : -5, -i * 86, false)).join('')}${bungkah(0, -430, true, '+RM60,000')}</g>` +
-  rumahS(300, 1190, .95) +
-  G(300, 960, 1, kotak(400, 116, '#fff', INK, 26, 12) + T(0, 27, 'RM300,000', 72, DARAH), -4) +
-  perisai(540, 1465, 1.12, -4) +
+  besar(420, 420, 'APA ITU', 170, INK, -3) + besar(540, 690, 'SJKP?', 330, DARAH, -3) +
+  rumahS(540, 1300, 1.18) +
+  [[120, 1010, BIRU, -14], [960, 1010, JINGGA, 14]].map(([x, y, k, r]) => G(x, y, 1, T(0, 60, '?', 220, k, `stroke="#fff" stroke-width="30" paint-order="stroke" stroke-linejoin="round"`), r)).join('') +
+  perisai(540, 1430, .86, -3) +
   abg({ x: 190, y: 1665, s: .8, expr: 'surprised', look: [.7, -.6], ...pegang }) +
   kak({ x: 890, y: 1665, s: .8, flip: true, expr: 'surprised', look: [.7, -.6], ...pegang }) +
-  `<rect y="1740" width="1080" height="180" fill="#EFE7D7"/><rect y="1734" width="1080" height="7" fill="${INK}"/><g transform="translate(0,1741)"><rect width="1080" height="46" fill="#8E2B3A"/><path d="M0,5 H1080 M0,41 H1080" stroke="#F2C14E" stroke-width="4"/>${Array.from({ length: 27 }, (_, i) => `<path d="M${20 + i * 40},10 l13,13 l-13,13 l-13,-13 Z" fill="#F2C14E"/>`).join('')}</g><text x="540" y="1850" text-anchor="middle" font-size="34" font-weight="700" fill="#8A8178" font-family="${FONT}">SJKP MADANI. Tertakluk syarat skim dan kelulusan bank</text>`;
+  label(540, 1650, 1, 'SAYA TERANGKAN RINGKAS!', GREEN, 58) +
+  `<rect y="1740" width="1080" height="180" fill="#EFE7D7"/><rect y="1734" width="1080" height="7" fill="${INK}"/><g transform="translate(0,1741)"><rect width="1080" height="46" fill="#8E2B3A"/><path d="M0,5 H1080 M0,41 H1080" stroke="#F2C14E" stroke-width="4"/>${Array.from({ length: 27 }, (_, i) => `<path d="M${20 + i * 40},10 l13,13 l-13,13 l-13,-13 Z" fill="#F2C14E"/>`).join('')}</g><text x="540" y="1850" text-anchor="middle" font-size="34" font-weight="700" fill="#8A8178" font-family="${FONT}">Skim Jaminan Kredit Perumahan</text>`;
 </script></body></html>

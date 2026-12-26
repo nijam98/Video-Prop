@@ -111,22 +111,23 @@ def kira(t0, t1):
     t = t0
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 P = lambda s, *ks: [add(sfx, pop_sfx(), w(s, k) - .04, .26) for k in ks]
-# 1 hook: hentakan setiap bungkah duit, riser ke lebihan, muzik berhenti pada "Eh"
-add(sfx, boom(1.0), 0, .42); cop(w(1, 0), .9); cop(w(1, 3), .9); add(sfx, coin(), w(1, 3), .14); add(sfx, whoosh(.4), w(1, 4) - .2, .3)
-for k in range(5): cop(w(1, 4) + k * (w(1, 8) - w(1, 4)) / 4.6 + .16, .62)
-kira(w(1, 5), w(1, 8)); d = max(.35, w(1, 10) - w(1, 7)); add(sfx, riser(d), w(1, 10) - d, .3)
-add(sfx, boom(1.1), w(1, 10), .5); menang(w(1, 10) + .04)
-i0, i1 = int((w(1, 13) - .06) * SR), int((ST[1] - .02) * SR); music[i0:i1] *= .06
-add(sfx, scratch(.3), w(1, 13) - .3, .42); cop(w(1, 14), 1)
-# 2 jawapan SJKP
-menang(ST[1] + .05); cop(w(2, 3), 1); add(sfx, clang(690), w(2, 3), .18); cop(w(2, 5), .8)
-for k, n in zip((8, 9, 10, 11), (67, 71, 74, 79)): P(2, k); nada(n, w(2, k))
+# 1 hook: jubin terbuka S-J-K-P, kemudian "secara ringkas"
+add(sfx, boom(1.0), 0, .4); add(sfx, riser(w(1, 2)), 0, .26)
+for k, n in enumerate((67, 71, 74, 79)): cop(w(1, 2) + .06 + k * .22, .85); nada(n, w(1, 2) + .06 + k * .22, .2)
+add(sfx, whoosh(.35), w(1, 3) - .2, .3); P(1, 3); cop(w(1, 4), .7)
+for k in range(5): add(sfx, tik(1300 if k % 2 else 1000), w(1, 5) + k * .1, .22)
+cop(w(1, 6), 1); menang(w(1, 6) + .05)
+# 2 maksud SJKP
+cop(ST[1] + .06, .9); add(sfx, clang(690), ST[1] + .06, .18)
+for k, n in zip((2, 3, 4, 5), (67, 71, 74, 79)): P(2, k); nada(n, w(2, k))
+cop(w(2, 6), .9); add(sfx, clang(520), w(2, 7), .2); add(sfx, whoosh(.35), w(2, 9) - .15, .24); cop(w(2, 12), 1); menang(w(2, 13))
 # 3 duit bank, kerajaan jamin
 P(3, 0); add(sfx, whoosh(.5), w(3, 2), .22); add(sfx, coin(), w(3, 3), .13); cop(w(3, 5), .8); cop(w(3, 7), .9); add(sfx, clang(520), w(3, 9), .24); cop(w(3, 9), .9); P(3, 13); menang(w(3, 15))
-# 4 kiraan 120%
-kira(ST[3] + .05, w(4, 3) - .1)
-for k in range(5): cop(w(4, 3) + k * .13 + .16, .5)
-P(4, 5, 7); add(sfx, riser(max(.35, w(4, 10) - w(4, 7))), w(4, 7), .2); cop(w(4, 10), 1); cop(w(4, 12), .9); add(sfx, chaching(), w(4, 12) + .05, .15)
+# 4 loan sampai 120%
+cop(w(4, 0), .8)
+for k in range(5): cop(w(4, 2) + k * .13 + .16, .55)
+d = max(.35, w(4, 7) - w(4, 4)); add(sfx, riser(d), w(4, 7) - d, .3); add(sfx, boom(1.0), w(4, 7), .45); menang(w(4, 8))
+P(4, 9); cop(w(4, 11), .7); P(4, 12); cop(w(4, 16), .9); add(sfx, chaching(), w(4, 16) + .05, .15)
 # 5 empat jenis kos
 cop(w(5, 1), .8)
 for k, n in zip((2, 3, 5, 9), (67, 71, 74, 79)): cop(w(5, k), .6); nada(n, w(5, k))
@@ -138,8 +139,8 @@ add(sfx, krek(.3), ST[6] + .05, .22); cop(w(7, 2), .8); add(sfx, scratch(.24), w
 # 8 ansuran naik
 add(sfx, buzzer(.3), w(8, 1), .12); cop(w(8, 1), .8); P(8, 2); kira(w(8, 3), w(8, 6)); cop(w(8, 4), .8); add(sfx, boom(.8), w(8, 6), .34); P(8, 7); add(sfx, ding(), w(8, 9), .2); add(sfx, buzzer(.25), w(8, 12), .12); cop(w(8, 12), .8)
 # 9 komen
-kira(w(9, 3), w(9, 6)); cop(w(9, 6), .9); add(sfx, chaching(), w(9, 6) + .05, .14); add(sfx, clang(520), w(9, 8), .3, -.5); add(sfx, clang(690), w(9, 12), .3, .5); cop(w(9, 13), .9)
-for i in range(3): add(sfx, loceng(), w(9, 13) + .15 + i * .18, .13)
+cop(w(9, 3), .9); add(sfx, chaching(), w(9, 3) + .05, .14); add(sfx, clang(520), w(9, 7), .3, -.5); add(sfx, clang(690), w(9, 11), .3, .5); cop(w(9, 12), .9)
+for i in range(3): add(sfx, loceng(), w(9, 12) + .15 + i * .18, .13)
 # 10 bio + follow
 add(sfx, whoosh(.35), ST[9], .16); add(sfx, tik(), w(10, 4) + .12, .5); menang(w(10, 4) + .15); add(sfx, tik(), w(10, 9) + .12, .5); add(sfx, pop_sfx(), w(10, 9) + .12, .3); menang(w(10, 9) + .15)
 
