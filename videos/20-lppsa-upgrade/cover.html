@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover LPPSA dah upgrade</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+html, body { margin: 0; background: #111; }
+#c { display: block; width: 1080px; height: 1920px; }
+</style></head><body>
+<svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script>
+<script>
+// Cover TikTok. Semua yang penting berada dalam y 240 hingga 1680 (potongan 3:4 di grid profil).
+const tebal = (x, y, txt, sz, col, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot})">` +
+  T(0, 14, txt, sz, INK, `stroke="${INK}" stroke-width="46" stroke-linejoin="round"`) + T(0, 0, txt, sz, col, `stroke="${INK}" stroke-width="34" paint-order="stroke" stroke-linejoin="round"`) + `</g>`;
+let s = `<rect width="1080" height="1920" fill="${MERAH}"/><path d="M690,0 H1080 V1920 H390 Z" fill="${BIRU}"/>`;
+for (let i = 0; i < 24; i++) { const p = i * Math.PI / 12; s += `<path d="M540,1010 L${f(540 + Math.cos(p) * 1700)},${f(1010 + Math.sin(p) * 1700)} L${f(540 + Math.cos(p + .13) * 1700)},${f(1010 + Math.sin(p + .13) * 1700)} Z" fill="#fff" opacity=".09"/>`; }
+s += `<path d="M690,0 L390,1920" stroke="#fff" stroke-width="18"/><rect y="1395" width="1080" height="525" fill="${INK}" opacity=".3"/>`;
+s += G(400, 330, 1, kotak(640, 118, '#fff', INK, 32, 12) + T(0, 24, 'PENJAWAT AWAM!', 66, DARAH), -3);
+s += tebal(525, 685, 'LPPSA', 290, '#fff', -3) + tebal(540, 855, 'DAH UPGRADE!', 130, YEL, -3);
+s += '<g transform="translate(0,-105)">';
+s += rumahN(375, 1480, .74, '1', '#4C8FD6', BIRU);
+s += rumahN(705, 1480, .74, '2', '#2EB872', GREEN);
+s += bakiLoan(375, 1430, .88, .35, 'belum habis') + G(705, 1375, .95, `<circle r="98" fill="#2EB872" stroke="${INK}" stroke-width="13"/><path d="M-44,4 L-12,38 L48,-36" stroke="#fff" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+s += puan({ x: 135, y: 1640, s: .8, expr: 'grin', look: [.5, -.6], sway: 8, front: [112, -112, 1], back: [-96, -118, -1], tilt: 4 });
+s += encik({ x: 945, y: 1640, s: .8, flip: true, expr: 'grin', look: [.5, -.6], front: [112, -112, 1], back: [-96, -118, -1], tilt: 4 });
+s += G(540, 1595, 1, kotak(900, 150, YEL, INK, 36, 15) + T(0, 32, 'RUMAH KE-2 BOLEH!', 86, INK), -2);
+s += '</g>';
+s += `<image href="logo.png" x="862" y="246" width="180" height="180"/>`;
+document.getElementById('c').innerHTML = s;
+</script></body></html>

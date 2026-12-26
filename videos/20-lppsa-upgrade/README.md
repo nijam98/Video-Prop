@@ -4,6 +4,7 @@ Gaya, watak, muzik dan suara (Shahrul) sama dengan `6-sjkp-vs-lppsa` (branch `cl
 ```
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.04 && python3 audio.py vo/final out/mix.wav
 node render.js video out/FINAL-lppsa-upgrade.mp4 out/mix.wav 1
+node cover.js out/COVER-lppsa-upgrade.png          # cover TikTok; teks dalam kawasan 3:4 grid profil
 ```
 Fakta (disemak 25 Dis 2026):
 - Had kelayakan sehingga RM1 juta dan pembiayaan kedua tanpa selesaikan yang pertama, berkuat kuasa 4 Okt 2026: Notis Makluman LPPSA 25 Sept 2026 (dipaparkan dalam video rujukan).
