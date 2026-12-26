@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster beli rumah cash</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Pegawai gergasi mengintai rumah dan duit melalui kanta; pembeli terkejut.
+function lukis() {
+  let s = sinar(540, 1200, '#3A3D4A', '#4A4E5E');
+  s += pegawai({ x: 500, y: 2060, s: 1.72, shirt: '#6C7FA8', expr: 'angry', look: [.7, .9], back: [-70, 150, 1], front: [164, -56, -1] });
+  s += tanah(1490, '#1E2029');
+  for (const [x, y, r] of [[985, 1010, 20], [70, 1190, 14], [1000, 1215, -16]]) s += bill(x, y, 165, r, 1);
+  s += rumahS(500, 1490, .52) + mata(665, 1140, .72, .1, .85, 1);
+  s += abg({ x: 165, y: 1560, s: .66, expr: 'surprised', look: [.7, -.7], ...pegang }) + kak({ x: 925, y: 1560, s: .62, flip: true, expr: 'surprised', look: [.7, -.7], ...pegang });
+  s += plat(200, 1010, 'RM500,000', GREEN, 330, -4);
+  s += pil(330, 'JANGAN SOROK!', 500);
+  s += tebal(480, 575, 'BELI RUMAH', muat('BELI RUMAH', 200, 790), '#fff') + tebal(540, 800, 'CASH?', muat('CASH?', 270, 860), YEL);
+  return s + jalur('LHDN BOLEH TAHU!') + nota('Maklumat umum sahaja, bukan nasihat cukai') + logo;
+}
+</script></body></html>
