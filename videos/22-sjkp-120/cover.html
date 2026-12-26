@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover: SJKP 120%</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+html, body { margin: 0; background: #BFE6FF; }
+#c { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+#logo { position: absolute; right: 34px; top: 262px; width: 168px; height: 168px; filter: drop-shadow(0 5px 6px rgba(0,0,0,.35)); }
+</style></head><body>
+<svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<img id="logo" src="logo.png" alt="The Haus Property">
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script>
+<script>
+// Cover TikTok 1080x1920. Semua isi penting dalam y 240-1680 supaya selamat bila grid profil potong 3:4.
+const besar = (x, y, txt, sz, col, rot) => { const a = `font-family="${FONT}" font-weight="700" font-size="${sz}" text-anchor="middle" stroke-linejoin="round"`;
+  return `<g transform="translate(${x},${y}) rotate(${rot})"><text y="12" ${a} fill="${INK}" stroke="${INK}" stroke-width="50">${txt}</text><text ${a} fill="${INK}" stroke="${INK}" stroke-width="50">${txt}</text><text ${a} fill="#fff" stroke="#fff" stroke-width="26">${txt}</text><text ${a} fill="${col}">${txt}</text></g>`; };
+MASA = 1.2;
+const G0 = 1184, GY = 1052;                      // garisan tanah
+document.getElementById('c').innerHTML =
+  `<rect width="1080" height="1920" fill="#A9D67F"/><rect width="1080" height="${GY}" fill="#BFE6FF"/><g transform="translate(0,${GY - G0})">${langit()}</g>` +
+  awan(170, 150, 1.5) + awan(640, 90, 1) + awan(80, 700, 1.1) +
+  besar(425, 400, 'RUMAH RM300K', 104, INK, -3) + besar(540, 590, 'LOAN RM360K?!', 134, DARAH, -3) +
+  `<g transform="translate(790,1190) scale(.94)">${[0, 1, 2, 3, 4].map(i => bungkah(i % 2 ? 5 : -5, -i * 86, false)).join('')}${bungkah(0, -430, true, '+RM60,000')}</g>` +
+  rumahS(300, 1190, .95) +
+  G(300, 960, 1, kotak(400, 116, '#fff', INK, 26, 12) + T(0, 27, 'RM300,000', 72, DARAH), -4) +
+  perisai(540, 1465, 1.12, -4) +
+  abg({ x: 190, y: 1665, s: .8, expr: 'surprised', look: [.7, -.6], ...pegang }) +
+  kak({ x: 890, y: 1665, s: .8, flip: true, expr: 'surprised', look: [.7, -.6], ...pegang }) +
+  `<rect y="1740" width="1080" height="180" fill="#EFE7D7"/><rect y="1734" width="1080" height="7" fill="${INK}"/><g transform="translate(0,1741)"><rect width="1080" height="46" fill="#8E2B3A"/><path d="M0,5 H1080 M0,41 H1080" stroke="#F2C14E" stroke-width="4"/>${Array.from({ length: 27 }, (_, i) => `<path d="M${20 + i * 40},10 l13,13 l-13,13 l-13,-13 Z" fill="#F2C14E"/>`).join('')}</g><text x="540" y="1850" text-anchor="middle" font-size="34" font-weight="700" fill="#8A8178" font-family="${FONT}">SJKP MADANI. Tertakluk syarat skim dan kelulusan bank</text>`;
+</script></body></html>
