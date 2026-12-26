@@ -128,7 +128,7 @@ cop(w(4, 16), .9); menang(w(4, 17))
 # 5 tunggu + risiko
 t = ST[4] + .1
 while t < w(5, 8) - .1: add(sfx, tik(1300 if int((t - ST[4]) * 4) % 2 else 1000), t, .2); t += .25
-cop(w(5, 2), .7); cop(w(5, 4), .9); add(sfx, guruh(), w(5, 8), .4); cop(w(5, 10), .8); add(sfx, buzzer(.3), w(5, 10), .11); cop(w(5, 12), .8); add(sfx, boom(1.0), w(5, 14), .45); sebak(w(5, 14))
+cop(w(5, 2), .7); cop(w(5, 6), .9); add(sfx, guruh(), w(5, 8), .4); cop(w(5, 10), .8); add(sfx, buzzer(.3), w(5, 10), .11); cop(w(5, 12), .8); add(sfx, boom(1.0), w(5, 14), .45); sebak(w(5, 14))
 # 6 kira rumah siap
 kira(ST[5] + .1, w(6, 2) - .1); P(6, 2); kira(w(6, 3), w(6, 5)); cop(w(6, 6), .8); kira(w(6, 8), w(6, 9) + .2); kira(w(6, 13), w(6, 15)); cop(w(6, 15), 1); add(sfx, chaching(), w(6, 15) + .05, .13)
 # 7 kira projek baru

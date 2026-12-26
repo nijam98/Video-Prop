@@ -23,22 +23,30 @@ const abg = o => man({ shirt: JINGGA, pants: '#4A5A6A', ...o }).svg;            
 const kak = o => siti(o);                                                                // biru: projek baru
 const pemaju = o => man({ shirt: '#4C8FD6', pants: '#3B4252', hat: true, ...o }).svg;
 const kadHarga = (x, y, p, atas, bawah, col, w = 900, rot = 0) => G(x, y, p, kotak(w, 158, '#fff', INK, 30, 12) + `<text x="${-w / 2 + 44}" y="21" font-size="58" font-weight="700" fill="${INK}" font-family="${FONT}">${atas}</text><text x="${w / 2 - 44}" y="27" text-anchor="end" font-size="78" font-weight="700" fill="${col}" font-family="${FONT}">${bawah}</text>`, rot);
-// Menara projek; q = 0..1 siap, tapak di (x, y). Tingkat belum siap = rangka tiang + kren
-function menara(x, y, s, q, t, o = {}) {
-  const n = 7, H = 78, siap = q * n, mati = o.mati;
+// Projek landed: teres 2 tingkat, dua unit. q = 0..1 siap, tapak di (x, y). <.25 tiang bawah, <.6 dinding bawah + tiang atas, <.9 dinding atas + kekuda bumbung, selebihnya siap
+function landed(x, y, s, q, t, o = {}) {
+  const Y1 = -204, Y2 = -374, siap = q >= .9, bata = '#DE9A78';
+  const tiang = (a, b) => [-240, -122, 0, 122, 240].map(X => `<path d="M${X},${a} V${b}" stroke="${INK}" stroke-width="24"/><path d="M${X},${a} V${b}" stroke="#C9C1B4" stroke-width="10"/>`).join('') + `<path d="M-254,${b} H254" stroke="${INK}" stroke-width="26"/><path d="M-249,${b} H249" stroke="#C9C1B4" stroke-width="12"/>`;
+  const dinding = (a, b) => {
+    let d = `<rect x="-246" y="${b}" width="492" height="${a - b}" fill="${siap ? '#FFFDF6' : bata}" stroke="${INK}" stroke-width="10"/>`;
+    if (!siap) for (let i = 1; i < 6; i++) { const v = b + i * (a - b) / 6; d += `<path d="M-240,${f(v)} H240" stroke="#B9724F" stroke-width="4"/>`; for (let k = 0; k < 8; k++) d += `<path d="M${-225 + k * 62 + (i % 2) * 30},${f(v)} v${f(-(a - b) / 6)}" stroke="#B9724F" stroke-width="4"/>`; }
+    return d + `<path d="M0,${b} V${a}" stroke="${INK}" stroke-width="9"/>`;
+  };
+  const tingkap = (X, Y, w, h) => `<rect x="${X - w / 2}" y="${Y}" width="${w}" height="${h}" rx="5" fill="${siap ? '#BFE6FF' : '#4A4452'}" stroke="${INK}" stroke-width="8"/>` + (siap ? `<path d="M${X},${Y} v${h} M${X - w / 2},${Y + h / 2} h${w}" stroke="${INK}" stroke-width="5"/>` : '');
   let g = '';
-  if (q < .999) {                                                                       // kren
-    const a = mati ? 0 : Math.sin(t * 1.6) * 60, top = -n * H - 190;
-    g += `<path d="M205,0 V${top}" stroke="${INK}" stroke-width="34"/><path d="M205,0 V${top}" stroke="${YEL}" stroke-width="18"/><path d="M-190,${top + 26} H290" stroke="${INK}" stroke-width="34" stroke-linecap="round"/><path d="M-190,${top + 26} H290" stroke="${YEL}" stroke-width="18" stroke-linecap="round"/><rect x="246" y="${top + 30}" width="62" height="56" rx="8" fill="#8A8178" stroke="${INK}" stroke-width="9"/><path d="M${f(-60 + a)},${top + 40} V${top + 120}" stroke="${INK}" stroke-width="7"/><rect x="${f(-100 + a)}" y="${top + 118}" width="80" height="34" rx="6" fill="${MERAH}" stroke="${INK}" stroke-width="8"/>`;
-  }
-  for (let i = 0; i < n; i++) {
-    const Y = -(i + 1) * H - 40, k = clamp(siap - i);
-    if (k > .5) g += `<rect x="-150" y="${Y}" width="300" height="${H}" fill="#8FC1F2" stroke="${INK}" stroke-width="9"/>` + [-96, 0, 96].map(X => `<rect x="${X - 31}" y="${Y + 14}" width="62" height="44" rx="5" fill="#E3F2FA" stroke="${INK}" stroke-width="6"/>`).join('');
-    else if (i < siap + 2.2) g += [-140, -47, 47, 140].map(X => `<path d="M${X},${Y} V${Y + H}" stroke="${INK}" stroke-width="22"/><path d="M${X},${Y} V${Y + H}" stroke="#C9C1B4" stroke-width="9"/>`).join('') + `<path d="M-156,${Y} H156" stroke="${INK}" stroke-width="22"/><path d="M-152,${Y} H152" stroke="#C9C1B4" stroke-width="9"/>`;
-  }
-  if (q > .999) g += `<rect x="-172" y="${-n * H - 72}" width="344" height="36" rx="8" fill="${BIRU}" stroke="${INK}" stroke-width="9"/>`;
-  g += `<rect x="-172" y="-44" width="344" height="44" fill="#E9E3D6" stroke="${INK}" stroke-width="9"/><rect x="-36" y="-40" width="72" height="40" fill="#B57B4B" stroke="${INK}" stroke-width="7"/>`;
-  return `<g ${mati ? 'style="filter:grayscale(.85) brightness(.86)"' : ''} transform="translate(${f(x)},${f(y)}) scale(${f(s * 1000) / 1000})">${g}</g>`;
+  if (!siap) for (const X of [-292, 292]) g += [[X - 20], [X + 20]].map(([k]) => `<path d="M${k},0 V${q < .25 ? -300 : -430}" stroke="${INK}" stroke-width="16"/><path d="M${k},0 V${q < .25 ? -300 : -430}" stroke="${YEL}" stroke-width="7"/>`).join('') + (q < .25 ? [-90, -190, -280] : [-90, -190, -290, -400]).map(v => `<path d="M${X - 34},${v} H${X + 34}" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M${X - 32},${v} H${X + 32}" stroke="${JINGGA}" stroke-width="8" stroke-linecap="round"/>`).join('');
+  if (q >= .6) {                                                                        // bumbung
+    if (siap) g += [-125, 125].map(X => `<path d="M${X - 140},${Y2 + 4} L${X},${Y2 - 112} L${X + 140},${Y2 + 4} Z" fill="${BIRU}" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>`).join('');
+    else g += [-125, 125].map(X => `<path d="M${X - 128},${Y2} L${X},${Y2 - 106} L${X + 128},${Y2} M${X},${Y2 - 106} V${Y2} M${X - 64},${Y2 - 53} L${X},${Y2} L${X + 64},${Y2 - 53}" stroke="${INK}" stroke-width="20" fill="none" stroke-linejoin="round"/><path d="M${X - 128},${Y2} L${X},${Y2 - 106} L${X + 128},${Y2} M${X},${Y2 - 106} V${Y2} M${X - 64},${Y2 - 53} L${X},${Y2} L${X + 64},${Y2 - 53}" stroke="#C99A5B" stroke-width="8" fill="none" stroke-linejoin="round"/>`).join('');
+    g += dinding(Y1, Y2) + [-182, -66, 66, 182].map(X => tingkap(X, Y2 + 44, 76, 84)).join('');
+  } else if (q >= .25) g += tiang(Y1, Y2);
+  if (q >= .25) {
+    g += dinding(-20, Y1);
+    for (const k of [-1, 1]) g += (siap ? `<rect x="${k * 178 - 34}" y="-148" width="68" height="128" rx="5" fill="#B57B4B" stroke="${INK}" stroke-width="8"/><circle cx="${k * 178 + 18}" cy="-82" r="6" fill="${YEL}"/>` : `<rect x="${k * 178 - 34}" y="-148" width="68" height="128" fill="#4A4452" stroke="${INK}" stroke-width="8"/>`) + tingkap(k * 72, -150, 92, 78);
+    if (siap) g += `<path d="M-262,${Y1} H262" stroke="${INK}" stroke-width="28" stroke-linecap="round"/><path d="M-262,${Y1} H262" stroke="${BIRU}" stroke-width="12" stroke-linecap="round"/>`;
+  } else g += tiang(-20, Y1);
+  g += `<rect x="-268" y="-24" width="536" height="28" rx="6" fill="#E9E3D6" stroke="${INK}" stroke-width="9"/>`;
+  return `<g ${o.mati ? 'style="filter:grayscale(.85) brightness(.86)"' : ''} transform="translate(${f(x)},${f(y)}) scale(${f(s * 1000) / 1000})">${g}</g>`;
 }
 const rumahS = (x, y, s, p = 1) => p <= 0 ? '' : `<g transform="translate(${f(x)},${f(y)}) scale(${f(p * 1000) / 1000})">${house(0, 0, s, '#E8503E')}</g>`;
 const kadIkon = (x, y, p, txt, ikon, rot = 0) => G(x, y, p, kotak(290, 270, '#fff', INK, 34, 12) + `<g transform="translate(0,-34)">${ikon}</g>` + T(0, 104, txt, 50, INK), rot);
@@ -59,7 +67,7 @@ function s1(t, w) {                          // hook: rumah subsale lawan projek
   let s = split(t);
   if (t < rs - .1) s += G(540, 1060, 1 + .1 * punch(t, w(2)) + .1 * punch(t, pt), house(0, 0, 1.35, '#E8503E'), Math.sin(t * 7) * 2) + burst(540, 760, t, .04, YEL, 340, 22) + cop(540, 1130, t, pt, 'PERTAMA?', DARAH, 104, -4);
   s += jatuh(t, rs, 280, 900, rumahS(280, 900, .8)) + label(290, 965, pop(t, rs + .1, .2), 'RUMAH SUBSALE', MERAH, 44);
-  s += jatuh(t, pb, 790, 900, menara(780, 900, .68, .5, t)) + label(790, 965, pop(t, pb + .1, .2), 'PROJEK BARU', BIRU, 44);
+  s += jatuh(t, pb, 790, 900, landed(815, 900, .56, .7, t)) + label(790, 965, pop(t, pb + .1, .2), 'PROJEK BARU', BIRU, 44);
   s += vs(540, 690, pop(t, ke - .04, .22) * .9, t) + burst(540, 690, t, ke, YEL, 200, 18);
   const k = seg(t, rs - .3, rs), g = o => takut ? { ...pegang, tilt: goyang(t + o) } : tunjuk(t, o), e = takut ? 'surprised' : 'grin';
   s += abg({ x: 150, y: 1366 + (takut ? shake(t, sl, 16) : hop(t, 11, 18)), s: lerp(.72, .5, k), expr: t > mg ? 'sad' : e, look: [.6, -.7], ...g(0) }) + kak({ x: 930, y: 1366 + (takut ? shake(t, sl, 16) : hop(t + .15, 11, 18)), s: lerp(.7, .5, k), flip: true, expr: t > mg ? 'sad' : e, look: [.6, -.7], ...g(.1) });
@@ -104,7 +112,7 @@ function s4(t, w) {                          // kelebihan projek baru
   const br = w(1), sm = w(2), pr = w(7), gm = w(9), pc = w(10), rs = w(11), pm = w(12), bk = w(14), dua = w(16), rosak = t > rs - .06;
   let s = langit();
   if (!rosak) {
-    s += menara(540, 1184, .92 * pop(t, .02, .24) * (1 + .06 * punch(t, br)), 1, t) + burst(540, 900, t, br, YEL, 330, 22) + [[330, 760], [760, 800], [350, 1010], [735, 1060]].map(([x, y], i) => t > sm ? star(x, y, 46 * (1 + .35 * Math.sin(t * 9 + i * 1.7)), '#FFD84D') : '').join('');
+    s += landed(540, 1184, 1.12 * pop(t, .02, .24) * (1 + .06 * punch(t, br)), 1, t) + burst(540, 900, t, br, YEL, 330, 22) + [[225, 700], [860, 690], [330, 640], [760, 625]].map(([x, y], i) => t > sm ? star(x, y, 46 * (1 + .35 * Math.sin(t * 9 + i * 1.7)), '#FFD84D') : '').join('');
     s += t < pr - .1 ? cop(540, 500, t, sm, 'SEMUA BARU!', BIRU, 104, -3) : kadHarga(540, 470, pop(t, pr - .06, .22) * (1 + .05 * punch(t, gm)), 'Kos guaman', t > pc - .05 ? 'PERCUMA*' : 'RM ?', GREEN) + burst(540, 470, t, pc, YEL, 440, 22) + confetti(t, pc, 50, 540, 700);
   } else {
     s += `<rect x="190" y="430" width="700" height="750" rx="18" fill="#FFF6E3" stroke="${INK}" stroke-width="13"/><path d="M190,1120 H890" stroke="${INK}" stroke-width="9"/>` + windowSvg(260, 500, 210, 250);
@@ -119,16 +127,16 @@ function s4(t, w) {                          // kelebihan projek baru
   return s;
 }
 function s5(t, w) {                          // kena tunggu + risiko
-  const sb = w(2), tg = w(3), dua = w(4), tiga = w(6), dan = w(8), rk = w(10), lb = w(12), tb = w(14), gelap = t > dan - .05;
+  const sb = w(2), tg = w(3), dua = w(6), tiga = w(7), dan = w(8), rk = w(10), lb = w(12), tb = w(14), gelap = t > dan - .05;
   let s = gelap ? malam(t) : langit();
   if (!gelap) {
-    s += menara(720, 1184, .92, .12 + .3 * seg(t, tg, dan), t);
-    s += jamD(330, 700, 1.05 * pop(t, .03, .24) * (1 + .06 * punch(t, sb)), t * 420) + burst(330, 700, t, sb, YEL, 260, 20);
-    s += t > dua - .1 ? cop(540, 1060, t, dua, '2 - 3 TAHUN', DARAH, 84, -3) + burst(540, 1050, t, tiga, YEL, 430, 22) : t > tg - .05 ? cop(330, 1050, t, tg, 'TUNGGU', BIRU, 92, -3) : '';
+    s += landed(610, 1184, .84, .12 + .6 * seg(t, tg - .4, dan), t);
+    s += jamD(540, 500, .78 * pop(t, .03, .24) * (1 + .06 * punch(t, sb)), t * 420) + burst(540, 500, t, sb, YEL, 260, 20);
+    s += t > dua - .1 ? cop(540, 1262, t, dua, '± 2 TAHUN*', DARAH, 84, -3) + burst(540, 1262, t, tiga, YEL, 430, 22) : t > tg - .05 ? cop(540, 1262, t, tg, 'TUNGGU', BIRU, 84, -3) : '';
   } else {
-    s += menara(540, 1184, .98, .5, 0, { mati: 1 }) + (t < lb ? amaran(540, 830, 1.1 * pop(t, rk - .06, .22) * (1 + .05 * Math.sin(t * 14)), Math.sin(t * 14) * 4) + burst(540, 830, t, rk, YEL, 300, 22) : '');
-    if (t > lb - .1 && t < tb - .06) s += cop(540, 830, t, lb, 'LAMBAT!', JINGGA, 140, 4);
-    if (t > tb - .06) s += G(540, 830, 1 + .5 * (1 - easeOut(seg(t, tb, tb + .16))), kotak(900, 190, YEL, INK, 20, 14) + `<path d="M-440,-70 h880 M-440,70 h880" stroke="${INK}" stroke-width="22" stroke-dasharray="44 30"/>` + T(0, 34, 'TERBENGKALAI', 100, DARAH), -6) + burst(540, 830, t, tb, DARAH, 420, 22);
+    s += landed(540, 1184, 1.12, .5, 0, { mati: 1 }) + (t < lb ? amaran(540, 545, .78 * pop(t, rk - .06, .22) * (1 + .05 * Math.sin(t * 14)), Math.sin(t * 14) * 4) + burst(540, 545, t, rk, YEL, 300, 22) : '');
+    if (t > lb - .1 && t < tb - .06) s += cop(540, 545, t, lb, 'LAMBAT!', JINGGA, 130, 4);
+    if (t > tb - .06) s += G(540, 545, 1 + .5 * (1 - easeOut(seg(t, tb, tb + .16))), kotak(900, 190, YEL, INK, 20, 14) + `<path d="M-440,-70 h880 M-440,70 h880" stroke="${INK}" stroke-width="22" stroke-dasharray="44 30"/>` + T(0, 34, 'TERBENGKALAI', 100, DARAH), -6) + burst(540, 545, t, tb, DARAH, 420, 22);
   }
   const e = gelap ? 'surprised' : 'tired', g = gelap ? pegang : { front: [60, -120, -1], back: [-40, 60, 1] };
   s += abg({ x: 130, y: 1366 + shake(t, tb, 16), s: .6, expr: e, look: [.7, -.6], ...g, tilt: goyang(t * .6) }) + kak({ x: 950, y: 1366 + shake(t, tb, 16), s: .6, flip: true, expr: e, look: [.7, -.6], ...g, tilt: goyang(t * .6 + 1) });
@@ -155,7 +163,7 @@ function s7(t, w) {                          // projek baru: faedah ikut peringk
   let s = langit();
   s += kadHarga(540, 448, 1, 'Loan', rm(400000), DARAH);
   s += barBank(540, 636, pop(t, bk - .05, .22) * (1 + .05 * punch(t, sp)), t < bk ? 0 : q, BIRU);
-  s += menara(540, 1184, .46 * (1 + .3 * (1 - seg(t, bk - .2, bk))) * (1 + .05 * punch(t, br)), q, t) + label(540, 1245, pop(t, .05, .2), 'PROJEK BARU', BIRU, 54) + burst(540, 1000, t, br, YEL, 240, 18);
+  s += landed(540, 1184, .46 * (1 + .3 * (1 - seg(t, bk - .2, bk))) * (1 + .05 * punch(t, br)), q, t) + label(540, 1245, pop(t, .05, .2), 'PROJEK BARU', BIRU, 54) + burst(540, 1000, t, br, YEL, 240, 18);
   if (t > fd - .1) s += hargaBesar(540, 862, .8 * pop(t, fd - .06, .22) * (1 + .07 * punch(t, b)), t < a - .1 ? 'FAEDAH' : '±' + rm(Math.round(700 * easeOut(seg(t, a - .1, b)) / 10) * 10), BIRU, 'SEBULAN*') + burst(540, 835, t, b, YEL, 420, 22);
   const on = t > nm;
   s += abg({ x: 150, y: 1366 + hop(t, 11, on ? 26 : 12), s: .55, expr: on ? 'confident' : 'grin', look: [.6, -.8], ...tunjuk(t) }) + kak({ x: 930, y: 1366 + hop(t + .15, 11, on ? 26 : 12), s: .55, flip: true, expr: 'grin', look: [.6, -.8], ...(on ? cheer(t, 13) : tunjuk(t, .4)) });
@@ -186,7 +194,7 @@ function s9(t, w) {                          // cara pilih
   s += kd(290, 470, .86 * pop(t, w(1) - .06, .22) * (1 + .06 * punch(t, my)), 'TENGAH', 'MENYEWA?', MERAH, -3) + burst(272, 460, t, my, YEL, 250, 18);
   s += rumahS(285, 985, .74, pop(t, rs - .05, .24) * kiri) + label(285, 1046, pop(t, si - .05, .2), 'RUMAH SUBSALE', MERAH, 40) + betul(425, 735, pop(t, si + .05, .22), 78) + burst(270, 850, t, si, YEL, 250, 20);
   s += kd(790, 470, .86 * pop(t, dk - .06, .22) * (1 + .06 * punch(t, ma)), 'DUDUK DENGAN', 'MAK AYAH?', BIRU, 3) + tolak(790, 612, .74 * pop(t, w(11) - .05, .2) * (1 + .06 * punch(t, tg)), 'BOLEH TUNGGU', GREEN, -2) + burst(808, 460, t, ma, YEL, 250, 18);
-  s += G(790, 985, pop(t, pb - .05, .24) * kanan, menara(0, 0, .4, .7, t)) + label(790, 1046, pop(t, pb + .1, .2), 'PROJEK BARU', BIRU, 40) + betul(935, 800, pop(t, ok - .05, .22), 78) + burst(812, 850, t, ok, YEL, 250, 20) + confetti(t, ok, 50, 540, 760);
+  s += G(790, 985, pop(t, pb - .05, .24) * kanan, landed(0, 0, .52, 1, t)) + label(790, 1046, pop(t, pb + .1, .2), 'PROJEK BARU', BIRU, 40) + betul(925, 760, pop(t, ok - .05, .22), 78) + burst(812, 850, t, ok, YEL, 250, 20) + confetti(t, ok, 50, 540, 760);
   const L = t > si, R = t > ok;
   return s + abg({ x: 225, y: 1380 + (L ? hop(t, 12, 24) : 0), s: .44, expr: 'grin', look: [.3, -.8], ...(L ? cheer(t, 13) : tunjuk(t)) }) + kak({ x: 855, y: 1380 + (R ? hop(t + .1, 12, 24) : 0), s: .44, flip: true, expr: R || t < dk ? 'grin' : 'confident', look: [.3, -.8], ...(R ? cheer(t + .1, 13) : tunjuk(t, .3)) });
 }
@@ -236,7 +244,7 @@ const CAPS = [
   [[0, '<b>Rumah subsale!</b>'], [2, 'Boleh masuk <b>tengok</b>'], [5, 'boleh kenal'], [7, '<b>jiran</b> dulu!'], [9, '<b>Kunci</b> pun'], [11, 'biasanya dapat'], [13, 'dalam <b>3 ke 6</b>'], [17, '<b>BULAN!</b>']],
   [[0, '<b>Tapi</b>'], [1, 'kos guaman'], [3, '<b>bayar sendiri!</b>'], [5, 'Kalau <b>rumah lama</b>'], [8, '<b>wayar</b>'], [9, '<b>paip</b>'], [10, '<b>bumbung</b>'], [11, 'baiki pun'], [13, '<b>DUIT SENDIRI!</b>']],
   [[0, '<b>Projek baru!</b>'], [2, 'Semua <b>baru</b>'], [4, 'dan selalu ada'], [7, '<b>promosi</b>'], [8, 'kos guaman'], [10, '<b>PERCUMA!</b>'], [11, '<b>Rosak?</b>'], [12, 'Pemaju kena <b>baiki</b>'], [15, 'dalam <b>2 tahun</b>'], [18, '<b>pertama!</b>']],
-  [[0, 'Tapi'], [1, 'kena <b>SABAR!</b>'], [3, 'Tunggu'], [4, '<b>2 ke 3 tahun</b>'], [8, 'Dan ada <b>risiko</b>'], [11, 'projek <b>lambat</b>'], [13, 'atau'], [14, '<b>TERBENGKALAI!</b>']],
+  [[0, 'Tapi'], [1, 'kena <b>SABAR!</b>'], [3, 'Tunggu'], [4, 'lebih kurang'], [6, '<b>2 TAHUN</b>'], [8, 'Dan ada <b>risiko</b>'], [11, 'projek <b>lambat</b>'], [13, 'atau'], [14, '<b>TERBENGKALAI!</b>']],
   [[0, '<b>Jom kira!</b>'], [2, 'Loan <b>RM400 ribu</b>'], [6, '<b>Rumah subsale</b>'], [8, 'bayar <b>penuh terus</b>'], [11, 'lebih kurang'], [13, '<b>RM1,800</b>'], [16, 'sebulan!']],
   [[0, '<b>Projek baru?</b>'], [2, 'Bank lepaskan duit'], [5, '<b>ikut peringkat</b>'], [7, 'Bila dah <b>separuh</b>'], [10, '<b>faedah</b>'], [11, 'lebih kurang'], [13, '<b>RM700</b> sebulan'], [16, 'Nampak <b>MURAH</b>'], [18, 'kan?']],
   [[0, 'Tapi kalau anda'], [3, '<b>tengah menyewa?</b>'], [5, 'Campur <b>sewa</b>'], [7, '<b>RM1,200</b>'], [10, 'jadi'], [11, '<b>RM1,900!</b>'], [14, 'Terus'], [15, '<b>LAGI MAHAL!</b>']],
@@ -246,7 +254,7 @@ const CAPS = [
 ];
 const KIRA = '*Anggaran: loan RM400,000, 4% setahun, 35 tahun.';
 const DISC = ['Maklumat umum sahaja, bukan nasihat kewangan.', '*Anggaran. Ikut perjanjian, bank dan jenis geran.<br>Leasehold atau perlu consent boleh lagi lama.', 'Kos ikut harga dan keadaan rumah.<br>Periksa rumah dulu sebelum bayar booking.',
-  '*Ikut promosi pemaju. Tempoh baiki kecacatan 24 bulan<br>dari serahan kunci, bagi projek perumahan berlesen.', 'Tempoh siap ikut perjanjian: biasanya 24 bulan (landed)<br>atau 36 bulan (strata). Semak lesen dan rekod pemaju.',
+  '*Ikut promosi pemaju. Tempoh baiki kecacatan 24 bulan<br>dari serahan kunci, bagi projek perumahan berlesen.', '*Landed: biasanya 24 bulan ikut perjanjian, boleh lewat.<br>Semak lesen dan rekod pemaju dulu.',
   KIRA + '<br>Kadar sebenar ikut bank.', KIRA + '<br>Faedah bila 50% loan dilepaskan, naik ikut peringkat.', '*Loan RM400,000, 4%, 35 tahun, 50% dilepaskan. Sewa RM1,200.<br>Ansuran rumah subsale turut kurangkan hutang, faedah tidak.',
   'Panduan umum. Ikut keadaan kewangan anda.', 'Panduan umum. Ikut keadaan kewangan anda.', 'Maklumat umum sahaja. Kelulusan loan ikut bank.'];
 const HITS = [[3, 4, 7, 10, 14], [1, 4, 7, 9, 14], [1, 4, 8, 9, 10, 14], [1, 3, 10, 11, 16], [2, 4, 10, 14], [1, 5, 9, 15], [1, 9, 14, 17], [4, 9, 13, 16], [2, 5, 8, 16], [2, 6, 8], [2, 4, 6, 9, 12]];   // hentakan kamera

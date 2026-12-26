@@ -13,5 +13,5 @@ Kiraan (4% setahun, 35 tahun, loan RM400,000):
 Fakta (disemak 26 Dis 2026):
 - Subsale: tempoh 3+1 bulan lazim; kes mudah 3 hingga 4 bulan, consent atau leasehold tambah 1 hingga 3 bulan: https://dnh.com.my/?p=6883 dan https://iqiglobal.com/blog/posts/market-insights/sub-sale-property-7-steps-to-buy-a-second-hand-house-in-malaysia. "3 ke 6 bulan" ialah anggaran daripada sumber ini. Video rujukan menyebut "bulan depan"; tidak digunakan.
 - Tempoh baiki kecacatan 24 bulan dari milikan kosong: https://www.edgeprop.my/guides/buying/malaysian-property-buyers-guide-defect-liability-period-and-developer-accountability
-- Siap 24 bulan (landed, Jadual G) atau 36 bulan (strata, Jadual H): https://www.hba.org.my/laws/housing_reg/2002/schedule_g.htm dan https://www.hba.org.my/laws/housing_reg/2002/schedule_h.htm
+- Video tunjuk projek landed: siap 24 bulan (Jadual G). Strata 36 bulan (Jadual H), tidak disebut: https://www.hba.org.my/laws/housing_reg/2002/schedule_g.htm dan https://www.hba.org.my/laws/housing_reg/2002/schedule_h.htm
 - Kos guaman percuma ialah promosi pemaju, bukan hak pembeli; tiada sumber rasmi ditemui.

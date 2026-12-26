@@ -8,7 +8,7 @@ Rumah subsale ke projek baru? Jangan salah kira! 🏠🏗️
 🔵 PROJEK BARU
 ✅ Semua baru, selalu ada promosi kos guaman
 ✅ Rosak? Pemaju baiki dalam 24 bulan pertama
-⚠️ Tunggu 2 hingga 3 tahun, ada risiko lambat atau terbengkalai
+⚠️ Tunggu lebih kurang 2 tahun (landed), ada risiko lambat atau terbengkalai
 
 🧮 Contoh loan RM400,000*
 • Rumah subsale: ±RM1,800 sebulan
