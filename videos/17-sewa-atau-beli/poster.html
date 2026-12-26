@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster sewa atau beli</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="cover-kit.js"></script>
+<script>
+// Jongkang-jongket: sewa di kiri, beli di kanan.
+function lukis() {
+  let s = sinar(540, 1230, '#0E93B8', '#1AA3C9') + tanah(1500, '#075A73');
+  s += `<path d="M540,1400 L640,1560 H440 Z" fill="${DARAH}" stroke="${INK}" stroke-width="14" stroke-linejoin="round"/>`;
+  s += G(540, 1400, 1, blok(-345, -18, .86, 5) + house(304, -18, .8, '#E8503E') + `<rect x="-520" y="-20" width="1040" height="42" rx="21" fill="#C98F55" stroke="${INK}" stroke-width="13"/>` +
+    aiman({ x: -128, y: -22, s: .56, expr: 'surprised', look: [.9, -.3], front: [36, -96, 1], back: [-36, -96, -1] }) + mira({ x: 36, y: -22, s: .56, expr: 'grin', look: [.6, -.3], ...cheer(0) }), 3.5);
+  s += plat(195, 912, 'SEWA', BIRU, 230, -3) + plat(842, 960, 'BELI', DARAH, 230, 3);
+  s += pil(330, 'GEN Z, JAWAB!', 480);
+  s += tebal(440, 575, 'SEWA ATAU', muat('SEWA ATAU', 220, 750), '#fff') + tebal(540, 770, 'BELI RUMAH?', muat('BELI RUMAH?', 210, 930), YEL);
+  return s + jalur('UMUR 60 MASIH BAYAR SEWA?') + logo;
+}
+</script></body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster refinance tu apa</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="cover-kit.js"></script>
+<script>
+// Loan berpindah dari Bank A ke Bank B; rumah tetap milik peminjam.
+const bankH = (x, s, h, col) => `<g transform="translate(${x},1490) scale(${s})">${bank.replace(YEL, col).replace('>BANK<', '>' + h + '<').replace('font-size="74"', 'font-size="66"')}</g>`;
+function guni(x, y, s, rot) {
+  return G(x, y, s, `<path d="M-68,-256 Q-184,-180 -168,-52 Q-160,0 0,0 Q160,0 168,-52 Q184,-180 68,-256 Z" fill="${DARAH}" stroke="${INK}" stroke-width="15" stroke-linejoin="round"/><path d="M-84,-328 Q-28,-292 0,-324 Q28,-292 84,-328 L60,-252 L-60,-252 Z" fill="#A81C2B" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/>` + T(0, -78, 'LOAN', 104, '#fff'), rot);
+}
+function lukis() {
+  let s = sinar(540, 1230, '#7C1F3C', '#8B2847') + tanah(1490, '#4C1024');
+  s += bankH(222, .8, 'BANK A', YEL) + bankH(858, .8, 'BANK B', '#5FB0F0');
+  const a = 'M205,1105 C250,900 760,860 858,1040';
+  s += `<path d="${a}" stroke="${INK}" stroke-width="58" fill="none" stroke-linecap="round"/><path d="M800,1020 L920,1010 L872,1118 Z" fill="#fff" stroke="${INK}" stroke-width="30" stroke-linejoin="round"/><path d="${a}" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M800,1020 L920,1010 L872,1118 Z" fill="#fff"/>`;
+  s += guni(530, 1122, .73, 8);
+  s += aiman({ x: 540, y: 1560, s: .66, expr: 'surprised', look: [.2, -1], front: [36, -96, 1], back: [-36, -96, -1] });
+  s += pil(330, 'RAMAI TAK FAHAM!', 500);
+  s += tebal(440, 575, 'REFINANCE', muat('REFINANCE', 220, 750), '#fff') + tebal(540, 770, 'TU APA?', muat('TU APA?', 230, 860), YEL);
+  return s + jalur('PINDAH LOAN, UNTUNG KE?') + logo;
+}
+</script></body></html>

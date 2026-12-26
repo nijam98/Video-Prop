@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster apa itu SJKP</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Duit dari bank, kerajaan jadi penjamin, pembeli dapat rumah pertama.
+function lukis() {
+  let s = sinar(540, 1230, '#3346B5', '#3D52C6') + tanah(1490, '#1E2A78');
+  s += `<g transform="translate(212,1490) scale(.76)">${bank}</g>` + house(862, 1490, .8, '#E8503E');
+  s += kak({ x: 952, y: 1560, s: .62, flip: true, expr: 'surprised', look: [.8, -.4], front: [36, -96, 1], back: [-36, -96, -1] });
+  s += perisai(530, 1265, 1.18, -3);
+  s += plat(205, 1050, 'BANK BAGI LOAN', BIRU, 350, -3) + plat(872, 1010, 'RUMAH PERTAMA', DARAH, 340, 3);
+  s += pil(330, 'RAMAI TAK TAHU!', 500);
+  s += tebal(420, 565, 'APA ITU', muat('APA ITU', 210, 680), '#fff') + tebal(540, 785, 'SJKP?', muat('SJKP?', 270, 820), YEL);
+  return s + jalur('KERAJAAN TOLONG JAMIN!') + nota('Skim Jaminan Kredit Perumahan. Tertakluk syarat dan kelulusan bank') + logo;
+}
+</script></body></html>

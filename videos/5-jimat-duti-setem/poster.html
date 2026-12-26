@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster duti setem</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>const FIT = [{ len: 1 }];</script><script src="rig.js"></script><script src="kit.js"></script>
+<script>const DARAH = '#D62839';
+const kotak = (w, h, fill, st = INK, r = 28, sw = 11) => `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${st}" stroke-width="${sw}"/>`;</script>
+<script src="cover-kit.js"></script>
+<script>
+// Setem gergasi: cukai asal dipangkah, harga rumah pertama di bawah. Angka = contoh dalam video (rumah RM750,000).
+function setem(W, H) {
+  const r = 17, nx = 11, ny = 13, dx = W / nx, dy = H / ny; let d = `M${-W / 2},${-H / 2}`;
+  const sisi = (n, ax, ay) => { for (let i = 0; i < n; i++) { const L = Math.abs(ax + ay), u = (L - 2 * r) / 2, sx = Math.sign(ax), sy = Math.sign(ay); d += ` l${f(sx * u)},${f(sy * u)} a${r},${r} 0 0 0 ${2 * r * sx},${2 * r * sy} l${f(sx * u)},${f(sy * u)}`; } };
+  sisi(nx, dx, 0); sisi(ny, 0, dy); sisi(nx, -dx, 0); sisi(ny, 0, -dy);
+  return `<path d="${d} Z" transform="translate(10,14)" fill="#000" opacity=".2"/><path d="${d} Z" fill="#fff" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><rect x="${-W / 2 + 42}" y="${-H / 2 + 42}" width="${W - 84}" height="${H - 84}" rx="12" fill="#DDF3CF" stroke="${INK}" stroke-width="8"/>`;
+}
+function lukis() {
+  let s = sinar(540, 1230, '#1C8A4C', '#269A59') + tanah(1490, '#0E5630');
+  s += G(540, 1205, 1, setem(560, 660) + house(0, 10, .56, '#E8503E') + T(0, 66, 'RUMAH RM750,000', 44, INK) +
+    T(0, 150, 'RM16,500', 78, '#8A8178') + `<path d="M-180,136 L180,108" stroke="${DARAH}" stroke-width="16" stroke-linecap="round"/>` + T(0, 252, 'RM3,750', 108, '#168048', `stroke="#fff" stroke-width="14" paint-order="stroke" stroke-linejoin="round"`), -3);
+  s += woman({ x: 128, y: 1552, s: .7, expr: 'surprised', look: [.9, -.3], sway: 6, front: [36, -96, 1], back: [-36, -96, -1], tilt: 4 }).svg;
+  s += man({ x: 952, y: 1552, s: .72, flip: true, expr: 'grin', shirt: '#E98B3A', pants: '#E98B3A', hat: 'songkok', sampin: true, front: [112, -60, -1], back: [-84, 40, 1], tilt: -3 }).svg;
+  s += pil(330, 'RUMAH PERTAMA?', 500);
+  s += tebal(440, 575, 'DUTI SETEM', muat('DUTI SETEM', 220, 760), '#fff') + tebal(540, 765, 'BOLEH JIMAT!', muat('BOLEH JIMAT!', 200, 930), YEL);
+  return s + jalur('JIMAT SAMPAI BELASAN RIBU!') + T(540, 1746, 'Contoh LHDN: pindah milik rumah RM750,000, warganegara, rumah pertama.', 28, '#fff', 'opacity=".8"') + T(540, 1786, 'SPA mulai 1 Jan 2027. Tak termasuk duti setem loan.', 28, '#fff', 'opacity=".8"') + logo;
+}
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster subsale atau projek baru</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Kiri: rumah subsale dah siap. Kanan: projek baru masih dibina.
+function lukis() {
+  let s = `<clipPath id="ki"><path d="M-10,-10 H640 L440,1930 H-10 Z"/></clipPath>` + sinar(540, 1230, '#2465C4', '#2E73D6') + tanah(1490, '#173F80');
+  s += `<g clip-path="url(#ki)">${sinar(540, 1230, '#A25A24', '#B2682F')}${tanah(1490, '#6B3713')}</g><path d="M640,-10 L440,1930" stroke="#fff" stroke-width="12"/>`;
+  s += house(235, 1490, .88, '#E8503E') + landed(828, 1490, .74, .7, 0);
+  s += abg({ x: 432, y: 1560, s: .56, flip: true, expr: 'grin', look: [.7, -.4], front: [112, -90, -1], back: [-84, 40, 1] });
+  s += kak({ x: 610, y: 1560, s: .56, expr: 'surprised', look: [.8, -.5], front: [36, -96, 1], back: [-36, -96, -1] });
+  s += plat(222, 935, 'DAH SIAP', DARAH, 300, -3) + plat(828, 935, 'TENGAH BINA', BIRU, 340, 3);
+  s += pil(330, 'RUMAH PERTAMA?', 500);
+  s += tebal(440, 575, 'SUBSALE', muat('SUBSALE', 230, 740), '#fff') + tebal(540, 770, 'ATAU PROJEK?', muat('ATAU PROJEK?', 200, 930), YEL);
+  return s + jalur('SALAH KIRA, POKET NANGIS!') + logo;
+}
+</script></body></html>
