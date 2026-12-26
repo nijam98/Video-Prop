@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover berniaga boleh mohon SJKP</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Pasar malam waktu malam: gerai menyala di kiri, rumah di kanan, perisai SJKP menyambung keduanya.
+function lukis() {
+  let s = `<defs><radialGradient id="cahaya"><stop offset="0" stop-color="#FF9E5E" stop-opacity=".75"/><stop offset="1" stop-color="#FF7A6B" stop-opacity="0"/></radialGradient><radialGradient id="mentol"><stop offset=".2" stop-color="#FFE08A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>` + sinar(540, 1200, '#1B2A5C', '#22356F');
+  for (let i = 0; i < 26; i++) s += `<circle cx="${f(rnd(i) * 1080)}" cy="${f(rnd(i + 40) * 880)}" r="${f(3 + rnd(i + 9) * 4)}" fill="#fff" opacity=".7"/>`;
+  s += tanah(1470, '#3A3358');
+  // lampu gantung
+  const L = [[-20, 905], [540, 985], [1100, 905]];
+  s += `<path d="M${L[0]} Q270,1010 540,905 Q810,1010 ${L[2]}" stroke="${INK}" stroke-width="9" fill="none"/>`;
+  for (let i = 0; i < 13; i++) { const u = (i % 6.5) / 6.5, k = i < 6.5 ? 0 : 1, q = (i + .5) / 13 * 2 - k, x = k ? 540 + 560 * q : -20 + 560 * q, y = (1 - q) * (1 - q) * 905 + 2 * q * (1 - q) * 1010 + q * q * 905;
+    s += `<circle cx="${f(x)}" cy="${f(y + 20)}" r="52" fill="url(#mentol)"/><circle cx="${f(x)}" cy="${f(y + 20)}" r="17" fill="${[YEL, '#FF8A7A', '#7ED3C4'][i % 3]}" stroke="${INK}" stroke-width="6"/>`; }
+  s += `<circle cx="300" cy="1300" r="430" fill="url(#cahaya)"/><circle cx="800" cy="1300" r="430" fill="url(#cahaya)"/>`;
+  s += house(805, 1535, .98);
+  s += gerai(0, 290, 1535, .72, pakTeh({ x: -80, y: 0, s: .8, expr: 'grin', legs: false, front: [70, -40, -1], back: [-105, -130, 1] }) + siti({ x: 125, y: 0, s: .76, flip: true, expr: 'grin', front: [90, 40, -1] }));
+  s += perisai(560, 1190, .66, -6);
+  s += pil(385, 'TAK ADA SLIP GAJI?', 610);
+  s += tebal(480, 590, 'BERNIAGA?', muat('BERNIAGA?', 220, 800), '#fff') + tebal(540, 780, 'BOLEH MOHON!', muat('BOLEH MOHON!', 200, 930), YEL);
+  return s + jalur('RUMAH PERTAMA GUNA SJKP') + nota('Tertakluk syarat skim dan kelulusan bank') + logo;
+}
+</script></body></html>

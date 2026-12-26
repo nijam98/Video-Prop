@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover rumah pertama: SJKP atau loan 90%</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Pembeli rumah pertama menimbang dua pilihan: perisai SJKP di satu tangan, guni deposit 10% di tangan lain.
+function lukis() {
+  let s = sinar(540, 1250, '#6A48B0', '#7857BE') + tanah(1490, '#47307C');
+  s += perisai(215, 1130, .98, -7) + beg(876, 1330, .88, 0);
+  s += mira({ x: 540, y: 1590, s: .98, expr: 'grin', look: [0, 0], sway: 6, front: [138, -10, 1], back: [-146, -20, -1] });
+  s += pil(385, 'BELI RUMAH PERTAMA?', 610);
+  s += tebal(345, 590, 'SJKP', 230, '#fff');
+  s += G(735, 545, 1, kotak(230, 100, BIRU, INK, 50, 12) + T(0, 21, 'ATAU', 60, '#fff'), 5);
+  s += tebal(540, 785, 'LOAN 90%?', muat('LOAN 90%?', 210, 930), YEL);
+  return s + jalur('ANDA TEAM MANA?', 800) + nota('Tertakluk syarat skim dan kelulusan bank') + logo;
+}
+</script></body></html>

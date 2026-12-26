@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover gaji RM6,000: landed atau apartment</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Jongkang-jongket: landed di kiri, apartment di kanan, pembeli bingung di tengah.
+function lukis() {
+  let s = sinar(540, 1250, '#128577', '#1A9686') + tanah(1500, '#0D5F55');
+  s += `<path d="M540,1430 L630,1545 H450 Z" fill="#E8C88C" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>`;
+  s += `<g transform="rotate(-2.5 540 1430)">` + house(225, 1412, .8) + blok(860, 1412, .74, 5);
+  s += `<rect x="25" y="1410" width="1030" height="36" rx="16" fill="#B57B4B" stroke="${INK}" stroke-width="11"/>`;
+  s += aiman({ x: 545, y: 1408, s: .7, expr: 'surprised', look: [.2, -.8], front: [-4, -92, -1], back: [-52, 96, 1], tilt: 3 });
+  s += plat(225, 975, 'LANDED', JINGGA, 290, -2) + '</g>' + plat(860, 905, 'APARTMENT', BIRU, 330, 3);
+  for (const [x, y, r, z] of [[435, 965, -18, 110], [556, 925, 4, 120], [652, 1050, 18, 86]]) s += G(x, y, 1, T(0, 0, '?', z, YEL, `stroke="${INK}" stroke-width="22" paint-order="stroke" stroke-linejoin="round"`), r);
+  s += pil(330, 'GAJI SEBULAN', 500);
+  s += tebal(455, 590, 'RM6,000', muat('RM6,000', 240, 760), '#fff') + tebal(540, 765, 'BELI YANG MANA?', muat('BELI YANG MANA?', 170, 930), YEL);
+  return s + jalur('UNTUNG 10-20 TAHUN LAGI?') + logo;
+}
+</script></body></html>
