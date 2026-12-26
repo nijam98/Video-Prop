@@ -9,7 +9,7 @@ node cover.js
 Fakta (disemak 26 Dis 2026):
 - SJKP MADANI: had RM360,000; jaminan sehingga 120% harga rumah = 100% harga rumah + 20% untuk MRTA/MRTT, LTHOT, guaman, penilaian, ubah suai dan perabot: https://www.sjkp.com.my/skim-my/skim-sjkp-madani
 - Rumah mampu milik bawah RM300,000, sasaran B40 dan M40; kategori Rumah Inklusif 110%, had RM500,000: Ucapan Belanjawan 2027 ms. 120, https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/ub27.pdf
-- Gaji tetap dan bekerja sendiri, warganegara 18 tahun ke atas, rumah pertama untuk didiami: https://www.sjkp.com.my/skim-my/kelayakan
+- Pendapatan tetap, dan "berpendapatan tidak tetap atau bekerja sendiri" (termasuk berniaga dan gig), warganegara 18 tahun ke atas, rumah pertama untuk didiami: https://www.sjkp.com.my/skim-my/kelayakan
 - Ansuran naik 20% bila loan naik dari 100% ke 120%, pada kadar dan tempoh yang sama.
 
 Beza dengan video rujukan:

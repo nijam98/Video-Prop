@@ -133,7 +133,9 @@ cop(w(5, 1), .8)
 for k, n in zip((2, 3, 5, 9), (67, 71, 74, 79)): cop(w(5, k), .6); nada(n, w(5, k))
 cop(w(5, 11), .9); menang(w(5, 11) + .05)
 # 6 siapa boleh mohon
-P(6, 1); cop(w(6, 3), .9); cop(w(6, 6), .9); P(6, 10, 12); add(sfx, ding(), w(6, 10), .16); add(sfx, ding(), w(6, 13), .16); add(sfx, whoosh(.35), w(6, 15) - .2, .24); cop(w(6, 17), 1); add(sfx, clang(1180, .5), w(6, 18), .18); menang(w(6, 18))
+P(6, 1); cop(w(6, 3), .9); cop(w(6, 6), .9); P(6, 10, 11, 14)
+for k in (10, 12, 15): add(sfx, ding(), w(6, k), .16)
+cop(w(6, 17), 1); add(sfx, whoosh(.35), w(6, 19) - .2, .24); cop(w(6, 21), 1); add(sfx, clang(1180, .5), w(6, 22), .18); menang(w(6, 22))
 # 7 rumah pusaka
 add(sfx, krek(.3), ST[6] + .05, .22); cop(w(7, 2), .8); add(sfx, scratch(.24), w(7, 4) - .22, .26); cop(w(7, 4), .9); P(7, 6); add(sfx, buzzer(.3), w(7, 8), .1); cop(w(7, 13), .9); sebak(w(7, 13))
 # 8 ansuran naik
