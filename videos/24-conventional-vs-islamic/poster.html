@@ -14,8 +14,9 @@ function lukis() {
   s += G(790, 985, 1, kotak(400, 178, '#fff', INK, 32, 12) + T(0, 12, 'RM2,579', 94, GREEN) + T(0, 66, 'SEBULAN', 44, INK), 4);
   s += samaBeza(540, 1300, 1.08, true);
   s += abg({ x: 140, y: 1560, s: .62, expr: 'surprised', look: [.6, -.9], ...pegang }) + airmata(140, 1560, .62, .3, 0) + kak({ x: 945, y: 1560, s: .62, flip: true, expr: 'grin', look: [.7, -.4], ...cheer(.1) });
-  s += pil(330, 'RUMAH SAMA!', 500);
-  s += tebal(480, 575, 'KENAPA DIA', muat('KENAPA DIA', 200, 790), '#fff') + tebal(540, 780, 'BAYAR LEBIH?', muat('BAYAR LEBIH?', 270, 900), YEL);
-  return s + jalur('ISLAMIC\u00a0 VS CONVENTIONAL') + nota('Contoh andaian: RM300,000, 35 tahun, kadar 12% lawan siling 10%') + logo;
+  s += plat(350, 1452, 'CONVENTIONAL', DARAH, 330, -2) + plat(735, 1452, 'ISLAMIC', GREEN, 270, 2);
+  s += pil(330, 'RAMAI TAK TAHU!', 500);
+  s += tebal(500, 590, 'BEZA ISLAMIC', muat('BEZA ISLAMIC', 200, 860), '#fff') + tebal(540, 762, 'VS CONVENTIONAL', muat('VS CONVENTIONAL', 270, 930), YEL);
+  return s + jalur('KENAPA DIA BAYAR LEBIH?') + nota('Contoh andaian: RM300,000, 35 tahun, kadar 12% lawan siling 10%') + logo;
 }
 </script></body></html>
