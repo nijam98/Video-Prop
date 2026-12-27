@@ -1,4 +1,4 @@
-Rumah sama, harga sama. Kenapa dia bayar lebih RM400++ sebulan? 😳
+Islamic vs Conventional: rumah sama, harga sama. Tapi bila kadar naik, siapa bayar lebih RM400++ sebulan? 😳
 
 Conventional ❌ biasanya tiada siling
 Islamic ✅ ada ceiling rate, kadar naik pun ada had

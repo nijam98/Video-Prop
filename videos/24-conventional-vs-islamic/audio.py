@@ -97,15 +97,14 @@ def kira(t0, t1):
     t = t0
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 P = lambda s, *ks: [add(sfx, pop_sfx(), w(s, k) - .04, .26) for k in ks]
-# 1 hook: sama, sama, kemudian guni bil jatuh
-add(sfx, boom(1.0), 0, .5); cop(0, 1); menang(w(1, 1)); cop(w(1, 2), 1); add(sfx, chaching(), w(1, 2) + .05, .18); add(sfx, ding(), w(1, 3), .2)
-add(sfx, scratch(.3), w(1, 4) - .3, .42); add(sfx, buzzer(.3), w(1, 6), .12); add(sfx, riser(.6), w(1, 8) - .62, .26); add(sfx, boom(1.4), w(1, 8), .62); cop(w(1, 8), 1); add(sfx, guruh(), w(1, 8), .25)
-cop(w(1, 12), 1); add(sfx, boom(1.0), w(1, 12), .5); sebak(w(1, 12))
-# 2 tanpa brek, kemudian VS
-add(sfx, turun(1.3), ST[1] + .1, .3); add(sfx, hon(), w(2, 3) - .1, .3); add(sfx, hon(), w(2, 3) + .3, .3); cop(w(2, 5), 1); add(sfx, buzzer(.3), w(2, 5), .12)
-cop(w(2, 6), .9); add(sfx, clang(620), w(2, 8), .4); cop(w(2, 9), .9)
-for i in range(3): add(sfx, loceng(), w(2, 11) + i * .16, .12)
-cop(w(2, 11), .8)
+# 1 hook: islamic vs conventional, sama, kadar naik, guni bil jatuh
+add(sfx, boom(1.0), 0, .55); cop(0, 1); add(sfx, clang(620), w(1, 1), .4); cop(w(1, 2), 1); cop(w(1, 3), .9); add(sfx, ding(), w(1, 3), .2); cop(w(1, 5), .9); add(sfx, chaching(), w(1, 5) + .05, .18)
+add(sfx, scratch(.3), w(1, 7) - .3, .42); cop(w(1, 9), 1); add(sfx, buzzer(.3), w(1, 9), .12); add(sfx, riser(.7), w(1, 14) - .72, .26); add(sfx, boom(1.4), w(1, 14), .62); cop(w(1, 14), 1); add(sfx, guruh(), w(1, 14), .25); sebak(w(1, 17))
+# 2 conventional tanpa brek, islamic ada brek
+cop(ST[1] + .03, 1); add(sfx, turun(1.3), w(2, 1), .28); add(sfx, hon(), w(2, 3), .28); add(sfx, hon(), w(2, 3) + .4, .28); cop(w(2, 6), 1); add(sfx, buzzer(.3), w(2, 6), .12)
+add(sfx, scratch(.3), w(2, 7) - .06, .36); add(sfx, clang(820), w(2, 7) + .24, .4); cop(w(2, 9) - .1, .9); menang(w(2, 9))
+for i in range(3): add(sfx, loceng(), w(2, 10) + i * .16, .12)
+cop(w(2, 10), .9)
 # 3 pinjam duit, guni hutang
 P(3, 1); cop(w(3, 3), .8); add(sfx, chaching(), w(3, 3) + .05, .16); add(sfx, scratch(.22), w(3, 7) - .1, .28); cop(w(3, 8), .9); add(sfx, buzzer(.3), w(3, 8), .12); add(sfx, boom(1.0), w(3, 10), .5); cop(w(3, 10), 1); sebak(w(3, 11))
 # 4 akad jual beli
