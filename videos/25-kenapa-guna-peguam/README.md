@@ -9,8 +9,7 @@ node poster.js poster.html out/COVER-kenapa-guna-peguam.png
 Daripada video rujukan: kereta lawan rumah RM300 ribu, aset kekal, tanggungjawab pembeli dan penjual, draf guna AI, proses subsale, peguam urus sampai dapat kunci.
 
 Ditambah (disemak 27 Dis 2026 melalui petikan carian; laman tidak dibuka terus):
-- Yuran RM3,750 = 1.25% x RM300,000 (kadar daripada ringkasan carian, belum disahkan dengan teks warta P.U.(A) 207/2023), perjanjian jual beli sahaja, sebelum SST, diskaun dan kos lain (SRO 2023, berkuat kuasa 15 Julai 2023): https://www.edgeprop.my/content/1906620/property-legal-fees-set-rise-saturday
 - Kaveat persendirian: pembeli masukkan selepas tandatangan perjanjian, sebelum pindah milik, untuk halang urusan ke atas geran: https://www.utusan.com.my/ringgit/2024/07/kaveat-persendirian-dan-penggunaan-ke-atas-hartanah/
 - Lepas gadaian guna Borang 16N: https://ecentral.my/borang-pelepasan-gadaian/
 
-Beza dengan video rujukan: tempoh pinjaman 35 tahun (rujukan kata 30). Video tidak kata peguam wajib di sisi undang-undang; hook ialah gambaran risiko.
+Beza dengan video rujukan: tempoh pinjaman 35 tahun (rujukan kata 30). Tiada harga yuran peguam dalam video (permintaan pengguna). Video tidak kata peguam wajib di sisi undang-undang; hook ialah gambaran risiko.
