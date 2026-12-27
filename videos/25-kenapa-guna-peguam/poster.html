@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster kenapa guna peguam</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: duit dah bayar, tapi geran nama orang lain.
+function lukis() {
+  let s = sinar(540, 1200, '#3A3D4A', '#4A4E5E') + tanah(1490, '#1E2029');
+  s += geranN(520, 1170, 1.02, -4, 'ORANG LAIN', DARAH);
+  s += bigSack(905, 1172, .7, ['RM300K'], RED, '#C9473A', 1, 92);
+  s += penjual({ x: 905, y: 1650, s: .82, flip: true, expr: 'grin', look: [.6, -.5], ...cheer(.1) });
+  s += abg({ x: 165, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang }) + airmata(165, 1650, .86, .3, 0);
+  s += pil(330, 'JANGAN TERKENA!', 500);
+  s += tebal(480, 585, 'BELI RUMAH', muat('BELI RUMAH', 205, 780), '#fff') + tebal(540, 765, 'TANPA PEGUAM?', muat('TANPA PEGUAM?', 270, 930), YEL);
+  return s + jalur('BUKAN NAMA ANDA!') + nota('Gambaran risiko sahaja. Maklumat umum.') + logo;
+}
+</script></body></html>
