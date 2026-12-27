@@ -259,14 +259,15 @@ function s8(t, w) {                          // yuran peguam: bukan kertas sahaj
   s += kunci(lerp(330, 540, q), lerp(1000, 700, q) - Math.sin(q * Math.PI) * 80, lerp(1.3, 2.9, q) * pop(t, du, .2), Math.sin(t * 8) * 8 - 12) + burst(540, 700, t, kn, YEL, 300, 28);
   return s + (on ? cop(540, 470, t, kn - .04, 'DAPAT KUNCI!', GREEN, 118, -4) + confetti(t, kn, 70, 540, 720) : cop(540, 470, t, du - .02, 'DIA URUS!', BIRU, 128, 3));
 }
-function s9(t, w) {                          // soalan komen
-  const bl = w(2), us = w(5), pr = w(7), ai = w(10), km = w(11), pul = h => 1 + .12 * punch(t, h, 1, 6) + .025 * Math.sin(t * 10 + h);
-  let s = langit();
-  if (t < us - .3) return s + rumahS(540, 1184, 1.2 * (1 + .05 * punch(t, bl))) + cop(540, 480, t, .05, 'KALAU ANDA?', BIRU, 116, -3) + pasang(t, .78, 'grin', 'grin', tunjuk(t), tunjuk(t, .2), hop(t, 12, 20), hop(t + .1, 12, 20), 165, 915);
-  s += pilihan(290, 625, pop(t, us - .28, .2) * pul(us), '1', 'PEGUAM', ikonP, GREEN, -4, 86) + pilihan(790, 625, pop(t, pr - .06, .2) * pul(ai), '2', 'BUAT GUNA AI', ikonAI, UNGU, 4, 56) + burst(290, 570, t, us, YEL, 280, 20) + burst(790, 570, t, pr, YEL, 280, 20);
-  const wv = Math.sin(t * 14) * 24, g = k => ({ front: [90, -150 + wv * k, -1], back: [-90, -150 - wv * k, 1], tilt: Math.sin(t * 9) * 5 * k });
-  s += abg({ x: 200, y: 1340 + hop(t, 11, 32), s: .74, expr: 'grin', look: [.3, -.4], ...g(1) }) + kak({ x: 880, y: 1340 + (t > pr ? hop(t + .1, 11, 32) : 0), s: .74, expr: 'grin', look: [-.3, -.4], ...g(-1) });
-  return s + (t > km ? G(540, 1040, 1.35 * pop(t, km, .2) * (1 + .05 * Math.sin(t * 14)), `<path d="M-150,-62 q0,-30 30,-30 H120 q30,0 30,30 V30 q0,30 -30,30 H-20 L-62,104 L-68,60 H-120 q-30,0 -30,-30 Z" fill="${GREEN}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>${T(0, 10, 'KOMEN!', 66, '#fff')}`) + burst(540, 1040, t, km, YEL, 240, 20) + confetti(t, km, 54, 540, 800) : '');
+function s9(t, w) {                          // kesimpulan: jadi, nak beli rumah perlu guna peguam
+  const nk = w(1), pr = w(4), pg = w(6), on = t > pg - .02;
+  let s = langit() + rumahS(540, 1184, 1.18 * (1 + .05 * punch(t, w(3)) + .05 * punch(t, pg)));
+  s += abg({ x: 160, y: 1372 + hop(t, 12, on ? 32 : 16), s: .78, expr: 'grin', look: [.7, -.5], ...(on ? cheer(t, 13) : tunjuk(t)) }) + kak({ x: 920, y: 1372 + hop(t + .1, 12, on ? 32 : 16), s: .78, flip: true, expr: 'grin', look: [.7, -.5], ...(on ? cheer(t + .1, 13) : tunjuk(t, .2)) });
+  if (t > pr - .06) s += G(540, 1372 + hop(t + .2, 12, on ? 26 : 10), pop(t, pr - .06, .2), peguam({ x: 0, y: 0, s: .9, expr: on ? 'grin' : 'confident', look: [0, -.2], ...(on ? cheer(t + .2, 13) : {}) }));
+  s += burst(540, 900, t, pg, YEL, 380, 28);
+  if (t < nk - .05) s += cop(540, 480, t, .02, 'JADI...', BIRU, 130, -4);
+  else s += cop(540, 446, t, nk - .05, 'NAK BELI RUMAH', INK, 88, -3);
+  return s + (t > pr - .05 ? cop(540, 610, t, pr, 'PERLU GUNA PEGUAM!', GREEN, 74, -3) : '') + confetti(t, pg, 60, 540, 760);
 }
 
 function s10(t, w) {                          // CTA: klik nombor di bio, jangan lupa follow
@@ -298,7 +299,7 @@ const HEAD = [
   [[-1, () => two('SEBAB 3', 'PROSES PANJANG', GREEN)]],
   [[-1, () => two('INI PALING', 'TAK TAHU!', DARAH)], [5, () => two('PEGUAM BOLEH', 'MASUK KAVEAT', GREEN)]],
   [[-1, () => two('YURAN PEGUAM', 'UNTUK APA?', BIRU)], [7, () => two('DIA URUS', 'SAMPAI KUNCI', GREEN)]],
-  [[-1, () => two('BELI RUMAH', 'CARA ANDA?', BIRU)], [5, () => two('PILIH SATU', '1 KE 2?', INK)]],
+  [[-1, () => two('NAK BELI RUMAH?', 'INGAT NI!', BIRU)], [4, () => two('PERLU GUNA', 'PEGUAM!', GREEN)]],
   [[-1, () => two('NAK TAHU', 'MAKLUMAT?', BIRU)], [3, () => two('KLIK NOMBOR', 'DI BIO!', GREEN)], [7, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH)]],
 ];
 const CAPS = [
@@ -310,14 +311,14 @@ const CAPS = [
   [[0, '<b>TIGA!</b>'], [1, '<b>Rumah subsale</b>'], [3, 'proses dia <b>PANJANG!</b>'], [6, '<b>Lepas gadaian</b> bank'], [9, '<b>minta kebenaran</b>'], [11, 'baru <b>tukar nama</b>'], [14, 'dekat <b>pejabat tanah!</b>']],
   [[0, 'Ni <b>paling ramai</b>'], [3, '<b>TAK TAHU!</b>'], [5, 'Peguam boleh masuk'], [8, '<b>KAVEAT!</b>'], [9, 'supaya rumah tu'], [12, '<b>tak boleh</b> tukar nama'], [16, 'ke <b>ORANG LAIN!</b>']],
   [[0, '<b>Yuran peguam</b>'], [2, 'bukan untuk siapkan'], [5, '<b>perjanjian</b> je!'], [7, 'Dia <b>urus</b>'], [9, '<b>DARI AWAL</b>'], [11, 'sampai tukar nama'], [14, '<b>SELESAI</b>'], [15, 'dan anda'], [17, '<b>DAPAT KUNCI!</b>']],
-  [[0, '<b>Kalau anda</b>'], [2, 'beli rumah'], [4, 'guna <b>PEGUAM</b>'], [6, 'ke buat sendiri'], [9, 'guna <b>AI?</b>'], [11, '<b>KOMEN</b> sekarang!']],
+  [[0, '<b>JADI,</b>'], [1, 'nak <b>beli rumah</b>'], [4, 'perlu guna'], [6, '<b>PEGUAM!</b>']],
   [[0, 'Nak tahu <b>maklumat?</b>'], [3, 'Klik <b>NOMBOR</b>'], [5, '<b>DI BIO!</b>'], [7, 'Jangan lupa'], [9, '<b>FOLLOW</b> tau!'], [11, 'untuk <b>info</b>'], [13, '<b>lebih lanjut!</b>']],
 ];
 const UMUM = 'Maklumat umum sahaja. Rujuk peguam anda.';
 const DISC = ['Gambaran risiko sahaja. Selagi pindah milik belum didaftar,<br>nama di geran masih nama pemilik asal.', UMUM, 'Tempoh pinjaman maksimum ikut bank dan umur.', UMUM, 'AI boleh bantu draf, tapi tak boleh mewakili anda di mahkamah.',
   'Ringkasan. Kebenaran pindah milik ikut jenis geran,<br>gadaian ikut status loan penjual.', 'Kaveat persendirian, untuk rumah yang ada geran sendiri.<br>Tertakluk kelulusan pejabat tanah.',
   'Skop kerja ikut lantikan. Tanya peguam anda apa yang termasuk.', UMUM, UMUM];
-const HITS = [[0, 5, 7, 12, 20], [0, 4, 9, 12, 17, 18], [0, 2, 7, 9, 15], [0, 1, 5, 7, 10, 11], [2, 5, 9, 13, 15], [0, 2, 5, 6, 9, 12, 15], [2, 5, 8, 12, 17], [1, 6, 10, 14, 18], [1, 5, 7, 11], [2, 4, 6, 9, 12]];   // hentakan kamera
+const HITS = [[0, 5, 7, 12, 20], [0, 4, 9, 12, 17, 18], [0, 2, 7, 9, 15], [0, 1, 5, 7, 10, 11], [2, 5, 9, 13, 15], [0, 2, 5, 6, 9, 12, 15], [2, 5, 8, 12, 17], [1, 6, 10, 14, 18], [0, 3, 6], [2, 4, 6, 9, 12]];   // hentakan kamera
 const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
-const WORDS = [21, 19, 16, 13, 16, 17, 19, 19, 13, 15];
+const WORDS = [21, 19, 16, 13, 16, 17, 19, 19, 7, 15];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });

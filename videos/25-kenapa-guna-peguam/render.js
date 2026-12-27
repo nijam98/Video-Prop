@@ -1,5 +1,6 @@
 // node render.js stills <folder> t1 t2 ...        -> PNG pada saat tertentu
-// node render.js video <keluar.mp4> <audio.wav> [skala]   skala 0.6667 = 720x1280, 1 = 1080x1920, 2 = 4K
+// node render.js video <keluar.mp4> <audio.wav> [skala] [video lama] [bingkai mula]   skala 0.6667 = 720x1280, 1 = 1080x1920, 2 = 4K
+// Dengan video lama: bingkai 0..mula-1 disalin terus. 'mula' mesti bingkai kunci dalam video lama.
 // Bingkai dibahagi kepada beberapa bahagian yang dirender serentak, kemudian dicantum.
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('child_process');
@@ -29,14 +30,14 @@ async function open(browser, scale) {
     }
     return browser.close();
   }
-  const audio = rest[0], scale = parseFloat(rest[1] || '1');
+  const audio = rest[0], scale = parseFloat(rest[1] || '1'), lama = rest[2], mula = lama ? parseInt(rest[3]) : 0;
   const parts = Math.max(1, Math.min(8, os.cpus().length));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kos-'));
   const probe = await open(browser, scale);
   const n = Math.round(await probe.evaluate(() => TOTAL) * FPS);
   await probe.close();
   const files = await Promise.all(Array.from({ length: parts }, async (_, k) => {
-    const a = Math.floor(n * k / parts), b = Math.floor(n * (k + 1) / parts), file = path.join(tmp, `p${k}.mp4`);
+    const a = mula + Math.floor((n - mula) * k / parts), b = mula + Math.floor((n - mula) * (k + 1) / parts), file = path.join(tmp, `p${k}.mp4`);
     const b2 = k ? await chromium.launch() : browser, page = await open(b2, scale);
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264',
       '-preset', scale < 1 ? 'veryfast' : 'medium', '-crf', scale < 1 ? '21' : '17', '-threads', '1', '-pix_fmt', 'yuv420p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -51,6 +52,7 @@ async function open(browser, scale) {
     return file;
   }));
   await browser.close();
+  if (lama) { const p = path.join(tmp, 'lama.mp4'); execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', lama, '-an', '-c:v', 'copy', '-frames:v', String(mula), p]); files.unshift(p); }
   const list = path.join(tmp, 'list.txt');
   fs.writeFileSync(list, files.map(x => `file '${x}'`).join('\n'));
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', audio, '-c:v', 'copy',

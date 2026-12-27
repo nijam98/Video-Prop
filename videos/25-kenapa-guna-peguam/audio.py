@@ -125,9 +125,8 @@ add(sfx, clang(690), w(7, 12), .4); add(sfx, buzzer(.35), w(7, 12), .15); cop(w(
 cop(ST[7] + .04, .7); tinta(w(8, 3), w(8, 5)); cop(w(8, 6) - .1, 1); add(sfx, buzzer(.28), w(8, 6), .12)
 for k, n in zip((7, 10, 14), (67, 71, 74)): cop(w(8, k), .8); nada(n, w(8, k), .2)
 add(sfx, whoosh(.5), w(8, 15), .25); cop(w(8, 18), 1); menang(w(8, 18)); harpa(w(8, 18), (60, 64, 67, 72))
-# 9 komen
-cop(ST[8] + .06, .8); add(sfx, clang(520), w(9, 5), .3, -.5); add(sfx, clang(690), w(9, 7), .3, .5); cop(w(9, 11), .9)
-for i in range(3): add(sfx, loceng(), w(9, 11) + .15 + i * .18, .13)
+# 9 kesimpulan
+cop(ST[8] + .04, .8); cop(w(9, 1), .9); cop(w(9, 4), .9); cop(w(9, 6), 1); add(sfx, boom(1.0), w(9, 6), .4); menang(w(9, 6)); harpa(w(9, 6), (60, 64, 67, 72))
 # 10 bio + follow
 add(sfx, whoosh(.35), ST[9], .16); add(sfx, tik(), w(10, 4) + .12, .5); menang(w(10, 4) + .15); add(sfx, tik(), w(10, 9) + .12, .5); add(sfx, pop_sfx(), w(10, 9) + .12, .3); menang(w(10, 9) + .15)
 
