@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster joint loan rumah</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: loan reject, tambah satu nama je
+function lukis() {
+  let s = sinar(540, 1200, '#3A3D4A', '#4A4E5E') + tanah(1490, '#1E2029');
+  s += borang(540, 1170, 1.0, -2, { n1: 'SUAMI', p2: 1, n2: 'SIAPA?', c2: '#C77A12', b2: '#FFF1C9', cap: 1, teks: 'REJECT', col: DARAH });
+  s += kak({ x: 925, y: 1650, s: .84, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += abg({ x: 165, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(330, 'GAJI TAK CUKUP?', 500);
+  s += tebal(540, 595, 'LOAN RUMAH KENA REJECT?', muat('LOAN RUMAH KENA REJECT?', 205, 930), '#fff') + tebal(540, 755, 'TAMBAH 1 NAMA!', muat('TAMBAH 1 NAMA!', 270, 930), YEL);
+  return s + jalur('TAPI JANGAN SILAP NAMA!') + nota('Situasi contoh. Kelulusan ikut bank.') + logo;
+}
+</script></body></html>
