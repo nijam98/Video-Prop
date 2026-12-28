@@ -9,7 +9,7 @@ node poster.js poster.html out/COVER-joint-loan-rumah.png
 Daripada video rujukan: maksud joint loan; hubungan yang diterima (suami isteri, ibu bapa dan anak, adik beradik, rakan pengarah syarikat sama); pergi seorang tak lepas, bank bagi paling tinggi 60%, 40% cari sendiri; gaji RM5,000 + RM6,000 = RM11,000; komitmen kedua-dua digabung.
 
 Diubah atau ditambah:
-- Video rujukan kata kawan baik tak boleh. Panduan Malaysia kata boleh, ikut bank. Sebab itu skrip kata "belum tentu, ada bank tak terima, tanya bank dulu".
+- Kawan baik: skrip kata "tak boleh, bank tak iktiraf", ikut video rujukan dan permintaan pemilik. Panduan Malaysia di bawah kata ada bank yang terima kawan, jadi nota kecil minta penonton semak dengan bank.
 - Seorang tak bayar, seorang lagi tanggung semua (liabiliti penuh setiap peminjam). Rekod CCRIS kedua-dua disemak.
 - "35 tahun" ialah tempoh contoh. "60%" ialah contoh daripada video rujukan, bukan had rasmi.
 

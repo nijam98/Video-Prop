@@ -98,11 +98,12 @@ def kira(t0, t1):
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 P = lambda s, *ks: [add(sfx, pop_sfx(), w(s, k) - .04, .26) for k in ks]
 # 1 hook: reject, tambah nama, lepas, silap nama, tersangkut 35 tahun
-add(sfx, boom(1.0), 0, .5); cop(w(1, 3), 1); add(sfx, boom(1.0), w(1, 3), .55); add(sfx, buzzer(.35), w(1, 3), .2); add(sfx, whoosh(.3), w(1, 4) - .05, .28); cop(w(1, 5), .9); P(1, 6)
-cop(w(1, 10), 1); menang(w(1, 10)); add(sfx, scratch(.3), w(1, 11) - .06, .36); cop(w(1, 12), .9); add(sfx, buzzer(.3), w(1, 12), .16)
-cop(w(1, 15), 1); cop(w(1, 16), 1); add(sfx, clang(520), w(1, 16), .35); add(sfx, boom(1.4), w(1, 17), .65); add(sfx, guruh(), w(1, 17), .25); add(sfx, clang(410), w(1, 17) + .05, .4)
+cop(0, 1); cop(w(1, 2), 1); add(sfx, ding(), w(1, 2), .24); add(sfx, boom(1.0), w(1, 2), .45); add(sfx, scratch(.26), w(1, 4) - .06, .3)
+add(sfx, boom(1.0), 0, .5); cop(w(1, 7), 1); add(sfx, boom(1.0), w(1, 7), .55); add(sfx, buzzer(.35), w(1, 7), .2); add(sfx, whoosh(.3), w(1, 8) - .05, .28); cop(w(1, 9), .9); P(1, 10)
+cop(w(1, 14), 1); menang(w(1, 14)); add(sfx, scratch(.3), w(1, 15) - .06, .36); cop(w(1, 16), .9); add(sfx, buzzer(.3), w(1, 16), .16)
+cop(w(1, 18), 1); cop(w(1, 19), 1); add(sfx, clang(520), w(1, 19), .35); add(sfx, boom(1.4), w(1, 20), .65); add(sfx, guruh(), w(1, 20), .25); add(sfx, clang(410), w(1, 20) + .05, .4)
 # 2 apa itu joint loan
-P(2, 0); cop(w(2, 2), 1); add(sfx, ding(), w(2, 2), .22); cop(w(2, 4), .8); nada(67, w(2, 4), .2); cop(w(2, 7), .8); nada(71, w(2, 7), .2); cop(w(2, 10), 1); menang(w(2, 10))
+cop(ST[1] + .02, .9); add(sfx, ding(), w(2, 0), .2); cop(w(2, 3), .8); nada(67, w(2, 3), .2); cop(w(2, 6), .8); nada(71, w(2, 6), .2); cop(w(2, 9), 1); menang(w(2, 9))
 # 3 contoh: tak lepas
 cop(ST[2] + .02, .9); P(3, 1); cop(w(3, 3), .8); add(sfx, chaching(), w(3, 3), .2); cop(w(3, 5), .7); cop(w(3, 8), .8); add(sfx, kertas(.3), w(3, 10) - .15, .4); add(sfx, scratch(.28), w(3, 11) - .04, .34); cop(w(3, 12), 1); add(sfx, boom(1.1), w(3, 12), .5); add(sfx, buzzer(.35), w(3, 12), .18)
 # 4 60% dan 40%
@@ -119,8 +120,8 @@ add(sfx, hon(.22), w(6, 7) + .06, .22); add(sfx, turun(.5), w(6, 12), .28); cop(
 P(7, 0, 1); cop(w(7, 2), .9)
 for k, n in zip((3, 5, 9, 13), (67, 71, 74, 79)): cop(w(7, k), .8); nada(n, w(7, k), .2)
 add(sfx, ding(), w(7, 12), .22); menang(w(7, 18))
-# 8 kawan baik
-cop(ST[7] + .02, .9); cop(w(8, 3), .7); add(sfx, scratch(.3), w(8, 4) - .06, .36); cop(w(8, 5), 1); add(sfx, boom(1.0), w(8, 5), .5); P(8, 7); cop(w(8, 9), 1); add(sfx, buzzer(.35), w(8, 9), .18); cop(w(8, 11), .9); add(sfx, ding(), w(8, 13), .22)
+# 8 combine dengan kawan: tak boleh
+cop(ST[7] + .02, .9); cop(w(8, 3), .8); add(sfx, scratch(.3), w(8, 5) - .1, .36); cop(w(8, 5), 1); add(sfx, boom(1.2), w(8, 5), .55); add(sfx, buzzer(.4), w(8, 6), .2); P(8, 7); cop(w(8, 9), 1); sebak(w(8, 10)); cop(w(8, 10), .8)
 # 9 tanggung semua, pilih nama
 cop(ST[8] + .02, .9); add(sfx, loceng(.9), w(9, 1), .3); add(sfx, whoosh(.5), w(9, 4), .34); cop(w(9, 4), .8); add(sfx, riser(.5), w(9, 9) - .5, .24); add(sfx, boom(1.3), w(9, 9), .6); cop(w(9, 9), 1); cop(w(9, 10), 1); sebak(w(9, 10)); P(9, 11, 12, 13); cop(w(9, 14), 1); menang(w(9, 14)); add(sfx, boom(1.0), w(9, 14), .4)
 # 10 bio + follow
