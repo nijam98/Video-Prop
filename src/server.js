@@ -10,6 +10,8 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { getModel, publicModels } = require('./models');
 const replicate = require('./replicate');
+const { HttpError, SocialError } = require('./errors');
+const { createSocial, publicUrl } = require('./social');
 const { LANGS, DEFAULT_LANG, t } = require('../public/i18n');
 
 const ROOT = path.join(__dirname, '..');
@@ -70,16 +72,6 @@ function sendJson(res, status, body, headers = {}) {
   res.end(JSON.stringify(body));
 }
 
-// Errors carry a message key so they can be shown in the user's dialect.
-class HttpError extends Error {
-  constructor(status, key, vars) {
-    super(key);
-    this.status = status;
-    this.key = key;
-    this.vars = vars;
-  }
-}
-
 function langOf(req) {
   const lang = String(req.headers['x-lang'] || '');
   return LANGS[lang] ? lang : DEFAULT_LANG;
@@ -109,10 +101,12 @@ function readJson(req) {
   });
 }
 
+const serverToken = () => (process.env.REPLICATE_API_TOKEN || '').trim();
+
 // The token from the phone's settings wins; otherwise the server's .env token is used.
 function tokenFor(req) {
   const fromHeader = (req.headers['x-replicate-token'] || '').trim();
-  const token = fromHeader || (process.env.REPLICATE_API_TOKEN || '').trim();
+  const token = fromHeader || serverToken();
   if (!token) throw new HttpError(401, 'e_noToken');
   return token;
 }
@@ -123,8 +117,8 @@ const PIN = () => (process.env.APP_PIN || '').trim();
 let sessionKey = null;
 const attempts = new Map(); // ip -> { count, lockedUntil }
 
-function initAuth() {
-  if (!PIN()) return;
+// A random key kept in DATA_DIR. It signs PIN sessions and the video links given to platforms.
+function loadSecret() {
   let secret;
   try {
     secret = fs.readFileSync(SECRET_FILE, 'utf8').trim();
@@ -132,6 +126,11 @@ function initAuth() {
     secret = crypto.randomBytes(32).toString('hex');
     fs.writeFileSync(SECRET_FILE, secret, { mode: 0o600 });
   }
+  return secret;
+}
+
+function initAuth(secret) {
+  if (!PIN()) return;
   // Changing the PIN signs everyone out, because the key depends on it.
   sessionKey = crypto.createHmac('sha256', secret).update('session:' + PIN()).digest();
 }
@@ -308,6 +307,24 @@ async function suggestPrompts(req, body) {
   return ideas;
 }
 
+// Write a caption in the person's own dialect.
+async function writeCaption(req, body) {
+  const about = String(body.about || '').trim().slice(0, 2000);
+  if (!about) throw new HttpError(400, 'e_captionAbout');
+  const style = {
+    ms: 'standard Bahasa Melayu, casual and friendly',
+    utara: 'northern Malay dialect (Kedah, Penang, Perlis), using words like hang, pi, mai, lagu tu',
+    selatan: 'southern Malay (Johor, Melaka), casual',
+    timur: 'east coast Malay dialect (Kelantan, Terengganu), using words like demo, molek, guano',
+  }[langOf(req)];
+  const system = `You write one social media caption for a short video, for TikTok, Threads and Facebook.
+Write in ${style}. Start with a hook. At most 300 characters, then 3 to 5 relevant hashtags on a new line.
+Never invent facts such as prices, discounts, dates, places or results that are not in the description.
+Reply with the caption only: no quotes, no labels, no explanations.`;
+  const text = await runText(tokenFor(req), { prompt: `What the post is about:\n${about}`, system_prompt: system }, 'e_captionFailed');
+  return text.replace(/^["“]+|["”]+$/g, '').trim();
+}
+
 // One request can make many videos: several prompts, each in several variations,
 // all from the same start image.
 async function startJobs(req, body) {
@@ -407,11 +424,10 @@ function outputUrl(output) {
   return undefined;
 }
 
-// Ask Replicate for the job's latest state and save the video once it is ready.
-async function refreshJob(req, job) {
-  if (TERMINAL.has(job.status) && (job.video || job.status !== 'succeeded')) return job;
+const isSettled = (job) => TERMINAL.has(job.status) && (job.video || job.status !== 'succeeded');
 
-  const token = tokenFor(req);
+// Ask Replicate for the job's latest state and save the video once it is ready.
+async function refreshJob(token, job) {
   const prediction = await replicate.getPrediction(token, job.predictionId);
   job.status = prediction.status;
 
@@ -448,7 +464,71 @@ async function refreshJob(req, job) {
 
 // ---------- routes ----------
 
+let social;
+
+// Accounts and auto posts. Returns true when the request was handled.
+async function handleSocial(req, res, pathname) {
+  const route = `${req.method} ${pathname}`;
+  if (route === 'GET /api/social') return sendJson(res, 200, social.overview()), true;
+  if (route === 'GET /api/social/tiktok/creator') return sendJson(res, 200, { creator: await social.tiktokCreator() }), true;
+  if (route === 'POST /api/social/facebook/page') {
+    await social.choosePage((await readJson(req)).id);
+    return sendJson(res, 200, social.overview()), true;
+  }
+  if (route === 'POST /api/uploads') return sendJson(res, 201, await social.saveUpload(req)), true;
+  if (route === 'POST /api/caption') return sendJson(res, 200, { caption: await writeCaption(req, await readJson(req)) }), true;
+  if (route === 'GET /api/posts') return sendJson(res, 200, { posts: social.list() }), true;
+  if (route === 'POST /api/posts') {
+    const post = await social.create(await readJson(req));
+    sendJson(res, 201, { post });
+    social.tick(); // do not make a "post now" wait for the next round
+    return true;
+  }
+
+  let m = /^\/api\/social\/(\w+)(\/connect)?$/.exec(pathname);
+  if (m && req.method === 'POST' && m[2]) return sendJson(res, 200, { url: social.connectUrl(m[1], langOf(req)) }), true;
+  if (m && req.method === 'DELETE' && !m[2]) {
+    await social.disconnect(m[1]);
+    return sendJson(res, 200, social.overview()), true;
+  }
+
+  m = /^\/api\/posts\/([0-9a-f-]{36})(\/retry)?$/.exec(pathname);
+  if (m && req.method === 'POST' && m[2]) {
+    sendJson(res, 200, { post: await social.retry(m[1]) });
+    social.tick();
+    return true;
+  }
+  if (m && req.method === 'DELETE' && !m[2]) {
+    await social.remove(m[1]);
+    return sendJson(res, 200, { ok: true }), true;
+  }
+  return false;
+}
+
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// Where TikTok, Threads and Facebook send the person after they allow access.
+async function oauthCallback(res, name, query) {
+  const result = await social.finishConnect(name, query);
+  const title = t(result.lang, result.ok ? 'connectOk' : 'connectFail');
+  const text = result.ok ? result.name : [t(result.lang, result.key), result.detail].filter(Boolean).join(' ');
+  res.writeHead(result.ok ? 200 : 400, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
+  res.end(`<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Prop</title><link rel="stylesheet" href="/style.css"></head><body><section class="screen"><div class="card center-card">
+<h1>${result.ok ? '✅' : '⚠️'} ${escapeHtml(title)}</h1><p>${escapeHtml(text || '')}</p>
+<p><a href="/">${escapeHtml(t(result.lang, 'connectBack'))}</a></p></div></section></body></html>`);
+}
+
+// Another website open in the same browser must not be able to post through this app.
+function sameOrigin(req) {
+  const { origin } = req.headers;
+  if (!origin || req.method === 'GET' || req.method === 'HEAD') return true;
+  const own = publicUrl();
+  return origin === `http://${req.headers.host}` || origin === `https://${req.headers.host}` || (own !== null && origin === new URL(own).origin);
+}
+
 async function handleApi(req, res, pathname) {
+  if (!sameOrigin(req)) throw new HttpError(403, 'e_badJson');
   if (req.method === 'GET' && pathname === '/api/session') {
     return sendJson(res, 200, { authRequired: Boolean(PIN()), authed: isAuthed(req) });
   }
@@ -462,7 +542,7 @@ async function handleApi(req, res, pathname) {
   if (req.method === 'GET' && pathname === '/api/config') {
     return sendJson(res, 200, {
       models: publicModels(),
-      serverHasToken: Boolean((process.env.REPLICATE_API_TOKEN || '').trim()),
+      serverHasToken: Boolean(serverToken()),
     });
   }
 
@@ -487,7 +567,7 @@ async function handleApi(req, res, pathname) {
     if (!job) throw new HttpError(404, 'e_jobNotFound');
 
     if (req.method === 'GET' && !m[2]) {
-      return sendJson(res, 200, { job: await refreshJob(req, job) });
+      return sendJson(res, 200, { job: isSettled(job) ? job : await refreshJob(tokenFor(req), job) });
     }
     if (req.method === 'POST' && m[2]) {
       if (!TERMINAL.has(job.status)) {
@@ -500,6 +580,7 @@ async function handleApi(req, res, pathname) {
       return sendJson(res, 200, { job });
     }
     if (req.method === 'DELETE' && !m[2]) {
+      if (social.usesJob(job.id)) throw new HttpError(409, 'e_jobInPost');
       history = history.filter((j) => j.id !== job.id);
       if (job.video) {
         await fsp.rm(path.join(VIDEO_DIR, path.basename(job.video)), { force: true });
@@ -509,6 +590,7 @@ async function handleApi(req, res, pathname) {
     }
   }
 
+  if (await handleSocial(req, res, pathname)) return;
   throw new HttpError(404, 'e_notFound');
 }
 
@@ -560,6 +642,9 @@ function errorResponse(req, res, err) {
     const status = err.status >= 400 && err.status < 500 && err.status !== 401 ? err.status : 502;
     return sendJson(res, status, { error: `Replicate: ${err.message}${hint}` });
   }
+  if (err instanceof SocialError) {
+    return sendJson(res, 502, { error: [t(lang, err.key), err.detail].filter(Boolean).join(' '), code: err.key });
+  }
   if (err instanceof HttpError) {
     return sendJson(res, err.status, { error: t(lang, err.key, err.vars), code: err.key });
   }
@@ -569,11 +654,24 @@ function errorResponse(req, res, err) {
 
 function createServer() {
   loadHistory();
-  initAuth();
-  return http.createServer(async (req, res) => {
+  const secret = loadSecret();
+  initAuth(secret);
+  social = createSocial({
+    dataDir: DATA_DIR,
+    videoDir: VIDEO_DIR,
+    findJob,
+    // The worker has no phone to borrow a token from. Without a server token, the phone's own
+    // polling brings the video in and the post goes out after that.
+    refreshJob: (job) => (serverToken() && !isSettled(job) ? refreshJob(serverToken(), job) : job),
+    mediaKey: crypto.createHmac('sha256', secret).update('media').digest(),
+  });
+  const server = http.createServer(async (req, res) => {
     let pathname;
+    let query;
     try {
-      pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      const url = new URL(req.url, 'http://localhost');
+      pathname = decodeURIComponent(url.pathname);
+      query = url.searchParams;
     } catch {
       res.writeHead(400).end();
       return;
@@ -585,11 +683,21 @@ function createServer() {
         if (!isAuthed(req)) return res.writeHead(401).end();
         return serveFile(req, res, VIDEO_DIR, pathname.slice('/videos/'.length));
       }
+      if (pathname.startsWith('/media/')) {
+        const file = social.mediaFile(pathname);
+        return file ? serveFile(req, res, VIDEO_DIR, file) : res.writeHead(404).end();
+      }
+      const callback = /^\/oauth\/(\w+)\/callback$/.exec(pathname);
+      if (callback) return await oauthCallback(res, callback[1], query);
       return serveFile(req, res, PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
     } catch (err) {
       if (!res.headersSent) errorResponse(req, res, err);
     }
   });
+  server.requestTimeout = 30 * 60000; // a big video over mobile data takes a while
+  server.on('close', social.stop);
+  server.social = social; // for the tests
+  return server;
 }
 
 function isLoopback(host) {

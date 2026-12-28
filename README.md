@@ -30,6 +30,57 @@ Anda boleh tulis prompt dalam loghat sendiri. Aplikasi akan terjemahkan ke Engli
 
 Contoh: 3 prompt × 2 variasi = 6 video. Had sekali jalan ialah 12 video. Setiap video dicaj berasingan oleh Replicate, jadi jumlahnya dipaparkan sebelum anda tekan butang.
 
+## Auto post ke TikTok, Threads dan Facebook
+
+Dalam tab **Post** (atau tekan **📣 Auto post** pada mana-mana video):
+
+1. Pilih video yang dijana, atau video dari phone (MP4/MOV, sehingga 300 MB). Threads dan Facebook juga boleh teks sahaja.
+2. Tulis kapsyen, atau tekan **✨ Tulis kapsyen dengan AI**.
+3. Pilih platform, kemudian **Sekarang** atau **Jadualkan**.
+
+Video yang masih dijana pun boleh dipilih: post dihantar sendiri sebaik sahaja video siap. Status setiap platform dipaparkan dalam **Senarai post**. Jika sambungan putus semasa menghantar, app tidak akan menghantar semula sendiri, supaya post tidak keluar dua kali.
+
+### Had yang ditetapkan oleh platform
+
+| Platform | Had |
+|---|---|
+| TikTok | Sebelum app anda lulus semakan (audit) TikTok, post terus hanya boleh "Saya sahaja" ke akaun peribadi (private). Untuk post biasa, pilih **Hantar ke TikTok sebagai draf**, kemudian tekan Post dalam app TikTok. Kapsyen perlu ditampal sendiri untuk draf. |
+| Threads | 500 aksara, video sehingga 5 minit. Selagi app belum lulus App Review, hanya akaun yang didaftarkan sebagai **Threads Tester** boleh digunakan. |
+| Facebook | **Page sahaja**, bukan profil peribadi. Video 9:16 (3 hingga 90 saat) dihantar sebagai Reel; yang lain sebagai video biasa. Label "dijana AI" hanya disokong untuk Reel. |
+
+### Sediakan akaun (sekali sahaja)
+
+App perlu alamat **https tetap** yang boleh dibuka dari internet. Di Render, alamat ini diisi sendiri. Di tempat lain, isi `PUBLIC_URL`.
+
+Alamat redirect untuk setiap platform (juga dipaparkan dalam tab Post, di bawah **Cara sediakan**):
+
+```
+https://ALAMAT-APP-ANDA/oauth/tiktok/callback
+https://ALAMAT-APP-ANDA/oauth/threads/callback
+https://ALAMAT-APP-ANDA/oauth/facebook/callback
+```
+
+**TikTok** ([developers.tiktok.com](https://developers.tiktok.com))
+1. Buat app, tambah **Login Kit** (Web) dan **Content Posting API** dengan Direct Post dihidupkan.
+2. Pastikan skop `user.info.basic`, `video.upload` dan `video.publish` ada, dan daftarkan alamat redirect TikTok.
+3. Isi `TIKTOK_CLIENT_KEY` dan `TIKTOK_CLIENT_SECRET`.
+
+**Threads** ([developers.facebook.com](https://developers.facebook.com))
+1. Buat app dengan use case **Threads API** dan kebenaran `threads_basic` serta `threads_content_publish`.
+2. Dalam tetapan use case, daftarkan alamat redirect Threads. Dalam **App roles**, tambah akaun anda sebagai **Threads Tester** dan terima jemputan itu di Threads.
+3. Isi `THREADS_APP_ID` dan `THREADS_APP_SECRET`. Guna **Threads app ID** dari tetapan itu, bukan Facebook app ID.
+
+**Facebook Page** ([developers.facebook.com](https://developers.facebook.com))
+1. Buat app dengan Facebook Login dan kebenaran `pages_show_list`, `pages_read_engagement`, `pages_manage_posts` dan `publish_video`. Daftarkan alamat redirect Facebook.
+2. Tukar app kepada mod **Live**. Dalam mod Development, post hanya boleh dilihat oleh orang yang ada peranan dalam app itu.
+3. Isi `FACEBOOK_APP_ID` dan `FACEBOOK_APP_SECRET`. Jika app anda menggunakan *Facebook Login for Business*, isi juga `FACEBOOK_CONFIG_ID`.
+
+Mulakan semula pelayan, buka tab **Post** dan tekan **Sambung**.
+
+> **Penting untuk pelan percuma Render:** pelayan tidur bila tiada pengguna dan failnya hilang bila dimulakan semula. Akibatnya jadual boleh terlepas, dan akaun perlu disambung semula. Untuk auto post berjadual, guna pelan berbayar dengan cakera kekal (`DATA_DIR` ke cakera itu), atau komputer yang sentiasa hidup dengan alamat https.
+
+Jika pelayan tidak hidup pada masa yang dijadualkan, post dihantar sebaik sahaja pelayan hidup semula. Kunci akses akaun disimpan dalam `data/accounts.json`; jangan kongsi fail itu.
+
 ## Ciri-ciri
 
 - Reka untuk skrin phone: tab bawah, butang besar, boleh dipasang ke Skrin Utama seperti app
@@ -103,13 +154,17 @@ Replicate mengecaj setiap video mengikut model, tempoh dan resolusi. Seedance 1 
 ## Untuk pembangun
 
 ```bash
-npm test   # ujian menggunakan pelayan Replicate palsu, tiada token diperlukan
+npm test   # ujian menggunakan pelayan palsu, tiada token atau akaun diperlukan
 ```
 
 - `src/server.js`: pelayan HTTP, kunci PIN, terjemahan, cadangan dari gambar, API `/api/jobs` dan `/api/suggest`
 - `src/models.js`: senarai model dan pemetaan input. Tambah model baharu di sini.
 - `src/replicate.js`: klien API Replicate
+- `src/platforms.js`: sambungan dan cara post untuk TikTok, Threads dan Facebook
+- `src/social.js`: akaun, senarai post, jadual dan penghantaran
+- `src/mp4.js`: baca saiz dan tempoh video
+- `public/post.js`: tab Post
 - `public/i18n.js`: semua teks dalam empat loghat. Betulkan perkataan loghat di sini.
 - `public/`: antara muka web, manifest PWA dan service worker
 
-Pembolehubah persekitaran: `REPLICATE_API_TOKEN`, `APP_PIN`, `PORT` (lalai 3000), `HOST` (lalai 127.0.0.1), `DATA_DIR` (lalai `./data`), `TRANSLATE_MODEL` (lalai `anthropic/claude-4.5-haiku`).
+Pembolehubah persekitaran: `REPLICATE_API_TOKEN`, `APP_PIN`, `PORT` (lalai 3000), `HOST` (lalai 127.0.0.1), `DATA_DIR` (lalai `./data`), `TRANSLATE_MODEL` (lalai `anthropic/claude-4.5-haiku`). Untuk auto post: `PUBLIC_URL`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `THREADS_APP_ID`, `THREADS_APP_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `FACEBOOK_CONFIG_ID` (pilihan).

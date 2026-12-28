@@ -88,6 +88,7 @@ function applyI18n() {
     upsertJob(jobs.get(id));
   }
   updateEmpty();
+  applyPostI18n();
 }
 
 function setLang(value) {
@@ -373,6 +374,8 @@ function switchTab(viewId) {
   for (const tab of document.querySelectorAll('.tab')) tab.classList.toggle('active', tab.dataset.tab === viewId);
   $('createView').hidden = viewId !== 'createView';
   $('videosView').hidden = viewId !== 'videosView';
+  $('postView').hidden = viewId !== 'postView';
+  if (viewId === 'postView') onPostTabShown();
 }
 
 function updateActiveBadge() {
@@ -514,6 +517,9 @@ function renderJob(job) {
     actions.append(dl);
     if (navigator.share) actions.append(button(`↗ ${tr('share')}`, '', () => shareVideo(job, src)));
   }
+  if (ACTIVE.has(job.status) || job.status === 'succeeded') {
+    actions.append(button(`📣 ${tr('postBtn')}`, '', () => openComposer(job.id)));
+  }
   actions.append(
     button(`↺ ${tr('reuse')}`, '', () => {
       setPrompts([job.originalPrompt || job.prompt]);
@@ -578,6 +584,7 @@ function upsertJob(job, prepend = false) {
   else $('jobs').append(el);
   cards.set(job.id, { el, key });
   updateEmpty();
+  if (!$('postView').hidden) renderVideoOptions();
 }
 
 function updateEmpty() {
@@ -701,6 +708,7 @@ function updateBanner() {
 // ---------- start ----------
 
 function wireEvents() {
+  wirePostEvents();
   $('loginForm').addEventListener('submit', onLogin);
   $('addPrompt').addEventListener('click', () => {
     addPromptBox('', true);
