@@ -2,28 +2,37 @@
 
 const $ = (id) => document.getElementById(id);
 const { LANGS, DEFAULT_LANG } = window.I18N;
-const TOKEN_KEY = 'replicateToken';
+// Where each provider's key lives on the phone, and how it is sent to the server.
+const KEYS = {
+  meta: { store: 'metaKey', header: 'X-Meta-Key', input: 'metaKeyInput', hint: 'metaKeyHint', missing: 'errNoMetaKey' },
+  replicate: { store: 'replicateToken', header: 'X-Replicate-Token', input: 'tokenInput', hint: 'tokenHint', missing: 'errNoToken' },
+};
+const MODEL_KEY = 'modelChoice'; // only set when the user picks a model themselves
 const LANG_KEY = 'lang';
 const POLL_MS = 4000;
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 30 * 1024 * 1024; // before shrinking
+const MAX_IMAGE_SIDE = 2048; // more than any model's output, and quick to send from a phone
 const ACTIVE = new Set(['starting', 'processing']);
 const MAX_PROMPTS = 6;
 const MAX_TOTAL = 12;
 
 // Contoh prompt (English, supaya terus jalan walaupun terjemahan dimatikan).
 const IDEA_PROMPTS = [
-  'Slow aerial drone shot over green rice paddies in Malaysia at sunrise, thin morning mist, golden light, cinematic',
-  'Handheld shot walking through a busy Malaysian night market, glowing food stalls, smoke rising from a satay grill, warm lights',
+  'Slow aerial drone shot over green rice paddies in Malaysia at sunrise, thin morning mist drifting, a farmer walking along the bund',
+  'Handheld phone video walking slowly through a busy Malaysian night market, smoke rising from a satay grill, the vendor fans the charcoal',
   'A fluffy orange cat in a tiny astronaut suit floating inside a spaceship, looking out the window at Earth, soft lighting, playful',
-  'Studio product shot of a cold iced coffee can with condensation, slowly rotating on a turntable, ice cubes splashing, commercial lighting',
-  'Rainy city street at night, neon reflections on wet asphalt, a person with a red umbrella crossing slowly, shallow depth of field',
+  'A hand picks up a cold iced coffee from a wooden cafe table by the window, condensation running down the glass, ice shifting',
+  'Rainy city street at night filmed from under a shop awning, reflections on wet asphalt, a person with a red umbrella crosses slowly',
 ];
 
 let lang = localStorage.getItem(LANG_KEY);
 let models = [];
-let serverHasToken = false;
+let serverKeys = {};
 let authRequired = false;
 let imageDataUrl = null;
+let imageRatio = 0; // width / height of the start image
+let ratioTouched = false; // the user picked a ratio themselves, so leave it alone
+let references = []; // data URLs
 let videoCount = 1; // variations of each prompt
 let lastPromptBox = null; // where the idea chips write
 let started = false;
@@ -35,13 +44,12 @@ const tr = (key, vars) => window.I18N.t(lang || DEFAULT_LANG, key, vars);
 
 // ---------- API ----------
 
-function token() {
-  return localStorage.getItem(TOKEN_KEY) || '';
-}
+const savedKey = (provider) => localStorage.getItem(KEYS[provider].store) || '';
+const hasKey = (provider) => Boolean(serverKeys[provider] || savedKey(provider));
 
 async function api(path, options = {}) {
   const headers = { 'X-Lang': lang || DEFAULT_LANG, ...(options.headers || {}) };
-  if (token()) headers['X-Replicate-Token'] = token();
+  for (const [provider, k] of Object.entries(KEYS)) if (savedKey(provider)) headers[k.header] = savedKey(provider);
   if (options.body) headers['Content-Type'] = 'application/json';
   const res = await fetch(path, { ...options, headers, credentials: 'same-origin' });
   const data = await res.json().catch(() => ({}));
@@ -78,6 +86,7 @@ function applyI18n() {
     const m = currentModel();
     $('modelDesc').textContent = tr('models')[m.id] || '';
     fillSelect($('duration'), m.durations, (d) => `${d} ${tr('seconds')}`);
+    renderReferences();
   }
   refreshPromptList();
   updateTotal();
@@ -172,8 +181,9 @@ function applyModel() {
   const m = currentModel();
   $('modelDesc').textContent = tr('models')[m.id] || '';
   fillSelect($('aspectRatio'), m.aspectRatios);
-  fillSelect($('duration'), m.durations, (d) => `${d} ${tr('seconds')}`);
-  fillSelect($('resolution'), m.resolutions);
+  matchRatio();
+  fillSelect($('duration'), m.durations, (d) => `${d} ${tr('seconds')}`, m.defaults.duration);
+  fillSelect($('resolution'), m.resolutions, null, m.defaults.resolution);
 
   $('aspectField').hidden = !m.aspectRatios.length;
   $('durationField').hidden = !m.durations.length;
@@ -182,7 +192,21 @@ function applyModel() {
   $('negativeField').hidden = !m.negativePrompt;
   $('seedField').hidden = !m.seed;
   $('audioField').hidden = !m.audio;
-  localStorage.setItem('model', m.id);
+  $('advanced').hidden = !m.negativePrompt && !m.seed && !m.audio;
+  renderReferences();
+  updateBanner();
+  updateTotal();
+}
+
+// Pick the ratio closest to the start image, so a portrait photo is not cropped into a wide video.
+function matchRatio() {
+  const { aspectRatios } = currentModel();
+  if (!imageRatio || ratioTouched || !aspectRatios.length) return;
+  const distance = (r) => {
+    const [w, h] = r.split(':').map(Number);
+    return Math.abs(Math.log(w / h / imageRatio));
+  };
+  $('aspectRatio').value = aspectRatios.reduce((best, r) => (distance(r) < distance(best) ? r : best));
 }
 
 function showError(message) {
@@ -190,29 +214,97 @@ function showError(message) {
   $('formError').hidden = !message;
 }
 
-function setImage(file) {
+// Shrink a photo before sending it. Redrawing it also applies the phone's rotation
+// and drops hidden details such as the GPS location.
+async function readPicture(file) {
+  if (!file.type.startsWith('image/')) throw new Error(tr('errImageType'));
+  if (file.size > MAX_IMAGE_BYTES) throw new Error(tr('errImageSize'));
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode().catch(() => {
+      throw new Error(tr('errImageType'));
+    });
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; // JPEG has no transparency
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return { dataUrl: canvas.toDataURL('image/jpeg', 0.92), ratio: canvas.width / canvas.height };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function setImage(file) {
   if (!file) return;
-  if (!file.type.startsWith('image/')) return showError(tr('errImageType'));
-  if (file.size > MAX_IMAGE_BYTES) return showError(tr('errImageSize'));
-  const reader = new FileReader();
-  reader.onload = () => {
-    imageDataUrl = reader.result;
+  try {
+    const picture = await readPicture(file);
+    imageDataUrl = picture.dataUrl;
+    imageRatio = picture.ratio;
+    ratioTouched = false;
+    matchRatio();
     $('imagePreview').src = imageDataUrl;
     $('imagePreview').hidden = false;
     $('dropText').hidden = true;
     $('imageTools').hidden = false;
     showError('');
-  };
-  reader.readAsDataURL(file);
+  } catch (err) {
+    showError(err.message);
+  }
 }
 
 function clearImage() {
   imageDataUrl = null;
+  imageRatio = 0;
   $('image').value = '';
   $('imagePreview').hidden = true;
   $('imagePreview').removeAttribute('src');
   $('dropText').hidden = false;
   $('imageTools').hidden = true;
+}
+
+// ---------- reference pictures ----------
+
+function renderReferences() {
+  const max = currentModel().maxReferences;
+  $('refField').hidden = !max;
+  $('refHint').textContent = tr('refHint', { n: max });
+  $('refAddLabel').hidden = references.length >= max;
+  $('refWho').hidden = !references.length;
+  $('refList').replaceChildren(
+    ...references.map((dataUrl, i) => {
+      const item = document.createElement('div');
+      item.className = 'ref-item';
+      const img = document.createElement('img');
+      img.src = dataUrl;
+      img.alt = '';
+      const remove = button('✕', '', () => {
+        references.splice(i, 1);
+        renderReferences();
+      });
+      remove.setAttribute('aria-label', tr('refRemove', { n: i + 1 }));
+      item.append(img, remove);
+      return item;
+    }),
+  );
+}
+
+async function addReferences(files) {
+  const max = currentModel().maxReferences;
+  try {
+    const pictures = await Promise.all([...files].slice(0, max - references.length).map(readPicture));
+    references = [...references, ...pictures.map((p) => p.dataUrl)].slice(0, max);
+    showError(files.length > pictures.length ? tr('e_tooManyRefs', { n: max }) : '');
+  } catch (err) {
+    showError(err.message);
+  }
+  $('refInput').value = '';
+  renderReferences();
 }
 
 // ---------- many prompts ----------
@@ -275,11 +367,24 @@ function updateTotal() {
   const total = totalVideos();
   $('totalLine').textContent = tr('totalVideos', { n: total });
   $('totalLine').hidden = total <= 1;
+  updateCost(total);
   const btn = $('generateBtn');
   if (!btn.disabled) btn.textContent = total > 1 ? tr('generateMany', { n: total }) : tr('generate');
   // Keep the total within the server's limit.
   for (const b of $('countPicker').querySelectorAll('button')) {
     b.disabled = Math.max(1, getPrompts().length) * Number(b.dataset.count) > MAX_TOTAL;
+  }
+}
+
+function updateCost(total) {
+  if (!models.length) return;
+  const m = currentModel();
+  if (m.pricePerSecond) {
+    const seconds = Number($('duration').value);
+    const cost = (m.pricePerSecond * seconds * total).toFixed(2);
+    $('costLine').textContent = tr('costLine', { total: cost, n: total, s: seconds });
+  } else {
+    $('costLine').innerHTML = tr('costUnknownHtml', { url: m.priceUrl });
   }
 }
 
@@ -294,9 +399,9 @@ function setCount(n) {
 
 async function suggestFromImage() {
   if (!imageDataUrl) return showError(tr('needImage'));
-  if (!serverHasToken && !token()) {
+  if (!Object.keys(KEYS).some(hasKey)) {
     openSettings();
-    return showError(tr('errNoToken'));
+    return showError(tr(KEYS[currentModel().provider].missing));
   }
   showError('');
   const btn = $('suggestBtn');
@@ -307,7 +412,7 @@ async function suggestFromImage() {
     const room = MAX_PROMPTS - existing.length;
     const { prompts } = await api('/api/suggest', {
       method: 'POST',
-      body: JSON.stringify({ image: imageDataUrl, count: Math.min(room || MAX_PROMPTS, 4) }),
+      body: JSON.stringify({ model: currentModel().id, image: imageDataUrl, count: Math.min(room || MAX_PROMPTS, 4) }),
     });
     // Fill empty boxes first, then add new ones; if all are full, replace them.
     setPrompts(room > 0 ? [...existing, ...prompts].slice(0, MAX_PROMPTS) : prompts);
@@ -327,9 +432,9 @@ async function onSubmit(event) {
   const m = currentModel();
   const prompts = getPrompts();
   if (!prompts.length) return showError(tr('errNoPrompt'));
-  if (!serverHasToken && !token()) {
+  if (!hasKey(m.provider)) {
     openSettings();
-    return showError(tr('errNoToken'));
+    return showError(tr(KEYS[m.provider].missing));
   }
 
   const btn = $('generateBtn');
@@ -349,7 +454,10 @@ async function onSubmit(event) {
         negativePrompt: m.negativePrompt ? $('negativePrompt').value : '',
         seed: m.seed ? $('seed').value : '',
         audio: $('audio').checked,
+        realStyle: $('realStyle').checked,
         image: m.startImage ? imageDataUrl : null,
+        references: references.slice(0, m.maxReferences),
+        referenceLabel: $('refWho').value,
       }),
     });
     for (const job of result.jobs.slice().reverse()) upsertJob(job, true);
@@ -399,7 +507,7 @@ function elapsed(job) {
 }
 
 function aspectCss(job) {
-  const ar = job.input?.aspect_ratio || (job.input?.size ? job.input.size.replace('*', ':') : '16:9');
+  const ar = job.input?.aspect_ratio || job.input?.ratio || (job.input?.size ? job.input.size.replace('*', ':') : '16:9');
   const [w, h] = ar.split(':').map(Number);
   return w && h ? `${w} / ${h}` : '16 / 9';
 }
@@ -478,9 +586,11 @@ function renderJob(job) {
   const details = [
     job.modelLabel,
     job.input?.duration && `${job.input.duration}s`,
-    job.input?.aspect_ratio || job.input?.size,
+    job.input?.aspect_ratio || job.input?.ratio || job.input?.size,
     job.input?.resolution,
     job.hasImage && tr('fromImage'),
+    job.references && `${tr('refLabel')}: ${job.references}`,
+    job.realStyle && tr('realLabel'),
   ].filter(Boolean).join(' · ');
   meta.append(badge, ` ${details}`);
 
@@ -518,6 +628,7 @@ function renderJob(job) {
     button(`↺ ${tr('reuse')}`, '', () => {
       setPrompts([job.originalPrompt || job.prompt]);
       $('translate').checked = Boolean(job.originalPrompt);
+      $('realStyle').checked = Boolean(job.realStyle);
       if (models.some((m) => m.id === job.model)) {
         $('model').value = job.model;
         applyModel();
@@ -527,7 +638,9 @@ function renderJob(job) {
     }),
   );
 
-  if (ACTIVE.has(job.status)) {
+  if (ACTIVE.has(job.status) && job.provider === 'meta') {
+    // Meta has no way to cancel a video once it is sent.
+  } else if (ACTIVE.has(job.status)) {
     const cancel = button(tr('cancel'), 'danger', async () => {
       cancel.disabled = true;
       try {
@@ -686,15 +799,17 @@ function setupInstall() {
 
 function openSettings() {
   $('langSelect').value = lang;
-  $('tokenInput').value = token();
-  $('tokenHint').textContent = serverHasToken ? tr('tokenHintServer') : tr('tokenHintLocal');
+  for (const [provider, k] of Object.entries(KEYS)) {
+    $(k.input).value = savedKey(provider);
+    $(k.hint).textContent = tr(serverKeys[provider] ? 'keyHintServer' : 'tokenHintLocal');
+  }
   $('logoutBtn').hidden = !authRequired;
   $('installHowBtn').hidden = isStandalone();
   $('settings').showModal();
 }
 
 function updateBanner() {
-  $('tokenBanner').hidden = serverHasToken || Boolean(token());
+  $('tokenBanner').hidden = !models.length || hasKey(currentModel().provider);
 }
 
 
@@ -710,7 +825,13 @@ function wireEvents() {
   for (const b of $('countPicker').querySelectorAll('button')) {
     b.addEventListener('click', () => setCount(Number(b.dataset.count)));
   }
-  $('model').addEventListener('change', applyModel);
+  $('model').addEventListener('change', () => {
+    localStorage.setItem(MODEL_KEY, $('model').value);
+    applyModel();
+  });
+  $('aspectRatio').addEventListener('change', () => (ratioTouched = true));
+  $('duration').addEventListener('change', updateTotal);
+  $('refInput').addEventListener('change', (e) => addReferences(e.target.files));
   $('genForm').addEventListener('submit', onSubmit);
   $('image').addEventListener('change', (e) => setImage(e.target.files[0]));
   $('clearImage').addEventListener('click', clearImage);
@@ -730,9 +851,12 @@ function wireEvents() {
   }
   $('settings').addEventListener('close', () => {
     if ($('settings').returnValue !== 'save') return;
-    const value = $('tokenInput').value.trim();
-    if (value) localStorage.setItem(TOKEN_KEY, value);
-    else localStorage.removeItem(TOKEN_KEY);
+    for (const k of Object.values(KEYS)) {
+      const value = $(k.input).value.trim();
+      if (value) localStorage.setItem(k.store, value);
+      else localStorage.removeItem(k.store);
+    }
+    showError(''); // it may still be asking for the key
     if ($('langSelect').value !== lang) setLang($('langSelect').value);
     updateBanner();
   });
@@ -760,8 +884,10 @@ async function init() {
 
     const config = await api('/api/config');
     models = config.models;
-    serverHasToken = config.serverHasToken;
-    fillSelect($('model'), models.map((m) => m.id), (id) => models.find((m) => m.id === id).label, localStorage.getItem('model'));
+    serverKeys = config.serverKeys;
+    // Start on the user's own choice, else the first model they have a key for.
+    const start = localStorage.getItem(MODEL_KEY) || (models.find((m) => hasKey(m.provider)) || models[0]).id;
+    fillSelect($('model'), models.map((m) => m.id), (id) => models.find((m) => m.id === id).label, start);
     applyModel();
     applyI18n();
     updateBanner();

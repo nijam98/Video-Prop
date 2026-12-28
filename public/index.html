@@ -81,6 +81,17 @@
             </div>
           </div>
 
+          <div class="field" id="refField" hidden>
+            <span><span data-i18n="refLabel"></span> <em data-i18n="optional"></em></span>
+            <div id="refList" class="ref-list"></div>
+            <label class="add-prompt ref-add" id="refAddLabel">
+              <input type="file" id="refInput" accept="image/png,image/jpeg,image/webp,image/gif" multiple />
+              <span data-i18n="refAdd"></span>
+            </label>
+            <input type="text" id="refWho" maxlength="200" data-i18n-placeholder="refWhoPlaceholder" hidden />
+            <small class="hint" id="refHint"></small>
+          </div>
+
           <div class="field">
             <span data-i18n="promptLabel"></span>
             <div id="promptList" class="prompt-list"></div>
@@ -93,6 +104,11 @@
           <label class="check">
             <input type="checkbox" id="translate" checked />
             <span data-i18n="translateLabel"></span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="realStyle" checked />
+            <span><strong data-i18n="realLabel"></strong><small class="hint block" data-i18n="realHint"></small></span>
           </label>
 
           <label class="field">
@@ -116,7 +132,7 @@
             </label>
           </div>
 
-          <details class="advanced">
+          <details class="advanced" id="advanced">
             <summary data-i18n="advanced"></summary>
             <label class="field" id="negativeField">
               <span data-i18n="negativeLabel"></span>
@@ -143,6 +159,7 @@
           </div>
 
           <p class="hint total" id="totalLine" hidden></p>
+          <p class="hint total" id="costLine"></p>
           <p class="error" id="formError" role="alert" hidden></p>
           <button id="generateBtn" class="primary big" type="submit" data-i18n="generate"></button>
         </form>
@@ -179,6 +196,11 @@
         <select id="langSelect"></select>
       </label>
       <p class="muted small" data-i18n-html="settingsIntroHtml"></p>
+      <label class="field">
+        <span data-i18n="metaKeyLabel"></span>
+        <input type="password" id="metaKeyInput" placeholder="LLM_..." autocomplete="off" />
+        <small class="hint" id="metaKeyHint"></small>
+      </label>
       <label class="field">
         <span data-i18n="tokenLabel"></span>
         <input type="password" id="tokenInput" placeholder="r8_..." autocomplete="off" />

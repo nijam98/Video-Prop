@@ -3,12 +3,7 @@
 
 const API_BASE = () => (process.env.REPLICATE_API_BASE || 'https://api.replicate.com/v1').replace(/\/$/, '');
 
-class ReplicateError extends Error {
-  constructor(message, status) {
-    super(message);
-    this.status = status;
-  }
-}
+const { ProviderError } = require('./errors');
 
 async function call(token, path, options = {}) {
   const res = await fetch(API_BASE() + path, {
@@ -23,7 +18,7 @@ async function call(token, path, options = {}) {
     body = { detail: text };
   }
   if (!res.ok) {
-    throw new ReplicateError(body.detail || body.title || body.error || `HTTP ${res.status}`, res.status);
+    throw new ProviderError('Replicate', body.detail || body.title || body.error || `HTTP ${res.status}`, res.status);
   }
   return body;
 }
@@ -53,4 +48,4 @@ function cancelPrediction(token, id) {
   return call(token, `/predictions/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
 }
 
-module.exports = { uploadFile, createPrediction, getPrediction, cancelPrediction, ReplicateError };
+module.exports = { uploadFile, createPrediction, getPrediction, cancelPrediction };

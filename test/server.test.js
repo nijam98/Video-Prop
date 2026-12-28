@@ -67,6 +67,7 @@ test.before(async () => {
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'video-prop-'));
   process.env.REPLICATE_API_BASE = `http://127.0.0.1:${fake.address().port}/v1`;
   process.env.REPLICATE_API_TOKEN = 'server-token';
+  process.env.META_API_KEY = '';
   process.env.DATA_DIR = dataDir;
   const { createServer } = require('../src/server');
   app = createServer();
@@ -88,7 +89,7 @@ test('serves the page and config', async () => {
   assert.equal(page.status, 200);
   assert.match(await page.text(), /<title>Video Prop<\/title>/);
   const config = await (await fetch(base + '/api/config')).json();
-  assert.equal(config.serverHasToken, true);
+  assert.deepEqual(config.serverKeys, { meta: false, replicate: true });
   assert.ok(config.models.length >= 5);
   assert.equal(config.models[0].build, undefined);
 });
