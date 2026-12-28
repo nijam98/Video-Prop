@@ -1,0 +1,39 @@
+{
+  "voices": { "adi": "LkSPBLr5WF7APTCqF4ZJ", "mia": "AHZrC3koSCQHU4zbOI0Z" },
+  "lines": [
+    { "id": "intro1", "who": "adi", "say": "Hai kawan-kawan! Dah kenal huruf A sampai Z?" },
+    { "id": "intro2", "who": "mia", "say": "Jom lompat, sambil belajar!" },
+    { "id": "mid", "who": "mia", "say": "Wah, dah separuh! Jom sambung!" },
+    { "id": "end1", "who": "adi", "say": "Yeay! Kita dah habis A sampai Z!" },
+    { "id": "cta1", "who": "mia", "say": "Mak, ayah! Nak anak seronok belajar ABC di rumah?" },
+    { "id": "cta2", "who": "adi", "say": "Tekan beg kuning di bawah, ya!" }
+  ],
+  "letters": [
+    { "l": "A", "name": "Ei", "word": "Ayam" },
+    { "l": "B", "name": "Bi", "word": "Bola" },
+    { "l": "C", "name": "Si", "word": "Cawan" },
+    { "l": "D", "name": "Di", "word": "Dadu" },
+    { "l": "E", "name": "I", "word": "Epal" },
+    { "l": "F", "name": "Ef", "word": "Feri" },
+    { "l": "G", "name": "Ji", "word": "Gajah" },
+    { "l": "H", "name": "Hec", "word": "Harimau" },
+    { "l": "I", "name": "Ai", "word": "Ikan" },
+    { "l": "J", "name": "Jei", "word": "Jam" },
+    { "l": "K", "name": "Kei", "word": "Kucing" },
+    { "l": "L", "name": "El", "word": "Lori" },
+    { "l": "M", "name": "Em", "word": "Monyet" },
+    { "l": "N", "name": "En", "word": "Nanas" },
+    { "l": "O", "name": "Ou", "word": "Oren" },
+    { "l": "P", "name": "Pi", "word": "Payung" },
+    { "l": "Q", "name": "Kiu", "word": "Quokka" },
+    { "l": "R", "name": "Ar", "word": "Roket" },
+    { "l": "S", "name": "Es", "word": "Siput" },
+    { "l": "T", "name": "Ti", "word": "Topi" },
+    { "l": "U", "name": "Yu", "word": "Ular" },
+    { "l": "V", "name": "Vi", "word": "Van" },
+    { "l": "W", "name": "Dabel-yu", "word": "Wau" },
+    { "l": "X", "name": "Eks", "word": "Xilofon" },
+    { "l": "Y", "name": "Wai", "word": "Yoyo" },
+    { "l": "Z", "name": "Zed", "word": "Zirafah" }
+  ]
+}

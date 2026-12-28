@@ -1,0 +1,5 @@
+node_modules/
+timeline.json
+audio/mix.wav
+out/part*.mp4
+out/list.txt

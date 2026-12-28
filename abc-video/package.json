@@ -1,0 +1,7 @@
+{
+  "name": "abc-video",
+  "private": true,
+  "type": "module",
+  "scripts": { "audio": "python3 audio.py", "render": "node render.mjs" },
+  "dependencies": { "@fontsource/fredoka": "^5.0.0", "three": "^0.180.0" }
+}

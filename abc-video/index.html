@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:F;src:url(node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#8fd6ff}
+canvas{position:absolute;inset:0}#ui{position:absolute;inset:0;font-family:F;font-weight:700;text-align:center;color:#2b2430}
+#bar{position:absolute;left:90px;right:90px;top:168px;height:26px;display:flex;gap:6px}#bar i{flex:1;border-radius:9px;background:#ffffff88}
+.card{position:absolute;left:500px;top:1290px;transform-origin:50% 50%;white-space:nowrap}
+#word{font-size:150px;line-height:1;padding:22px 62px 30px;border-radius:56px;background:#fff;box-shadow:0 12px 0 #00000026}
+#title{top:1290px;font-size:104px;line-height:1.05;padding:26px 56px 34px;border-radius:52px;background:#fff;box-shadow:0 12px 0 #00000026}
+#head{top:205px;font-size:92px;line-height:1.08;color:#fff;-webkit-text-stroke:18px #2b2430;paint-order:stroke fill}
+#tap{top:1262px;font-size:92px;line-height:1;padding:32px 56px 40px;border-radius:60px;background:#ffcf1a;box-shadow:0 12px 0 #c98f00}
+#arrow{position:absolute;left:120px;top:1420px;width:150px;height:170px}
+</style>
+<div id="ui"><div id="bar"></div><div id="word" class="card"></div><div id="title" class="card"></div><div id="head" class="card"></div><div id="tap" class="card"></div>
+<svg id="arrow" viewBox="0 0 150 170"><path d="M50 12h50v78h38L75 158 12 90h38z" fill="#ffcf1a" stroke="#2b2430" stroke-width="12" stroke-linejoin="round"/></svg></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="scene.js"></script>
