@@ -159,6 +159,75 @@
         </div>
         <div id="jobs" class="jobs"></div>
       </section>
+
+      <section id="postView" class="view" hidden>
+        <h2 data-i18n="accountsTitle"></h2>
+        <div id="accounts" class="accounts"></div>
+
+        <h2 data-i18n="newPost"></h2>
+        <form id="postForm" autocomplete="off">
+          <label class="field">
+            <span data-i18n="videoLabel"></span>
+            <select id="postVideo"></select>
+          </label>
+          <label class="secondary upload-btn">
+            <input type="file" id="uploadInput" accept="video/mp4,video/quicktime" />
+            <span id="uploadLabel" data-i18n="uploadVideo"></span>
+          </label>
+          <video id="postPreview" class="post-preview" controls playsinline preload="metadata" hidden></video>
+          <p class="hint" id="waitsNote" data-i18n="waitsForVideo" hidden></p>
+
+          <div class="field">
+            <label for="caption" data-i18n="captionLabel"></label>
+            <textarea id="caption" rows="4" data-i18n-placeholder="captionPlaceholder"></textarea>
+            <small class="hint counts" id="captionCount"></small>
+            <button type="button" class="secondary" id="captionAi" data-i18n="captionAi"></button>
+          </div>
+
+          <div class="field">
+            <span data-i18n="platformsLabel"></span>
+            <div id="platformPicker" class="platform-picker"></div>
+          </div>
+
+          <div id="tiktokBox" class="tiktok-box" hidden>
+            <strong id="tiktokName"></strong>
+            <label class="field">
+              <span data-i18n="privacyLabel"></span>
+              <select id="tiktokPrivacy"></select>
+              <small class="hint" id="draftHint" data-i18n="draftHint" hidden></small>
+            </label>
+            <div id="tiktokOptions">
+              <label class="check"><input type="checkbox" id="allowComment" /><span data-i18n="allowComment"></span></label>
+              <label class="check"><input type="checkbox" id="allowDuet" /><span data-i18n="allowDuet"></span></label>
+              <label class="check"><input type="checkbox" id="allowStitch" /><span data-i18n="allowStitch"></span></label>
+              <label class="check"><input type="checkbox" id="ownBrand" /><span data-i18n="ownBrand"></span></label>
+              <label class="check"><input type="checkbox" id="paidBrand" /><span data-i18n="paidBrand"></span></label>
+            </div>
+            <small class="hint" id="musicNote"></small>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="aiLabel" />
+            <span data-i18n="aiLabel"></span>
+          </label>
+
+          <div class="field">
+            <span data-i18n="whenLabel"></span>
+            <div class="segmented two" role="radiogroup">
+              <button type="button" id="whenNow" role="radio" data-i18n="whenNow"></button>
+              <button type="button" id="whenLater" role="radio" data-i18n="whenLater"></button>
+            </div>
+            <input type="datetime-local" id="whenTime" hidden />
+          </div>
+
+          <p class="error" id="postError" role="alert" hidden></p>
+          <button id="postSubmit" class="primary big" type="submit"></button>
+        </form>
+
+        <h2 id="postsTitle" data-i18n="postsTitle"></h2>
+        <p class="muted" id="postsEmpty" data-i18n="postsEmpty"></p>
+        <div id="posts" class="jobs"></div>
+      </section>
     </main>
 
     <nav class="tabbar">
@@ -167,6 +236,9 @@
       </button>
       <button type="button" class="tab" data-tab="videosView">
         <span class="tab-icon">🎬</span><span data-i18n="tabVideos"></span><span id="activeBadge" class="tab-badge" hidden></span>
+      </button>
+      <button type="button" class="tab" data-tab="postView">
+        <span class="tab-icon">📣</span><span data-i18n="tabPost"></span>
       </button>
     </nav>
   </div>
@@ -197,6 +269,8 @@
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="/i18n.js"></script>
+  <script src="/limits.js"></script>
+  <script src="/post.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

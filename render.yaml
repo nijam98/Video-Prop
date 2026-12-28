@@ -17,3 +17,23 @@ services:
         sync: false
       - key: APP_PIN
         sync: false
+      # Auto post (optional, see README). Leave empty for platforms you do not use.
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+      - key: THREADS_APP_ID
+        sync: false
+      - key: THREADS_APP_SECRET
+        sync: false
+      - key: FACEBOOK_APP_ID
+        sync: false
+      - key: FACEBOOK_APP_SECRET
+        sync: false
+    # The free plan sleeps and loses its files on restart, so scheduled posts can be missed and
+    # accounts must be connected again. To keep them, change "plan" to a paid one, uncomment
+    # this and add an envVar DATA_DIR with the value /data.
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 5
