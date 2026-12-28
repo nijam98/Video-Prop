@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster pendekkan loan rumah</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: dah bayar lebih, tahun hutang tak kurang.
+function lukis() {
+  let s = sinar(540, 1200, '#3A3D4A', '#4A4E5E') + tanah(1490, '#1E2029');
+  s += kalendar(530, 1195, 1.2, '35', 'TAHUN', DARAH, -4);
+  s += bigSack(905, 1172, .7, ['+RM500', 'SEBULAN'], hijauG[0], hijauG[1], 1, 78);
+  s += pegawai({ x: 905, y: 1650, s: .82, flip: true, expr: 'confident', look: [.6, -.5], ...cheer(.1) });
+  s += abg({ x: 165, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang }) + airmata(165, 1650, .86, .3, 0);
+  s += pil(330, 'JANGAN DIAM JE!', 500);
+  s += tebal(540, 595, 'DAH BAYAR LEBIH', muat('DAH BAYAR LEBIH', 205, 930), '#fff') + tebal(540, 755, 'HUTANG TAK KURANG?', muat('HUTANG TAK KURANG?', 270, 930), YEL);
+  return s + jalur('CAKAP 1 AYAT NI!') + nota('Situasi contoh. Maklumat umum.') + logo;
+}
+</script></body></html>
