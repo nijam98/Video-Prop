@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster qada solat</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: pernah tinggal solat? kena qada
+function lukis() {
+  let s = sinar(540, 1200, '#24433C', '#2E564C') + tanah(1490, '#17302A');
+  for (let i = 0; i < 8; i++) s += kw(i % 2 ? 690 : 390, 1540 - 86 - Math.floor(i / 2) * 104 + 20, 1.05, (i * 2 + 1) % 5, Math.sin(i * 5) * 2.4, 276);
+  s += kak({ x: 935, y: 1650, s: .92, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += abg({ x: 150, y: 1650, s: .94, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(385, 'PERNAH TINGGAL SOLAT?', 640);
+  s += tebal(540, 620, 'KENA', 190, '#fff') + tebal(540, 880, 'QADA!', muat('QADA!', 320, 900), YEL);
+  return s + jalur('INI CARA MUDAH NAK MULA') + nota('Panduan umum. Rujuk ustaz atau pejabat agama.') + logo;
+}
+</script></body></html>
