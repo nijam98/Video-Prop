@@ -12,8 +12,8 @@ function lukis() {
   for (let i = 0; i < 8; i++) s += kw(i % 2 ? 690 : 390, 1540 - 86 - Math.floor(i / 2) * 104 + 20, 1.05, (i * 2 + 1) % 5, Math.sin(i * 5) * 2.4, 276);
   s += kak({ x: 935, y: 1650, s: .92, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
   s += abg({ x: 150, y: 1650, s: .94, expr: 'surprised', look: [.8, -.7], ...pegang });
-  s += pil(385, 'PERNAH TINGGAL SOLAT?', 640);
+  s += pil(540, 'PERNAH TINGGAL SOLAT?', 800);
   s += tebal(540, 620, 'KENA', 190, '#fff') + tebal(540, 880, 'QADA!', muat('QADA!', 320, 900), YEL);
-  return s + jalur('INI CARA MUDAH NAK MULA') + nota('Panduan umum. Rujuk ustaz atau pejabat agama.') + logo;
+  return s + jalur('INI CARA MUDAH NAK MULA') + nota('Panduan umum. Rujuk ustaz atau pejabat agama.');
 }
 </script></body></html>

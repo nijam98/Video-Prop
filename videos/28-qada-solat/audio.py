@@ -127,6 +127,8 @@ cop(w(8, 5), 1); add(sfx, boom(1.0), w(8, 5), .4); cop(w(8, 6), .9); cop(w(8, 8)
 # 9 mula satu; simpan, kongsi, follow
 cop(ST[8] + .02, .7); cop(w(9, 2), .9); cop(w(9, 4), 1); lega(w(9, 4), .24); add(sfx, whoosh(.35), w(9, 6) - .15, .2)
 for k, d in ((6, .1), (9, .1), (15, .12)): add(sfx, tik(), w(9, k) + d, .5); add(sfx, pop_sfx(), w(9, k) + d, .3); lega(w(9, k) + d + .03, .22)
+# 10 beg kuning
+cop(ST[9] + .02, .6); cop(w(10, 3), .9); P(10, 5); cop(w(10, 7), .9); add(sfx, tik(), w(10, 8) + .1, .5); add(sfx, pop_sfx(), w(10, 8) + .1, .3); lega(w(10, 8) + .13, .2); add(sfx, whoosh(.3), w(10, 10) - .08, .28); cop(w(10, 11), .8); lega(w(10, 13), .26)
 
 for i in range(len(FIT)):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/fit{i+1}.wav", "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout

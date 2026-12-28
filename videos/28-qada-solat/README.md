@@ -1,6 +1,6 @@
 # Qada solat (9:16)
 
-Format, watak, suara Shahrul dan logo ikut `27-joint-loan-rumah` (branch `claude/awesome-euler-fp5srp`). Idea sahaja daripada video rujukan; skrip dan jalan cerita ditulis semula (`lines.json`). CTA ditukar kepada simpan, kongsi dan follow, sebab topik ini bukan hartanah.
+Format, watak dan suara Shahrul ikut `27-joint-loan-rumah` (branch `claude/awesome-euler-fp5srp`). Idea sahaja daripada video rujukan; skrip dan jalan cerita ditulis semula (`lines.json`). Tiada logo The Haus Property. CTA: simpan, kongsi, follow, kemudian tekan beg kuning untuk buku panduan solat (s10). Buku dalam lukisan ialah buku umum.
 ```
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.04 && python3 audio.py vo/final out/mix.wav
 node render.js video out/FINAL-qada-solat.mp4 out/mix.wav 1

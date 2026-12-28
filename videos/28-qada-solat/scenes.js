@@ -211,6 +211,30 @@ function s9(t, w) {                          // mula dengan satu; simpan, kongsi
   return s + jari(px, py, Math.min(clamp((t - t0) * 8), 1 - seg(t, fo + .35, fo + .55)));
 }
 
+// Beg kuning dan buku panduan umum (bukan kulit buku sebenar mana-mana penerbit)
+const begK = (x, y, p, sq = 1) => p <= 0 ? '' : `<g transform="translate(${f(x)},${f(y)}) scale(${f(p * (2 - sq) * 1000) / 1000},${f(p * sq * 1000) / 1000})"><path d="M-88,-300 V-350 a88,88 0 0 1 176,0 V-300" fill="none" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M-88,-300 V-350 a88,88 0 0 1 176,0 V-300" fill="none" stroke="#E8A317" stroke-width="22" stroke-linecap="round"/><path d="M-178,-300 H178 L206,-34 Q208,0 172,0 H-172 Q-208,0 -206,-34 Z" fill="${YEL}" stroke="${INK}" stroke-width="15" stroke-linejoin="round"/><path d="M-92,-196 Q-88,-100 0,-100 Q88,-100 92,-196" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round"/></g>`;
+const bukuP = (x, y, p, rot = 0) => G(x, y, p, `<path d="M-150,-190 H140 q22,0 22,22 V196 H-128 q-22,0 -22,-22 Z" fill="#fff" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/><path d="M-150,-202 H128 V172 H-150 Z" fill="${GREEN}" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/><path d="M-116,-202 V172" stroke="${INK}" stroke-width="8"/><g transform="translate(6,146) scale(.24)">${surau(0, 0, 1)}</g>` + T(8, -118, 'PANDUAN', 46, '#fff') + T(8, -48, 'SOLAT', 68, YEL), rot);
+const anakP = (x, y, p, col = DARAH) => G(x, y, p, `<path d="M-34,-120 H34 V10 H86 L0,116 L-86,10 H-34 Z" fill="${col}" stroke="${INK}" stroke-width="15" stroke-linejoin="round"/>`, 38);
+function s10(t, w) {                         // CTA: tekan beg kuning, buku panduan solat
+  const dt = w(3), lj = w(5), tk = w(7), bg = w(8) + .1, ad = w(10), bk = w(11), so = w(13);
+  let s = langit();
+  if (t < tk - .06) {
+    s += surau(540, 1184, .72) + soal(t, [[300, 700, 92], [780, 700, 92], [540, 640, 120]]);
+    s += abgS({ x: 165, y: 1366 + hop(t, 11, 14), s: .84, expr: 'surprised', look: [.6, -.7], ...tunjuk(t) }) + kakS({ x: 915, y: 1366 + hop(t + .1, 11, 14), s: .84, flip: true, expr: 'smile', look: [.6, -.7], ...tunjuk(t, .3) });
+    return s + (t > dt - .05 ? cop(540, 450, t, dt, 'NAK TAHU LAGI?', BIRU, 88, -3) + burst(540, 450, t, lj, YEL, 420, 24) : '');
+  }
+  const tap = t > bg, x = t > ad - .05, u = x ? backOut(clamp((t - ad + .05) / .3)) : 0;
+  s += surau(790, 1184, .5);
+  s += abgS({ x: 720, y: 1366 + hop(t, 12, tap ? 24 : 10), s: .72, flip: true, expr: 'grin', look: [.8, -.3], ...(so < t ? cheer(t, 13) : tunjuk(t)) }) + kakS({ x: 945, y: 1366 + hop(t + .1, 12, tap ? 24 : 10), s: .72, flip: true, expr: 'grin', look: [.8, -.3], ...(so < t ? cheer(t + .1, 13) : tunjuk(t, .3)) });
+  if (x) s += bukuP(345, lerp(1040, 772, u), .55 + .6 * Math.min(u, 1) + .06 * punch(t, bk) + .06 * punch(t, so), -5 + Math.sin(t * 5) * 2);   // buku keluar dari beg
+  s += begK(345, 1236, 1.02 * pop(t, tk - .06, .2) * (1 + .12 * punch(t, bg, 1, 7)), 1 + .02 * Math.sin(t * 12)) + burst(345, 1080, t, bg, YEL, 280, 24);
+  s += anakP(168 - Math.abs(Math.sin(t * 7)) * 22, 1262 + Math.abs(Math.sin(t * 7)) * 28, pop(t, bg, .2));                                       // arah beg kuning dalam TikTok: bawah kiri
+  s += cop(540, 440, t, tk, 'TEKAN BEG KUNING', DARAH, 80, -2);
+  if (t > so - .05) s += confetti(t, so, 50, 400, 760);
+  const a = easeOut(seg(t, tk - .05, bg));
+  return s + jari(lerp(760, 385, a), lerp(1320, 1090, a), Math.min(clamp((t - tk + .1) * 8), 1 - seg(t, ad - .1, ad + .1)));
+}
+
 /* ---------- kad atas: [indeks perkataan, html] ---------- */
 const two = (a, b, col) => `<div style="font-size:${Math.min(56, Math.floor(860 / a.length))}px">${a}</div><div style="font-size:${Math.min(98, Math.floor(860 / b.length))}px;line-height:1.05;color:${col}">${b}</div>`;
 const HEAD = [
@@ -223,6 +247,7 @@ const HEAD = [
   [[-1, () => two('TAK INGAT', 'JUMLAHNYA?', DARAH)], [4, () => two('BUAT', 'ANGGARAN', BIRU)], [12, () => two('UNTUK', 'WANITA', '#D65A78')]],
   [[-1, () => two('JANGAN LUPA', 'YANG INI!', DARAH)], [2, () => two('JAGA SOLAT', 'YANG BARU', BIRU)], [8, () => two('SAMBIL QADA', 'TAUBAT JUGA', GREEN)]],
   [[-1, () => two('JOM', 'MULA SATU!', GREEN)], [6, () => two('UNTUK PERINGATAN', 'SIMPAN VIDEO', BIRU)], [9, () => two('AJAK', 'KELUARGA', GREEN)], [13, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH)]],
+  [[-1, () => two('NAK DETAIL', 'LEBIH LANJUT?', BIRU)], [7, () => two('BUKU PANDUAN', 'DI BEG KUNING', '#C77A12')]],
 ];
 const CAPS = [
   [[0, 'Pernah tinggal'], [2, '<b>SOLAT?</b>'], [3, '<b>Sekali?</b>'], [4, '<b>Sebulan?</b>'], [5, '<b>BERTAHUN-TAHUN?</b>'], [7, 'Jangan ingat'], [9, 'dia <b>HILANG</b>'], [11, 'macam tu je!'], [14, '<b>KENA QADA!</b>']],
@@ -234,9 +259,10 @@ const CAPS = [
   [[0, 'Tak ingat'], [2, '<b>BERAPA BANYAK?</b>'], [4, 'Buat <b>ANGGARAN</b>'], [6, 'dan qada'], [8, '<b>SAMPAI YAKIN</b>'], [10, 'dah cukup!'], [12, 'Waktu <b>HAID</b>'], [14, '<b>TAK PERLU</b> qada!']],
   [[0, '<b>PALING PENTING!</b>'], [2, 'Solat yang <b>BARU</b>'], [5, '<b>JANGAN</b> tinggal lagi!'], [8, '<b>TAUBAT</b>'], [9, 'dan <b>ISTIQAMAH!</b>'], [11, '<b>Sikit-sikit</b>'], [12, 'pun tak apa!']],
   [[0, 'Hari ni, mula'], [3, 'dengan <b>SATU</b> dulu!'], [6, '<b>SIMPAN</b> video ni'], [9, '<b>KONGSI</b> dengan'], [11, '<b>keluarga</b>'], [13, 'Jangan lupa'], [15, '<b>FOLLOW</b> tau!']],
+  [[0, 'Kalau nak tahu'], [3, '<b>DETAIL</b>'], [4, 'lebih lanjut'], [6, 'boleh <b>TEKAN</b>'], [8, '<b>BEG KUNING!</b>'], [10, 'Ada <b>BUKU</b>'], [12, '<b>PANDUAN SOLAT!</b>']],
 ];
 const UMUM = 'Panduan umum. Untuk keadaan anda, rujuk ustaz<br>atau pejabat agama negeri.';
-const DISC = ['Mengikut pandangan majoriti ulama,<br>termasuk mazhab Syafi\'i.', 'Contoh sahaja. Waktu yang terlepas<br>berbeza bagi setiap orang.', 'Perumpamaan untuk mudah faham.', 'Tinggal tanpa keuzuran syarie?<br>Qada perlu disegerakan.', 'Qada boleh dibuat pada bila-bila masa.<br>Rakaatnya sama seperti solat asal.', 'Contoh kiraan: 5 qada sehari × 30 hari = 150.<br>Tiada had maksimum sehari.', 'Solat waktu haid tidak diqada.<br>Puasa Ramadan yang tertinggal tetap perlu diqada.', UMUM, UMUM];
-const HITS = [[0, 2, 3, 4, 6, 10, 14, 15], [0, 2, 5, 9], [2, 3, 5, 6, 8, 11], [2, 6, 10, 12, 14], [2, 6, 11, 13, 15], [1, 6, 8, 10], [2, 5, 9, 13, 14], [1, 5, 8, 10, 11], [2, 4, 6, 9, 15]];   // hentakan kamera
-const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
-const WORDS = [16, 10, 12, 15, 16, 13, 17, 15, 17];
+const DISC = ['Mengikut pandangan majoriti ulama,<br>termasuk mazhab Syafi\'i.', 'Contoh sahaja. Waktu yang terlepas<br>berbeza bagi setiap orang.', 'Perumpamaan untuk mudah faham.', 'Tinggal tanpa keuzuran syarie?<br>Qada perlu disegerakan.', 'Qada boleh dibuat pada bila-bila masa.<br>Rakaatnya sama seperti solat asal.', 'Contoh kiraan: 5 qada sehari × 30 hari = 150.<br>Tiada had maksimum sehari.', 'Solat waktu haid tidak diqada.<br>Puasa Ramadan yang tertinggal tetap perlu diqada.', UMUM, UMUM, 'Buku panduan solat ada di beg kuning.'];
+const HITS = [[0, 2, 3, 4, 6, 10, 14, 15], [0, 2, 5, 9], [2, 3, 5, 6, 8, 11], [2, 6, 10, 12, 14], [2, 6, 11, 13, 15], [1, 6, 8, 10], [2, 5, 9, 13, 14], [1, 5, 8, 10, 11], [2, 4, 6, 9, 15], [3, 8, 11, 13]];   // hentakan kamera
+const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
+const WORDS = [16, 10, 12, 15, 16, 13, 17, 15, 17, 14];

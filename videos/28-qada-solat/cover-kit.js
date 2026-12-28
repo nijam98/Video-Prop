@@ -9,5 +9,4 @@ const tanah = (y, col) => `<rect x="-10" y="${y}" width="1100" height="${1940 - 
 const pil = (x, txt, w, col = DARAH) => G(x, 332, 1, kotak(w, 114, '#fff', INK, 32, 12) + T(0, 23, txt, muat(txt, 66, w - 70), col), -3);
 const jalur = (txt, w = 940) => G(540, 1596, 1, kotak(w, 130, YEL, INK, 34, 13) + T(0, 27, txt, muat(txt, 82, w - 90), INK), -1.5);
 const plat = (x, y, txt, col, w, rot = 0) => G(x, y, 1, kotak(w, 84, col, INK, 24, 10) + T(0, 17, txt, muat(txt, 50, w - 46), '#fff'), rot);
-const logo = `<image href="logo.png" x="856" y="258" width="182" height="182"/>`;
 const nota = txt => T(540, 1752, txt, 32, '#fff', 'opacity=".75"');

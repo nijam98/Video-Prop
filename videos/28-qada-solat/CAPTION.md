@@ -9,6 +9,8 @@ Dah bertahun-tahun pun, jangan putus asa. Mula dengan satu dulu 👇
 
 📌 Solat waktu haid tak perlu qada. Panduan umum, rujuk ustaz untuk keadaan anda.
 
+🛒 Nak detail lebih lanjut? Tekan beg kuning, ada buku panduan solat.
+
 Simpan video ni, kongsi dengan keluarga & jangan lupa follow!
 
 #qadasolat #solat #taubat #istiqamah #islam
