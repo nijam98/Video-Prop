@@ -1,8 +1,8 @@
 # LPPSA vs SJKP: 4 pusingan di KLCC (9:16)
 
-Versi baru `6-sjkp-vs-lppsa`. Watak, kad, kapsyen, logo dan CTA ikut siri yang sama. Yang baru:
+Versi baru `6-sjkp-vs-lppsa`. Watak, kad, kapsyen dan CTA ikut siri yang sama. Tiada logo (permintaan pemilik). Yang baru:
 - `klcc.js`: latar Menara Berkembar KLCC (tetap untuk semua babak), Menara KL, awan dan air pancut bergerak. `klcc(1)` = versi malam (belum diguna).
-- Suara: Zain - Energetic Sports Commentator (ElevenLabs). Video lain guna Shahrul.
+- Suara: Daud M - Malay Influencer (ElevenLabs). Video lain guna Shahrul.
 - Mulut watak ikut suara: `mulut.js` dijana oleh `audio.py`; aktif bila `look` ada nilai ketiga (`[x, y, 1]`).
 ```
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.1 && python3 audio.py vo/final out/mix.wav

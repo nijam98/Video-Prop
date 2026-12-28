@@ -12,7 +12,7 @@ function lukis() {
   let s = `<rect width="1080" height="1920" fill="#BFE6FF"/><g transform="translate(540,1470) scale(1.03) translate(-540,-1200)">${klcc()}</g><rect y="1660" width="1080" height="260" fill="#A9D67F"/>`;
   s += kak({ x: 178, y: 1600, s: 1.06, expr: 'grin', look: [.8, -.2], sarung: true, front: [185, -70, 1], back: [70, -30, 1], tilt: 4 }) + encik({ x: 902, y: 1600, s: 1.06, flip: true, expr: 'angry', look: [.8, -.2], sarung: true, front: [185, -70, 1], back: [70, -30, 1], tilt: 4 });
   s += kad(238, 1500, .96, 'LPPSA', '', BIRU, -4) + kad(842, 1500, .96, 'SJKP', '', MERAH, 4) + vs(540, 1470, .84, .1);
-  s += pil(330, 'PENJAWAT AWAM?', 500) + tebal(540, 545, 'MANA MENANG?', muat('MANA MENANG?', 170, 880), YEL, -2);
-  return s + logo;
+  s += G(540, 330, 1, kotak(620, 124, '#fff', INK, 32, 12) + T(0, 27, 'PENJAWAT AWAM?', muat('PENJAWAT AWAM?', 76, 540), DARAH), -2) + tebal(540, 545, 'MANA MENANG?', muat('MANA MENANG?', 170, 880), YEL, -2);
+  return s;
 }
 </script></body></html>
