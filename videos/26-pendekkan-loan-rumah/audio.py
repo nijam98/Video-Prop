@@ -97,10 +97,11 @@ def kira(t0, t1):
     t = t0
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 P = lambda s, *ks: [add(sfx, pop_sfx(), w(s, k) - .04, .26) for k in ks]
-# 1 hook: bayar lebih, tahun hutang tak kurang, sebab tak cakap satu ayat
-add(sfx, boom(1.0), 0, .6); cop(0, 1); kira(.1, w(1, 3) - .1); cop(w(1, 3), 1); add(sfx, chaching(), w(1, 3), .22)
-add(sfx, scratch(.3), w(1, 6) - .1, .4); add(sfx, thud(), w(1, 6) + .12, .9); cop(w(1, 10), 1); add(sfx, boom(1.0), w(1, 10), .5); add(sfx, buzzer(.35), w(1, 10), .16)
-cop(w(1, 13), .9); add(sfx, scratch(.2), w(1, 15), .3); add(sfx, riser(.7), w(1, 17) - .72, .28); add(sfx, boom(1.4), w(1, 17), .65); cop(w(1, 17), 1); add(sfx, guruh(), w(1, 17), .22)
+# 1 hook: STOP, jangan bayar lebih, 10 tahun, tarikh habis hutang sama
+add(sfx, boom(1.4), 0, .8); cop(0, 1.2); add(sfx, buzzer(.4), 0, .2); add(sfx, scratch(.3), w(1, 1) - .16, .4); cop(w(1, 1), 1); add(sfx, clang(520), w(1, 3), .4); cop(w(1, 3), 1); add(sfx, buzzer(.3), w(1, 3), .15)
+cop(w(1, 6), .8); add(sfx, riser(.6), w(1, 9) - .62, .28); add(sfx, boom(1.2), w(1, 9), .55); cop(w(1, 9), 1)
+add(sfx, whoosh(.4), w(1, 12) - .1, .3); kira(w(1, 13), w(1, 16)); add(sfx, chaching(), w(1, 16), .22); cop(w(1, 16), .8)
+add(sfx, thud(), w(1, 17) + .1, .9); add(sfx, boom(1.4), w(1, 18), .65); cop(w(1, 18), 1); add(sfx, guruh(), w(1, 18), .25); cop(w(1, 20), 1); add(sfx, buzzer(.35), w(1, 20), .16)
 # 2 boleh ke
 cop(ST[1] + .02, .7); cop(w(2, 5), 1); menang(w(2, 5)); add(sfx, boom(1.0), w(2, 5), .4); add(sfx, whoosh(.3), w(2, 6) - .1, .3); P(2, 7, 8, 9); cop(w(2, 10), .9); add(sfx, boom(.9), w(2, 12), .4)
 # 3 tiga jenis

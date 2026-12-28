@@ -1,6 +1,6 @@
-Dah bayar lebih RM500 sebulan, tapi tahun hutang rumah tak kurang? 😳
+STOP ✋ Jangan bayar lebih loan rumah kalau tak tahu 1 ayat ni! 😳
 
-Jangan diam je. Cakap ayat ni dekat bank 👇
+Silap-silap 10 tahun bayar lebih, hutang tak pendek sehari pun. Cakap dekat bank 👇
 ✅ "Lebihan ni untuk POTONG PRINSIPAL"
 ✅ Minta bukti bertulis
 
