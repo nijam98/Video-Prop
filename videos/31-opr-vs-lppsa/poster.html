@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster OPR lawan LPPSA</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: OPR naik, tapi LPPSA tak naik
+function lukis() {
+  let s = sinar(540, 1200, '#8E1F2D', '#A62A39') + tanah(1490, '#1E2029');
+  s += meter(540, 1245, 1.22, .93) + soal(1, [[120, 1050, 80], [965, 1050, 80]]);
+  s += kak({ x: 925, y: 1650, s: .84, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += abg({ x: 160, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(330, 'PENJAWAT AWAM?', 500);
+  s += tebal(490, 610, 'BILA OPR NAIK', muat('BILA OPR NAIK', 170, 830), '#fff') + tebal(540, 765, 'KENAPA LPPSA', muat('KENAPA LPPSA', 150, 860), '#fff') + tebal(540, 925, 'TAK NAIK?', muat('TAK NAIK?', 205, 900), YEL);
+  return s + jalur('4% TETAP. INI SEBABNYA!') + nota('Maklumat umum. 4% bagi RM750,000 pertama.') + logo;
+}
+</script></body></html>
