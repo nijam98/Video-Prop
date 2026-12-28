@@ -6,15 +6,14 @@ body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
 </style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
 <script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
 <script>
-// Hook yang sama: STOP, jangan bayar lebih kalau tak tahu 1 ayat.
+// Hook yang sama: bayar lebih loan rumah, okay atau tak?
 function lukis() {
   let s = sinar(540, 1200, '#3A3D4A', '#4A4E5E') + tanah(1490, '#1E2029');
-  s += henti(525, 1180, .92, -4);
-  s += bigSack(905, 1172, .7, ['+RM500', 'SEBULAN'], hijauG[0], hijauG[1], 1, 78);
-  s += pegawai({ x: 905, y: 1650, s: .82, flip: true, expr: 'confident', look: [.6, -.5], ...cheer(.1) });
-  s += abg({ x: 165, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang }) + airmata(165, 1650, .86, .3, 0);
+  s += house(540, 1490, .56, '#E8503E') + pilihOT(384, 1055, .74, true, -5) + pilihOT(706, 1055, .74, false, 5);
+  s += kak({ x: 925, y: 1650, s: .84, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += abg({ x: 165, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang });
   s += pil(330, 'ADA LOAN RUMAH?', 500);
-  s += tebal(520, 598, 'JANGAN', muat('JANGAN', 172, 930), '#fff') + tebal(540, 765, 'BAYAR LEBIH!', muat('BAYAR LEBIH!', 270, 930), YEL);
-  return s + jalur('KALAU TAK TAHU 1 AYAT NI') + nota('Situasi contoh. Maklumat umum.') + logo;
+  s += tebal(540, 595, 'BAYAR LEBIH LOAN RUMAH', muat('BAYAR LEBIH LOAN RUMAH', 205, 930), '#fff') + tebal(540, 755, 'OKAY ATAU TAK?', muat('OKAY ATAU TAK?', 270, 930), YEL);
+  return s + jalur('WAJIB TAHU 1 AYAT NI!') + nota('Situasi contoh. Maklumat umum.') + logo;
 }
 </script></body></html>

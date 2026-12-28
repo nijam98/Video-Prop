@@ -1,6 +1,6 @@
-STOP ✋ Jangan bayar lebih loan rumah kalau tak tahu 1 ayat ni! 😳
+Bayar lebih loan rumah, okay atau tak? 🤔
 
-Silap-silap 10 tahun bayar lebih, hutang tak pendek sehari pun. Cakap dekat bank 👇
+Okay, tapi kalau tak tahu 1 ayat ni, silap-silap 10 tahun bayar lebih, hutang tak pendek sehari pun 😳 Cakap dekat bank 👇
 ✅ "Lebihan ni untuk POTONG PRINSIPAL"
 ✅ Minta bukti bertulis
 
