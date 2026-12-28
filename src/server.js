@@ -1,6 +1,6 @@
 // AI Video Generator: a small web server with no dependencies.
-// It sends prompts to Replicate, polls the result and saves each finished video locally,
-// because Replicate's output links expire after about an hour.
+// It sends prompts to Meta (Muse Video 2) or Replicate, polls the result and saves each finished
+// video locally, because Replicate's links expire after about an hour and Meta's after 30 days.
 // With APP_PIN set, only someone who knows the PIN can use it (one phone, one owner).
 
 const http = require('node:http');
@@ -8,8 +8,10 @@ const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { getModel, publicModels } = require('./models');
+const { getModel, providerOf, publicModels } = require('./models');
 const replicate = require('./replicate');
+const meta = require('./meta');
+const { ProviderError } = require('./errors');
 const { LANGS, DEFAULT_LANG, t } = require('../public/i18n');
 
 const ROOT = path.join(__dirname, '..');
@@ -31,6 +33,7 @@ const TRANSLATE_MODEL = process.env.TRANSLATE_MODEL || 'anthropic/claude-4.5-hai
 const SESSION_DAYS = 90;
 const MAX_PIN_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
+const META_POLL_MS = 10000; // Meta asks for 10 to 20 seconds between checks
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -50,8 +53,20 @@ const TRANSLATE_SYSTEM = `You translate a person's idea for a short AI-generated
 The idea may be written in standard Malay, a Malay dialect (northern: Kedah, Penang, Perlis; southern: Johor, Melaka; east coast: Kelantan, Terengganu), English, or a mix.
 Keep every subject, action, place, mood and style the person asked for. Keep Malaysian places, food and culture specific. Do not invent a different story.
 You may add brief visual wording (camera movement, lighting) only where the idea is vague.
+If the person wrote words for someone to say, keep those words exactly as written, in their original language, inside double quotes, and say who speaks them.
 If the idea is already a good English prompt, return it unchanged.
 Reply with the prompt only: no quotes, no labels, no explanations.`;
+
+// "Nampak Real": added after the person's own prompt, which stays as they wrote it (Meta's guide
+// warns that heavy rewriting makes results worse). It says nothing about the camera move, so it
+// never argues with a prompt that asks for a drone or a tripod.
+const REAL_STYLE =
+  'The video looks like genuine unedited footage from an everyday camera: available natural light, true-to-life colours, ' +
+  'real skin and material texture with small imperfections, and natural movement at real-life speed.';
+const REAL_SOUND = ' Natural sound recorded on location.';
+
+const withRealStyle = (prompt, hasSound) =>
+  `${prompt}${/[.!?"”]$/.test(prompt) ? '' : '.'} ${REAL_STYLE}${hasSound ? REAL_SOUND : ''}`;
 
 // ---------- small helpers ----------
 
@@ -109,11 +124,18 @@ function readJson(req) {
   });
 }
 
-// The token from the phone's settings wins; otherwise the server's .env token is used.
-function tokenFor(req) {
-  const fromHeader = (req.headers['x-replicate-token'] || '').trim();
-  const token = fromHeader || (process.env.REPLICATE_API_TOKEN || '').trim();
-  if (!token) throw new HttpError(401, 'e_noToken');
+const KEYS = {
+  replicate: { header: 'x-replicate-token', env: 'REPLICATE_API_TOKEN', missing: 'e_noToken' },
+  meta: { header: 'x-meta-key', env: 'META_API_KEY', missing: 'e_noMetaKey' },
+};
+
+const serverKey = (provider) => (process.env[KEYS[provider].env] || '').trim();
+// The key from the phone's settings wins; otherwise the server's .env key is used.
+const findKey = (req, provider) => (req.headers[KEYS[provider].header] || '').trim() || serverKey(provider);
+
+function tokenFor(req, provider) {
+  const token = findKey(req, provider);
+  if (!token) throw new HttpError(401, KEYS[provider].missing);
   return token;
 }
 
@@ -228,36 +250,46 @@ function parseDataUrl(dataUrl) {
   return { mime: m[1], ext, buffer: Buffer.from(m[3], 'base64') };
 }
 
+const toDataUrl = (file) => `data:${file.mime};base64,${file.buffer.toString('base64')}`;
+
 function textOutput(output) {
   if (Array.isArray(output)) return output.join('');
   return typeof output === 'string' ? output : '';
 }
 
-// Run the text model (Claude Haiku on Replicate) and return its reply as text.
-async function runText(token, input, errorKey) {
-  let prediction;
+// Run a text model and return its reply: Muse Ember with a Meta key, Claude Haiku on Replicate otherwise.
+// `image` is a parsed picture (see parseDataUrl).
+async function runText(provider, token, { system, prompt, image }, errorKey) {
+  let text;
+  let failure;
   try {
-    prediction = await replicate.createPrediction(token, TRANSLATE_MODEL, { max_tokens: 1024, ...input }, 60);
-    const deadline = Date.now() + 90000;
-    while (!TERMINAL.has(prediction.status) && Date.now() < deadline) {
-      await new Promise((r) => setTimeout(r, 1000));
-      prediction = await replicate.getPrediction(token, prediction.id);
+    if (provider === 'meta') {
+      text = await meta.runText(token, { system, prompt, image: image && toDataUrl(image) });
+    } else {
+      const input = { max_tokens: 1024, prompt, system_prompt: system, ...(image && { image: await uploadImage(token, image) }) };
+      let prediction = await replicate.createPrediction(token, TRANSLATE_MODEL, input, 60);
+      const deadline = Date.now() + 90000;
+      while (!TERMINAL.has(prediction.status) && Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 1000));
+        prediction = await replicate.getPrediction(token, prediction.id);
+      }
+      if (prediction.status === 'succeeded') text = textOutput(prediction.output);
+      failure = prediction.error || prediction.status;
     }
   } catch (err) {
-    if (err instanceof replicate.ReplicateError) throw new HttpError(502, errorKey, { msg: err.message });
+    if (err instanceof ProviderError || err.name === 'TimeoutError') throw new HttpError(502, errorKey, { msg: err.message });
     throw err;
   }
-  const text = textOutput(prediction.output).trim();
-  if (prediction.status !== 'succeeded' || !text) {
-    throw new HttpError(502, errorKey, { msg: prediction.error || prediction.status });
-  }
+  text = (text || '').trim();
+  if (!text) throw new HttpError(502, errorKey, { msg: failure || 'empty' });
   return text;
 }
 
 // Turn a prompt written in Malay or a dialect into an English video prompt.
-async function translatePrompt(token, text) {
-  const english = await runText(token, { prompt: text, system_prompt: TRANSLATE_SYSTEM }, 'e_translateFailed');
-  return english.replace(/^["'“”]+|["'“”]+$/g, '').trim().slice(0, MAX_PROMPT);
+async function translatePrompt(provider, token, text) {
+  const english = await runText(provider, token, { prompt: text, system: TRANSLATE_SYSTEM }, 'e_translateFailed');
+  // Drop quotes wrapped around the whole reply, but keep the ones around spoken lines.
+  return english.replace(/^(["'“])([^"“”]*)["'”]$/s, '$2').trim().slice(0, MAX_PROMPT);
 }
 
 // Uploads are cached by content, so one picture used for many videos is sent to Replicate once.
@@ -273,22 +305,28 @@ async function uploadImage(token, file) {
 }
 
 const SUGGEST_SYSTEM = `You help someone turn ONE photo into several different short AI videos (5 to 10 seconds each).
-Look at the photo and propose distinct ideas for animating it: vary the camera movement, what the subjects do, and the mood, weather or lighting.
+Look at the photo and propose distinct ideas for animating it: vary the camera movement and what the subjects do.
+Prefer one small, everyday action per idea (a glance, a breath, steam rising, cloth moving in the wind), because small natural motion looks most real.
 Every idea must keep what is actually in the photo (same people, objects and place) and be physically possible in a few seconds.
 Write each idea in simple, natural Bahasa Melayu, 12 to 30 words, as a direct description of the video.
 Reply with a JSON array of strings only.`;
 
 async function suggestPrompts(req, body) {
-  const token = tokenFor(req);
+  // Use the chosen model's provider, or the other one if only that key is set.
+  const model = getModel(body.model);
+  const preferred = model ? providerOf(model) : 'replicate';
+  const provider = [preferred, ...Object.keys(KEYS)].find((p) => findKey(req, p)) || preferred;
+  const token = tokenFor(req, provider);
   if (!body.image) throw new HttpError(400, 'needImage');
   const count = Math.min(Math.max(parseInt(body.count, 10) || 4, 1), MAX_PROMPTS);
-  const image = await uploadImage(token, parseDataUrl(body.image));
+  const image = parseDataUrl(body.image);
   const hint = String(body.hint || '').trim().slice(0, 500);
   const reply = await runText(
+    provider,
     token,
     {
       prompt: `Give ${count} ideas.${hint ? ` The person also said: "${hint}"` : ''}`,
-      system_prompt: SUGGEST_SYSTEM,
+      system: SUGGEST_SYSTEM,
       image,
     },
     'e_suggestFailed',
@@ -308,12 +346,21 @@ async function suggestPrompts(req, body) {
   return ideas;
 }
 
+// The history keeps the settings, never the pictures themselves.
+function describeInput(input, image) {
+  const { reference_images: pictures, ...rest } = input;
+  const out = Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, v === image ? '(gambar)' : v]));
+  if (pictures) out.reference_images = `(${pictures.length} gambar)`;
+  return out;
+}
+
 // One request can make many videos: several prompts, each in several variations,
-// all from the same start image.
+// all from the same start image and reference pictures.
 async function startJobs(req, body) {
-  const token = tokenFor(req);
   const model = getModel(body.model);
   if (!model) throw new HttpError(400, 'e_badModel');
+  const provider = providerOf(model);
+  const token = tokenFor(req, provider);
 
   const prompts = (Array.isArray(body.prompts) ? body.prompts : [body.prompt])
     .map((p) => String(p ?? '').trim())
@@ -331,10 +378,19 @@ async function startJobs(req, body) {
   if (seed !== undefined && !Number.isInteger(seed)) throw new HttpError(400, 'e_badSeed');
 
   const imageFile = body.image && model.startImage ? parseDataUrl(body.image) : null;
+  const maxReferences = model.maxReferences || 0;
+  const givenReferences = maxReferences && Array.isArray(body.references) ? body.references : [];
+  if (givenReferences.length > maxReferences) throw new HttpError(400, 'e_tooManyRefs', { n: maxReferences });
+  const references = givenReferences.map((r) => toDataUrl(parseDataUrl(r)));
+
+  // Meta takes pictures inside the request; Replicate wants them uploaded first.
+  const sendImage = (file) => (provider === 'meta' ? toDataUrl(file) : uploadImage(token, file));
   const [image, sent] = await Promise.all([
-    imageFile ? uploadImage(token, imageFile) : undefined,
-    Promise.all(prompts.map((p) => (body.translate ? translatePrompt(token, p) : p))),
+    imageFile ? sendImage(imageFile) : undefined,
+    Promise.all(prompts.map((p) => (body.translate ? translatePrompt(provider, token, p) : p))),
   ]);
+  const realStyle = body.realStyle === true;
+  const hasSound = Boolean(model.sound || (model.audio && body.audio !== false));
 
   const batchId = prompts.length * count > 1 ? crypto.randomUUID() : undefined;
   const tasks = [];
@@ -347,7 +403,7 @@ async function startJobs(req, body) {
   const results = await Promise.allSettled(
     tasks.map(async ({ original, prompt, variant }) => {
       const input = model.build({
-        prompt,
+        prompt: realStyle ? withRealStyle(prompt, hasSound) : prompt,
         negativePrompt: String(body.negativePrompt || '').trim(),
         aspectRatio: body.aspectRatio,
         duration: Number(body.duration),
@@ -356,18 +412,24 @@ async function startJobs(req, body) {
         // With a fixed seed, each variation gets the next number so they still differ.
         seed: seed === undefined ? undefined : seed + variant,
         image,
+        references,
+        referenceLabel: String(body.referenceLabel || '').trim().slice(0, 200),
       });
-      const prediction = await replicate.createPrediction(token, model.id, input);
+      const create = provider === 'meta' ? meta.createVideo : replicate.createPrediction;
+      const prediction = await create(token, model.id, input);
       return {
         id: crypto.randomUUID(),
         predictionId: prediction.id,
         batchId,
+        provider,
         model: model.id,
         modelLabel: model.label,
         prompt,
         originalPrompt: prompt !== original ? original : undefined,
-        input: Object.fromEntries(Object.entries(input).map(([k, v]) => [k, v === image ? '(gambar)' : v])),
+        input: describeInput(input, image),
         hasImage: Boolean(image),
+        references: references.length || undefined,
+        realStyle: realStyle || undefined,
         status: prediction.status || 'starting',
         createdAt: new Date().toISOString(),
         completedAt: null,
@@ -388,10 +450,11 @@ async function startJobs(req, body) {
 
 const downloads = new Map();
 
-async function downloadVideo(job, url) {
-  const res = await fetch(url);
+// `url` is Replicate's public link; Meta's videos are fetched by id with the key instead.
+async function downloadVideo(job, token, url) {
+  const res = url ? await fetch(url) : await meta.videoContent(token, job.predictionId);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const urlExt = path.extname(new URL(url).pathname).toLowerCase();
+  const urlExt = url ? path.extname(new URL(url).pathname).toLowerCase() : '.mp4';
   const ext = ['.mp4', '.webm', '.mov'].includes(urlExt) ? urlExt : '.mp4';
   const file = `${job.id}${ext}`;
   const tmp = path.join(VIDEO_DIR, file + '.part');
@@ -407,36 +470,46 @@ function outputUrl(output) {
   return undefined;
 }
 
-// Ask Replicate for the job's latest state and save the video once it is ready.
+const metaChecked = new Map(); // job id -> when Meta was last asked
+
+// Ask the provider for the job's latest state and save the video once it is ready.
 async function refreshJob(req, job) {
   if (TERMINAL.has(job.status) && (job.video || job.status !== 'succeeded')) return job;
 
-  const token = tokenFor(req);
-  const prediction = await replicate.getPrediction(token, job.predictionId);
+  const isMeta = job.provider === 'meta';
+  const token = tokenFor(req, isMeta ? 'meta' : 'replicate');
+  if (isMeta) {
+    if (Date.now() - (metaChecked.get(job.id) || 0) < META_POLL_MS) return job;
+    metaChecked.set(job.id, Date.now());
+  }
+  const prediction = await (isMeta ? meta.getVideo : replicate.getPrediction)(token, job.predictionId);
   job.status = prediction.status;
+  if (isMeta && prediction.status === 'failed') metaChecked.delete(job.id);
 
   if (prediction.status === 'failed' || prediction.status === 'canceled') {
-    job.errorCode = prediction.status === 'canceled' ? 'e_canceled' : 'e_failed';
+    const blocked = prediction.errorCode === 'content_policy_violation';
+    job.errorCode = prediction.status === 'canceled' ? 'e_canceled' : blocked ? 'e_blocked' : 'e_failed';
     job.errorDetail = prediction.error ? String(prediction.error) : null;
     job.completedAt = prediction.completed_at || new Date().toISOString();
     await saveHistory();
   } else if (prediction.status === 'succeeded') {
-    const url = outputUrl(prediction.output);
-    if (!url) {
+    const url = isMeta ? undefined : outputUrl(prediction.output);
+    if (!isMeta && !url) {
       job.status = 'failed';
       job.errorCode = 'e_noVideo';
     } else {
       job.remoteUrl = url;
       if (!downloads.has(job.id)) {
-        downloads.set(job.id, downloadVideo(job, url).finally(() => downloads.delete(job.id)));
+        downloads.set(job.id, downloadVideo(job, token, url).finally(() => downloads.delete(job.id)));
       }
       try {
         job.video = await downloads.get(job.id);
         job.errorCode = null;
         job.errorDetail = null;
+        metaChecked.delete(job.id);
       } catch (err) {
-        // Keep the remote link so the video can still be watched for now.
-        job.errorCode = 'e_downloadFailed';
+        // Replicate's link still plays for a while; Meta's copy is fetched again on the next check.
+        job.errorCode = isMeta ? 'e_downloadRetry' : 'e_downloadFailed';
         job.errorDetail = err.message;
       }
     }
@@ -462,7 +535,7 @@ async function handleApi(req, res, pathname) {
   if (req.method === 'GET' && pathname === '/api/config') {
     return sendJson(res, 200, {
       models: publicModels(),
-      serverHasToken: Boolean((process.env.REPLICATE_API_TOKEN || '').trim()),
+      serverKeys: { meta: Boolean(serverKey('meta')), replicate: Boolean(serverKey('replicate')) },
     });
   }
 
@@ -491,7 +564,8 @@ async function handleApi(req, res, pathname) {
     }
     if (req.method === 'POST' && m[2]) {
       if (!TERMINAL.has(job.status)) {
-        await replicate.cancelPrediction(tokenFor(req), job.predictionId);
+        if (job.provider === 'meta') throw new HttpError(409, 'e_noCancel'); // their API has no cancel
+        await replicate.cancelPrediction(tokenFor(req, 'replicate'), job.predictionId);
         job.status = 'canceled';
         job.errorCode = 'e_canceled';
         job.completedAt = new Date().toISOString();
@@ -554,11 +628,12 @@ function serveFile(req, res, baseDir, relPath) {
 
 function errorResponse(req, res, err) {
   const lang = langOf(req);
-  if (err instanceof replicate.ReplicateError) {
-    const hint = err.status === 401 ? ` ${t(lang, 'e_token401')}` : err.status === 402 ? ` ${t(lang, 'e_token402')}` : '';
-    // Never pass Replicate's 401 through: the app uses 401 to mean "enter your PIN".
+  if (err instanceof ProviderError) {
+    const hint = err.status === 401 ? ` ${t(lang, 'e_token401')}` : err.status === 402 ? ` ${t(lang, 'e_token402', { p: err.provider })}` : '';
+    // Never pass the provider's 401 through: the app uses 401 to mean "enter your PIN".
     const status = err.status >= 400 && err.status < 500 && err.status !== 401 ? err.status : 502;
-    return sendJson(res, status, { error: `Replicate: ${err.message}${hint}` });
+    const message = err.code === 'content_policy_violation' ? `${t(lang, 'e_blocked')} ${err.message}` : err.message;
+    return sendJson(res, status, { error: `${err.provider}: ${message}${hint}` });
   }
   if (err instanceof HttpError) {
     return sendJson(res, err.status, { error: t(lang, err.key, err.vars), code: err.key });
@@ -616,8 +691,8 @@ if (require.main === module) {
       for (const ip of localAddresses()) console.log(`Buka di phone (Wi-Fi yang sama): http://${ip}:${port}`);
     }
     if (PIN()) console.log('Kunci PIN: aktif');
-    if (!process.env.REPLICATE_API_TOKEN) {
-      console.log('Tiada REPLICATE_API_TOKEN dalam .env. Masukkan token di Tetapan dalam aplikasi.');
+    if (!serverKey('meta') && !serverKey('replicate')) {
+      console.log('Tiada META_API_KEY atau REPLICATE_API_TOKEN dalam .env. Masukkan salah satu di Tetapan dalam aplikasi.');
     }
   });
 }

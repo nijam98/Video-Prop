@@ -1,7 +1,7 @@
 {
   "name": "video-prop",
   "version": "1.0.0",
-  "description": "Aplikasi web untuk menjana video AI (Veo, Kling, Seedance, Hailuo, Wan) melalui Replicate.",
+  "description": "Aplikasi web untuk menjana video AI dengan Muse Video 2 (Meta) atau Veo, Kling, Seedance, Hailuo dan Wan (Replicate).",
   "main": "src/server.js",
   "private": true,
   "scripts": {

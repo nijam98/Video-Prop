@@ -14,6 +14,7 @@ test.before(async () => {
   process.env.DATA_DIR = dataDir;
   process.env.APP_PIN = '4821';
   process.env.REPLICATE_API_TOKEN = 'server-token';
+  process.env.META_API_KEY = '';
   process.env.REPLICATE_API_BASE = 'http://127.0.0.1:9/v1';
   fs.mkdirSync(path.join(dataDir, 'videos'), { recursive: true });
   fs.writeFileSync(path.join(dataDir, 'videos', 'a.mp4'), 'video');
