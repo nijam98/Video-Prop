@@ -9,7 +9,7 @@ Perlu pelan berbayar: akaun free tak boleh guna suara Voice Library (suara Melay
 import base64, hashlib, json, os, sys, urllib.error, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "vo", "final")
-VOICE = sys.argv[1] if len(sys.argv) > 1 else "dNnVzcebCLVAswzGKvfO"  # Daud M - Malay Influencer
+VOICE = sys.argv[1] if len(sys.argv) > 1 else "iDLd1iCiCUviVhd4jQoA"  # Shahrul - Smooth, Confident Sales
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "eleven_v4_turbo"
 ONLY = {int(x) for x in sys.argv[3].split(",")} if len(sys.argv) > 3 else None
 
