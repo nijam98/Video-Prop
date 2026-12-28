@@ -1,6 +1,6 @@
-Ada LPPSA? Jangan bayar lebih tiap bulan! 😳
+LPPSA, nak bayar principal macam mana? 🤔
 
-Kalau kurang 6 bulan ansuran, hutang pokok tak kurang 1 sen pun. Cara betul 👇
+Bayar lebih tiap bulan je, kurang 6 bulan ansuran? Hutang pokok tak kurang 1 sen pun. Cara betul 👇
 1️⃣ Kumpul 6 bulan ansuran
 2️⃣ Bayar sekali gus
 3️⃣ Hantar permohonan, pilih tempoh dikurangkan

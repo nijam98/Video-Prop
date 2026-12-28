@@ -97,10 +97,10 @@ def kira(t0, t1):
     t = t0
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 P = lambda s, *ks: [add(sfx, pop_sfx(), w(s, k) - .04, .26) for k in ks]
-# 1 hook: ada LPPSA, jangan, tak kurang satu sen pun, 10 tahun awal
-add(sfx, boom(1.1), 0, .6); cop(0, 1); cop(w(1, 1), 1); add(sfx, loceng(.9), w(1, 1), .3); add(sfx, scratch(.28), w(1, 2) - .06, .36); cop(w(1, 2), 1); add(sfx, boom(1.0), w(1, 2), .55); cop(w(1, 3), 1); add(sfx, buzzer(.35), w(1, 3), .2); cop(w(1, 5), .9)
-cop(w(1, 7), .9); add(sfx, boom(1.3), w(1, 9), .6); cop(w(1, 9), 1); add(sfx, guruh(), w(1, 9), .22); cop(w(1, 11), 1); add(sfx, buzzer(.35), w(1, 11), .18); sebak(w(1, 11))
-add(sfx, whoosh(.35), w(1, 14) - .12, .3); cop(w(1, 14), .9); add(sfx, ding(), w(1, 15), .24); add(sfx, riser(.6), w(1, 19) - .62, .28); cop(w(1, 19), 1); add(sfx, boom(1.1), w(1, 20), .5); menang(w(1, 20)); harpa(w(1, 20), (60, 64, 67, 72)); add(sfx, chaching(), w(1, 22), .18)
+# 1 hook: LPPSA, nak bayar principal macam mana? tak kurang satu sen pun
+add(sfx, boom(1.1), 0, .6); cop(0, 1); add(sfx, loceng(.9), w(1, 0), .3); cop(w(1, 3), 1); add(sfx, ding(), w(1, 4), .26); cop(w(1, 4), 1); add(sfx, boom(1.0), w(1, 4), .45)
+add(sfx, scratch(.28), w(1, 6) - .06, .36); cop(w(1, 6), 1); cop(w(1, 8), .8); cop(w(1, 9), 1); add(sfx, buzzer(.35), w(1, 9), .2); add(sfx, riser(.5), w(1, 14) - .52, .24)
+cop(w(1, 12), .9); add(sfx, boom(1.3), w(1, 14), .6); cop(w(1, 14), 1); add(sfx, guruh(), w(1, 14), .22); cop(w(1, 16), 1); add(sfx, buzzer(.35), w(1, 16), .18); sebak(w(1, 16))
 # 2 loan bank lawan LPPSA
 cop(ST[1] + .02, .8); P(2, 5); cop(w(2, 6), .8); add(sfx, chaching(), w(2, 6), .16); add(sfx, gunting(), w(2, 10), .5); cop(w(2, 10), 1); menang(w(2, 10)); add(sfx, turun(.5), w(2, 10) + .05, .22); add(sfx, scratch(.28), w(2, 12) - .05, .34); cop(w(2, 13), .9); cop(w(2, 14), 1); add(sfx, boom(1.1), w(2, 14), .5)
 # 3 contoh

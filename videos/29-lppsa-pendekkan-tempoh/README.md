@@ -16,4 +16,4 @@ Disemak 28 Dis 2026 (laman dibuka; laman rasmi LPPSA tidak dapat dibaca dari sin
 Diubah:
 - Video rujukan kata "4% flat" dan interest tak berubah. Yang tetap ialah kadar; portal kerajaan kata dikira atas baki berkurang, jadi jumlah faedah berkurang bila baki pokok berkurang.
 - "Lebih 10 tahun awal": kiraan sendiri (4%, 420 bulan, ansuran RM1,000, tambah RM6,000 setiap 12 bulan) dapat 215 bulan, awal ± 17 tahun, jimat ± RM103,000. eCentral dapat 12 tahun. Skrip guna angka yang selamat untuk kedua-duanya.
-- "Jangan bayar lebih tiap bulan" merujuk lebihan yang dibayar sendiri. Pelanggan juga boleh mohon rasmi untuk naikkan bayaran bulanan (pilihan iii dan iv dalam laman pertama).
+- Hook "LPPSA, nak bayar principal macam mana?" ikut permintaan pemilik. "Bayar lebih tiap bulan" merujuk lebihan yang dibayar sendiri. Pelanggan juga boleh mohon rasmi untuk naikkan bayaran bulanan (pilihan iii dan iv dalam laman pertama).

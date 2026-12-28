@@ -6,15 +6,14 @@ body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
 </style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
 <script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
 <script>
-// Hook yang sama: bayar lebih LPPSA tiap bulan, hutang pokok tak kurang
+// Hook yang sama: LPPSA, nak bayar principal macam mana?
 function lukis() {
   let s = sinar(540, 1200, '#3A3D4A', '#4A4E5E') + tanah(1490, '#1E2029');
-  s += bill(250, 960, 200, -24, 1) + bill(835, 960, 200, 22, 2) + bigSack(540, 1452, 1.28, ['HUTANG', 'POKOK'], RED, '#C9473A', 1, 84);
-  s += kak({ x: 925, y: 1650, s: .84, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
-  s += abg({ x: 165, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang });
-  s += G(540, 1448, .86, kotak(560, 150, '#fff', DARAH, 28, 18) + T(0, 36, 'TAK KURANG!', muat('TAK KURANG!', 104, 490), DARAH), -4);
-  s += pil(355, 'BAYAR LEBIH TIAP BULAN?', 590);
-  s += tebal(520, 625, 'LPPSA', 240, '#fff') + tebal(540, 815, 'SILAP CARA!', muat('SILAP CARA!', 200, 900), YEL);
+  s += bigSack(540, 1512, 1.14, ['HUTANG', 'POKOK'], RED, '#C9473A', 1, 88) + soal(1, [[285, 1080, 90], [795, 1080, 90]]);
+  s += kak({ x: 925, y: 1650, s: .8, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += abg({ x: 165, y: 1650, s: .82, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(330, 'PENJAWAT AWAM?', 500);
+  s += tebal(500, 600, 'LPPSA', 215, '#fff') + tebal(540, 745, 'NAK BAYAR PRINCIPAL', muat('NAK BAYAR PRINCIPAL', 150, 880), '#fff') + tebal(540, 905, 'MACAM MANA?', muat('MACAM MANA?', 200, 900), YEL);
   return s + jalur('INI CARA BETUL!') + nota('Situasi contoh. Maklumat umum.') + logo;
 }
 </script></body></html>
