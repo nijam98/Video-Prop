@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster beli tanah bina rumah guna LPPSA</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: beli tanah, bina rumah guna LPPSA?
+function lukis() {
+  let s = sinar(540, 1200, '#8E1F2D', '#A62A39') + tanah(1490, '#1E2029');
+  s += lot(540, 1510, .98) + binaR(540, 1484, 1.02, .56, '#4C8FD6') + soal(1, [[118, 1062, 60], [965, 1062, 60]]);
+  s += kak({ x: 925, y: 1650, s: .84, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += abg({ x: 160, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(345, 'PENJAWAT AWAM', 560);
+  s += tebal(500, 610, 'BELI TANAH', muat('BELI TANAH', 170, 850), '#fff') + tebal(540, 765, 'BINA RUMAH', muat('BINA RUMAH', 160, 870), '#fff') + tebal(540, 920, 'GUNA LPPSA?', muat('GUNA LPPSA?', 200, 910), YEL);
+  return s + jalur('JANGAN SILAP LANGKAH!') + nota('Rujukan: Garis Panduan LPPSA Bil.1/2026.') + logo;
+}
+</script></body></html>
