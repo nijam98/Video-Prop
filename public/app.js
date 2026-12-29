@@ -19,6 +19,22 @@ const IDEA_PROMPTS = [
   'Rainy city street at night, neon reflections on wet asphalt, a person with a red umbrella crossing slowly, shallow depth of field',
 ];
 
+// Prompt siap untuk ejen property: satu prompt bagi setiap babak.
+const PROPERTY_PROMPTS = {
+  projek: [
+    'Drone naik perlahan menghampiri bangunan, cahaya petang keemasan. Bentuk bangunan kekal sama.',
+    'Kamera bergerak perlahan di tepi kolam, air beralun lembut. Susun atur kekal sama.',
+    'Kamera masuk perlahan ke ruang tamu, cahaya semula jadi. Perabot kekal sama.',
+    'Kamera undur perlahan, langit senja, lampu bangunan menyala.',
+  ],
+  subsale: [
+    'Kamera menghampiri pintu masuk perlahan-lahan, cahaya siang.',
+    'Kamera bergerak perlahan dari kiri ke kanan. Semua perabot dan dinding kekal sama.',
+    'Kamera masuk perlahan ke arah kabinet. Susun atur kekal sama.',
+    'Kamera bergerak perlahan dari pintu ke arah tingkap. Saiz bilik kekal sama.',
+  ],
+};
+
 let lang = localStorage.getItem(LANG_KEY);
 let models = [];
 let serverHasToken = false;
@@ -290,6 +306,15 @@ function setCount(n) {
     b.setAttribute('aria-checked', String(Number(b.dataset.count) === n));
   }
   updateTotal();
+}
+
+function usePropertyPrompts(kind) {
+  // Ask first if this would wipe something the user wrote or edited.
+  const ready = Object.values(PROPERTY_PROMPTS).flat();
+  if (getPrompts().some((p) => !ready.includes(p)) && !confirm(tr('confirmReplacePrompts'))) return;
+  setPrompts(PROPERTY_PROMPTS[kind]);
+  if (videoCount * getPrompts().length > MAX_TOTAL) setCount(1);
+  $('translate').checked = true;
 }
 
 async function suggestFromImage() {
@@ -707,6 +732,9 @@ function wireEvents() {
     updateTotal();
   });
   $('suggestBtn').addEventListener('click', suggestFromImage);
+  for (const b of document.querySelectorAll('[data-property]')) {
+    b.addEventListener('click', () => usePropertyPrompts(b.dataset.property));
+  }
   for (const b of $('countPicker').querySelectorAll('button')) {
     b.addEventListener('click', () => setCount(Number(b.dataset.count)));
   }

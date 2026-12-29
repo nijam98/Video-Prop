@@ -30,6 +30,10 @@ Anda boleh tulis prompt dalam loghat sendiri. Aplikasi akan terjemahkan ke Engli
 
 Contoh: 3 prompt × 2 variasi = 6 video. Had sekali jalan ialah 12 video. Setiap video dicaj berasingan oleh Replicate, jadi jumlahnya dipaparkan sebelum anda tekan butang.
 
+## Prompt siap untuk property
+
+Tekan **Projek** (luar bangunan, kemudahan, show unit, penutup) atau **Subsale** (depan rumah, ruang tamu, dapur, bilik utama) untuk isi 4 prompt sekali gus. Semua prompt dalam satu jalan guna gambar yang sama, jadi buang prompt yang tidak padan dengan gambar anda sebelum menjana.
+
 ## Ciri-ciri
 
 - Reka untuk skrin phone: tab bawah, butang besar, boleh dipasang ke Skrin Utama seperti app

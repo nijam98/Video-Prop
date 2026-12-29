@@ -211,6 +211,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
 }
 .secondary:disabled { opacity: .6; }
 
+.property-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .prompt-list { display: flex; flex-direction: column; gap: 10px; }
 .prompt-item { position: relative; }
 .prompt-item .prompt-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
