@@ -189,7 +189,7 @@ const kadJ = (x, y, p, jenis, txt, col, rot = 0) => G(x, y, p, kotak(430, 250, c
 const donatK = (x, y, p, q, col) => donatG(x, y, p, q, col).replace('>GAJI<', '>TANAH<');
 // Lot lidi: satu tanah dipotong jalur nipis
 const lidi = (x, y, p) => G(x, y, p, `<rect x="-330" y="-206" width="680" height="440" rx="20" fill="#000" opacity=".15"/>` + kotak(660, 430, '#9BD586', INK, 18, 13) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${-322 + i * 80.5}" y="-207" width="80.5" height="414" fill="${i % 2 ? '#8CCB74' : '#B5E3A0'}"/><path d="M${-322 + i * 80.5},-207 V207" stroke="${INK}" stroke-width="7" stroke-dasharray="20 12"/><circle cx="${-282 + i * 80.5}" cy="-128" r="27" fill="#fff" stroke="${INK}" stroke-width="7"/>${T(-282 + i * 80.5, -114, i + 1, 40, INK)}`).join('') + kotak(660, 430, 'none', INK, 18, 13));
-const geranI = (x, y, s, rot, a, b) => geranB(x, y, s, rot, [{ n: 'INDIVIDU', ikon: a > 0 ? `<g transform="scale(${f(a * 100) / 100})">${tick}</g>` : '', z: 52, col: a > 0 ? '#D9F5E3' : '#F3ECD9' }, { n: 'NAMA ANDA', ikon: b > 0 ? `<g transform="scale(${f(b * 100) / 100})">${tick}</g>` : '', z: 48, col: b > 0 ? '#D9F5E3' : '#F3ECD9' }]);
+const geranI = (x, y, s, rot, a, b, n2 = 'NAMA ANDA') => geranB(x, y, s, rot, [{ n: 'INDIVIDU', ikon: a > 0 ? `<g transform="scale(${f(a * 100) / 100})">${tick}</g>` : '', z: 52, col: a > 0 ? '#D9F5E3' : '#F3ECD9' }, { n: n2, ikon: b > 0 ? `<g transform="scale(${f(b * 100) / 100})">${tick}</g>` : '', z: 48, col: b > 0 ? '#D9F5E3' : '#F3ECD9' }]);
 // Pelan rumah (kertas biru); c = cap LULUS
 const pelan = (x, y, p, c, rot = 0) => G(x, y, p, `<rect x="-300" y="-236" width="630" height="510" rx="20" fill="#000" opacity=".15"/>` + kotak(620, 500, '#2B5FB3', INK, 20, 13) + [-200, -100, 0, 100, 200].map(k => `<path d="M${k},-240 V240 M-300,${k} H300" stroke="#5B8AD6" stroke-width="4"/>`).join('') + T(0, -178, 'PELAN RUMAH', 60, '#fff') +
   `<path d="M-150,190 V10 H150 V190 Z M-190,14 L0,-130 L190,14 Z M-34,190 V84 H34 V190 M-114,56 h52 v52 h-52 Z M62,56 h52 v52 h-52 Z" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M-226,10 V190 M-240,10 h28 M-240,190 h28" stroke="${YEL}" stroke-width="8"/>` + (c > 0 ? G(70, 96, c, kotak(410, 150, '#fff', GREEN, 26, 17) + T(0, 38, 'LULUS!', 106, GREEN), -9) : ''), rot);
@@ -231,12 +231,12 @@ function s2(t, w) {                          // dua langkah, dua pembiayaan, sat
   return s + pasang(t, .6, o ? 'grin' : 'surprised', o ? 'grin' : 'surprised', o ? cheer(t, 13) : pk(t), o ? cheer(t + .1, 13) : pk(t, 1), hop(t, 12, 20), hop(t + .1, 12, 20), 125, 955) + (o ? '' : cop(540, 1000, t, w(10), '2 PEMBIAYAAN', INK, 94, -3));
 }
 function s3(t, w) {                          // langkah 1: geran individu, lot lidi tak lepas
-  const bl = w(2), wj = w(4), gr = w(6), iv = w(7), ll = w(8), ld = w(9), tk = w(10), lp = w(11);
+  const bl = w(2), wj = w(4), gr = w(6), iv = w(7), ss = w(8), kd = w(10), ll = w(11), ld = w(12), tk = w(13), lp = w(14);
   let s = langit();
   if (t < wj - .06) return s + besarNo(t, '1', 'BELI TANAH', DARAH);
   if (t < ll - .06) {
-    s += geranI(540, 830, 1.32 * pop(t + .05, wj - .06, .2) * (1 + .05 * punch(t, gr)), Math.sin(t * 4) * 2, hentak(t, iv), 0) + burst(540, 830, t, iv, GREEN, 380, 28);
-    return s + pasang(t, .76, 'grin', 'grin', cheer(t, 13), cheer(t + .1, 13), hop(t, 12, 24), hop(t + .1, 12, 24), 130, 950) + (t > gr - .06 ? cop(540, 1262, t, gr, 'GERAN INDIVIDU', GREEN, 90, -3) : cop(540, 1262, t, wj, 'WAJIB!', DARAH, 128, -3));
+    s += geranI(540, 830, 1.32 * pop(t + .05, wj - .06, .2) * (1 + .05 * punch(t, gr) + .06 * punch(t, kd)), Math.sin(t * 4) * 2, hentak(t, iv), hentak(t, kd), 'KEDIAMAN') + burst(540, 830, t, iv, GREEN, 380, 28) + burst(540, 830, t, kd, GREEN, 380, 28) + confetti(t, kd, 36, 540, 850);
+    return s + pasang(t, .76, 'grin', 'grin', cheer(t, 13), cheer(t + .1, 13), hop(t, 12, 24), hop(t + .1, 12, 24), 130, 950) + (t > ss - .06 ? cop(540, 1262, t, ss, 'TANAH KEDIAMAN', GREEN, 88, 2) + burst(540, 1262, t, kd, YEL, 420, 28) : t > gr - .06 ? cop(540, 1262, t, gr, 'GERAN INDIVIDU', GREEN, 90, -3) : cop(540, 1262, t, wj, 'WAJIB!', DARAH, 128, -3));
   }
   const x = t > tk - .06;
   s += (x ? merahL(.12) : '') + lidi(540 + shake(t, tk, 20), 780, 1.2 * pop(t + .05, ll - .06, .2) * (1 + .05 * punch(t, ld))) + (x ? silang(540, 780, hentak(t, tk), 2.4) + burst(540, 780, t, tk, DARAH, 380, 30) : '');
@@ -311,7 +311,7 @@ function s9(t, w) {                          // rumusan
   const tn = w(1), br = w(3), rh = w(4), pj = w(5), aw = w(6), sv = w(7), vd = w(8);
   let s = langit();
   const k = [tn - .1, br - .1, rh], v = t > sv - .06, a = t > rh - .06;
-  s += semakan(462, pop(t + .1, 0, .18), '1', 'Geran individu', hentak(t, k[0])) + semakan(606, pop(t + .05, 0, .18), '2', 'Loan tanah maks 50%', hentak(t, k[1])).replace('font-size="68"', 'font-size="62"') + semakan(750, pop(t, 0, .18), '3', 'Pelan masih sah', hentak(t, k[2]));
+  s += semakan(462, pop(t + .1, 0, .18), '1', 'Geran individu, kediaman', hentak(t, k[0])).replace('font-size="68"', 'font-size="51"') + semakan(606, pop(t + .05, 0, .18), '2', 'Loan tanah maks 50%', hentak(t, k[1])).replace('font-size="68"', 'font-size="62"') + semakan(750, pop(t, 0, .18), '3', 'Pelan masih sah', hentak(t, k[2]));
   s += lot(540, 1190, .78) + binaR(540, 1166, .68, easeOut(seg(t, br - .1, rh + .15))) + (a ? confetti(t, rh, 50, 540, 950) + burst(540, 1000, t, rh, YEL, 330, 28) : '');
   s += pasang(t, .74, 'grin', 'grin', cheer(t, 14), cheer(t + .1, 14), hop(t, 13, 28), hop(t + .1, 13, 28), 150, 930);
   if (v) s += simpan(540, 1010, 1.5 * hentak(t, sv) * (1 + .08 * punch(t, vd)), Math.sin(t * 9) * 5) + burst(540, 1010, t, sv, YEL, 260, 24);
@@ -340,7 +340,7 @@ const two = (a, b, col) => `<div style="font-size:${Math.min(56, Math.floor(860 
 const HEAD = [
   [[-1, () => two('PENJAWAT AWAM', 'GUNA LPPSA, BOLEH?', BIRU)], [9, () => two('JAWAPANNYA', 'BOLEH!', GREEN)], [10, () => two('TAPI JANGAN', 'SILAP LANGKAH!', DARAH)]],
   [[-1, () => two('CARANYA', '2 LANGKAH', BIRU)], [9, () => two('2 PEMBIAYAAN', '1 KELAYAKAN', GREEN)]],
-  [[-1, () => two('LANGKAH 1', 'BELI TANAH', DARAH)], [4, () => two('SYARAT TANAH', 'GERAN INDIVIDU', GREEN)], [8, () => two('KALAU TANAH', 'LOT LIDI?', DARAH)]],
+  [[-1, () => two('LANGKAH 1', 'BELI TANAH', DARAH)], [4, () => two('SYARAT TANAH', 'GERAN INDIVIDU', GREEN)], [8, () => two('STATUS TANAH', 'KEDIAMAN', GREEN)], [11, () => two('KALAU TANAH', 'LOT LIDI?', DARAH)]],
   [[-1, () => two('SEBELUM BELI', 'KENA TAHU NI!', DARAH)], [4, () => two('HAD LOAN TANAH', '50% KELAYAKAN', DARAH)]],
   [[-1, () => two('CONTOH KIRAAN', 'LAYAK RM300K', BIRU)], [11, () => two('BAKI KELAYAKAN', 'BINA RUMAH', GREEN)]],
   [[-1, () => two('BERAPA BESAR', 'BOLEH BELI?', BIRU)], [5, () => two('TAPI TERHAD', '1 LOT SAHAJA', DARAH)], [9, () => two('KALAU TANAH', 'PERTANIAN?', JINGGA)]],
@@ -352,7 +352,7 @@ const HEAD = [
 const CAPS = [
   [[0, 'Beli <b>TANAH</b>'], [2, 'bina <b>RUMAH</b>'], [4, 'guna <b>LPPSA!</b>'], [6, 'Boleh ke <b>tak?</b>'], [9, '<b>BOLEH!</b>'], [10, 'Tapi <b>silap langkah</b>'], [13, 'rumah <b>TAK JADI!</b>']],
   [[0, 'Caranya <b>2 langkah!</b>'], [3, 'Beli <b>tanah</b> dulu'], [6, 'baru bina <b>rumah!</b>'], [9, 'Dua <b>pembiayaan</b>'], [11, 'tapi dikira'], [13, '<b>1 KELAYAKAN!</b>']],
-  [[0, '<b>LANGKAH 1!</b>'], [2, 'Beli <b>TANAH!</b>'], [4, '<b>WAJIB</b> ada'], [6, '<b>geran individu!</b>'], [8, 'Lot <b>lidi?</b>'], [10, '<b>TAK LEPAS!</b>']],
+  [[0, '<b>LANGKAH 1!</b>'], [2, 'Beli <b>TANAH!</b>'], [4, '<b>WAJIB</b> ada'], [6, '<b>geran individu!</b>'], [8, 'Status tanah'], [10, '<b>KEDIAMAN!</b>'], [11, 'Lot <b>lidi?</b>'], [13, '<b>TAK LEPAS!</b>']],
   [[0, 'Ini ramai <b>TAK TAHU!</b>'], [4, 'Loan <b>tanah</b>'], [6, 'maksimum <b>50%</b>'], [10, '<b>kelayakan</b> anda!']],
   [[0, 'Contoh, layak'], [2, '<b>RM300,000!</b>'], [5, 'Tanah maksimum'], [7, '<b>RM150,000!</b>'], [11, 'Bakinya untuk'], [13, '<b>BINA RUMAH!</b>']],
   [[0, '<b>Luas</b> tanah?'], [2, '<b>TAK ADA HAD!</b>'], [5, 'Tapi <b>1 LOT</b> sahaja!'], [9, 'Tanah <b>pertanian?</b>'], [11, 'Semak <b>pejabat tanah</b>'], [14, '<b>DULU!</b>']],
@@ -362,10 +362,10 @@ const CAPS = [
   [[0, 'Nak tahu <b>maklumat?</b>'], [3, 'Klik <b>NOMBOR</b>'], [5, '<b>DI BIO!</b>'], [7, 'Jangan lupa'], [9, '<b>FOLLOW</b> tau!'], [11, 'untuk <b>info</b>'], [13, '<b>lebih lanjut!</b>']],
 ];
 const GP = 'Rujukan: Garis Panduan LPPSA Bil.1/2026';
-const DISC = ['Untuk penjawat awam yang layak LPPSA.<br>Tertakluk kepada kelulusan.', `${GP}.<br>Jenis 4 = beli tanah. Jenis 6 = bina rumah atasnya.`, `${GP}, 7.4.4.<br>Hanya tanah yang ada Hakmilik Individu.`, `${GP}, 7.4.4.<br>50% daripada kelayakan maksimum semasa.`,
+const DISC = ['Untuk penjawat awam yang layak LPPSA.<br>Tertakluk kepada kelulusan.', `${GP}.<br>Jenis 4 = beli tanah. Jenis 6 = bina rumah atasnya.`, `${GP}, 7.4.4.<br>Tanah pertanian tertakluk kepada syarat negeri.`, `${GP}, 7.4.4.<br>50% daripada kelayakan maksimum semasa.`,
   '*Contoh sahaja. Baki sebenar boleh berbeza sebab<br>ansuran loan tanah dikira dalam kelayakan anda.', 'Garis panduan tak nyatakan had keluasan.<br>Tanah pertanian ikut undang-undang tanah negeri.', `${GP}, 7.4.6.<br>Ansuran loan tanah tak boleh tertunggak.`, `${GP}, 7.4.6.<br>Kos sediakan tapak pun tak dibiayai.`,
   'Panduan umum. Sahkan kelayakan dengan LPPSA.', 'Maklumat umum sahaja. Sahkan dengan LPPSA.'];
-const HITS = [[1, 3, 5, 6, 9, 11, 14, 15], [1, 4, 8, 10, 13], [1, 3, 4, 7, 9, 10], [1, 3, 7, 9, 11], [4, 5, 10, 11, 14], [2, 4, 6, 9, 11, 12], [1, 3, 6, 10, 12], [3, 4, 7, 8, 10, 12], [1, 4, 5, 7], [2, 4, 6, 9, 12]];   // hentakan kamera
+const HITS = [[1, 3, 5, 6, 9, 11, 14, 15], [1, 4, 8, 10, 13], [1, 3, 4, 7, 10, 12, 13], [1, 3, 7, 9, 11], [4, 5, 10, 11, 14], [2, 4, 6, 9, 11, 12], [1, 3, 6, 10, 12], [3, 4, 7, 8, 10, 12], [1, 4, 5, 7], [2, 4, 6, 9, 12]];   // hentakan kamera
 const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
-const WORDS = [16, 15, 12, 12, 15, 15, 13, 15, 10, 15];
+const WORDS = [16, 15, 15, 12, 15, 15, 13, 15, 10, 15];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });

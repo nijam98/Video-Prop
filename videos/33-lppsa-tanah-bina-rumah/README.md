@@ -10,6 +10,7 @@ Disemak 29 Dis 2026 dengan Garis Panduan Pembiayaan Perumahan LPPSA Bil.1/2026 (
 - Jenis 4 (beli tanah), 7.4.4: Hakmilik Individu sahaja, amaun tidak melebihi 50% kelayakan maksimum semasa, satu lot sahaja.
 - Jenis 6 (bina rumah), 7.4.6: geran atas nama pemohon dan telah dicagar, tiada tunggakan, pelan lulus PBT/Pejabat Daerah masih berkuat kuasa, kos pelan dan penyediaan tapak tidak dibiayai.
 - 6.2: kelayakan Jenis 6 ikut baki kelayakan semasa termasuk ansuran Jenis 4. Sebab itu RM150,000 kedua ditanda "*contoh".
+- Status tanah kediaman (babak 3) ditambah atas permintaan. Garis panduan tidak mewajibkannya secara jelas untuk Jenis 4; lihat 5.6.
 - 5.6: tanah pertanian tertakluk kepada undang-undang tanah dan Pejabat Tanah negeri.
 - Jenis 4 + Jenis 6 dikira satu kelayakan: https://www.malaysia.gov.my/my/topics/pembiayaan-perumahan-sektor-awam (melalui ringkasan carian)
 

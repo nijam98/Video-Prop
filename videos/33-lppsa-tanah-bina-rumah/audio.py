@@ -103,7 +103,7 @@ P(1, 6, 8); add(sfx, riser(.6), w(1, 9) - .6, .24); cop(w(1, 9), 1); menang(w(1,
 # 2 dua langkah, satu kelayakan
 P(2, 0, 1); cop(w(2, 1), .8); cop(w(2, 3), .9); add(sfx, coin(), w(2, 4), .2); cop(w(2, 6), .9); menang(w(2, 8)); P(2, 9, 10); cop(w(2, 10), .8); add(sfx, riser(.45), w(2, 13) - .45, .2); cop(w(2, 13), 1); add(sfx, loceng(.9), w(2, 13), .24); harpa(w(2, 14), (60, 64, 67, 72))
 # 3 langkah 1: geran individu
-add(sfx, loceng(.9), ST[2] + .03, .28); cop(w(3, 1), 1); cop(w(3, 3), .8); tinta(w(3, 4) - .1, w(3, 5)); cop(w(3, 4), 1); cop(w(3, 6), .8); menang(w(3, 7)); add(sfx, scratch(.26), w(3, 8) - .05, .32); cop(w(3, 9), .8); cop(w(3, 10), 1); add(sfx, buzzer(.4), w(3, 10), .24); add(sfx, boom(1.0), w(3, 11), .45)
+add(sfx, loceng(.9), ST[2] + .03, .28); cop(w(3, 1), 1); cop(w(3, 3), .8); tinta(w(3, 4) - .1, w(3, 5)); cop(w(3, 4), 1); cop(w(3, 6), .8); menang(w(3, 7)); cop(w(3, 8), .8); cop(w(3, 10), .9); menang(w(3, 10)); add(sfx, scratch(.26), w(3, 11) - .05, .32); cop(w(3, 12), .8); cop(w(3, 13), 1); add(sfx, buzzer(.4), w(3, 13), .24); add(sfx, boom(1.0), w(3, 14), .45)
 # 4 maksimum 50%
 add(sfx, scratch(.28), ST[3] + .02, .3); cop(w(4, 1), 1); cop(w(4, 3), .9); P(4, 4); cop(w(4, 5), .8); kira(w(4, 6), w(4, 9)); cop(w(4, 7), 1); add(sfx, boom(1.1), w(4, 9), .5); add(sfx, loceng(.8), w(4, 9), .22); cop(w(4, 11), .8)
 # 5 contoh RM300,000

@@ -1,6 +1,6 @@
 Beli tanah, bina rumah guna LPPSA. Boleh ke tak? BOLEH! Tapi jangan silap langkah 🏡
 
-1️⃣ Beli tanah dulu: wajib geran individu, 1 lot sahaja
+1️⃣ Beli tanah dulu: geran individu, status tanah kediaman, 1 lot sahaja
 2️⃣ Loan tanah maksimum 50% kelayakan anda
 3️⃣ Baru bina rumah: pelan lulus & masih sah
 
