@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover Surat Cinta dari Tuhan</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+@font-face { font-family: 'Marcellus'; src: url(fonts/marcellus.woff2); }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg><span style="font-family:Marcellus">.</span>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+function lukis() {
+  MASA = 1.62;
+  let s = DEFS + `<rect width="1080" height="1920" fill="url(#mlm)"/>` + bintang(1, 90) + cahaya(540, 1080, 760, .8) + tanah2();
+  s += abg({ x: 330, y: 1600, s: 1.12, expr: 'sayu', look: [.6, -.1], tilt: 5, front: [150, 80, -1], back: [-14, 110, 1] }) + mata(330, 1600, 1.12, 1);
+  s += cahaya(745, 1200, 420, .8) + buku(745, 1200, 1.08, 5) + handSvg(556, 1288);
+  s += pil(540, 'SEBELUM KITA MATI', 760);
+  s += tebal(540, 580, 'SURAT YANG TAK', muat('SURAT YANG TAK', 170, 900), '#fff') + tebal(540, 770, 'PERNAH KAU FAHAM', muat('PERNAH KAU FAHAM', 170, 920), YEL);
+  return s + jalur('ADA DI BEG KUNING');
+}
+const tanah2 = () => `<rect x="-10" y="1500" width="1100" height="440" fill="#22345A" stroke="${INK}" stroke-width="8"/>`;
+</script></body></html>
