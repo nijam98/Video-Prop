@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Cover buku bercakap</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: anak asyik nak telefon -> cuba buku bercakap
+function lukis() {
+  let s = sinar(540, 1150, '#FFE9A8', '#FFD977') + tanah(1500, '#D9A871');
+  s += fon(195, 1012, .86, -8, 0) + silang(195, 1012, 1, .92);
+  s += bukuT(700, 1160, 1.2, 5) + bunyi(945, 1090, .55, 0, 1, DARAH, .8);
+  s += adik({ x: 215, y: 1660, s: .68, expr: 'angry', look: [.2, -.8], tilt: -6, front: [100, -130, -1], back: [-100, -130, 1] }) + airmata(215, 1722, .85, .3, 0);
+  s += ayah({ x: 930, y: 1660, s: .72, flip: true, expr: 'grin', look: [.8, -.6], front: [120, -100, -1], back: [-80, 40, 1] });
+  s += pil(540, 'BANGUN TIDUR JE...', 720);
+  s += tebal(540, 575, 'ASYIK NAK', muat('ASYIK NAK', 170, 860), '#fff') + tebal(540, 790, 'TELEFON!', muat('TELEFON!', 230, 900), YEL);
+  return s + jalur('CUBA BUKU BERCAKAP NI');
+}
+</script></body></html>
