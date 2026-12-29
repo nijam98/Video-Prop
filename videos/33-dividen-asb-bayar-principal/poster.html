@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster dividen ASB bayar principal rumah</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: dividen ASB bayar principal rumah, berbaloi ke tak
+function lukis() {
+  let s = sinar(540, 1200, '#0F5C3A', '#167049') + tanah(1490, '#1E2029');
+  s += guniASB(385, 1494, 1.0, 0) + `<g transform="translate(800,1494)">${house(0, 0, .86, '#E8503E')}</g>` + bill(585, 1090, 150, -14) + bill(660, 1040, 140, 14);
+  s += kak({ x: 975, y: 1655, s: .66, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang }) + abg({ x: 105, y: 1655, s: .68, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(330, 'DIVIDEN ASB', 500, GREEN);
+  s += tebal(490, 600, 'BAYAR', muat('BAYAR', 170, 830), '#fff') + tebal(540, 755, 'PRINCIPAL', muat('PRINCIPAL', 170, 880), '#fff') + tebal(540, 920, 'RUMAH?', muat('RUMAH?', 205, 900), YEL);
+  return s + jalur('BERBALOI KE TAK?') + nota('Kiraan contoh, bukan nasihat kewangan.') + logo;
+}
+</script></body></html>
