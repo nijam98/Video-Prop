@@ -1,0 +1,4 @@
+out/mix.wav
+out/PREVIEW*
+vo/*/fit*.wav
+__pycache__/
