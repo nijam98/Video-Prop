@@ -6,6 +6,8 @@ Beli tanah, bina rumah guna LPPSA. Boleh ke tak? BOLEH! Tapi jangan silap langka
 
 Anda dah ada tanah ke belum? Komen "DAH" atau "BELUM" 👇
 
+📍 Nak cari tanah untuk bina rumah kawasan utara? Boleh cari saya!
+
 Nak tahu maklumat? Klik nombor di bio & jangan lupa follow!
 
 #LPPSA #penjawatawam #binarumah #belitanah #tipshartanah

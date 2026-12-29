@@ -1,4 +1,4 @@
-// Beli tanah + bina rumah guna LPPSA (Jenis 4 dan Jenis 6). Watak abg + kak, latar langit dan CTA (s10) sama dengan video 32.
+// Beli tanah + bina rumah guna LPPSA (Jenis 4 dan Jenis 6). Watak abg + kak, latar langit dan CTA (s10, babak 11) sama dengan video 32.
 // w(i) = saat perkataan ke-i dalam babak itu. Fakta dan rujukan dalam README.md.
 
 /* ---------- alat video 6 dan 18 ---------- */
@@ -318,6 +318,24 @@ function s9(t, w) {                          // rumusan
   return s + (v ? cop(540, 1270, t, vd - .05, 'SAVE VIDEO!', DARAH, 104, -3) : t > pj - .06 ? cop(540, 1270, t, pj, 'PENJAWAT AWAM!', BIRU, 90, 2) : a ? cop(540, 1270, t, rh, 'BARU RUMAH!', GREEN, 104, -3) : cop(540, 1270, t, tn, 'TANAH DULU!', DARAH, 104, -3));
 }
 
+// Papan tanda jalan hijau dan pin lokasi
+const papanU = (x, y, p, rot = 0) => G(x, y, p, [-190, 190].map(k => `<path d="M${k},60 V460" stroke="${INK}" stroke-width="34"/><path d="M${k},60 V460" stroke="#D5DCE4" stroke-width="16"/>`).join('') + kotak(640, 270, '#1F9D5C', INK, 34, 14) + `<rect x="-298" y="-113" width="596" height="226" rx="22" fill="none" stroke="#fff" stroke-width="8"/><path d="M-214,76 V-34 M-214,-78 l-44,56 h88 Z" stroke="#fff" stroke-width="30" fill="#fff" stroke-linejoin="round"/>` + T(58, -24, 'KAWASAN', 68, '#fff') + T(58, 80, 'UTARA', 118, YEL), rot);
+const pin = (x, y, p, col = DARAH) => G(x, y, p, `<path d="M0,0 Q-74,-84 -74,-136 a74,74 0 0 1 148,0 Q74,-84 0,0 Z" fill="${col}" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/><circle cy="-134" r="29" fill="#fff" stroke="${INK}" stroke-width="9"/>`);
+function sU(t, w) {                          // cari tanah kawasan utara? cari saya
+  const tn = w(2), rh = w(5), kw = w(6), ut = w(7), bo = w(8), cr = w(9), sy = w(10);
+  let s = langit();
+  if (t < bo - .06) {
+    const u = t > kw - .06, m = seg(t, .1, kw);
+    s += palm(70, 1186, 470, '#8A5A3B', '#4F9A57', Math.sin(t * 2) * 14) + palm(985, 1186, 420, '#8A5A3B', '#4F9A57', Math.sin(t * 2 + 1) * 14);
+    s += u ? papanU(540, 640, 1.12 * pop(t, kw - .06, .2) * (1 + .08 * punch(t, ut)), Math.sin(t * 5) * 1.5) + burst(540, 640, t, ut, YEL, 400, 30) : '';
+    s += lot(540, 1190, .98) + (u ? [330, 540, 750].map((x, i) => { const p = dropP(t, kw + i * .13, .18); return p < 0 ? '' : pin(x, lerp(300, 1150 + Math.sin(t * 9 + i) * 8, p), .92, [DARAH, BIRU, JINGGA][i]); }).join('') : kanta(540 + Math.sin(m * 9) * 190, 880 + Math.cos(m * 9) * 50, 1.75));
+    return s + pasang(t, .72, u ? 'grin' : 'confident', u ? 'grin' : 'surprised', u ? cheer(t, 13) : tunjuk(t), u ? cheer(t + .1, 13) : pk(t, 1), hop(t, 12, 20), hop(t + .1, 12, 20), 125, 955) + (u ? '' : cop(540, 480, t, t > rh - .3 ? w(4) : tn, t > rh - .3 ? 'BINA RUMAH?' : 'CARI TANAH?', t > rh - .3 ? BIRU : DARAH, 108, -3));
+  }
+  s += lot(540, 1190, 1.02) + pin(235, 1010 + Math.sin(t * 9) * 10, 1.05, DARAH) + pin(845, 1010 - Math.sin(t * 9) * 10, 1.05, BIRU) + burst(540, 800, t, sy, YEL, 380, 30) + confetti(t, sy, 56, 540, 800);
+  s += pegawai({ x: 540, y: 1330 + hop(t, 11, 20), s: 1.18 * pop(t + .05, bo - .06, .2), expr: 'grin', front: [104, -150 + Math.sin(t * 15) * 26, -1], back: [26, 96, 1], tilt: goyang(t) * .7 });
+  return s + pasang(t, .6, 'grin', 'grin', cheer(t, 13), cheer(t + .1, 13), hop(t, 12, 24), hop(t + .1, 12, 24), 115, 965) + cop(540, 1262, t, cr, 'CARI SAYA!', GREEN, 132, -3) + burst(540, 1262, t, sy, YEL, 420, 28);
+}
+
 function s10(t, w) {                          // CTA: klik nombor di bio, jangan lupa follow
   const mk = w(2), kl = w(3), nb = w(4), bi = w(6), jl = w(7), fo = w(9) + .12, inf = w(12), ll = w(14);
   const tekan = nb + .12, on = t > fo, tap = t > tekan;
@@ -347,6 +365,7 @@ const HEAD = [
   [[-1, () => two('LANGKAH 2', 'BINA RUMAH', BIRU)], [4, () => two('SEBELUM MOHON', 'GERAN SIAP DULU', GREEN)], [9, () => two('GERAN KENA', 'DICAGAR', BIRU)]],
   [[-1, () => two('SYARAT PELAN', 'KENA LULUS', GREEN)], [5, () => two('MASA MOHON', 'PELAN MASIH SAH', DARAH)], [9, () => two('LPPSA TAK BIAYAI', 'KOS PELAN', DARAH)]],
   [[-1, () => two('SEMAK DULU', '3 PERKARA', BIRU)]],
+  [[-1, () => two('NAK CARI TANAH', 'BINA RUMAH?', BIRU)], [6, () => two('TANAH', 'KAWASAN UTARA', GREEN)], [8, () => two('KAWASAN UTARA', 'CARI SAYA!', GREEN)]],
   [[-1, () => two('NAK TAHU', 'MAKLUMAT?', BIRU)], [3, () => two('KLIK NOMBOR', 'DI BIO!', GREEN)], [7, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH)]],
 ];
 const CAPS = [
@@ -359,13 +378,14 @@ const CAPS = [
   [[0, '<b>LANGKAH 2!</b>'], [2, 'Bina <b>RUMAH!</b>'], [4, 'Geran dah'], [6, '<b>NAMA ANDA</b>'], [8, 'dan dah <b>dicagar</b>'], [11, 'pada <b>LPPSA!</b>']],
   [[0, '<b>Pelan rumah</b>'], [2, 'kena <b>LULUS</b> majlis!'], [5, 'Jangan bagi'], [7, '<b>TAMAT TEMPOH!</b>'], [9, 'Dan <b>kos pelan</b>'], [12, '<b>BAYAR SENDIRI</b> tau!']],
   [[0, '<b>INGAT!</b>'], [1, '<b>Tanah</b> dulu'], [3, 'baru <b>rumah!</b>'], [5, '<b>Penjawat awam</b>'], [7, '<b>SAVE</b> video ni!']],
+  [[0, 'Nak cari <b>TANAH</b>'], [3, 'untuk <b>bina rumah</b>'], [6, 'kawasan <b>UTARA?</b>'], [8, 'Boleh'], [9, '<b>CARI SAYA!</b>']],
   [[0, 'Nak tahu <b>maklumat?</b>'], [3, 'Klik <b>NOMBOR</b>'], [5, '<b>DI BIO!</b>'], [7, 'Jangan lupa'], [9, '<b>FOLLOW</b> tau!'], [11, 'untuk <b>info</b>'], [13, '<b>lebih lanjut!</b>']],
 ];
 const GP = 'Rujukan: Garis Panduan LPPSA Bil.1/2026';
 const DISC = ['Untuk penjawat awam yang layak LPPSA.<br>Tertakluk kepada kelulusan.', `${GP}.<br>Jenis 4 = beli tanah. Jenis 6 = bina rumah atasnya.`, `${GP}, 7.4.4.<br>Tanah pertanian tertakluk kepada syarat negeri.`, `${GP}, 7.4.4.<br>50% daripada kelayakan maksimum semasa.`,
   '*Contoh sahaja. Baki sebenar boleh berbeza sebab<br>ansuran loan tanah dikira dalam kelayakan anda.', 'Garis panduan tak nyatakan had keluasan.<br>Tanah pertanian ikut undang-undang tanah negeri.', `${GP}, 7.4.6.<br>Ansuran loan tanah tak boleh tertunggak.`, `${GP}, 7.4.6.<br>Kos sediakan tapak pun tak dibiayai.`,
-  'Panduan umum. Sahkan kelayakan dengan LPPSA.', 'Maklumat umum sahaja. Sahkan dengan LPPSA.'];
-const HITS = [[1, 3, 5, 6, 9, 11, 14, 15], [1, 4, 8, 10, 13], [1, 3, 4, 7, 10, 12, 13], [1, 3, 7, 9, 11], [4, 5, 10, 11, 14], [2, 4, 6, 9, 11, 12], [1, 3, 6, 10, 12], [3, 4, 7, 8, 10, 12], [1, 4, 5, 7], [2, 4, 6, 9, 12]];   // hentakan kamera
-const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
-const WORDS = [16, 15, 15, 12, 15, 15, 13, 15, 10, 15];
+  'Panduan umum. Sahkan kelayakan dengan LPPSA.', 'Tertakluk kepada tanah yang tersedia.', 'Maklumat umum sahaja. Sahkan dengan LPPSA.'];
+const HITS = [[1, 3, 5, 6, 9, 11, 14, 15], [1, 4, 8, 10, 13], [1, 3, 4, 7, 10, 12, 13], [1, 3, 7, 9, 11], [4, 5, 10, 11, 14], [2, 4, 6, 9, 11, 12], [1, 3, 6, 10, 12], [3, 4, 7, 8, 10, 12], [1, 4, 5, 7], [2, 5, 7, 9, 10], [2, 4, 6, 9, 12]];   // hentakan kamera
+const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, sU, s10];
+const WORDS = [16, 15, 15, 12, 15, 15, 13, 15, 10, 11, 15];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });

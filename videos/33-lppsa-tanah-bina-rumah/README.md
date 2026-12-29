@@ -1,6 +1,6 @@
 # Beli tanah + bina rumah guna LPPSA (9:16)
 
-Format, watak, suara Shahrul, logo dan CTA (s10, rakaman yang sama) ikut `32-bila-sesuai-beli-rumah` (branch `claude/funny-newton-7m0aki`). Idea sahaja daripada video rujukan; skrip dan jalan cerita ditulis semula (`lines.json`).
+Format, watak, suara Shahrul, logo dan CTA (babak 11, rakaman yang sama dengan s10 video 32) ikut `32-bila-sesuai-beli-rumah` (branch `claude/funny-newton-7m0aki`). Idea sahaja daripada video rujukan; skrip dan jalan cerita ditulis semula (`lines.json`).
 ```
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.04 && python3 audio.py vo/final out/mix.wav
 node render.js video out/FINAL-lppsa-tanah-bina-rumah.mp4 out/mix.wav 1

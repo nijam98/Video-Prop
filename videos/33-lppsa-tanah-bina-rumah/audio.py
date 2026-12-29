@@ -117,8 +117,12 @@ tinta(ST[7] + .02, w(8, 2)); P(8, 0); cop(w(8, 3), 1); menang(w(8, 3)); cop(w(8,
 # 9 rumusan
 for k, q in ((0, 1), (1, 3), (2, 4)): cop(w(9, q), .8); nada(67 + 4 * k, w(9, q), .2)
 menang(w(9, 4)); cop(w(9, 5), .8); cop(w(9, 7), 1); add(sfx, tik(), w(9, 7), .4); add(sfx, boom(1.0), w(9, 7), .35)
-# 10 bio + follow
-add(sfx, whoosh(.35), ST[9], .16); add(sfx, tik(), w(10, 4) + .12, .5); menang(w(10, 4) + .15); add(sfx, tik(), w(10, 9) + .12, .5); add(sfx, pop_sfx(), w(10, 9) + .12, .3); menang(w(10, 9) + .15)
+# 10 cari tanah kawasan utara
+P(10, 0, 1); cop(w(10, 2), .9); add(sfx, riser(.5), w(10, 7) - .5, .2); cop(w(10, 7), 1); add(sfx, loceng(.8), w(10, 7), .2)
+for k in range(3): add(sfx, pop_sfx(), w(10, 6) + k * .13, .28)
+add(sfx, whoosh(.35), w(10, 8) - .2, .26); cop(w(10, 9), .9); cop(w(10, 10), 1); menang(w(10, 10)); harpa(w(10, 10), (60, 64, 67, 72))
+# 11 bio + follow
+add(sfx, whoosh(.35), ST[10], .16); add(sfx, tik(), w(11, 4) + .12, .5); menang(w(11, 4) + .15); add(sfx, tik(), w(11, 9) + .12, .5); add(sfx, pop_sfx(), w(11, 9) + .12, .3); menang(w(11, 9) + .15)
 
 for i in range(len(FIT)):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/fit{i+1}.wav", "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
