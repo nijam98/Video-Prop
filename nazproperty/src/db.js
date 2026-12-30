@@ -28,10 +28,12 @@ const parse = (t, lain) => { try { return JSON.parse(t); } catch { return lain; 
 export async function tetapan(env) {
   const s = Object.fromEntries([...TEKS, ...FOTO].map((k) => [k, '']));
   for (const r of (await env.DB.prepare('SELECT kunci, nilai FROM tetapan').all()).results) s[r.kunci] = r.nilai;
-  return { ...s, testimoni: parse(s.testimoni, []), video: parse(s.video, []) };
+  const { kunciPembantu, ...awam } = s; // cincangan kunci tidak pernah dihantar ke halaman
+  return { ...awam, adaKunci: !!kunciPembantu, testimoni: parse(s.testimoni, []), video: parse(s.video, []) };
 }
 export const simpanTetapan = (env, v) => env.DB.batch(Object.entries(v).map(([k, x]) =>
   env.DB.prepare('INSERT INTO tetapan (kunci, nilai) VALUES (?, ?) ON CONFLICT(kunci) DO UPDATE SET nilai = excluded.nilai').bind(k, x)));
+export const kunciPembantu = async (env) => (await env.DB.prepare("SELECT nilai FROM tetapan WHERE kunci = 'kunciPembantu'").first())?.nilai || '';
 export const lengkap = (s) => !!(s.nama && s.tel && s.ren && s.firma);
 
 // ---------- Listing ----------

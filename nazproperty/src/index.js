@@ -2,7 +2,7 @@ import { asalSama } from './auth.js';
 import * as db from './db.js';
 import * as H from './halaman.js';
 import { lead, kira, imej, ke } from './api.js';
-import { admin } from './admin.js';
+import { admin, pembantu } from './admin.js';
 
 const CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
@@ -15,6 +15,7 @@ async function laluan(request, env, ctx, url) {
 
   await db.sediaDb(env);
   if (path === '/admin' || path.startsWith('/admin/')) return admin(env, ctx, request, url);
+  if (path.startsWith('/pembantu/')) return pembantu(env, ctx, request, url);
   if (m === 'POST') {
     if (!asalSama(request, url)) return new Response('Permintaan ditolak', { status: 403 });
     if (path === '/api/klik') return kira(env, request);

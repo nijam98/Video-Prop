@@ -110,7 +110,21 @@ async function api(env, ctx, request, url, nama) {
     return jawab({ ok: 1 });
   }
   if (nama === 'tetapan') return simpanTetapan(env, ctx, x);
+  if (nama === 'kunci') {
+    const [kunci, cincangan] = x.buang ? ['', ''] : await auth.kunciBaru();
+    await db.simpanTetapan(env, { kunciPembantu: cincangan });
+    return jawab({ kunci });
+  }
   return jawab({ ralat: 'Tidak dijumpai' }, 404);
+}
+
+// Laluan pembantu: baca, tambah dan ubah listing sahaja. Tiada lead, tetapan atau padam.
+export async function pembantu(env, ctx, request, url) {
+  if (!await auth.kunciSah(request, await db.kunciPembantu(env))) return jawab({ ralat: 'Kunci tak sah.' }, 401);
+  const nama = url.pathname.slice(10);
+  if (request.method === 'GET' && nama === 'listing') return jawab({ P: (await db.semua(env)).map(mentah) });
+  if (request.method === 'POST' && ['listing', 'gambar', 'status'].includes(nama)) return api(env, ctx, request, url, nama);
+  return jawab({ ralat: 'Tidak dibenarkan.' }, 403);
 }
 
 export async function admin(env, ctx, request, url) {

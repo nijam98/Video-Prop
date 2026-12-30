@@ -57,6 +57,7 @@ export async function muatNaik(env, request, url) {
   if (!type) return jawab({ ralat: 'Guna gambar JPG, PNG atau WebP.' }, 415);
   if (isi.byteLength > 5e6) return jawab({ ralat: 'Gambar terlalu besar.' }, 413);
   const id = beri || crypto.randomUUID().replace(/-/g, '');
+  if (beri && await env.PHOTOS.get(`img/${id}/${saiz}`, 'arrayBuffer')) return jawab({ ralat: 'Gambar ini dah ada.' }, 409);
   await env.PHOTOS.put(`img/${id}/${saiz}`, isi, { metadata: { type } });
   return jawab({ id });
 }

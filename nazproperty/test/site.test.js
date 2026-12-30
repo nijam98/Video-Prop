@@ -140,3 +140,27 @@ test('www ke alamat utama, alamat ujian tidak diindeks', async () => {
   assert.equal((await buka('https://nazproperty.contoh.workers.dev/')).headers.get('X-Robots-Tag'), 'noindex');
   assert.match(await teks('/robots.txt'), /Disallow: \/admin[\s\S]*Sitemap: https:\/\/nazproperty\.my\/sitemap\.xml/);
 });
+
+test('kunci pembantu hanya untuk listing', async () => {
+  const guna = (k, path, isi) => buka('/pembantu/' + path, { method: isi ? 'POST' : 'GET', body: isi instanceof Uint8Array ? isi : isi && JSON.stringify(isi), headers: k ? { Authorization: 'Bearer ' + k } : {} });
+  assert.equal((await guna('', 'listing')).status, 401);
+  assert.equal((await hantar('/admin/api/kunci', {})).status, 401); // perlu log masuk
+  const { kunci } = await api('kunci', {});
+  assert.match(kunci, /^naz_[a-f0-9]{64}$/);
+  assert.ok(!/kunciPembantu/.test(await teks('/admin/tetapan', { headers: { Cookie: cookie } })));
+  assert.equal((await guna('naz_' + '0'.repeat(64), 'listing')).status, 401);
+  const g = await (await guna(kunci, 'gambar?saiz=l', PNG)).json();
+  assert.equal((await guna(kunci, 'gambar?saiz=s&id=' + g.id, PNG)).status, 200);
+  assert.equal((await guna(kunci, 'gambar?saiz=l&id=' + g.id, PNG)).status, 409); // tak boleh tindih gambar sedia ada
+  const r = await (await guna(kunci, 'listing', { r: { fn: 'Taman Pembantu', fk: 'Sub-sale', fj: 'Teres', fa: 'Jitra', fp: '250000' }, im: [{ id: g.id, w: 9, h: 9 }], o: 0 })).json();
+  assert.equal(r.id, 'taman-pembantu');
+  assert.equal((await buka('/projek/taman-pembantu')).status, 200);
+  assert.ok((await (await guna(kunci, 'listing')).json()).P.some((p) => p.id === r.id));
+  assert.equal((await guna(kunci, 'status', { id: r.id, o: 2 })).status, 200);
+  for (const x of ['lead', 'padam', 'tetapan', 'kunci']) assert.equal((await guna(kunci, x, { id: r.id })).status, 403, x);
+  for (const x of ['/admin', '/admin/lead.csv']) assert.ok(!(await teks(x, { headers: { Authorization: 'Bearer ' + kunci } })).includes('id="data"'), x);
+  assert.equal((await hantar('/admin/api/lead', {}, { Authorization: 'Bearer ' + kunci })).status, 401);
+  await api('kunci', { buang: 1 });
+  assert.equal((await guna(kunci, 'listing')).status, 401);
+  await api('padam', { id: r.id });
+});

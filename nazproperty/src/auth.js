@@ -32,6 +32,17 @@ export async function isAdmin(env, request) {
   return same(m[2], await hmac(env.ADMIN_PASSWORD, 'session:' + m[1]));
 }
 
+// Kunci pembantu: hanya untuk listing dan gambar listing. Hanya cincangannya disimpan; kunci asal ditunjuk sekali.
+const sha = async (t) => hex(await crypto.subtle.digest('SHA-256', enc.encode(t)));
+export async function kunciBaru() {
+  const k = 'naz_' + hex(crypto.getRandomValues(new Uint8Array(32)));
+  return [k, await sha(k)];
+}
+export async function kunciSah(request, simpanan) {
+  const k = (request.headers.get('Authorization') || '').match(/^Bearer (naz_[a-f0-9]{64})$/)?.[1];
+  return !!(k && simpanan) && same(await sha(k), simpanan);
+}
+
 // Tolak POST yang datang dari laman lain.
 export const asalSama = (request, url) => request.headers.get('Origin') === url.origin;
 // Alamat IP tidak disimpan, hanya cincangannya untuk had cubaan.

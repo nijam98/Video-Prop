@@ -38,3 +38,16 @@ npm run dev                      # http://localhost:8787
 npm test
 ```
 `src/halaman.js` halaman awam, `src/rangka.js` susun atur, `src/panduan.js` panduan, `src/admin.js` admin, `src/api.js` lead dan gambar, `src/db.js` data, `public/shared.js` dikongsi pelayan dan pelayar. Fon di bawah lesen SIL OFL (`public/fonts/LICENSE.txt`). Lagu ialah gubahan asal untuk website ini.
+
+## Sambungan pembantu (tambah listing dari luar)
+
+Tetapan, bahagian "Sambung dengan Claude", mencipta satu kunci. Hantar sebagai `Authorization: Bearer <kunci>`.
+
+| Laluan | Guna |
+| --- | --- |
+| `GET /pembantu/listing` | baca semua listing |
+| `POST /pembantu/gambar?saiz=l` | gambar 1600px, pulangkan `id`; kemudian `?saiz=s&id=<id>` untuk 800px |
+| `POST /pembantu/listing` | `{ id?, r, im, o }`, sama seperti borang admin. Untuk ubah, hantar semula semua medan `r` |
+| `POST /pembantu/status` | `{ id, o }`: 0 dipaparkan, 1 draf, 2 terjual |
+
+Kunci ini tidak boleh baca lead, ubah tetapan atau padam listing. Jangan simpan kunci dalam repo.
