@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nazproperty",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Tiada ID di sini: Cloudflare cipta pangkalan data dan storan gambar sendiri semasa deploy pertama.
+  "d1_databases": [{ "binding": "DB", "database_name": "nazproperty-db" }],
+  "kv_namespaces": [{ "binding": "PHOTOS" }],
+  "vars": { "SITE_URL": "https://nazproperty.my" },
+  "observability": { "enabled": true }
+}
