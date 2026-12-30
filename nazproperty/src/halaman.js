@@ -27,9 +27,9 @@ export function isiRuang(h, s) {
   const v = {
     nama: esc(s.nama), panggilan: esc(s.panggilan || s.nama), namaTajuk: `${esc(depan)}${lagi.length ? ` <span class="em">${esc(lagi.join(' '))}</span>` : ''}`,
     ren: esc(s.ren), firma: esc(s.firma), telefon: esc(telefon(s.tel)), tel: esc(s.tel), statusRen: esc(s.statusRen || 'Berdaftar'),
-    fotoDepan: foto('fotoDepan', 'l'), fotoLatar: foto('fotoLatar', 'l'), fotoRen: foto('fotoRen', 'l'), fotoBulat: foto('fotoBulat', 's'),
+    fotoDepan: foto('fotoDepan', 'l'), fotoLatar: foto('fotoLatar', 'l'), fotoDepanKecil: foto('fotoDepan', 's'), fotoLatarKecil: foto('fotoLatar', 's'), fotoRen: foto('fotoRen', 'l'), fotoBulat: foto('fotoBulat', 's'),
   };
-  return h.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k] ?? '').replace(/<img src=""[^>]*>/g, '')
+  return h.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k] ?? '').replace(/<source [^>]*srcset="">/g, '').replace(/<img src=""[^>]*>/g, '')
     .replace(/ data-wa="([^"]*)"/g, (m, t) => ` href="${esc(wa(s, nyahkod(t)))}" target="_blank" rel="noopener"${m}`);
 }
 const buka = (h, s) => h.replace(/<a ([^>]*?) data-o="(\w+)">[^<]*<\/a>/g, (m, _a, k) => (s[k]?.length ? m.replace(` data-o="${k}"`, '') : ''));
@@ -50,7 +50,7 @@ ${s.google ? `<meta name="google-site-verification" content="${esc(s.google)}">`
 <meta property="og:title" content="${esc(tajuk)}"><meta property="og:description" content="${esc(ringkas)}"><meta property="og:url" content="${esc(url)}">
 ${imej ? `<meta property="og:image" content="${esc(base + imej)}"><meta name="twitter:card" content="summary_large_image">` : ''}
 <meta name="theme-color" content="#0b1b33"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/qhomes-mark.png">
-<link rel="preload" href="/fonts/instw.woff2" as="font" type="font/woff2" crossorigin>${segera ? `\n<link rel="preload" href="${esc(segera)}" as="image" fetchpriority="high">` : ''}
+<link rel="preload" href="/fonts/instw.woff2" as="font" type="font/woff2" crossorigin>${segera ? `\n<link rel="preload" href="${esc(segera.replace('-l/', '-s/'))}" as="image" media="(max-width:700px)" fetchpriority="high"><link rel="preload" href="${esc(segera)}" as="image" media="(min-width:700.1px)" fetchpriority="high">` : ''}
 <link rel="stylesheet" href="/site.css"><script type="module" src="/site.js"></script>
 ${ld.filter(Boolean).map((d) => `<script type="application/ld+json">${json({ '@context': 'https://schema.org', ...d })}</script>`).join('\n')}
 </head><body class="${kelas}" data-tel="${esc(s.tel)}" data-wa-id="${esc(waId)}"><a class="skip" href="#isi">Terus ke isi</a><span id="isi"></span>
