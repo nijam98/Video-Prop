@@ -11,6 +11,7 @@ node poster.js poster.html out/COVER-siapa-layak-sjkp.png
 - SJKP = Skim Jaminan Kredit Perumahan: bantu rakyat Malaysia beli rumah pertama dengan pinjaman sampai 100%.
 - Syarat 1: pembeli rumah pertama. Dah ada rumah, nak tambah atau jadi investor: tak layak.
 - Syarat 2: ada pendapatan. Tetap (payslip, bank statement) atau tidak tetap (komisen, Lalamove, Grab, foodpanda, unit trust, ejen insurans/takaful).
+- Tambahan pemilik: ejen hartanah (pendapatan komisen) dalam babak 7.
 - Ketiga: boleh beli projek baru, subsale atau rumah lelong.
 
 ## Semakan (30 Dis 2026, melalui ringkasan carian; laman sjkp.com.my tidak dapat dibuka terus)

@@ -110,7 +110,7 @@ P(5, 0); cop(w(5, 2), .8); P(5, 5); cop(w(5, 6), .9); add(sfx, coin(), w(5, 6), 
 # 6 syarat 2
 add(sfx, loceng(.8), ST[5] + .05, .2); cop(ST[5] + .1, 1); cop(w(6, 4), 1); add(sfx, chaching(), w(6, 4), .2); P(6, 5); cop(w(6, 6), .8); cop(w(6, 8), .9); add(sfx, kertas(), w(6, 8), .3); cop(w(6, 10), .9); add(sfx, kertas(), w(6, 10), .3); menang(w(6, 11) + .1)
 # 7 rider, ejen
-P(7, 0); cop(w(7, 3), .9); add(sfx, buzzer(.3), w(7, 3), .18); add(sfx, hon(.28), w(7, 4), .16); add(sfx, whoosh(.6), w(7, 4) - .15, .34); [cop(w(7, k), .8) for k in (4, 5, 6, 7)]; P(7, 8); cop(w(7, 9), .9); add(sfx, riser(.35), w(7, 11) - .35, .2); cop(w(7, 11), 1); add(sfx, boom(1.0), w(7, 11), .45); menang(w(7, 11)); harpa(w(7, 12), (60, 64, 67, 72))
+P(7, 0); cop(w(7, 3), .9); add(sfx, buzzer(.3), w(7, 3), .18); add(sfx, hon(.28), w(7, 4), .16); add(sfx, whoosh(.6), w(7, 4) - .15, .34); [cop(w(7, k), .8) for k in (4, 5, 6, 7)]; P(7, 8); cop(w(7, 9), .9); add(sfx, whoosh(.35), w(7, 10) - .15, .26); cop(w(7, 11), .9); add(sfx, ding(), w(7, 11), .2); add(sfx, riser(.35), w(7, 13) - .35, .2); cop(w(7, 13), 1); add(sfx, boom(1.0), w(7, 13), .45); menang(w(7, 13)); harpa(w(7, 14), (60, 64, 67, 72))
 # 8 tiga pilihan rumah
 add(sfx, loceng(.8), ST[7] + .05, .2); cop(ST[7] + .1, 1); cop(w(8, 4), .9); cop(w(8, 6), .9); cop(w(8, 7), .8); cop(w(8, 8), 1); cop(w(8, 10), 1); menang(w(8, 10)); harpa(w(8, 10), (64, 67, 71, 76))
 # 9 rumusan

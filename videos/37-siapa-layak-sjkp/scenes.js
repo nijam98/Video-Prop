@@ -219,6 +219,7 @@ const kadWN = (x, y, p, rot) => G(x, y, p, `<rect x="-300" y="-176" width="620" 
 const rider = (x, y, s, t, expr = 'grin', roda = 1) => `<g transform="translate(${f(x)},${f(y - Math.abs(Math.sin(t * 16)) * 7)}) scale(${s})">` + `<g transform="translate(-158,-232)">${kotak(150, 142, GREEN, INK, 16, 11)}<path d="M-75,-26 H75" stroke="${INK}" stroke-width="7"/>${T(0, 40, 'FOOD', 44, '#fff')}</g>` + motor(0, 0, 1.12) + man({ x: -18, y: 4, s: .86, legs: false, shirt: JINGGA, expr, look: [.7, -.3], front: [112, 44, -1], back: [150, 60, -1] }).svg + `<g transform="translate(-18,-456)"><path d="M-92,14 Q-104,-100 0,-104 Q104,-100 92,14 Q88,-34 46,-40 H-46 Q-88,-34 -92,14 Z" fill="${DARAH}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/><path d="M-30,-100 Q0,-72 30,-100" fill="none" stroke="#fff" stroke-width="12"/><path d="M-44,-42 H70 q34,2 40,20 H-40 Z" fill="${INK}"/></g>` + `<path d="M-24,-158 L34,-112 L22,-52" stroke="${INK}" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24,-158 L34,-112 L22,-52" stroke="#4A5A6A" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + `</g>` + (roda ? [0, 1, 2].map(i => { const q = (t * 2.4 + i / 3) % 1; return `<path d="M${f(x - (250 + q * 190) * s)},${f(y - (60 + i * 90) * s)} h${f(-90 * s)}" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity="${f((1 - q) * 10) / 10}"/>`; }).join('') : '');
 const cip = (x, y, p, txt, col, rot = 0) => G(x, y, p, kotak(txt.length * 40 + 84, 112, col, INK, 56, 11) + T(0, 23, txt, 64, '#fff'), rot);
 const ejen = o => man({ shirt: '#2E8B7A', pants: '#3B4252', tie: YEL, ...o }).svg;
+const ejenH = o => man({ shirt: '#2F5FA8', pants: '#3B4252', tie: RED, ...o }).svg;   // ejen hartanah
 const kadPil = (x, y, p, a, b, ik, col, tk, rot) => G(x, y, p, `<rect x="-150" y="-214" width="322" height="458" rx="38" fill="#000" opacity=".14"/>` + kotak(318, 446, '#fff', INK, 38, 13) + `<g transform="translate(0,-34)">${ik}</g>` + (a ? T(0, 126, a, huruf(a, 64, 280), INK) + T(0, 190, b, huruf(b, 72, 280), col) : T(0, 172, b, huruf(b, 74, 290), col)), rot) + (tk > 0 ? betul(x + 98, y - 184, tk, 50) : '');
 
 /* ---------- babak ---------- */
@@ -310,7 +311,7 @@ function s6(t, w) {                          // syarat 2: ada pendapatan
   return s + pasang(t, .66, 'grin', 'grin', tunjuk(t), cheer(t, 12), hop(t, 12, 20), hop(t + .1, 12, 20), t < ps - .06 ? 150 : 300, t < ps - .06 ? 930 : 790) + (t > ps - .06 ? cop(540, 1262, t, w(7), 'TUNJUK DOKUMEN', BIRU, 86, -3) : '');
 }
 function s7(t, w) {                          // pendapatan tak tetap pun boleh
-  const gj = w(2), tt = w(3), rd = w(4), gb = w(5), fp = w(6), lm = w(7), ej = w(8), tf = w(9), pn = w(10), bo = w(11), mh = w(12);
+  const gj = w(2), tt = w(3), rd = w(4), gb = w(5), fp = w(6), lm = w(7), ej = w(8), tf = w(9), eh = w(10), ht = w(11), pn = w(12), bo = w(13), mh = w(14);
   let s = langit();
   if (t < rd - .06) {
     s += slip(540, 720, 1.1 * pop(t + .1, 0, .2), Math.sin(t * 6) * 4) + (t > gj - .1 ? silang(540, 740, hentak(t, tt), 2) : '') + burst(540, 740, t, tt, YEL, 350, 30) + soal(t, [[160, 700, 140], [920, 700, 140]]);
@@ -321,11 +322,15 @@ function s7(t, w) {                          // pendapatan tak tetap pun boleh
     const c = [[gb, 'GRAB', GREEN, 250, 470, -4], [fp, 'FOODPANDA', '#D6337C', 700, 470, 3], [lm, 'LALAMOVE', JINGGA, 800, 610, -3]];
     return s + c.map(([q, a, col, X, Y, r]) => t > q - .06 ? cip(X, Y, 1.02 * hentak(t, q), a, col, r) + burst(X, Y, t, q, YEL, 200, 20) : '').join('') + cop(255, 640, t, rd, 'RIDER', DARAH, 84, -5);
   }
-  if (t < pn - .06) {
+  if (t < eh - .06) {
     s += perisai(765, 740, 2.6 * pop(t + .04, ej - .06, .2) * (1 + .06 * punch(t, tf))) + burst(765, 740, t, tf, YEL, 320, 30) + ejen({ x: 330, y: 1366 + hop(t, 12, 22), s: 1.2, expr: 'grin', look: [.7, -.4], ...tunjuk(t) });
     return s + cop(540, 1250, t, t > tf - .06 ? tf : ej, t > tf - .06 ? 'EJEN TAKAFUL' : 'EJEN', GREEN, 104, -3);
   }
-  s += confetti(t, bo, 70, 540, 760) + rider(310, 1340, .98, t, 'grin', 0) + ejen({ x: 830, y: 1366 + hop(t, 13, 28), s: .92, expr: 'grin', ...cheer(t, 13) }) + betul(540, 640, hentak(t, bo), 170) + burst(540, 640, t, bo, YEL, 330, 34);
+  if (t < pn - .06) {                          // ejen hartanah: rumah, papan jual, kunci
+    s += rumahS(700, 1184, 1.16 * (1 + .06 * punch(t, ht)), pop(t + .04, eh - .06, .2)) + G(870, 1190, .84 * pop(t, eh, .2), papanJual) + ejenH({ x: 270, y: 1366 + hop(t, 12, 22), s: 1.2, expr: 'grin', look: [.7, -.4], ...tunjuk(t) }) + kunci(545, 640 + Math.sin(t * 9) * 12, 1.35, -14 + Math.sin(t * 8) * 8) + burst(735, 860, t, ht, YEL, 330, 30);
+    return s + cop(540, 1250, t, t > ht - .06 ? ht : eh, t > ht - .06 ? 'EJEN HARTANAH' : 'EJEN', BIRU, 98, -3);
+  }
+  s += confetti(t, bo, 70, 540, 760) + rider(265, 1340, .72, t, 'grin', 0) + ejen({ x: 575, y: 1366 + hop(t, 13, 28), s: .86, expr: 'grin', ...cheer(t, 13) }) + ejenH({ x: 860, y: 1366 + hop(t + .1, 13, 28), s: .86, expr: 'grin', ...cheer(t + .1, 13) }) + betul(540, 640, hentak(t, bo), 170) + burst(540, 640, t, bo, YEL, 330, 34);
   return s + (t > bo - .06 ? cop(540, 1250, t, bo, 'BOLEH MOHON!', GREEN, 104, -3) + burst(540, 1250, t, mh, YEL, 430, 28) : '');
 }
 function s8(t, w) {                          // 3 pilihan rumah
@@ -389,7 +394,7 @@ const CAPS = [
   [[0, 'Syarat <b>PERTAMA!</b>'], [2, 'Mesti'], [3, '<b>rumah pertama</b>'], [6, 'dan untuk'], [8, '<b>DUDUK SENDIRI!</b>']],
   [[0, 'Dah ada rumah'], [3, 'lepas tu'], [5, 'nak <b>TAMBAH?</b>'], [7, 'Nak jadi'], [9, '<b>INVESTOR?</b>'], [10, 'Sorry'], [11, '<b>TAK LAYAK!</b>']],
   [[0, 'Syarat <b>KEDUA!</b>'], [2, 'Mesti ada'], [4, '<b>PENDAPATAN!</b>'], [5, '<b>Gaji tetap</b>'], [7, 'tunjuk <b>payslip</b>'], [9, 'dan'], [10, '<b>bank statement!</b>']],
-  [[0, 'Tak ada'], [2, '<b>gaji tetap?</b>'], [4, 'Rider <b>Grab</b>'], [6, '<b>foodpanda</b>'], [7, '<b>Lalamove</b>'], [8, 'ejen <b>takaful</b>'], [10, 'pun <b>BOLEH MOHON!</b>']],
+  [[0, 'Tak ada'], [2, '<b>gaji tetap?</b>'], [4, 'Rider <b>Grab</b>'], [6, '<b>foodpanda</b>'], [7, '<b>Lalamove</b>'], [8, 'ejen <b>takaful</b>'], [10, 'ejen <b>HARTANAH</b>'], [12, 'pun <b>BOLEH MOHON!</b>']],
   [[0, '<b>Ketiga</b>'], [1, 'ada <b>3 pilihan!</b>'], [4, '<b>PROJEK BARU</b>'], [6, '<b>SUBSALE</b>'], [7, 'rumah <b>LELONG</b>'], [9, 'pun <b>BOLEH!</b>']],
   [[0, '<b>Rumah pertama</b>'], [2, 'ada <b>pendapatan</b>'], [4, 'pilih <b>rumah</b>'], [6, '<b>CUKUP 3!</b>'], [8, 'Jom <b>MOHON!</b>'], [10, '<b>SAVE</b> video ni!']],
   [[0, 'Nak tahu <b>maklumat?</b>'], [3, 'Klik <b>NOMBOR</b>'], [5, '<b>DI BIO!</b>'], [7, 'Jangan lupa'], [9, '<b>FOLLOW</b> tau!'], [11, 'untuk <b>info</b>'], [13, '<b>lebih lanjut!</b>']],
@@ -397,7 +402,7 @@ const CAPS = [
 const DISC = ['Skim Jaminan Kredit Perumahan (SJKP).<br>Tertakluk syarat skim dan kelulusan bank.', 'Duit loan datang dari bank. Kerajaan beri jaminan melalui SJKP.', 'Jumlah loan sebenar ikut syarat skim dan kelulusan bank.', 'Untuk rumah pertama yang didiami sendiri.',
   'SJKP bukan untuk rumah kedua atau pelaburan.', 'Bank mungkin minta dokumen lain.', 'Bank tetap semak kemampuan dan bukti pendapatan.<br>Contohnya penyata bank dan surat pengesahan pendapatan.', 'Rumah lelong biasanya perlu deposit tunai masa bidaan.<br>Semak dengan bank dulu.',
   'Panduan ringkas. Umur 18 tahun ke atas, rekod kredit disemak.<br>Kelulusan ikut bank.', 'Maklumat umum sahaja. Sahkan dengan bank anda.'];
-const HITS = [[2, 4, 5, 8, 9, 11, 14], [2, 4, 6, 7, 9, 11], [3, 7, 11], [1, 3, 8], [2, 6, 9, 10, 11], [1, 4, 6, 8, 10], [3, 4, 5, 6, 7, 9, 11], [2, 4, 6, 8, 10], [1, 3, 5, 7, 9, 10], [2, 4, 6, 9, 12]];   // hentakan kamera
+const HITS = [[2, 4, 5, 8, 9, 11, 14], [2, 4, 6, 7, 9, 11], [3, 7, 11], [1, 3, 8], [2, 6, 9, 10, 11], [1, 4, 6, 8, 10], [3, 4, 5, 6, 7, 9, 11, 13], [2, 4, 6, 8, 10], [1, 3, 5, 7, 9, 10], [2, 4, 6, 9, 12]];   // hentakan kamera
 const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
-const WORDS = [15, 12, 13, 10, 13, 12, 13, 11, 13, 15];
+const WORDS = [15, 12, 13, 10, 13, 12, 15, 11, 13, 15];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
