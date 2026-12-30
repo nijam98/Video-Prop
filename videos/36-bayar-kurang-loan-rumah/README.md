@@ -2,6 +2,7 @@
 
 Format, watak, suara Shahrul, logo dan CTA (s10, rakaman yang sama) ikut `33-dividen-asb-bayar-principal` (branch `claude/affectionate-hamilton-rj69mp`). Isi penting daripada video rujukan; skrip ditulis semula dalam `lines.json`.
 ```
+# versi tanpa suara: python3 anggar_masa.py && python3 audio.py vo/tanpa-suara out/mix.wav, kemudian render ke out/TANPA-SUARA-...mp4
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.04 && python3 audio.py vo/final out/mix.wav
 node render.js video out/FINAL-bayar-kurang-loan-rumah.mp4 out/mix.wav 1
 node poster.js poster.html out/COVER-bayar-kurang-loan-rumah.png

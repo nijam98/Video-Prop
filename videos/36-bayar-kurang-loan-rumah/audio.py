@@ -1,7 +1,7 @@
 """Campur suara + muzik + bunyi kesan. Masa bunyi ikut masa perkataan dalam fit.json.
 Guna: python3 audio.py vo/final out/mix.wav
 """
-import json, subprocess, sys, wave
+import json, os, subprocess, sys, wave
 import numpy as np
 from synth import SR, VO_FX, chaching, coin, ding, noise, note_hz, pop_sfx, sigh, thud, tone, whoosh
 
@@ -119,10 +119,11 @@ cop(w(9, 0) + .05, .9); P(9, 1); cop(w(9, 3), .9); add(sfx, buzzer(.25), w(9, 3)
 add(sfx, whoosh(.35), ST[9], .16); add(sfx, tik(), w(10, 4) + .12, .5); menang(w(10, 4) + .15); add(sfx, tik(), w(10, 9) + .12, .5); add(sfx, pop_sfx(), w(10, 9) + .12, .3); menang(w(10, 9) + .15)
 
 for i in range(len(FIT)):
+    if not os.path.exists(f"{D}/fit{i+1}.wav"): continue      # versi tanpa suara
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{D}/fit{i+1}.wav", "-af", VO_FX, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.int16) / 32768
     i0 = int(ST[i] * SR); v = v[: N - i0]; vo[i0:i0 + len(v)] += v
-vo *= .9 / np.abs(vo).max()
+vo *= .9 / max(np.abs(vo).max(), 1e-9)
 k = int(.25 * SR)
 env = purata(np.abs(vo), k // 5)
 talk = purata(np.clip(env / .03, 0, 1), k)[:, None]
