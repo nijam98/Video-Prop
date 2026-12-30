@@ -40,10 +40,17 @@ test('nombor telefon, alamat dan kiraan', () => {
   assert.ok(pinjaman(5000, 500, 35)[0] > 0);
 });
 
+test('tanpa listing, ruang kosong disorokkan', async () => {
+  const h = await teks('/');
+  assert.ok(!h.includes('id="pj"') && !h.includes('id="wl"') && !h.includes('0 listing'));
+  assert.ok(!(await teks('/data-pasaran')).includes('id="lt2"'));
+});
+
 test('listing baru terus masuk halaman, carian, kawasan, jenis dan sitemap', async () => {
   const { id } = await L({ fn: 'Taman Ujian', fp: '268000', fd: '<b>tebal</b> $& dekat uum' });
   assert.equal(id, 'taman-ujian');
   assert.equal((await L({ fn: 'Taman Ujian' }, 1)).id, 'taman-ujian-2');
+  assert.ok((await teks('/')).includes('id="pj"'));
   const h = await teks('/projek/taman-ujian');
   assert.match(h, /<title>[^<]*Taman Ujian/); assert.match(h, /rel="canonical" href="https:\/\/nazproperty\.my\/projek\/taman-ujian"/);
   assert.match(h, /<meta name="description" content="[^"]{40,}/); assert.match(h, /<meta name="keywords" content="[^"]*Jitra/i);

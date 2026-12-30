@@ -120,13 +120,15 @@ export function depan(env, s, P, k) {
   if ((k === 'testimoni' || k === 'video') && !s[k].length) return tiadaHalaman(env, s);
   const tanah = k === 'cari-tanah', v = tanah ? 'cari-rumah' : k, on = (v === 'utama' && s.testimoni.length ? PT + ' ag' : PT).split(' ');
   let ada = 0;
-  let isi = R.BAHAGIAN.filter((b) => b.di.includes(v) && (!b.buka || s[b.buka].length)).map((b) => {
+  const kosong = !P.some((p) => !p.o); // belum ada listing: sorokkan bahagian yang bergantung padanya
+  let isi = R.BAHAGIAN.filter((b) => b.di.includes(v) && (!b.buka || s[b.buka].length) && !(kosong && /id="(pj|lt2)"/.test(b.isi))).map((b) => {
     let h = b.isi;
     for (const c of ['rk', 'cr', 'ag', 'wy', 'way']) { const m = h.match(new RegExp(`^<section class="${c}( pt)?"`)); if (m) h = h.replace(m[0], `<section class="${c}${on.includes(c) ? ' pt' : ''}"`); }
     // Halaman dalaman perlukan satu tajuk utama.
     if (v !== 'utama' && !ada && h.includes('<h2')) { ada = 1; h = h.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, '<h1 class="h2"$1>$2</h1>'); }
     return h;
   }).join('\n');
+  if (kosong) isi = isi.replace(/<div class="wall" id="wl"[^>]*><\/div>/, '').replace('class="rk', 'class="rk tw');
   const tinggal = `<section class="pt tn0" id="tinggal-nombor"><div class="w"><div><h2>Tinggalkan nombor, <span class="em">saya hubungi</span></h2><p class="ld">Beritahu apa yang anda perlukan. Saya balas melalui WhatsApp.</p></div>${borangLead(s, { mesej: 'Salam/Hai, saya nak tanya tentang rumah.', butang: 'WhatsApp terus', umum: 1 })}</div></section>`;
   if (v === 'hubungi' || v === 'utama') isi = isi.replace(/<section class="way/, () => tinggal + '\n<section class="way');
   if (v === 'data-pasaran' || v === 'cari-rumah') isi += `<section class="pt"><div class="w"><h2>Listing ikut kawasan</h2>${pautan()}</div></section>`;
