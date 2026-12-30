@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster bayar loan rumah kurang RM200</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: bayar loan rumah kurang RM200, bank kira tertunggak
+function lukis() {
+  let s = sinar(540, 1200, '#8E1F2D', '#A62A39') + tanah(1490, '#1E2029');
+  s += `<g transform="translate(540,1494)">${house(0, 0, 1.16, '#4C8FD6')}</g>` + bulan(540, 1290, 1.12, 'BULAN NI', false) + soal(1, [[118, 1062, 60], [965, 1062, 60]]);
+  s += kak({ x: 925, y: 1650, s: .84, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang }) + abg({ x: 160, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(345, 'LOAN RUMAH', 500);
+  s += tebal(480, 610, 'BAYAR', muat('BAYAR', 170, 830), '#fff') + tebal(540, 765, 'KURANG', muat('KURANG', 175, 880), '#fff') + tebal(540, 930, 'RM200 JE?', muat('RM200 JE?', 200, 920), YEL);
+  return s + jalur('BANK KIRA TERTUNGGAK!') + nota('Contoh kiraan. Tertakluk kepada bank anda.') + logo;
+}
+</script></body></html>
