@@ -164,3 +164,10 @@ test('kunci pembantu hanya untuk listing', async () => {
   assert.equal((await guna(kunci, 'listing')).status, 401);
   await api('padam', { id: r.id });
 });
+
+test('http dan www dibawa ke alamat selamat', async () => {
+  for (const x of ['http://nazproperty.my/projek?q=a', 'http://www.nazproperty.my/projek?q=a', 'https://www.nazproperty.my/projek?q=a']) {
+    const r = await buka(x);
+    assert.equal(r.status, 301); assert.equal(r.headers.get('Location'), B + '/projek?q=a');
+  }
+});

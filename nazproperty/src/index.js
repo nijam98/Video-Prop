@@ -44,6 +44,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), utama = new URL(H.tapak(env)).hostname;
     if (url.hostname === 'www.' + utama) return ke(`https://${utama}${url.pathname}${url.search}`, 301);
+    if (url.protocol === 'http:' && url.hostname === utama && H.tapak(env).startsWith('https:')) return ke(`https://${utama}${url.pathname}${url.search}`, 301);
     const kepala = request.method === 'HEAD';
     let res;
     try { res = await laluan(kepala ? new Request(request, { method: 'GET' }) : request, env, ctx, url); } catch (e) {
