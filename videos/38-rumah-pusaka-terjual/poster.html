@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster siapa layak SJKP</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+// Hook yang sama: tak ada slip gaji pun boleh beli rumah guna SJKP
+function lukis() {
+  let s = sinar(540, 1200, '#8E1F2D', '#A62A39') + tanah(1490, '#1E2029');
+  s += `<g transform="translate(540,1494)">${house(0, 0, 1.16, '#4C8FD6')}</g>` + slip(540, 1290, .72, -4) + silang(540, 1300, 1, 1.35) + soal(1, [[118, 1062, 60], [965, 1062, 60]]);
+  s += kak({ x: 925, y: 1650, s: .84, flip: true, expr: 'surprised', look: [.8, -.7], ...pegang }) + abg({ x: 160, y: 1650, s: .86, expr: 'surprised', look: [.8, -.7], ...pegang });
+  s += pil(345, 'SKIM SJKP', 500);
+  s += tebal(480, 610, 'TAK ADA', muat('TAK ADA', 170, 800), '#fff') + tebal(540, 765, 'SLIP GAJI?', muat('SLIP GAJI?', 175, 900), YEL) + tebal(540, 930, 'BOLEH MOHON!', muat('BOLEH MOHON!', 190, 920), '#fff');
+  return s + jalur('RAMAI LAYAK, TAPI TAK TAHU!') + nota('Tertakluk syarat SJKP dan kelulusan bank.') + logo;
+}
+</script></body></html>
