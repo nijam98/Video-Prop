@@ -63,6 +63,7 @@ $('mx').addEventListener('click', () => menu(false)); addEventListener('keydown'
   // Lagu bersambung bila pelawat buka halaman lain, jika pelayar benarkan.
   let t = ''; try { t = sessionStorage.getItem('lagu') || ''; } catch { /* tiada */ }
   if (t) { au.addEventListener('loadedmetadata', () => { au.currentTime = Math.min(+t || 0, au.duration - 1); }, { once: true }); main().catch(() => {}); }
+  document.addEventListener('play', (e) => { if (e.target !== au && !au.paused) { au.pause(); masa(); } }, true); // video listing: tutup lagu dulu
   addEventListener('pagehide', masa); document.addEventListener('visibilitychange', () => { if (document.hidden) { masa(); au.pause(); } });
 }
 { let y0 = 0; addEventListener('scroll', () => { const y = scrollY, d = y - y0; if (Math.abs(d) < 8) return; document.body.classList.toggle('sb', d > 0 && y > 160 && innerHeight + y < document.documentElement.scrollHeight - 80); y0 = y; }, { passive: true }); }

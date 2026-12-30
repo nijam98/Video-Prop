@@ -1,7 +1,7 @@
 import { asalSama } from './auth.js';
 import * as db from './db.js';
 import * as H from './halaman.js';
-import { lead, kira, imej, ke } from './api.js';
+import { lead, kira, imej, klip, ke } from './api.js';
 import { admin, pembantu } from './admin.js';
 
 const CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
@@ -11,6 +11,8 @@ async function laluan(request, env, ctx, url) {
   if (path.length > 1 && path.endsWith('/')) return ke((path.replace(/\/+$/, '').replace(/^\/{2,}/, '/') || '/') + url.search, 301);
   const g = path.match(/^\/img\/([a-f0-9]{32})-([ls])\/[\w.-]+$/);
   if (g) return imej(env, request, ctx, g[1], g[2]);
+  const k = path.match(/^\/klip\/([a-f0-9]{32})-([1-9]\d{0,7})\.mp4$/);
+  if (k) return klip(env, request, k[1], +k[2]);
   if (path === '/robots.txt') return H.robots(env);
 
   await db.sediaDb(env);

@@ -100,12 +100,14 @@ if (D.hal === 'borang') {
     const tn = V('fj') === 'Tanah', p = buat(), ada = V('fn'), g = google(p, D.ren);
     document.querySelectorAll('#pf .nh').forEach((e) => { e.hidden = tn; }); document.querySelectorAll('#pf .nl').forEach((e) => { e.hidden = !tn; });
     for (const k of ['gt', 'gd', 'gk']) if (!own[k]) $(k).value = ada ? g[k] : '';
+    $('vm').hidden = !V('fm');
     $('pc').innerHTML = kad(p, { tag: 'div' }); $('g1u').textContent = 'nazproperty.my/projek/' + (ada || ED ? p.id : ''); $('g1t').textContent = V('gt') || 'Tajuk muncul di sini'; $('g1d').textContent = V('gd') || 'Penerangan muncul di sini.';
     for (const [a, b, m] of [['n1', 'gt', 60], ['n2', 'gd', 155]]) { const c = $(b).value.length; $(a).textContent = c + ' / ' + m; $(a).className = c > m ? 'x' : ''; }
     $('gb').innerHTML = IM.map((s, i) => `<figure><img src="${esc(gambar(s, p, i, 's'))}" alt="Gambar ${i + 1}"><button type="button" data-r="${i}" aria-label="Buang gambar ${i + 1}">×</button>${i ? `<button type="button" class="ut" data-u="${i}">Jadi utama</button>` : '<figcaption>Utama</figcaption>'}</figure>`).join('');
   };
   const kunci = (x) => { sibuk = x; for (const i of ['pb', 'ps', 'fi']) $(i).disabled = !!x; $('pf').classList.toggle('bz', !!x); };
-  const kosong = (p) => { $('pf').reset(); for (const k in own) delete own[k]; ED = p?.id || null; IM = p ? [...p.im] : []; if (p) { for (const k of MEDAN) if (p.r[k] !== undefined) $(k).value = p.r[k]; for (const k of ['gt', 'gd', 'gk']) own[k] = !!p.r[k]; } $('tt').textContent = p ? 'Ubah ' + (p.r.fn || '') : 'Tambah listing'; $('pb').textContent = p ? 'Simpan perubahan' : 'Terbitkan ke website'; $('er').textContent = ''; ubah = 0; lukis(); };
+  const kosong = (p) => { $('pf').reset(); $('fm').value = ''; for (const k in own) delete own[k]; ED = p?.id || null; IM = p ? [...p.im] : []; if (p) { for (const k of MEDAN) if (p.r[k] !== undefined) $(k).value = p.r[k]; for (const k of ['gt', 'gd', 'gk']) own[k] = !!p.r[k]; } $('tt').textContent = p ? 'Ubah ' + (p.r.fn || '') : 'Tambah listing'; $('pb').textContent = p ? 'Simpan perubahan' : 'Terbitkan ke website'; $('er').textContent = ''; ubah = 0; lukis(); };
+  $('vb').addEventListener('click', () => { if (sibuk) return; $('fm').value = ''; ubah = 1; lukis(); });
   $('pf').addEventListener('input', (e) => { if (e.target.id === 'fi') return; ubah = 1; if (/^g[tdk]$/.test(e.target.id)) own[e.target.id] = e.target.value !== ''; lukis(); });
   $('gb').addEventListener('click', (e) => { if (sibuk) return; const b = e.target.closest('[data-r]'), u = e.target.closest('[data-u]'); if (b) IM.splice(+b.dataset.r, 1); if (u) IM.unshift(...IM.splice(+u.dataset.u, 1)); if (b || u) { ubah = 1; lukis(); } });
   $('fi').addEventListener('change', async (e) => { const fs = [...e.target.files]; $('er').textContent = ''; for (const f of fs) { const u = URL.createObjectURL(f); try { await kecilkan(u, 40, 0.5); IM.push({ data: u, f }); ubah = 1; } catch { URL.revokeObjectURL(u); $('er').textContent = `Gambar ${f.name} tak dapat dibuka. Cuba guna JPG atau PNG.`; } } e.target.value = ''; lukis(); });

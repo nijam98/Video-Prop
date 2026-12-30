@@ -8,7 +8,9 @@ export const JENIS_TANAH = ['Lot rumah', 'Pertanian', 'Pembangunan', 'Komersial'
 export const STATUS = ['Baru', 'Follow-up', 'Temujanji', 'Booking', 'Tunggu dokumen', 'Hantar bank', 'Lulus', 'Tidak lulus', 'Selesai', 'Batal'];
 export const TAMAT = ['Selesai', 'Batal', 'Tidak lulus'];
 // Medan borang listing. Nama pendek ini juga nama input dalam borang admin.
-export const MEDAN = ['fn', 'fk', 'fj', 'fa', 'fl', 'fp', 'fv', 'fz', 'ft', 'fw', 'fq', 'fx', 'fe', 'fg', 'fo', 'fd', 'gt', 'gd', 'gk'];
+export const MEDAN = ['fn', 'fk', 'fj', 'fa', 'fl', 'fp', 'fv', 'fz', 'ft', 'fw', 'fq', 'fx', 'fe', 'fg', 'fo', 'fd', 'gt', 'gd', 'gk', 'fm'];
+// fm = video listing: <id video>-<saiz bait>-<id gambar muka>
+export const video = (t) => { const m = String(t || '').match(/^([a-f0-9]{32})-([1-9]\d{0,7})-([a-f0-9]{32})$/); return m && { id: m[1], saiz: +m[2], muka: m[3], src: `/klip/${m[1]}-${m[2]}.mp4` }; };
 
 export const rm = (n) => 'RM' + Math.round(n).toLocaleString('en-MY');
 export const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');

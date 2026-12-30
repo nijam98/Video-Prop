@@ -47,6 +47,7 @@ Tetapan, bahagian "Sambung dengan Claude", mencipta satu kunci. Hantar sebagai `
 | --- | --- |
 | `GET /pembantu/listing` | baca semua listing |
 | `POST /pembantu/gambar?saiz=l` | gambar 1600px, pulangkan `id`; kemudian `?saiz=s&id=<id>` untuk 800px |
+| `POST /pembantu/video?n=0` | video MP4 berpotong 2MB, pulangkan `id`; kemudian `?n=1&id=<id>` dan seterusnya. Simpan dalam `r.fm` sebagai `<id>-<saiz bait>-<id gambar muka>` |
 | `POST /pembantu/listing` | `{ id?, r, im, o }`, sama seperti borang admin. Untuk ubah, hantar semula semua medan `r` |
 | `POST /pembantu/status` | `{ id, o }`: 0 dipaparkan, 1 draf, 2 terjual |
 

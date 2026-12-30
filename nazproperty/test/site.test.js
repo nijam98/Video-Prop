@@ -177,3 +177,28 @@ test('kod pengesahan Google keluar di muka depan', async () => {
   env.GOOGLE_KOD = 'kod-contoh';
   try { assert.equal((await teks('/')).split('<meta name="google-site-verification" content="kod-contoh">').length, 2); } finally { delete env.GOOGLE_KOD; }
 });
+
+test('video listing: muat naik berpotong, julat bait dan padam', async () => {
+  const P = 2 << 20, penuh = new Uint8Array(P + 1000).map((_, i) => i % 251);
+  penuh.set([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70]);
+  const naik = async (n, isi, id) => { const r = await hantar(`/admin/api/video?n=${n}${id ? '&id=' + id : ''}`, isi, { Cookie: cookie }); return { status: r.status, ...await r.json() }; };
+  assert.equal((await naik(0, PNG)).status, 415);
+  const { id } = await naik(0, penuh.slice(0, P));
+  assert.equal((await naik(1, penuh.slice(P), id)).status, 200);
+  assert.equal((await naik(1, penuh.slice(P), id)).status, 409);
+  const g = await api('gambar', PNG), fm = `${id}-${penuh.length}-${g.id}`, src = `/klip/${id}-${penuh.length}.mp4`;
+  const julat = async (r) => { const x = await buka(src, r ? { headers: { Range: r } } : {}); return [x.status, x.headers.get('Content-Range'), new Uint8Array(await x.arrayBuffer())]; };
+  assert.deepEqual(await julat(), [200, null, penuh]);
+  assert.deepEqual(await julat('bytes=0-1'), [206, `bytes 0-1/${penuh.length}`, penuh.slice(0, 2)]);
+  assert.deepEqual(await julat(`bytes=${P - 5}-${P + 5}`), [206, `bytes ${P - 5}-${P + 5}/${penuh.length}`, penuh.slice(P - 5, P + 6)]);
+  assert.deepEqual((await julat(`bytes=${P + 10}-`))[2], penuh.slice(P + 10));
+  assert.deepEqual((await julat('bytes=-7'))[2], penuh.slice(-7));
+  assert.equal((await julat(`bytes=${penuh.length}-`))[0], 416);
+  const l = await L({ fn: 'Taman Video', fp: '300000', fm });
+  const h = await teks('/projek/' + l.id);
+  assert.ok(h.includes(`<source src="${src}"`) && h.includes('VideoObject'));
+  const bukan = await L({ fn: 'Taman Tanpa Video', fm: '"><script>' });
+  assert.ok(!(await teks('/projek/' + bukan.id)).includes('<video'));
+  await api('padam', { id: l.id }); await api('padam', { id: bukan.id }); await Promise.all(kerja);
+  assert.equal(await env.PHOTOS.get(`vid/${id}/0`), null);
+});

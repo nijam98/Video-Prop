@@ -1,9 +1,9 @@
 // Ruang admin: log masuk, lead, listing dan tetapan. Semua di bawah /admin.
-import { BRAND, esc, slugify, JENIS, KAWASAN, JENIS_TANAH, MEDAN, STATUS, pilihan } from '../public/shared.js';
+import { BRAND, esc, slugify, JENIS, KAWASAN, JENIS_TANAH, MEDAN, STATUS, pilihan, video } from '../public/shared.js';
 import * as R from './rangka.js';
 import * as db from './db.js';
 import * as auth from './auth.js';
-import { jawab, ke, kemasTel, muatNaik, buangGambar } from './api.js';
+import { jawab, ke, kemasTel, muatNaik, buangGambar, muatVideo, buangVideo } from './api.js';
 import { listing as halamanListing, telefon } from './halaman.js';
 
 const MENU = [['/admin', 'Lead'], ['/admin/listing', 'Listing saya'], ['/admin/listing/baru', 'Tambah listing'], ['/admin/tetapan', 'Tetapan']];
@@ -74,6 +74,7 @@ async function simpanListing(env, ctx, x) {
   const dulu = x.id && !x.pindah ? await db.satu(env, String(x.id)) : null;
   if (x.id && !x.pindah && !dulu) return jawab({ ralat: 'Listing ini dah dipadam.' }, 404);
   const r = {}; for (const k of MEDAN) r[k] = String(x.r?.[k] ?? '').trim().slice(0, k === 'fd' ? 6000 : k === 'gk' || k === 'gd' ? 500 : 160);
+  if (!video(r.fm)) r.fm = '';
   if (!r.fn) return jawab({ ralat: 'Isi nama projek dulu.' }, 400);
   if (!KAWASAN.includes(r.fa)) return jawab({ ralat: 'Pilih kawasan dulu.' }, 400);
   const im = (Array.isArray(x.im) ? x.im : []).filter((g) => /^[a-f0-9]{32}$/.test(g?.id)).slice(0, 40).map((g) => ({ id: g.id, w: Math.round(+g.w) || 0, h: Math.round(+g.h) || 0 }));
@@ -81,6 +82,7 @@ async function simpanListing(env, ctx, x) {
   if (x.pindah) { id = slugify(x.id); if (await db.satu(env, id)) return jawab({ id, sudahAda: 1 }); }
   id ||= await db.idKosong(env, slugify(r.fn));
   await db.simpan(env, { id, r, im, o: [0, 1, 2].includes(x.o) ? x.o : 1, c: dulu?.c || (x.pindah && +x.c) || Date.now() });
+  if (dulu && dulu.r.fm !== r.fm) ctx.waitUntil(Promise.resolve(buangVideo(env, video(dulu.r.fm))));
   if (dulu) { const kekal = new Set(im.map((g) => g.id)); ctx.waitUntil(buangGambar(env, dulu.im.map((g) => g.id).filter((g) => !kekal.has(g)))); }
   return jawab({ id });
 }
@@ -100,10 +102,11 @@ async function simpanTetapan(env, ctx, x) {
 
 async function api(env, ctx, request, url, nama) {
   if (nama === 'gambar') return muatNaik(env, request, url);
+  if (nama === 'video') return muatVideo(env, request, url);
   let x; try { x = await request.json(); } catch { return jawab({ ralat: 'Data tak lengkap.' }, 400); }
   if (nama === 'listing') return simpanListing(env, ctx, x);
   if (nama === 'status') { const r = await env.DB.prepare('UPDATE listing SET o = ?, u = ? WHERE id = ?').bind([0, 1, 2].includes(x.o) ? x.o : 1, db.kini(), String(x.id)).run(); return jawab({ ok: r.meta.changes }, r.meta.changes ? 200 : 404); }
-  if (nama === 'padam') { const p = await db.satu(env, String(x.id)); if (p) { await env.DB.prepare('DELETE FROM listing WHERE id = ?').bind(p.id).run(); ctx.waitUntil(buangGambar(env, p.im.map((g) => g.id))); } return jawab({ ok: 1 }); }
+  if (nama === 'padam') { const p = await db.satu(env, String(x.id)); if (p) { await env.DB.prepare('DELETE FROM listing WHERE id = ?').bind(p.id).run(); ctx.waitUntil(Promise.all([buangGambar(env, p.im.map((g) => g.id)), buangVideo(env, video(p.r.fm))])); } return jawab({ ok: 1 }); }
   if (nama === 'lead') {
     if (x.padam) await env.DB.prepare('DELETE FROM lead WHERE id = ?').bind(+x.id).run();
     else return simpanLead(env, x);
@@ -123,7 +126,7 @@ export async function pembantu(env, ctx, request, url) {
   if (!await auth.kunciSah(request, await db.kunciPembantu(env))) return jawab({ ralat: 'Kunci tak sah.' }, 401);
   const nama = url.pathname.slice(10);
   if (request.method === 'GET' && nama === 'listing') return jawab({ P: (await db.semua(env)).map(mentah) });
-  if (request.method === 'POST' && ['listing', 'gambar', 'status'].includes(nama)) return api(env, ctx, request, url, nama);
+  if (request.method === 'POST' && ['listing', 'gambar', 'video', 'status'].includes(nama)) return api(env, ctx, request, url, nama);
   return jawab({ ralat: 'Tidak dibenarkan.' }, 403);
 }
 

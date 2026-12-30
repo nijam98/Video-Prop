@@ -352,3 +352,4 @@ h1.h2{font-size:clamp(33px,3.9vw,50px)}.mt h1.h2{max-width:16em;text-align:cente
 #atab a.wx.on{background:#0b1b33;color:#f0d58f;text-decoration:none}#atab a.wx.on::after{display:none}
 .lb .bt .u{background:none;border:0;border-bottom:2px solid #c9a24b;padding:10px 0 4px;font:600 16px/1.2 Inst,system-ui,sans-serif;cursor:pointer}
 .rk.tw .w{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:44px!important}@media(min-width:821px){.rk.tw .w{padding-top:0;padding-bottom:0!important}}
+.vt{margin:44px 0 18px}.vl{display:block;width:100%;max-width:380px;aspect-ratio:9/16;max-height:80vh;background:#0b1b33;border-radius:18px;object-fit:contain}

@@ -62,6 +62,42 @@ export async function muatNaik(env, request, url) {
   return jawab({ id });
 }
 export const buangGambar = (env, ids) => Promise.all(ids.flatMap((id) => ['l', 's'].map((z) => env.PHOTOS.delete(`img/${id}/${z}`))));
+
+// ---------- Video (KV): dipotong 2MB supaya iPhone boleh minta sebahagian ----------
+const POTONG = 2 << 20, VIDEO_MAX = 40e6;
+export async function muatVideo(env, request, url) {
+  const n = +url.searchParams.get('n'), beri = url.searchParams.get('id');
+  if (!Number.isInteger(n) || n < 0 || n * POTONG >= VIDEO_MAX || (n ? !/^[a-f0-9]{32}$/.test(beri) : beri)) return jawab({ ralat: 'Video tak sah.' }, 400);
+  const isi = await request.arrayBuffer(), awal = String.fromCharCode(...new Uint8Array(isi.slice(4, 8)));
+  if (!isi.byteLength || isi.byteLength > POTONG) return jawab({ ralat: 'Potongan video tak sah.' }, 413);
+  if (!n && awal !== 'ftyp') return jawab({ ralat: 'Guna video MP4.' }, 415);
+  const id = beri || crypto.randomUUID().replace(/-/g, '');
+  if (n && await env.PHOTOS.get(`vid/${id}/${n}`, 'arrayBuffer')) return jawab({ ralat: 'Potongan ini dah ada.' }, 409);
+  await env.PHOTOS.put(`vid/${id}/${n}`, isi);
+  return jawab({ id });
+}
+export const buangVideo = (env, v) => v && Promise.all([buangGambar(env, [v.muka]), ...Array.from({ length: Math.ceil(v.saiz / POTONG) }, (_, i) => env.PHOTOS.delete(`vid/${v.id}/${i}`))]);
+export async function klip(env, request, id, saiz) {
+  const h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=31536000, immutable' };
+  const m = (request.headers.get('Range') || '').match(/^bytes=(\d*)-(\d*)$/), ada = m && (m[1] || m[2]);
+  let a = 0, z = saiz - 1;
+  if (ada) { if (m[1]) { a = +m[1]; if (m[2]) z = Math.min(z, +m[2]); } else a = Math.max(0, saiz - +m[2]); }
+  if (saiz > VIDEO_MAX || a > z) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${saiz}` } });
+  const ambil = (i) => env.PHOTOS.get(`vid/${id}/${i}`, { type: 'arrayBuffer', cacheTtl: 86400 });
+  let i = Math.floor(a / POTONG), b = await ambil(i);
+  const hujung = Math.floor(z / POTONG);
+  if (!b) return new Response('Tiada video', { status: 404 });
+  const isi = new ReadableStream({
+    async pull(c) {
+      b ||= await ambil(i);
+      if (!b) return c.error(new Error('Potongan video hilang'));
+      c.enqueue(new Uint8Array(b, i * POTONG < a ? a - i * POTONG : 0).subarray(0, z + 1 - Math.max(a, i * POTONG)));
+      b = null;
+      if (i++ >= hujung) c.close();
+    },
+  });
+  return new Response(isi, { status: ada ? 206 : 200, headers: { ...h, 'Content-Length': String(z - a + 1), ...(ada && { 'Content-Range': `bytes ${a}-${z}/${saiz}` }) } });
+}
 export async function imej(env, request, ctx, id, saiz) {
   const tepi = globalThis.caches?.default, dulu = await tepi?.match(request);
   if (dulu) return dulu;
