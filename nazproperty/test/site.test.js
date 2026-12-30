@@ -5,111 +5,131 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import worker from '../src/index.js';
-import { normalPhone } from '../src/public.js';
-import { slugify, seoTitle, seoDesc } from '../public/shared.js';
+import { kemasTel } from '../src/api.js';
+import { slugify, ansuran, pinjaman } from '../public/shared.js';
 
-const B = 'https://nazproperty.my', PASSWORD = 'kata-laluan-ujian';
+const B = 'https://nazproperty.my', KATA = 'kata-laluan-ujian';
 let proxy, env, dir, cookie;
-const jobs = [], ctx = { waitUntil: (p) => jobs.push(p) };
-const call = (path, o = {}) => worker.fetch(new Request(path.startsWith('http') ? path : B + path, { redirect: 'manual', ...o }), env, ctx);
-const text = async (path, o) => (await call(path, o)).text();
-const post = (path, data, headers = {}) => call(path, { method: 'POST', body: new URLSearchParams(data), headers: { Origin: B, ...headers } });
-const save = (data, path = '/admin/projek/baru') => post(path, { publish: '1', state: 'Kedah', ...data }, { Cookie: cookie });
+const kerja = [], ctx = { waitUntil: (p) => kerja.push(p) };
+const buka = (path, o = {}) => worker.fetch(new Request(path.startsWith('http') ? path : B + path, { redirect: 'manual', ...o }), env, ctx);
+const teks = async (path, o) => (await buka(path, o)).text();
+const hantar = (path, isi, h = {}) => buka(path, { method: 'POST', body: typeof isi === 'string' || isi instanceof Uint8Array || isi instanceof URLSearchParams ? isi : JSON.stringify(isi), headers: { Origin: B, 'Content-Type': 'application/json', ...h } });
+const api = async (n, isi) => { const r = await hantar('/admin/api/' + n, isi, { Cookie: cookie }); return { status: r.status, ...await r.json() }; };
+const data = async (path) => JSON.parse((await teks(path, { headers: { Cookie: cookie } })).match(/id="data">([\s\S]*?)<\/script>/)[1]);
+const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0, 0, 0, 1, 2]);
+const L = (r, o = 0) => api('listing', { r: { fk: 'Sub-sale', fj: 'Teres', fa: 'Jitra', ...r }, im: [], o });
 
 before(async () => {
   dir = await mkdtemp(join(tmpdir(), 'naz-'));
   proxy = await getPlatformProxy({ persist: { path: dir }, envFiles: [] });
-  env = { DB: proxy.env.DB, PHOTOS: proxy.env.PHOTOS, SITE_URL: B, ADMIN_PASSWORD: PASSWORD };
-  const r = await post('/admin/login', { password: PASSWORD });
+  env = { DB: proxy.env.DB, PHOTOS: proxy.env.PHOTOS, SITE_URL: B, ADMIN_PASSWORD: KATA };
+  assert.equal((await buka('/')).status, 503); // tertutup sehingga tetapan lengkap
+  const r = await hantar('/admin/masuk', new URLSearchParams({ kata: KATA }), { 'Content-Type': 'application/x-www-form-urlencoded' });
   cookie = r.headers.get('Set-Cookie').split(';')[0];
+  assert.equal((await api('tetapan', { nama: 'Ali Contoh', tel: '012-345 6789', ren: 'REN 00000', firma: 'Firma Contoh' })).lengkap, true);
 });
-after(async () => { await Promise.all(jobs); await proxy.dispose(); await rmdir(dir, { recursive: true, force: true }); });
+after(async () => { await Promise.all(kerja); await proxy.dispose(); await rmdir(dir, { recursive: true, force: true }); });
 
-test('nombor telefon Malaysia dikemaskan', () => {
-  assert.equal(normalPhone('012-345 6789'), '60123456789');
-  assert.equal(normalPhone('+60 11-1234 5678'), '601112345678');
-  assert.equal(normalPhone('+65 9123 4567'), '6591234567');
-  for (const bad of ['', '123', '99999999999999999']) assert.equal(normalPhone(bad), '');
-});
-
-test('alamat, tajuk dan ringkasan automatik', () => {
+test('nombor telefon, alamat dan kiraan', () => {
+  assert.equal(kemasTel('012-345 6789'), '60123456789');
+  assert.equal(kemasTel('+60 11-1234 5678'), '601112345678');
+  assert.equal(kemasTel('+65 9123 4567'), '6591234567');
+  for (const x of ['', '123', '99999999999999999']) assert.equal(kemasTel(x), '');
   assert.equal(slugify('Taman Seri & Indah, Fasa 2!'), 'taman-seri-dan-indah-fasa-2');
-  assert.equal(seoTitle({ title: 'Taman A', area: 'Jitra', price_min: 250000 }), 'Taman A, Jitra | RM250,000 | NAZ Property');
-  assert.ok(seoDesc({ title: 'Taman A', area: 'Jitra', description: 'ayat '.repeat(100) }).length <= 158);
+  assert.ok(ansuran(300000) > 1100 && ansuran(300000) < 1300);
+  assert.ok(pinjaman(5000, 500, 35)[0] > 0);
 });
 
-test('projek terbit terus masuk halaman, carian, kawasan dan sitemap', async () => {
-  const r = await save({ title: 'Taman Ujian', area: 'Changlun', price_min: 'RM 268k', keywords: 'dekat uum', description: '<b>tebal</b>' });
-  assert.match(r.headers.get('Location'), /\/admin\/projek\/\d+\?ok=1/);
-  const page = await text('/projek/taman-ujian-changlun');
-  assert.match(page, /<title>Taman Ujian, Changlun \| RM268,000/);
-  assert.match(page, /rel="canonical" href="https:\/\/nazproperty\.my\/projek\/taman-ujian-changlun"/);
-  assert.ok(page.includes('&lt;b&gt;tebal') && !page.includes('<b>tebal'));
-  assert.ok(!/<\/div>\s*0\s*<div/.test(page));
-  assert.ok((await text('/projek?q=uum')).includes('Taman Ujian'));
-  assert.ok(!(await text('/projek?q=tiadalangsung')).includes('Taman Ujian'));
-  assert.ok((await text('/kawasan/changlun')).includes('Taman Ujian'));
-  const map = await text('/sitemap.xml');
-  assert.ok(map.includes('/projek/taman-ujian-changlun') && map.includes('/kawasan/changlun'));
+test('listing baru terus masuk halaman, carian, kawasan, jenis dan sitemap', async () => {
+  const { id } = await L({ fn: 'Taman Ujian', fp: '268000', fd: '<b>tebal</b> $& dekat uum' });
+  assert.equal(id, 'taman-ujian');
+  assert.equal((await L({ fn: 'Taman Ujian' }, 1)).id, 'taman-ujian-2');
+  const h = await teks('/projek/taman-ujian');
+  assert.match(h, /<title>[^<]*Taman Ujian/); assert.match(h, /rel="canonical" href="https:\/\/nazproperty\.my\/projek\/taman-ujian"/);
+  assert.match(h, /<meta name="description" content="[^"]{40,}/); assert.match(h, /<meta name="keywords" content="[^"]*Jitra/i);
+  assert.ok(h.includes('&#60;b&#62;tebal') && !h.includes('<b>tebal') && h.includes('$&#38; dekat'));
+  for (const x of ['/', '/projek', '/projek?q=uum', '/kawasan/jitra', '/jenis/teres', '/sitemap.xml']) assert.ok((await teks(x)).includes('/projek/taman-ujian'), x);
+  assert.ok(!(await teks('/projek?q=tiadalangsung')).includes('href="/projek/taman-ujian"'));
+  const m = await teks('/sitemap.xml');
+  assert.ok(m.includes('/kawasan/jitra') && !m.includes('taman-ujian-2'));
 });
 
-test('draf tidak kelihatan kepada orang awam', async () => {
-  await save({ title: 'Projek Rahsia', area: 'Jitra', publish: '0' });
-  assert.equal((await call('/projek/projek-rahsia-jitra')).status, 404);
-  assert.ok(!(await text('/sitemap.xml')).includes('rahsia'));
-  assert.match(await text('/admin/pratonton/projek-rahsia-jitra'), /Kata laluan/);
-  assert.match(await text('/admin/pratonton/projek-rahsia-jitra', { headers: { Cookie: cookie } }), /pratonton draf/);
+test('draf hanya untuk admin, terjual keluar daripada senarai', async () => {
+  const { id } = await L({ fn: 'Projek Rahsia' }, 1);
+  assert.equal((await buka('/projek/' + id)).status, 404);
+  assert.ok(!(await teks('/admin/pratonton/' + id)).includes('Projek Rahsia'));
+  assert.ok((await teks('/admin/pratonton/' + id, { headers: { Cookie: cookie } })).includes('Projek Rahsia'));
+  await api('status', { id, o: 2 });
+  assert.match(await teks('/projek/' + id), /terjual/i);
 });
 
-test('tajuk sama dapat alamat lain, alamat lama dihantar ke alamat baru', async () => {
-  const a = (await save({ title: 'Desa Kembar', area: 'Gurun' })).headers.get('Location').split('?')[0];
-  await save({ title: 'Desa Kembar', area: 'Gurun' });
-  assert.equal((await call('/projek/desa-kembar-gurun-2')).status, 200);
-  await save({ title: 'Desa Kembar', area: 'Gurun', slug: 'desa-baru' }, a);
-  const r = await call('/projek/desa-kembar-gurun');
-  assert.deepEqual([r.status, r.headers.get('Location')], [301, '/projek/desa-baru']);
+test('ubah kekalkan alamat, padam buang gambar', async () => {
+  const g = (await api('gambar?saiz=l', PNG)).id; await api(`gambar?saiz=s&id=${g}`, PNG);
+  const { id } = await api('listing', { r: { fn: 'Rumah A', fa: 'Kulim' }, im: [{ id: g, w: 4, h: 3 }], o: 0 });
+  assert.equal((await buka(`/img/${g}-s/a.jpg`)).headers.get('Content-Type'), 'image/png');
+  assert.equal((await api('listing', { id, r: { fn: 'Rumah B', fa: 'Kulim' }, im: [{ id: g }], o: 0 })).id, id);
+  assert.match(await teks('/projek/' + id), /Rumah B/);
+  await api('padam', { id }); await Promise.all(kerja);
+  assert.equal((await buka('/projek/' + id)).status, 404);
+  assert.equal((await env.PHOTOS.get(`img/${g}/l`)), null);
+  assert.equal((await api('gambar?saiz=l', '<svg onload=alert(1)>')).status, 415);
 });
 
-test('gambar disimpan dan dipadam bersama projek', async () => {
-  const up = (q, body) => call('/admin/api/photo?' + q, { method: 'POST', body, headers: { Origin: B, Cookie: cookie } });
-  const jpg = new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]);
-  const { id } = await (await up('size=l', jpg)).json();
-  await up('size=s&id=' + id, jpg);
-  assert.equal((await up('size=l', '<svg/>')).status, 415);
-  const loc = (await save({ title: 'Ada Gambar', area: 'Jitra', photos: JSON.stringify([{ id, w: 10, h: 10 }]) })).headers.get('Location').split('?')[0];
-  const img = await call(`/img/${id}-l/ada-gambar-1.jpg`);
-  assert.deepEqual([img.status, img.headers.get('Content-Type')], [200, 'image/jpeg']);
-  await post(loc + '/padam', {}, { Cookie: cookie });
-  await Promise.all(jobs);
-  assert.equal((await call(`/img/${id}-l/ada-gambar-1.jpg`)).status, 404);
+test('borang lead masuk dashboard dan boleh di-follow-up', async () => {
+  assert.equal((await hantar('/api/lead', { n: 'Siti', h: '013-222 3344', listing: 'taman-ujian', dari: 'TikTok', nota: 'Jitra' })).status, 200);
+  assert.equal((await hantar('/api/lead', { n: 'Siti', h: '12' })).status, 400);
+  assert.equal((await hantar('/api/lead', { n: 'Bot', h: '0132223344', laman: 'x' })).status, 200);
+  assert.equal((await hantar('/api/lead', new URLSearchParams({ n: 'Tanpa skrip', h: '0132223345', p: 'Beli rumah' }), { 'Content-Type': 'application/x-www-form-urlencoded' })).headers.get('Location'), '/terima-kasih');
+  assert.equal((await hantar('/api/lead', { n: 'X', h: '0132223344' }, { Origin: 'https://lain.com' })).status, 403);
+  const d = await data('/admin'), l = d.L.find((x) => x.n === 'Siti');
+  assert.equal(d.L.length, 2); assert.equal(l.p, 'Taman Ujian'); assert.equal(l.dari, 'TikTok'); assert.equal(JSON.parse(l.log)[0].x, 'Jitra');
+  await api('lead', { id: l.id, st: 'Temujanji', f: '2027-01-02', nota: 'Tengok Sabtu' });
+  const k = (await data('/admin')).L.find((x) => x.id === l.id);
+  assert.deepEqual([k.st, k.f, JSON.parse(k.log).length], ['Temujanji', '2027-01-02', 2]);
+  assert.equal((await api('lead', { n: '=1+1', h: '0111111222', st: 'Baru', dari: 'Facebook' })).L.length, 3);
+  assert.ok((await teks('/admin/lead.csv', { headers: { Cookie: cookie } })).includes(`"'=1+1"`));
+  await api('lead', { id: l.id, padam: 1 }); assert.equal((await data('/admin')).L.length, 2);
 });
 
-test('borang lead, dashboard dan CSV', async () => {
-  assert.equal((await post('/hubungi', { nama: 'Ali', telefon: '12' })).status, 400);
-  const r = await post('/hubungi', { nama: '=Ali', telefon: '0123456789', projek: 'taman-ujian-changlun', sumber: 'TikTok' });
-  assert.equal(r.headers.get('Location'), '/terima-kasih?projek=taman-ujian-changlun');
-  await post('/hubungi', { nama: 'Bot', telefon: '0123456780', laman: 'http://spam' });
-  const list = await text('/admin/lead', { headers: { Cookie: cookie } });
-  assert.ok(list.includes('=Ali') && list.includes('TikTok') && !list.includes('Bot<'));
-  assert.ok((await text('/admin/lead.csv', { headers: { Cookie: cookie } })).includes(`"'=Ali"`));
-  assert.equal((await call('/admin', { headers: { Cookie: cookie } })).status, 200);
-  for (let i = 0; i < 12; i++) await post('/hubungi', { nama: 'X', telefon: '0123456789' });
-  assert.equal((await post('/hubungi', { nama: 'X', telefon: '0123456789' })).status, 400);
+test('kiraan lawatan dan klik', async () => {
+  for (const x of ['v:taman-ujian', 'w:taman-ujian', 'w:', 'bukan']) assert.equal((await hantar('/api/klik', x)).status, 204);
+  const p = (await data('/admin/listing')).P.find((x) => x.id === 'taman-ujian');
+  assert.deepEqual([p.lihat, p.wa, (await data('/admin')).klik], [1, 1, 2]);
+});
+
+test('semua halaman awam hidup dengan tajuk sendiri dan pautan tak putus', async () => {
+  const siap = new Set(), baru = ['/'], tajuk = new Map();
+  while (baru.length) {
+    const p = baru.pop(); if (siap.has(p)) continue; siap.add(p);
+    const r = await buka(p); assert.equal(r.status, 200, p); const h = await r.text();
+    if (!r.headers.get('Content-Type').includes('html')) continue;
+    assert.ok(!/\{\{|undefined|NaN/.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), p); assert.equal((h.match(/<h1/g) || []).length, 1, 'h1 ' + p);
+    const t = h.match(/<title>([^<]+)/)[1]; if (!/noindex/.test(h)) { assert.ok(!tajuk.has(t), `${t}: ${p} ${tajuk.get(t)}`); tajuk.set(t, p); assert.match(h, /name="description" content="[^"]{30,}/, p); }
+    for (const [, u] of h.matchAll(/<a [^>]*href="(\/[^"#]*)/g)) if (!u.startsWith('/admin')) baru.push(u.replace(/&amp;/g, '&'));
+  }
+  for (const [, u] of (await teks('/sitemap.xml')).matchAll(/<loc>https:\/\/nazproperty\.my([^<]*)/g)) assert.ok(siap.has(u || '/'), 'tiada pautan ke ' + u);
+  assert.ok(siap.size > 40); assert.equal((await buka('/tiada-langsung')).status, 404);
+});
+
+test('testimoni dan video hanya muncul bila ada', async () => {
+  assert.equal((await buka('/testimoni')).status, 404); assert.equal((await buka('/video')).status, 404);
+  await api('tetapan', { testimoni: [{ n: 'Ujian', g: 'Pembeli', t: 'Kata ujian' }, { n: '', t: 'x' }], video: [{ t: 'Tour', u: 'javascript:alert(1)' }] });
+  assert.match(await teks('/testimoni'), /Kata ujian/); assert.equal((await buka('/video')).status, 404);
+  await api('tetapan', { testimoni: [] });
 });
 
 test('admin dilindungi', async () => {
-  assert.ok(!(await text('/admin/lead')).includes('Ali'));
-  assert.ok(!(await text('/admin/lead.csv')).includes('Ali'));
-  const far = String(Math.floor(Date.now() / 1000) + 9999);
-  assert.ok(!(await text('/admin/lead', { headers: { Cookie: `naz_admin=${far}.${'a'.repeat(64)}` } })).includes('Ali'));
-  assert.equal((await post('/admin/projek/1/padam', {}, { Cookie: cookie, Origin: 'https://lain.example' })).status, 403);
-  const open = await worker.fetch(new Request(B + '/admin/login', { method: 'POST', body: new URLSearchParams({ password: '' }), headers: { Origin: B } }), { ...env, ADMIN_PASSWORD: '' }, ctx);
-  assert.equal(open.headers.get('Set-Cookie'), null);
+  assert.ok(!(await teks('/admin')).includes('id="data"'));
+  assert.equal((await hantar('/admin/api/listing', { r: { fn: 'x' } })).status, 401);
+  assert.equal((await hantar('/admin/api/status', {}, { Cookie: cookie, Origin: 'https://lain.com' })).status, 403);
+  assert.equal((await hantar('/admin/api/status', {}, { Cookie: cookie.slice(0, -2) + 'xx' })).status, 401);
+  const cuba = () => hantar('/admin/masuk', new URLSearchParams({ kata: 'salah' }), { 'Content-Type': 'application/x-www-form-urlencoded' });
+  for (let i = 0; i < 8; i++) assert.equal((await cuba()).status, 401);
+  assert.equal((await cuba()).status, 429);
 });
 
-test('www, workers.dev dan alamat pelik', async () => {
-  assert.equal((await call('https://www.nazproperty.my/projek?q=a')).headers.get('Location'), B + '/projek?q=a');
-  assert.equal((await call('https://nazproperty.abc.workers.dev/')).headers.get('X-Robots-Tag'), 'noindex');
-  assert.equal((await call(B + '//jahat.example/')).headers.get('Location'), '/jahat.example');
-  assert.match(await text('/robots.txt'), /Sitemap: https:\/\/nazproperty\.my\/sitemap\.xml/);
+test('www ke alamat utama, alamat ujian tidak diindeks', async () => {
+  assert.equal((await buka('https://www.nazproperty.my/projek?a=1')).headers.get('Location'), B + '/projek?a=1');
+  assert.equal((await buka('https://nazproperty.contoh.workers.dev/')).headers.get('X-Robots-Tag'), 'noindex');
+  assert.match(await teks('/robots.txt'), /Disallow: \/admin[\s\S]*Sitemap: https:\/\/nazproperty\.my\/sitemap\.xml/);
 });

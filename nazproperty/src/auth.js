@@ -33,7 +33,7 @@ export async function isAdmin(env, request) {
 }
 
 // Tolak POST yang datang dari laman lain.
-export const sameOrigin = (request, url) => request.headers.get('Origin') === url.origin;
+export const asalSama = (request, url) => request.headers.get('Origin') === url.origin;
 // Alamat IP tidak disimpan, hanya cincangannya untuk had cubaan.
-export const visitorKey = async (env, request, kind) =>
+export const cincang = async (env, request, kind) =>
   `${kind}:${(await hmac(env.ADMIN_PASSWORD || 'naz', request.headers.get('CF-Connecting-IP') || 'local')).slice(0, 24)}`;

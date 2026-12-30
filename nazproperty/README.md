@@ -1,43 +1,34 @@
 # Website NAZ Property
 
-Website katalog hartanah untuk **nazproperty.my**.
+Website katalog hartanah untuk **nazproperty.my**, dihoskan di Cloudflare Workers. Pangkalan data (D1) dan gambar (KV) disimpan dalam akaun Cloudflare pemilik.
 
-- **Tambah projek sendiri** di `/admin`: gambar, harga, penerangan, kata kunci. Boleh simpan sebagai draf dahulu.
-- **Mesra Google**: setiap projek dapat halaman, tajuk, ringkasan dan data berstruktur sendiri, dan masuk ke `/sitemap.xml` secara automatik. Halaman kawasan (`/kawasan/changlun`) juga dibuat sendiri.
-- **Banyak projek** dengan carian dan tapisan: bajet, kawasan, jenis, bilik, kategori, Rizab Melayu, LPPSA.
-- **Dashboard lead**: lead baru, susulan, sumber (TikTok, Google, Facebook), peringkat, prestasi setiap projek dan muat turun CSV.
+- **Tambah listing sendiri** di `/admin`: gambar, harga, penerangan. Boleh simpan sebagai draf, tanda terjual, ubah dan padam.
+- **Mesra Google**: setiap listing dapat halaman, tajuk, penerangan, kata kunci dan data berstruktur sendiri, dan terus masuk `/sitemap.xml`. Halaman kawasan dan jenis hartanah juga dibuat sendiri.
+- **Carian** ikut kawasan, jenis, bajet, atau ansuran sebulan.
+- **Lead**: borang di muka depan, halaman hubungi, setiap listing dan semua semakan kelayakan masuk ke satu dashboard dengan tarikh follow-up, nota, status, sejarah, sumber (TikTok, Google, Facebook) dan muat turun CSV.
 
-Dihoskan di Cloudflare Workers. Pangkalan data (D1) dan gambar (KV) disimpan di akaun Cloudflare anda.
+Tiada maklumat peribadi dalam repo ini. Nama, nombor telefon, REN dan gambar diisi di **Admin → Tetapan**, dan website dibuka kepada umum hanya selepas nama, nombor WhatsApp, REN dan firma lengkap.
 
 ## Cara pasang
 
-### 1. Sambungkan domain ke Cloudflare
-1. Daftar akaun percuma di [cloudflare.com](https://dash.cloudflare.com/sign-up).
-2. Tambah domain `nazproperty.my` dan pilih pelan **Free**. Cloudflare beri dua nameserver.
-3. Di akaun Yeahhost, buka domain `nazproperty.my` dan tukar nameserver kepada dua nameserver itu.
-4. Tunggu e-mel Cloudflare yang mengatakan domain sudah aktif. Biasanya dalam beberapa jam, kadang-kadang sehingga 24 jam.
+### 1. Domain
+1. Daftar akaun percuma di Cloudflare, pilih **Onboard a domain**, masukkan `nazproperty.my`, pilih pelan **Free**.
+2. Semak senarai rekod DNS yang dijumpai. Kalau ada e-mel @nazproperty.my, pastikan rekod MX dan TXT ada.
+3. Di tempat domain didaftarkan, matikan DNSSEC jika ada, kemudian tukar nameserver kepada dua nameserver Cloudflare. Tunggu sehingga 24 jam.
 
-### 2. Pasang website
-1. Di Cloudflare, buka **Workers & Pages → Create** dan import repo GitHub `Video-Prop`.
-2. Nama Worker: `nazproperty`. Root directory: `nazproperty`. Pilih cawangan yang mengandungi folder ini. Deploy command: `npx wrangler deploy`.
-3. Selepas siap, buka Worker itu → **Settings → Variables and Secrets** → tambah **Secret** bernama `ADMIN_PASSWORD`. Guna sekurang-kurangnya 12 aksara dan jangan guna semula kata laluan lain.
-4. Di **Settings → Domains & Routes**, tambah Custom Domain `nazproperty.my`, dan satu lagi `www.nazproperty.my`.
+### 2. Website
+1. Di Cloudflare, buka **Workers & Pages**, cipta Worker daripada repo GitHub ini. Nama `nazproperty`, root directory `nazproperty`, deploy command `npx wrangler deploy`. Pangkalan data dan storan gambar dicipta sendiri.
+2. Buka Worker itu, **Settings → Variables and Secrets**, tambah Secret `ADMIN_PASSWORD` (sekurang-kurangnya 12 aksara).
+3. **Settings → Domains & Routes → Add → Custom Domain**: tambah `nazproperty.my` dan `www.nazproperty.my`.
 
 ### 3. Isi maklumat
-1. Buka `https://nazproperty.my/admin` dan log masuk.
-2. **Tetapan**: isi nama, nombor WhatsApp, REN, agensi dan logo.
-3. **Projek → + Projek baru**: tambah projek pertama.
+Buka `/admin`, log masuk, pergi ke **Tetapan**. Isi sendiri, atau pilih fail data dalam **Pindah data dari draft**.
 
-### 4. Beritahu Google (sekali sahaja)
-Ikut tiga langkah di **Tetapan → Google Search Console**. Selepas sitemap dihantar, projek baru akan ditemui oleh Google sendiri. Untuk percepatkan satu projek, tampal alamatnya di Search Console dan tekan **Request indexing**.
-
-Tiada website yang boleh menjamin tempat pertama di Google. Yang membantu: penerangan yang ditulis sendiri, gambar sebenar, nama kawasan dalam tajuk, dan pautan ke website dari TikTok, Facebook dan Google Business Profile.
-
-## Had percuma Cloudflare
-100,000 permintaan sehari, 500 MB pangkalan data, dan 1 GB gambar dengan 1,000 kali simpan sehari. Setiap gambar disimpan dalam dua saiz.
+### 4. Google
+Tambah `nazproperty.my` di Google Search Console, tampal kod pengesahan di **Tetapan**, kemudian hantar `sitemap.xml`. Listing baru akan ditemui sendiri selepas itu. Tiada siapa boleh menjamin tempat pertama di Google.
 
 ## Pautan iklan
-Untuk tahu kempen mana yang bawa lead, tambah hujung ini pada pautan: `?utm_source=tiktok&utm_campaign=nama-kempen`.
+Tambah `?utm_source=tiktok&utm_campaign=nama-kempen` di hujung pautan supaya dashboard tahu lead datang dari mana.
 
 ## Untuk pembangun
 ```bash
@@ -46,4 +37,4 @@ cp .dev.vars.example .dev.vars   # isi ADMIN_PASSWORD
 npm run dev                      # http://localhost:8787
 npm test
 ```
-`src/public.js` halaman awam, `src/admin.js` admin, `src/db.js` data, `public/shared.js` tajuk dan ringkasan Google. Fon Archivo di bawah lesen SIL OFL (`public/fonts/LICENSE.txt`).
+`src/halaman.js` halaman awam, `src/rangka.js` susun atur, `src/panduan.js` panduan, `src/admin.js` admin, `src/api.js` lead dan gambar, `src/db.js` data, `public/shared.js` dikongsi pelayan dan pelayar. Fon di bawah lesen SIL OFL (`public/fonts/LICENSE.txt`). Lagu ialah gubahan asal untuk website ini.
