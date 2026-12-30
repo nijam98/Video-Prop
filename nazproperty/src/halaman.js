@@ -45,7 +45,7 @@ export function rangka({ env, s, path, tajuk, ringkas = '', kata, noindex, imej,
 <title>${esc(tajuk)}</title>
 ${ringkas ? `<meta name="description" content="${esc(ringkas)}">` : ''}${kata ? `\n<meta name="keywords" content="${esc(kata)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : `<meta name="robots" content="index,follow,max-image-preview:large">\n<link rel="canonical" href="${esc(url)}">`}
-${s.google ? `<meta name="google-site-verification" content="${esc(s.google)}">` : ''}
+${[...new Set([env.GOOGLE_KOD, s.google])].filter(Boolean).map((k) => `<meta name="google-site-verification" content="${esc(k)}">`).join('')}
 <meta property="og:site_name" content="${BRAND}"><meta property="og:type" content="website"><meta property="og:locale" content="ms_MY">
 <meta property="og:title" content="${esc(tajuk)}"><meta property="og:description" content="${esc(ringkas)}"><meta property="og:url" content="${esc(url)}">
 ${imej ? `<meta property="og:image" content="${esc(base + imej)}"><meta name="twitter:card" content="summary_large_image">` : ''}

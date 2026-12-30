@@ -8,6 +8,6 @@
   // Tiada ID di sini: Cloudflare cipta pangkalan data dan storan gambar sendiri semasa deploy pertama.
   "d1_databases": [{ "binding": "DB", "database_name": "nazproperty-db" }],
   "kv_namespaces": [{ "binding": "PHOTOS" }],
-  "vars": { "SITE_URL": "https://nazproperty.my" },
+  "vars": { "SITE_URL": "https://nazproperty.my", "GOOGLE_KOD": "h1RCLjlrheyWD_8vqWhX9u9U4cstiRvuAYZMcslE9c0" },
   "observability": { "enabled": true }
 }

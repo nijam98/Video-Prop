@@ -171,3 +171,9 @@ test('http dan www dibawa ke alamat selamat', async () => {
     assert.equal(r.status, 301); assert.equal(r.headers.get('Location'), B + '/projek?q=a');
   }
 });
+
+test('kod pengesahan Google keluar di muka depan', async () => {
+  assert.ok(!(await teks('/')).includes('google-site-verification'));
+  env.GOOGLE_KOD = 'kod-contoh';
+  try { assert.equal((await teks('/')).split('<meta name="google-site-verification" content="kod-contoh">').length, 2); } finally { delete env.GOOGLE_KOD; }
+});
