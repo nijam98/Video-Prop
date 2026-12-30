@@ -97,24 +97,24 @@ def kira(t0, t1):
     t = t0
     while t < t1: add(sfx, tik(1200 + 600 * (t - t0)), t, .13); t += .06
 P = lambda s, *ks: [add(sfx, pop_sfx(), w(s, k) - .04, .26) for k in ks]
-# 1 hook: kurang RM200, tertunggak
-add(sfx, boom(1.1), 0, .6); add(sfx, chaching(), .08, .2); cop(w(1, 0) + .02, .9); cop(w(1, 4), 1); add(sfx, coin(), w(1, 4), .22); add(sfx, scratch(.3), w(1, 7) - .1, .4); cop(w(1, 7), 1); cop(w(1, 9), .9); add(sfx, riser(.55), w(1, 11) - .55, .26); cop(w(1, 11), 1); add(sfx, boom(1.3), w(1, 11), .6); add(sfx, buzzer(.45), w(1, 11), .24); add(sfx, loceng(.9), w(1, 11), .2)
-# 2 contoh
-cop(w(2, 0) + .05, .9); P(2, 1); cop(w(2, 2), .8); add(sfx, coin(), w(2, 4), .2); P(2, 7); cop(w(2, 9), .9); cop(w(2, 10), 1); add(sfx, turun(.5), w(2, 10), .22); add(sfx, whoosh(.4), w(2, 11) - .25, .28); cop(w(2, 11), 1); cop(w(2, 15), .8); add(sfx, loceng(.7), w(2, 15), .18)
-# 3 salah, perjanjian, jadual
-add(sfx, riser(.45), max(ST[2], w(3, 1) - .45), .22); cop(w(3, 1), 1); add(sfx, buzzer(.5), w(3, 1), .32); add(sfx, boom(1.0), w(3, 1), .5); P(3, 2); tinta(w(3, 4), w(3, 6)); cop(w(3, 6), 1); add(sfx, ding(), w(3, 6), .2); P(3, 7); add(sfx, whoosh(.4), w(3, 9) - .2, .28); cop(w(3, 10), 1); menang(w(3, 10))
-# 4 jadual 30 tahun
-P(4, 1); cop(w(4, 3), .9); add(sfx, coin(), w(4, 4), .2); P(4, 6); cop(w(4, 8), .9); add(sfx, coin(), w(4, 9), .2); cop(w(4, 10), .9); kira(w(4, 12), w(4, 14)); cop(w(4, 14), 1); menang(w(4, 16)); harpa(w(4, 16), (60, 64, 67, 72))
-# 5 tertunggak 1 bulan
-P(5, 0, 2); kira(w(5, 2) - .25, w(5, 3)); cop(w(5, 3), .8); cop(w(5, 6), 1); add(sfx, buzzer(.35), w(5, 6), .2); add(sfx, scratch(.26), w(5, 8) - .06, .32); P(5, 8); add(sfx, riser(.4), w(5, 10) - .4, .22); cop(w(5, 10), 1); add(sfx, boom(1.1), w(5, 10), .5); cop(w(5, 12), .8)
-# 6 floating account
-P(6, 0); cop(w(6, 2), .9); add(sfx, chaching(), w(6, 3), .2); P(6, 6); add(sfx, whoosh(.6), w(6, 9) - .15, .32); cop(w(6, 11), 1); add(sfx, ding(), w(6, 11), .2); harpa(w(6, 11), (64, 67, 71, 76))
-# 7 bank ambil duit
-P(7, 0, 2); cop(w(7, 3), .9); add(sfx, buzzer(.3), w(7, 3), .18); P(7, 4); cop(w(7, 5), .9); add(sfx, whoosh(.5), w(7, 5) + .05, .32); cop(w(7, 8), 1); menang(w(7, 8)); add(sfx, coin(), w(7, 8), .2); cop(w(7, 13), .7)
-# 8 maklum bank
-cop(w(8, 1), .9); cop(w(8, 2), .8); cop(w(8, 3), 1); add(sfx, loceng(.8), w(8, 3), .2); cop(w(8, 5), 1); add(sfx, ding(), w(8, 5), .22); add(sfx, scratch(.28), w(8, 6) - .05, .34); P(8, 8); cop(w(8, 10), 1); add(sfx, buzzer(.4), w(8, 10), .2); add(sfx, hon(.25), w(8, 10) + .1, .1)
+# 1 hook: tak ada slip gaji, siapa cakap!
+add(sfx, boom(1.1), 0, .6); add(sfx, buzzer(.35), .05, .2); cop(w(1, 2), .9); cop(w(1, 4), .9); add(sfx, buzzer(.45), w(1, 5), .24); cop(w(1, 5), 1); add(sfx, riser(.5), w(1, 8) - .5, .26); add(sfx, scratch(.3), w(1, 8) - .16, .42); cop(w(1, 8), 1); cop(w(1, 9), 1); add(sfx, boom(1.3), w(1, 9), .6); add(sfx, loceng(.9), w(1, 9), .2); cop(w(1, 11), 1); menang(w(1, 11)); P(1, 12); cop(w(1, 13), .9); add(sfx, turun(.5), w(1, 14), .2)
+# 2 apa itu SJKP
+P(2, 0); [add(sfx, pop_sfx(), w(2, 2) - .12 + k * .07, .3) for k in range(4)]; cop(w(2, 2), 1); add(sfx, boom(1.0), w(2, 2), .45); [cop(w(2, k), .7) for k in (3, 4, 5, 6)]; cop(w(2, 7), 1); add(sfx, ding(), w(2, 8), .2); cop(w(2, 9), .9); add(sfx, whoosh(.5), w(2, 10), .3); menang(w(2, 11))
+# 3 sampai 100%
+P(3, 0); kira(w(3, 1), w(3, 4)); add(sfx, riser(.4), w(3, 3) - .4, .2); cop(w(3, 3), 1); add(sfx, chaching(), w(3, 4), .2); harpa(w(3, 4), (60, 64, 67, 72)); P(3, 5); cop(w(3, 6), .9); add(sfx, ding(), w(3, 7), .2); P(3, 10); cop(w(3, 11), 1); menang(w(3, 12))
+# 4 syarat 1
+add(sfx, loceng(.8), ST[3] + .05, .2); cop(ST[3] + .1, 1); cop(w(4, 3), 1); add(sfx, ding(), w(4, 4), .2); add(sfx, whoosh(.35), w(4, 7) - .15, .26); cop(w(4, 8), 1); harpa(w(4, 8), (64, 67, 71, 76))
+# 5 investor tak layak
+P(5, 0); cop(w(5, 2), .8); P(5, 5); cop(w(5, 6), .9); add(sfx, coin(), w(5, 6), .2); add(sfx, whoosh(.35), w(5, 7) - .15, .26); cop(w(5, 9), .9); add(sfx, chaching(), w(5, 9), .18); add(sfx, scratch(.3), w(5, 10) - .06, .38); cop(w(5, 10), .8); cop(w(5, 11), 1); add(sfx, buzzer(.5), w(5, 11), .3); add(sfx, boom(1.1), w(5, 11), .5)
+# 6 syarat 2
+add(sfx, loceng(.8), ST[5] + .05, .2); cop(ST[5] + .1, 1); cop(w(6, 4), 1); add(sfx, chaching(), w(6, 4), .2); P(6, 5); cop(w(6, 6), .8); cop(w(6, 8), .9); add(sfx, kertas(), w(6, 8), .3); cop(w(6, 10), .9); add(sfx, kertas(), w(6, 10), .3); menang(w(6, 11) + .1)
+# 7 rider, ejen
+P(7, 0); cop(w(7, 3), .9); add(sfx, buzzer(.3), w(7, 3), .18); add(sfx, hon(.28), w(7, 4), .16); add(sfx, whoosh(.6), w(7, 4) - .15, .34); [cop(w(7, k), .8) for k in (4, 5, 6, 7)]; P(7, 8); cop(w(7, 9), .9); add(sfx, riser(.35), w(7, 11) - .35, .2); cop(w(7, 11), 1); add(sfx, boom(1.0), w(7, 11), .45); menang(w(7, 11)); harpa(w(7, 12), (60, 64, 67, 72))
+# 8 tiga pilihan rumah
+add(sfx, loceng(.8), ST[7] + .05, .2); cop(ST[7] + .1, 1); cop(w(8, 4), .9); cop(w(8, 6), .9); cop(w(8, 7), .8); cop(w(8, 8), 1); cop(w(8, 10), 1); menang(w(8, 10)); harpa(w(8, 10), (64, 67, 71, 76))
 # 9 rumusan
-cop(w(9, 0) + .05, .9); P(9, 1); cop(w(9, 3), .9); add(sfx, buzzer(.25), w(9, 3), .14); P(9, 4); cop(w(9, 6), .9); menang(w(9, 6)); cop(w(9, 8), 1); add(sfx, tik(), w(9, 8), .4); add(sfx, boom(1.0), w(9, 8), .35)
+[(cop(w(9, k), .8), add(sfx, ding(), w(9, k), .16)) for k in (1, 3, 5)]; cop(w(9, 6), 1); add(sfx, chaching(), w(9, 7), .18); cop(w(9, 8), .9); cop(w(9, 10), 1); add(sfx, tik(), w(9, 10), .4); add(sfx, boom(1.0), w(9, 10), .35)
 # 10 bio + follow
 add(sfx, whoosh(.35), ST[9], .16); add(sfx, tik(), w(10, 4) + .12, .5); menang(w(10, 4) + .15); add(sfx, tik(), w(10, 9) + .12, .5); add(sfx, pop_sfx(), w(10, 9) + .12, .3); menang(w(10, 9) + .15)
 

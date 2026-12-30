@@ -1,10 +1,13 @@
-Bayar loan rumah kurang RM200 je. Bank okay ke tak? TAK! 😱🏠
+Tak ada slip gaji, tak boleh beli rumah? SIAPA CAKAP! 😱🏠
 
-❌ Bayar kurang = bulan tu belum sempurna, bank kira tertunggak
-💰 Bayar lebih = maklum bank kalau nak potong principal
+Syarat asas SJKP:
+1️⃣ Rumah pertama & duduk sendiri
+2️⃣ Ada pendapatan (rider, komisen, ejen takaful pun boleh mohon)
+3️⃣ Pilih rumah: projek baru, subsale atau lelong
 
-Pernah terkena? Komen "PERNAH" 👇
-
+Rasa layak? Komen "LAYAK" 👇
 Nak tahu maklumat? Klik nombor di bio & jangan lupa follow!
 
-#loanrumah #ansuranrumah #principalrumah #belirumah #tipshartanah
+*Tertakluk syarat skim & kelulusan bank.
+
+#sjkp #rumahpertama #belirumah #loanrumah #tipshartanah
