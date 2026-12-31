@@ -1,0 +1,4 @@
+out/mix.wav
+vo/*/fit*.wav
+__pycache__/
+out/FINAL-*.mp4
