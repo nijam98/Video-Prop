@@ -1,14 +1,14 @@
-Rumah pusaka dah macam rumah hantu 👻🏚️ Nak jual, tapi sangkut?
+Rumah pusaka dah macam rumah hantu? 👻🏚️ Korang jangan pening-pening, saya boleh buat semua!
 
-Settle 2 benda ni dulu:
-1️⃣ Pusaka: selesaikan pembahagian, baru boleh tukar nama
-2️⃣ Rumah: baiki bocor, cat semula, tebas semak
+1️⃣ Kumpul dokumen
+2️⃣ Mohon pusaka kecil
+3️⃣ Tukar nama geran
+4️⃣ Renovate rumah, busuk jadi wangi 🌸
+5️⃣ Carikan pembeli sampai terjual ✅
 
-Bincang elok-elok sesama waris. Rumah terjual, semua lega ✅
-
-Rumah keluarga anda pun sangkut? Komen "PUSAKA" 👇
+Rumah korang pun sangkut? Komen "PUSAKA" 👇
 Nak tahu maklumat? Klik nombor di bio & jangan lupa follow!
 
-*Kisah contoh. Setiap kes berbeza, rujuk JKPTG atau peguam.
+*Kisah contoh. Setiap kes berbeza, hal guaman dirujuk kepada peguam.
 
-#rumahpusaka #hartapusaka #jualrumah #waris #tipshartanah
+#rumahpusaka #hartapusaka #jualrumah #renovaterumah #tipshartanah
