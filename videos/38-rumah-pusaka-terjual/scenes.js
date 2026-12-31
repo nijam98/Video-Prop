@@ -272,6 +272,32 @@ const bungaW = (x, y, r, rot = 0) => `<g transform="translate(${x},${y}) scale($
 const pewangi = (x, y, p, rot) => G(x, y, p, `<rect x="-58" y="-40" width="116" height="170" rx="30" fill="#FF9EC4" stroke="${INK}" stroke-width="12"/><rect x="-28" y="-84" width="56" height="48" fill="#fff" stroke="${INK}" stroke-width="12"/><rect x="-46" y="-118" width="92" height="42" rx="14" fill="${UNGU}" stroke="${INK}" stroke-width="12"/>` + T(0, 62, 'WANGI', 32, '#fff'), rot);
 const senaraiL = ['Dokumen', 'Mohon pusaka', 'Tukar nama', 'Renovate rumah', 'Jual'];
 
+const jamR = (x, y, p, a) => G(x, y, p, `<rect x="-22" y="-168" width="44" height="44" fill="${DARAH}" stroke="${INK}" stroke-width="13"/><circle r="128" fill="#fff" stroke="${INK}" stroke-width="16"/><circle r="102" fill="none" stroke="${GREEN}" stroke-width="16"/><path transform="rotate(${f(a)})" d="M0,14 V-82" stroke="${DARAH}" stroke-width="18" stroke-linecap="round"/><circle r="15" fill="${INK}"/>`);
+function s0(t, w) {                          // HOOK DEPAN: korang ada rumah pusaka / busuk? saya boleh settle
+  const ps = w(3), bs = w(6), nv = w(7), vd = w(8), kr = w(10), sy = w(11), bt = w(12), st = w(13), cp = w(14), mk = w(15);
+  let s = langit();
+  if (t < nv - .06) {
+    const b = t > bs - .06, p = t > ps - .06;
+    s += senja(.5, t);
+    if (t < w(2) - .06) s += rumahU(540, 1184, 1.5) + hantu(200, 700, .9, t) + hantu(880, 690, .9, t, 1);
+    if (t > w(2) - .06) s += geranN(262, 610, .98 * hentak(t, w(2)) * (1 + .06 * punch(t, ps)), -4, 'ARWAH', DARAH) + burst(262, 610, t, ps, YEL, 320, 28);
+    if (t > w(5) - .06) s += G(805, 610, .98 * hentak(t, w(5)) * (1 + .06 * punch(t, bs)), kotak(470, 470, '#E9F6D2', INK, 36, 15) + rumahU(0, 205, .8), 4) + (b ? busuk(805, 520, t) + lalat(690, 560, t) + lalat(920, 640, t + 1) : '') + burst(800, 700, t, bs, YEL, 320, 28);
+    s += saya({ x: 540, y: 1366 + hop(t, 14, 22), s: (p ? .84 : 1.2), expr: 'surprised', look: b ? [.6, -.7] : p ? [-.6, -.7] : [0, 0], ...tunjuk(t) });
+    return s + (b ? cop(540, 1255, t, bs, 'RUMAH BUSUK?', '#6B8E23', 112, 3) : p ? cop(540, 1255, t, ps, 'RUMAH PUSAKA?', DARAH, 106, -3) : cop(540, 1255, 1, 0, 'KORANG!', DARAH, 150, -3) + burst(540, 760, t, .02, YEL, 430, 34));
+  }
+  if (t < sy - .06) {                        // ini video untuk korang
+    s += rumahU(540, 1184, 1.3) + pasang(t, 1.02, t > kr - .06 ? 'grin' : 'surprised', t > kr - .06 ? 'grin' : 'surprised', t > kr - .06 ? cheer(t, 14) : pk(t), t > kr - .06 ? cheer(t + .1, 14) : pk(t, 1), hop(t, 14, 24), hop(t + .1, 14, 24), 250, 830);
+    s += burst(540, 700, t, vd, YEL, 430, 34) + confetti(t, kr, 40, 540, 760);
+    return s + (t > kr - .06 ? cop(540, 1258, t, kr, 'UNTUK KORANG!', GREEN, 104, -3) : cop(540, 1258, t, nv, 'INI VIDEO', DARAH, 140, 3));
+  }
+  const B = t > bt - .06, S = t > st - .06, C = t > cp - .06;
+  s += rumahU(740, 1184, 1.18 * (1 + .07 * punch(t, st)), S ? { a: 1, c: 1, k: 0 } : {}) + (S ? confetti(t, st, 60, 740, 760) + burst(740, 860, t, st, YEL, 400, 34) : '');
+  if (C) {
+    s += [0, 1, 2, 3, 4].map(i => { const q = (t * 3 + i * .23) % 1; return `<path d="M${f(240 - q * 300)},${800 + i * 100} h${130 + i * 12}" stroke="${INK}" stroke-width="26" stroke-linecap="round"/><path d="M${f(240 - q * 300)},${800 + i * 100} h${130 + i * 12}" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`; }).join('') + jamR(800, 560, 1.05 * hentak(t, cp) * (1 + .08 * punch(t, mk)), t * 900) + burst(800, 560, t, mk, YEL, 260, 28);
+  }
+  s += saya({ x: lerp(-260, 330, easeOut(seg(t, sy - .1, sy + .18))) + (C ? 50 : 0), y: 1366 + hop(t, C ? 20 : 12, C ? 40 : 18), s: 1.16, expr: S ? 'grin' : 'confident', look: [.7, -.2], ...(C ? lari(t, 24) : S ? cheer(t, 13) : tunjuk(t)) }) + (C ? '' : tagSaya(330, 520, pop(t, sy + .05, .2)));
+  return s + (C ? cop(540, 1258, t, cp, 'SECEPAT MUNGKIN!', DARAH, 84, -3) : S ? cop(540, 1258, t, st, 'SETTLE!', GREEN, 160, -3) : B ? cop(540, 1258, t, bt, 'SAYA BOLEH', BIRU, 124, 3) : '');
+}
 function s1(t, w) {                          // HOOK: rumah pusaka macam rumah hantu -> terjual
   const pk1 = w(1), rh = w(4), ha = w(5), nk = w(6), tk = w(8), bo = w(9), tp = w(10), tj = w(12), mc = w(13);
   let s = langit();
@@ -495,6 +521,7 @@ function s12(t, w) {                          // CTA: klik nombor di bio, jangan
 /* ---------- kad atas: [indeks perkataan, html] ---------- */
 const two = (a, b, col) => `<div style="font-size:${Math.min(56, Math.floor(860 / a.length))}px">${a}</div><div style="font-size:${Math.min(98, Math.floor(860 / b.length))}px;line-height:1.05;color:${col}">${b}</div>`;
 const HEAD = [
+  [[-1, () => two('KORANG ADA', 'RUMAH PUSAKA?', DARAH)], [4, () => two('ATAU', 'RUMAH BUSUK?', '#6B8E23')], [7, () => two('INI VIDEO', 'UNTUK KORANG!', GREEN)], [11, () => two('SAYA BOLEH', 'SETTLE!', GREEN)]],
   [[-1, () => two('RUMAH PUSAKA', 'MACAM RUMAH HANTU', DARAH)], [6, () => two('NAK JUAL', 'TAK BOLEH!', DARAH)], [10, () => two('TAPI AKHIRNYA', 'TERJUAL!', GREEN)]],
   [[-1, () => two('MASALAH 1', 'PUSAKA TAK SELESAI', DARAH)], [5, () => two('GERAN MASIH', 'NAMA ARWAH', DARAH)], [9, () => two('KOS PEGUAM', 'TAK ADA DUIT', JINGGA)]],
   [[-1, () => two('MASALAH 2', 'RUMAH BURUK', JINGGA)], [8, () => two('PEMBELI TENGOK', 'TERUS LARI!', DARAH)]],
@@ -509,6 +536,7 @@ const HEAD = [
   [[-1, () => two('NAK TAHU', 'MAKLUMAT?', BIRU)], [3, () => two('KLIK NOMBOR', 'DI BIO!', GREEN)], [7, () => two('JANGAN LUPA', 'FOLLOW TAU!', MERAH)]],
 ];
 const CAPS = [
+  [[0, '<b>KORANG</b> ada'], [2, '<b>RUMAH PUSAKA?</b>'], [4, 'atau'], [5, '<b>RUMAH BUSUK?</b>'], [7, 'Ini video'], [9, 'untuk <b>KORANG!</b>'], [11, 'Saya boleh'], [13, '<b>SETTLE!</b>'], [14, '<b>SECEPAT MUNGKIN!</b>']],
   [[0, 'Rumah <b>PUSAKA</b>'], [2, 'dah macam'], [4, '<b>RUMAH HANTU!</b>'], [6, 'Nak jual'], [8, '<b>TAK BOLEH!</b>'], [10, 'Tapi akhirnya'], [12, '<b>TERJUAL!</b>'], [13, 'Macam mana?']],
   [[0, 'Masalah <b>PERTAMA!</b>'], [2, 'Pusaka'], [3, '<b>TAK SELESAI!</b>'], [5, 'Geran masih'], [7, '<b>NAMA ARWAH</b>'], [9, 'duit nak bayar'], [12, '<b>peguam</b>'], [13, 'pun <b>TAK ADA!</b>']],
   [[0, 'Masalah <b>KEDUA!</b>'], [2, 'Rumah dah <b>BURUK!</b>'], [5, '<b>BOCOR</b>'], [6, '<b>SEMAK SAMUN</b>'], [8, 'pembeli datang'], [10, 'tengok'], [11, '<b>TERUS LARI!</b>']],
@@ -522,10 +550,10 @@ const CAPS = [
   [[0, 'Rumah korang'], [2, 'pun <b>SANGKUT?</b>'], [4, 'Urusan <b>pusaka</b>'], [6, '<b>renovate</b>'], [7, '<b>jual</b>'], [8, 'saya boleh'], [10, '<b>BUAT SEMUA!</b>'], [12, 'Jangan biar <b>REPUT</b>'], [15, '<b>SAVE</b> video ni!']],
   [[0, 'Nak tahu <b>maklumat?</b>'], [3, 'Klik <b>NOMBOR</b>'], [5, '<b>DI BIO!</b>'], [7, 'Jangan lupa'], [9, '<b>FOLLOW</b> tau!'], [11, 'untuk <b>info</b>'], [13, '<b>lebih lanjut!</b>']],
 ];
-const DISC = ['Kisah contoh. Setiap kes pusaka berbeza.', 'Rumah atas nama arwah perlu selesaikan pusaka dulu<br>sebelum boleh dijual atau ditukar nama.', 'Keadaan rumah boleh beri kesan pada harga dan minat pembeli.', 'Bantuan urusan dan jualan. Hal guaman dirujuk kepada peguam.',
+const DISC = ['Tempoh ikut dokumen, persetujuan waris dan proses JKPTG.', 'Kisah contoh. Setiap kes pusaka berbeza.', 'Rumah atas nama arwah perlu selesaikan pusaka dulu<br>sebelum boleh dijual atau ditukar nama.', 'Keadaan rumah boleh beri kesan pada harga dan minat pembeli.', 'Bantuan urusan dan jualan. Hal guaman dirujuk kepada peguam.',
   'Dokumen lain mungkin diminta, contohnya sijil nikah,<br>sijil lahir dan bil cukai tanah.', 'Pusaka kecil: nilai harta tak lebih RM5 juta, mohon di JKPTG.<br>Kes lain: rujuk peguam.', 'Perintah dibawa ke Pejabat Tanah untuk daftar nama waris.', 'Kos baik pulih ikut keadaan rumah. Dapatkan sebut harga dulu.', 'Jika hasil jualan mencukupi. Semak baki hutang dulu.', 'Bahagian setiap waris ikut perintah pembahagian.<br>Cukai dan kos jualan mungkin dikenakan.',
   'Setiap kes berbeza. Tempoh dan hasil tidak dijamin.', 'Maklumat umum sahaja. Rujuk JKPTG atau peguam untuk kes anda.'];
-const HITS = [[1, 5, 8, 9, 12, 13], [1, 3, 8, 12, 14], [1, 4, 5, 6, 10, 11], [2, 5, 6, 8, 11, 13], [1, 3, 5, 7, 9, 11], [1, 3, 5, 7, 11, 12], [1, 3, 7, 10, 12, 14], [1, 3, 5, 7, 9, 11, 14], [1, 4, 6, 8, 11], [2, 4, 6, 10], [3, 5, 6, 7, 10, 11, 14, 15], [2, 4, 6, 9, 12]];   // hentakan kamera
-const FN = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12];
-const WORDS = [15, 16, 13, 15, 12, 13, 15, 15, 12, 11, 18, 15];
+const HITS = [[3, 6, 8, 10, 13, 15], [1, 5, 8, 9, 12, 13], [1, 3, 8, 12, 14], [1, 4, 5, 6, 10, 11], [2, 5, 6, 8, 11, 13], [1, 3, 5, 7, 9, 11], [1, 3, 5, 7, 11, 12], [1, 3, 7, 10, 12, 14], [1, 3, 5, 7, 9, 11, 14], [1, 4, 6, 8, 11], [2, 4, 6, 10], [3, 5, 6, 7, 10, 11, 14, 15], [2, 4, 6, 9, 12]];   // hentakan kamera
+const FN = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12];
+const WORDS = [16, 15, 16, 13, 15, 12, 13, 15, 15, 12, 11, 18, 15];
 FIT.forEach((x, i) => { if (x.words.length !== WORDS[i]) throw new Error(`Babak ${i + 1}: ${x.words.length} perkataan, jangka ${WORDS[i]}. Semak vo_fit.py.`); });
