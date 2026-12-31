@@ -1,6 +1,6 @@
 # Jom kenali jenis-jenis rumah (9:16)
 
-Format, kit, watak, logo dan CTA ikut `39-refinance-lppsa-bank` (branch `claude/project-thread-qu5lar`). Suara Shahrul; babak CTA guna rakaman yang sama. Skrip dalam `lines.json` ditulis semula daripada isi video rujukan.
+Format, kit, watak, logo dan CTA ikut `39-refinance-lppsa-bank` (branch `claude/project-thread-qu5lar`). Suara Shahrul; CTA: klik website di bio. Skrip dalam `lines.json` ditulis semula daripada isi video rujukan.
 
 ```
 python3 tts_elevenlabs.py && python3 vo_fit.py vo/final 1.04 && python3 audio.py vo/final out/mix.wav

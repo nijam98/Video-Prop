@@ -454,7 +454,7 @@ function b11(t) {                            // terbaik = ikut keperluan + bajet
   return s + pas(t, .48, pk(t), pk(t, 1), 'surprised', 'surprised', 160, 920) + burst(540, 700, t, mn, YEL, 470, 34) + C(t, mn, 'NAK YANG MANA?', DARAH);
 }
 
-function s12(t, w) {                          // CTA: klik nombor di bio, jangan lupa follow
+function s12(t, w) {                          // CTA: klik website di bio, jangan lupa follow
   const mk = w(2), kl = w(3), nb = w(4), bi = w(6), jl = w(7), fo = w(9) + .12, inf = w(12), ll = w(14);
   const tekan = nb + .12, on = t > fo, tap = t > tekan;
   let s = langit() + confetti(t, tekan, 44, 540, 850) + confetti(t, fo, 60, 540, 800);
@@ -462,7 +462,7 @@ function s12(t, w) {                          // CTA: klik nombor di bio, jangan
   let p = `<rect x="-282" y="-470" width="580" height="960" rx="66" fill="#000" opacity=".16"/>` + kotak(564, 940, INK, INK, 64, 8) + `<rect x="-258" y="-446" width="516" height="892" rx="44" fill="#fff"/><rect x="-66" y="-430" width="132" height="30" rx="15" fill="${INK}"/>`;
   p += `<circle cy="-296" r="84" fill="#1B2A4A" stroke="${YEL}" stroke-width="10"/>` + house(0, -256, .26) + `<rect x="-120" y="-190" width="240" height="26" rx="13" fill="#D9D2C5"/>`;
   p += G(0, -92, 1 + .16 * punch(t, fo, 1, 7) + (t > jl && !on ? .05 * Math.sin(t * 14) : 0), `<rect x="-205" y="-54" width="410" height="108" rx="54" fill="${on ? GREEN : MERAH}" stroke="${INK}" stroke-width="10"/>${T(0, 22, on ? '✓ FOLLOWING' : '+ FOLLOW', on ? 50 : 64, '#fff')}`);
-  p += T(-196, 24, 'BIO', 40, '#8A8178') + G(0, 100, pop(t, .15, .2) * (1 + .16 * punch(t, tekan, 1, 7) + (t > mk && !tap ? .05 * Math.sin(t * 14) : 0)), `<rect x="-232" y="-60" width="464" height="120" rx="26" fill="${tap ? '#2EB872' : YEL}" stroke="${INK}" stroke-width="10"/><g transform="translate(-172,0)"><circle r="38" fill="#fff" stroke="${INK}" stroke-width="7"/><path d="M-17,-15 q-4,-8 5,-11 l8,13 l-6,7 q5,10 13,13 l7,-6 l13,8 q-3,10 -12,8 q-23,-6 -28,-32 Z" fill="${GREEN}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>${T(44, 19, 'NOMBOR SAYA', 48, tap ? '#fff' : INK)}`);
+  p += T(-196, 24, 'BIO', 40, '#8A8178') + G(0, 100, pop(t, .15, .2) * (1 + .16 * punch(t, tekan, 1, 7) + (t > mk && !tap ? .05 * Math.sin(t * 14) : 0)), `<rect x="-232" y="-60" width="464" height="120" rx="26" fill="${tap ? '#2EB872' : YEL}" stroke="${INK}" stroke-width="10"/><g transform="translate(-172,0)"><circle r="38" fill="#fff" stroke="${INK}" stroke-width="7"/><circle r="22" fill="#BFE6FF" stroke="${INK}" stroke-width="5"/><ellipse rx="9" ry="22" fill="none" stroke="${INK}" stroke-width="4"/><path d="M-22,0 H22" stroke="${INK}" stroke-width="4"/></g>${T(44, 19, 'WEBSITE SAYA', 45, tap ? '#fff' : INK)}`);
   for (let i = 0; i < 6; i++) p += `<rect x="${-232 + (i % 3) * 158}" y="${196 + Math.floor(i / 3) * 122}" width="148" height="112" rx="14" fill="${['#BFE6FF', '#FFE4A0', '#CFEBC0', '#F7C9D2', '#D9CCF2', '#FFD3B0'][i]}" stroke="${INK}" stroke-width="5"/>` + house(-158 + (i % 3) * 158, 296 + Math.floor(i / 3) * 122, .17, ['#E07A5F', '#4C8FD6', '#7CC56B'][i % 3]);
   s += G(540, y0, .98, p) + burst(540, 960, t, tekan, YEL, 300, 20) + burst(540, 770, t, fo, YEL, 280, 20);
   const a = seg(t, kl - .1, tekan), b = seg(t, jl, fo), px = a < 1 || b <= 0 ? lerp(960, 640, easeOut(a)) : lerp(640, 620, easeIO(b)), py = a < 1 || b <= 0 ? lerp(1250, 985, easeOut(a)) : lerp(985, 800, easeIO(b));
@@ -488,7 +488,7 @@ const HEAD = [
   [['', 'TAPI AWAS', 'JANGAN KELIRU!', DARAH], ['rumah', 'LANDED PUN ADA', 'GERAN STRATA', UNGU]],
   [['', 'SEBELUM BELI', 'SEMAK 4 BENDA', DARAH]],
   [['', 'RUMAH TERBAIK', 'BUKAN PALING BESAR', DARAH], ['tapi', 'YANG CUKUP UNTUK', 'KELUARGA + BAJET', GREEN], ['korang', 'KOMEN BAWAH', 'NAK YANG MANA?', DARAH]],
-  [['', 'NAK TAHU', 'MAKLUMAT?', BIRU], ['klik', 'KLIK NOMBOR', 'DI BIO!', GREEN], ['jangan', 'JANGAN LUPA', 'FOLLOW TAU!', MERAH]],
+  [['', 'NAK TAHU', 'MAKLUMAT?', BIRU], ['klik', 'KLIK WEBSITE', 'DI BIO!', GREEN], ['jangan', 'JANGAN LUPA', 'FOLLOW TAU!', MERAH]],
 ].map((a, i) => a.map(([k, x, y, c]) => [k ? IDX(i, k) : -1, () => two(x, y, c)]));
 const CAPS = [
   'jom:Jom kenali|jenis-jenis:*JENIS-JENIS RUMAH!*|teres:*TERES,*|semi-d:*SEMI-D,*|kluster:*KLUSTER,*|banglo:*BANGLO!*|korang:Korang tahu tak|apa:apa *BEZA* dia?',
@@ -503,12 +503,12 @@ const CAPS = [
   'tapi:Tapi|jangan:*JANGAN KELIRU!*|rumah:Rumah *LANDED* pun|ada:ada yang|geran:*GERAN STRATA!*|bukan:Bukan semua|geran#2:geran *INDIVIDU!*',
   'sebelum:Sebelum beli|semak:semak *4 BENDA!*|jenis:*JENIS GERAN,*|keluasan:*KELUASAN TANAH,*|pelan:*PELAN LANTAI,*|dan:dan *YURAN*|penyelenggaraan:*PENYELENGGARAAN!*',
   'rumah:Rumah *TERBAIK*|bukan:bukan yang|paling:*PALING BESAR!*|tapi:Tapi yang cukup|untuk:untuk *KELUARGA*|dan:dan ikut *BAJET!*|korang:Korang nak|yang#3:*YANG MANA?*',
-  'nak:Nak tahu *maklumat?*|klik:Klik *NOMBOR*|di:di *BIO!*|jangan:Jangan lupa|follow:*FOLLOW* tau!|untuk:untuk info|lebih:*lebih lanjut!*',
+  'nak:Nak tahu *maklumat?*|klik:Klik *WEBSITE*|di:di *BIO!*|jangan:Jangan lupa|follow:*FOLLOW* tau!|untuk:untuk info|lebih:*lebih lanjut!*',
 ].map((s, i) => s.split('|').map(c => { const j = c.indexOf(':'); return [IDX(i, c.slice(0, j)), c.slice(j + 1).replace(/\*([^*]+)\*/g, '<b>$1</b>')]; }));
 const UMUM = 'Ciri umum. Reka bentuk sebenar ikut projek dan pemaju.';
 const DISC = ['Panduan ringkas jenis rumah di Malaysia.', 'Landed ialah istilah umum untuk rumah bertanah.', UMUM, 'Saiz tanah tambahan bergantung pada keluasan lot sebenar.', UMUM, 'Kluster ada beberapa susunan. Semak pelan setiap projek.', UMUM,
   'Ada beberapa reka bentuk townhouse. Ini salah satunya.', 'Kemudahan berbeza ikut projek.', 'Contohnya rumah landed dalam skim berpagar.<br>Semak geran sebelum beli.', 'Yuran penyelenggaraan dikenakan jika berkaitan.', 'Pilih ikut keperluan dan kemampuan sendiri.', 'Maklumat umum sahaja.'];
 const HITS = ['jenis-jenis teres semi-d kluster banglo beza', 'landed bertanah teres semi-d kluster banglo landed#2', 'teres berderet dinding kiri kanan', 'intermediate end tanah corner', 'semi-d berkembar satu ruang', 'kluster empat sisi belakang', 'banglo sebiji langsung tanah privasi',
-  'townhouse dua atas bawah asing', 'flat apartment kondo bertingkat kemudahan fasiliti', 'keliru strata individu', 'empat jenis keluasan pelan yuran', 'besar keluarga bajet mana', 'maklumat nombor bio follow info'].map((s, i) => s.split(' ').map(k => IDX(i, k)));   // hentakan kamera
+  'townhouse dua atas bawah asing', 'flat apartment kondo bertingkat kemudahan fasiliti', 'keliru strata individu', 'empat jenis keluasan pelan yuran', 'besar keluarga bajet mana', 'maklumat website bio follow info'].map((s, i) => s.split(' ').map(k => IDX(i, k)));   // hentakan kamera
 const FN = [b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, s12];
 if (FIT.length !== FN.length) throw new Error('Bilangan babak tak sama dengan lines.json');
