@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Freehold lawan leasehold</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+function lukis() {
+  let s = sinar(540, 1200, '#1F4E9E', '#2A60BC') + tanah(1490, '#1E2029');
+  s += G(225, 1490, .92, house(0, 0, 1, GREEN)) + G(855, 1490, .92, house(0, 0, 1, JINGGA)) + plat(235, 1000, 'FREEHOLD', GREEN, 330, -2) + plat(845, 1000, 'LEASEHOLD', JINGGA, 330, 2);
+  s += saya({ x: 540, y: 1745, s: 1.08, legs: false, expr: 'surprised', ...{ front: [36, -96, 1], back: [-36, -96, -1] } });
+  s += pil(345, 'FREEHOLD VS LEASEHOLD', 620);
+  s += tebal(420, 560, 'PAJAKAN', muat('PAJAKAN', 140, 700), '#fff') + tebal(540, 725, 'TINGGAL 40', muat('TINGGAL 40', 175, 900), YEL) + tebal(540, 885, 'TAHUN!', 150, YEL);
+  return s + jalur('MASIH BERBALOI KE?') + nota('Panduan umum. Semak geran dan bank dulu.') + logo;
+}
+</script></body></html>
