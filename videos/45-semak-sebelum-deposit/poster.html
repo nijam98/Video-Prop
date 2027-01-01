@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster semak sebelum deposit tanah</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+function lukis() {
+  let s = sinar(540, 1200, '#A81F30', '#C93244') + tanah(1490, '#1E2029');
+  s += lot(540, 1440, 1.14, jualan(-262, .98)) + wang(855, 1215, .98, 6) + silang(945, 1330, 1, .95);
+  s += saya({ x: 540, y: 1650, s: .76, expr: 'surprised', front: [120, -140, -1], back: [-120, -140, 1] });
+  s += pil(345, 'WAJIB SEMAK DULU', 620);
+  s += tebal(430, 575, 'JANGAN BAYAR', muat('JANGAN BAYAR', 140, 740), '#fff') + tebal(540, 745, 'DEPOSIT', muat('DEPOSIT', 190, 900), YEL) + tebal(540, 915, 'TANAH!', 175, YEL);
+  return s + jalur('SEBELUM SEMAK 5 BENDA NI') + nota('Panduan umum. Rujuk peguam sebelum beli.') + logo;
+}
+</script></body></html>
