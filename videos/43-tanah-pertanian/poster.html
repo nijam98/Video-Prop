@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster tanah pertanian</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+function lukis() {
+  let s = sinar(540, 1200, '#1F4E9E', '#2A60BC') + tanah(1490, '#1E2029');
+  s += kebun(540, 1440, 1.12, 1) + house(540, 1370, 1.0, '#E8503E') + silang(540, 1180, 1, 1.7);
+  s += abg({ x: 165, y: 1640, s: .86, expr: 'surprised', look: [.7, -.4], ...pegang }) + kak({ x: 915, y: 1640, s: .86, flip: true, expr: 'surprised', look: [.7, -.4], ...pegang });
+  s += pil(345, 'TANAH PERTANIAN', 560);
+  s += tebal(420, 575, 'DAH BELI TANAH', muat('DAH BELI TANAH', 130, 740), '#fff') + tebal(540, 735, 'TAK BOLEH', 170, YEL) + tebal(540, 895, 'BINA RUMAH?', muat('BINA RUMAH?', 165, 900), YEL);
+  return s + jalur('SEMAK GERAN DULU!') + nota('Panduan umum. Sahkan dengan Pejabat Tanah dan majlis.') + logo;
+}
+</script></body></html>
