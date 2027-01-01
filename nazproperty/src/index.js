@@ -21,7 +21,7 @@ async function laluan(request, env, ctx, url) {
   if (m === 'POST') {
     if (!asalSama(request, url)) return new Response('Permintaan ditolak', { status: 403 });
     if (path === '/api/klik') return kira(env, request);
-    if (path === '/api/lead') return lead(env, request);
+    if (path === '/api/lead') return lead(env, request, ctx, H.tapak(env));
   }
   if (m !== 'GET') return new Response(null, { status: 405 });
 

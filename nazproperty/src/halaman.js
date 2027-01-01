@@ -230,7 +230,7 @@ export const privasi = (env, s) => biasa({ env, s, path: '/privasi', h1: 'Notis 
 <h3>Maklumat yang disimpan</h3><p>Bila anda hantar borang, atau isi nombor telefon dan tekan WhatsApp di halaman semakan, kami simpan nama, nombor telefon, perkara yang ditanya, ringkasan yang anda isi seperti kawasan dan anggaran pinjaman, serta dari mana anda jumpa website ini.</p>
 <p>Gaji, hutang dan umur yang anda isi dikira dalam telefon anda sahaja. Angka itu tidak disimpan di website, tetapi ada dalam mesej WhatsApp yang anda hantar sendiri.</p>
 <h3>Kegunaan</h3><p>Untuk menghubungi anda tentang pertanyaan hartanah anda dan mengurus urusan berkaitan. Kami juga kira jumlah lawatan dan klik WhatsApp tanpa nama.</p>
-<h3>Simpanan</h3><p>Maklumat disimpan di Cloudflare, dan hanya pengurus website boleh membukanya.</p>
+<h3>Simpanan</h3><p>Maklumat disimpan di Cloudflare, dan hanya pengurus website boleh membukanya. Pemberitahuan pertanyaan baru mungkin dihantar kepada kami melalui Telegram.</p>
 <h3>Hak anda</h3><p>Anda boleh minta untuk melihat, membetulkan atau memadam maklumat anda. Hubungi <a href="tel:+{{tel}}">{{telefon}}</a>.</p>` });
 export const terimaKasih = (env, s) => biasa({ env, s, path: '/terima-kasih', noindex: true, h1: 'Terima kasih', tajuk: `Terima kasih | ${BRAND}`, isi: '<p class="ld">Borang diterima. Saya akan hubungi anda.</p><p><a class="u" href="/projek">Tengok listing lain</a></p>' });
 export const tiadaHalaman = (env, s) => biasa({ env, s, path: '/', aktif: '-', status: 404, noindex: true, h1: 'Halaman tidak dijumpai', tajuk: `Halaman tidak dijumpai | ${BRAND}`, isi: '<p class="ld">Listing ini mungkin dah dibuang, atau alamatnya salah.</p><p><a class="u" href="/projek">Tengok semua listing</a></p>' });

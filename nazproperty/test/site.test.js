@@ -203,6 +203,11 @@ test('video listing: muat naik berpotong, julat bait dan padam', async () => {
   assert.equal(await env.PHOTOS.get(`vid/${id}/0`), null);
 });
 
+test('muka depan tanpa senarai panduan', async () => {
+  assert.ok(!(await teks('/')).includes('id="art"'));
+  assert.ok((await teks('/data-pasaran')).includes('id="art"')); assert.ok((await teks('/')).includes('href="/panduan"'));
+});
+
 test('dua akaun TikTok', async () => {
   assert.ok(!(await teks('/')).includes('id="tiktok"'));
   await api('tetapan', { tiktok: 'https://www.tiktok.com/@akaun.satu', tiktok2: 'https://www.tiktok.com/@akaun_dua' });
@@ -210,4 +215,38 @@ test('dua akaun TikTok', async () => {
   await api('tetapan', { tiktok: '', tiktok2: '' });
   env.TIKTOK = 'https://www.tiktok.com/@asal';
   try { assert.ok((await teks('/')).includes('@asal')); } finally { delete env.TIKTOK; }
+});
+
+test('notifikasi Telegram: sambung, lead, gagal dan putus', async () => {
+  const asal = globalThis.fetch, hantaran = [], TOKEN = '1234567890:' + 'A'.repeat(35); let mesej = [], rosak = false;
+  globalThis.fetch = async (u, o) => {
+    u = String(u); if (!u.startsWith('https://api.telegram.org/')) return asal(u, o);
+    const k = u.split('/').pop(), isi = JSON.parse(o.body);
+    if (rosak) throw new Error('putus');
+    if (!u.includes(TOKEN)) return Response.json({ ok: false }, { status: 401 });
+    if (k === 'sendMessage') hantaran.push(isi);
+    return Response.json({ ok: true, result: k === 'getMe' ? { username: 'contoh_bot' } : k === 'getUpdates' ? mesej : {} });
+  };
+  const isiLead = async (n) => { const r = await hantar('/api/lead', { n, h: '0123456789', nota: 'Jitra', dari: 'TikTok', kempen: 'naz' }); await Promise.all(kerja); return r.status; };
+  try {
+    assert.equal((await hantar('/admin/api/telegram', { token: TOKEN })).status, 401); // perlu log masuk
+    assert.equal((await api('telegram', { token: 'salah' })).status, 400);
+    assert.equal((await api('telegram', { token: '9999999999:' + 'B'.repeat(35) })).status, 400);
+    const { telegram: t } = await api('telegram', { token: 'Use this token: ' + TOKEN });
+    assert.match(t.pautan, /^https:\/\/t\.me\/contoh_bot\?start=[a-f0-9]{32}$/); assert.equal(t.aktif, false);
+    assert.equal(await isiLead('Belum Sambung'), 200); assert.equal(hantaran.length, 0);
+    mesej = [{ message: { text: '/start orang-lain', chat: { id: 5, type: 'private' } } }];
+    assert.equal((await api('telegram', { semak: 1 })).status, 400); // orang lain tak boleh sambung
+    mesej.push({ message: { text: '/start ' + t.pautan.split('=')[1], chat: { id: 77, type: 'private' } } });
+    assert.equal((await api('telegram', { semak: 1 })).telegram.aktif, true);
+    const h = await teks('/admin/tetapan', { headers: { Cookie: cookie } });
+    assert.ok(!h.includes(TOKEN) && !(await teks('/')).includes(TOKEN));
+    assert.equal(await isiLead('Ahmad <b>'), 200);
+    const m = hantaran.at(-1);
+    assert.equal(m.chat_id, '77'); assert.match(m.text, /Nama: Ahmad <b>\nTelefon: \+60123456789/); assert.match(m.text, /Dari: TikTok, naz\nNota: Jitra/); assert.equal(m.parse_mode, undefined);
+    assert.equal(m.reply_markup.inline_keyboard[0][0].url, 'https://wa.me/60123456789');
+    rosak = true; assert.equal(await isiLead('Masih Simpan'), 200); rosak = false;
+    assert.ok((await data('/admin')).L.some((l) => l.n === 'Masih Simpan'));
+    await api('telegram', { buang: 1 }); const n = hantaran.length; await isiLead('Lepas Putus'); assert.equal(hantaran.length, n);
+  } finally { globalThis.fetch = asal; }
 });

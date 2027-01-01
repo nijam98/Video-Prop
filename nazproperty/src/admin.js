@@ -3,6 +3,7 @@ import { BRAND, esc, slugify, JENIS, KAWASAN, JENIS_TANAH, MEDAN, STATUS, piliha
 import * as R from './rangka.js';
 import * as db from './db.js';
 import * as auth from './auth.js';
+import * as telegram from './telegram.js';
 import { jawab, ke, kemasTel, muatNaik, buangGambar, muatVideo, buangVideo } from './api.js';
 import { listing as halamanListing, telefon } from './halaman.js';
 
@@ -113,6 +114,7 @@ async function api(env, ctx, request, url, nama) {
     return jawab({ ok: 1 });
   }
   if (nama === 'tetapan') return simpanTetapan(env, ctx, x);
+  if (nama === 'telegram') { const r = await telegram.urus(env, x); return jawab(r, r.ralat ? 400 : 200); }
   if (nama === 'kunci') {
     const [kunci, cincangan] = x.buang ? ['', ''] : await auth.kunciBaru();
     await db.simpanTetapan(env, { kunciPembantu: cincangan });
@@ -144,7 +146,7 @@ export async function admin(env, ctx, request, url) {
   if (path === '/admin/lead.csv') return csv(env);
   if (path === '/admin/listing') return halamanSenarai(env);
   if (path === '/admin/listing/baru') return borang(null, s);
-  if (path === '/admin/tetapan') return kulit({ tajuk: 'Tetapan', aktif: path, isi: '<main id="p-tetapan"><div class="dh"><div class="w"><h1>Tetapan</h1></div></div><div class="w ds" id="tt0"></div></main>', data: { hal: 'tetapan', s, lengkap: db.lengkap(s) } });
+  if (path === '/admin/tetapan') return kulit({ tajuk: 'Tetapan', aktif: path, isi: '<main id="p-tetapan"><div class="dh"><div class="w"><h1>Tetapan</h1></div></div><div class="w ds" id="tt0"></div></main>', data: { hal: 'tetapan', s, lengkap: db.lengkap(s), telegram: await telegram.keadaan(env) } });
   const l = p && await db.satu(env, p[2]);
   if (l) return p[1] === 'listing' ? borang(l, s) : halamanListing(env, s, await db.semua(env), l, { pratonton: true });
   return ke('/admin');

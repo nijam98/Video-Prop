@@ -1,6 +1,7 @@
 // Lead, klik WhatsApp dan gambar.
 import * as db from './db.js';
 import { cincang } from './auth.js';
+import { beritahuLead } from './telegram.js';
 
 const jawab = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 export { jawab };
@@ -16,7 +17,7 @@ export function kemasTel(t) {
 }
 
 export const PUNCA = ['Borang listing', 'Borang hubungi', 'Semak kelayakan', 'Semak swasta', 'Semak LPPSA', 'Pemilik rumah'];
-export async function lead(env, request) {
+export async function lead(env, request, ctx, tapak) {
   const borang = !(request.headers.get('Content-Type') || '').includes('json');
   let x = {};
   try { x = borang ? Object.fromEntries(await request.formData()) : await request.json(); } catch { /* kosong */ }
@@ -34,6 +35,7 @@ export async function lead(env, request) {
   await env.DB.prepare('INSERT INTO lead (c, n, h, p, listing, s, dari, kempen, f, log) VALUES (?,?,?,?,?,?,?,?,?,?)')
     .bind(db.kini(), n, h, ada ? l.n : g('p', 200), ada ? l.id : '', s, g('dari', 40) || 'Tidak diketahui', g('kempen', 80), db.hariMY(), JSON.stringify(nota ? [{ t: db.kini(), x: nota }] : [])).run();
   await db.catat(env, kunci);
+  ctx.waitUntil(beritahuLead(env, tapak, { n, h, p: ada ? l.n : g('p', 200), s, dari: g('dari', 40), kempen: g('kempen', 80), nota }));
   return borang ? ke('/terima-kasih') : jawab({ ok: 1 });
 }
 

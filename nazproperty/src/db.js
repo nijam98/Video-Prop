@@ -28,7 +28,7 @@ const parse = (t, lain) => { try { return JSON.parse(t); } catch { return lain; 
 export async function tetapan(env) {
   const s = Object.fromEntries([...TEKS, ...FOTO].map((k) => [k, '']));
   for (const r of (await env.DB.prepare('SELECT kunci, nilai FROM tetapan').all()).results) s[r.kunci] = r.nilai;
-  const { kunciPembantu, ...awam } = s; // cincangan kunci tidak pernah dihantar ke halaman
+  const { kunciPembantu, tgToken, tgBot, tgKod, tgChat, ...awam } = s; // kunci dan kod rahsia tidak pernah dihantar ke halaman
   awam.tiktok ||= env.TIKTOK || ''; awam.tiktok2 ||= env.TIKTOK2 || '';
   return { ...awam, adaKunci: !!kunciPembantu, testimoni: parse(s.testimoni, []), video: parse(s.video, []) };
 }
