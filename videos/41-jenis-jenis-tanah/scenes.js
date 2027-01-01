@@ -352,14 +352,15 @@ const TANAH = {
   pajak: () => petak(kalT(0, -250, .78, '99', 'TAHUN', BIRU)),
   rizab: () => petak(G(0, -60, 1, `<path d="M0,40 V-90" stroke="${INK}" stroke-width="34" stroke-linecap="round"/><path d="M0,40 V-90" stroke="#B57B4B" stroke-width="16" stroke-linecap="round"/><g transform="translate(0,-190)">${kotak(430, 230, GREEN, INK, 22, 12)}${T(0, -12, 'RIZAB', 84, '#fff')}${T(0, 76, 'MELAYU', 84, YEL)}</g>`)),
   bumi: () => petak(G(0, -60, 1, `<path d="M0,40 V-90" stroke="${INK}" stroke-width="34" stroke-linecap="round"/><path d="M0,40 V-90" stroke="#B57B4B" stroke-width="16" stroke-linecap="round"/><g transform="translate(0,-190)">${kotak(430, 230, UNGU, INK, 22, 12)}${T(0, -12, 'LOT', 84, '#fff')}${T(0, 76, 'BUMI', 96, YEL)}</g>`)),
+  nonbumi: () => petak(G(0, -60, 1, `<path d="M0,40 V-90" stroke="${INK}" stroke-width="34" stroke-linecap="round"/><path d="M0,40 V-90" stroke="#B57B4B" stroke-width="16" stroke-linecap="round"/><g transform="translate(0,-190)">${kotak(430, 230, BIRU, INK, 22, 12)}${T(0, -12, 'LOT NON', 84, '#fff')}${T(0, 76, 'BUMI', 96, YEL)}</g>`)),
 };
 // Kalendar tempoh (tanpa perkataan BAKI)
 const kalT = (x, y, p, n, bawah, col, rot = 0, atas = 'TEMPOH') => kalendar(x, y, p, n, bawah, col, rot).replace('>BAKI<', `>${atas}<`);
-const JT = [['PERTANIAN', GREEN, 'kebun'], ['BANGUNAN', DARAH, 'rumah'], ['PERUSAHAAN', JINGGA, 'kilang'], ['FREEHOLD', GREEN, 'kekal'], ['LEASEHOLD', BIRU, 'pajak'], ['RIZAB MELAYU', GREEN, 'rizab'], ['LOT BUMI', UNGU, 'bumi']];
+const JT = [['PERTANIAN', GREEN, 'kebun'], ['BANGUNAN', DARAH, 'rumah'], ['PERUSAHAAN', JINGGA, 'kilang'], ['FREEHOLD', GREEN, 'kekal'], ['LEASEHOLD', BIRU, 'pajak'], ['RIZAB MELAYU', GREEN, 'rizab'], ['LOT BUMI', UNGU, 'bumi'], ['LOT NON-BUMI', BIRU, 'nonbumi']];
 const pas = (t, s, gL, gR, eL = 'grin', eR = 'grin', xL = 120, xR = 960) => pasang(t, s, eL, eR, gL, gR, hop(t, 13, 20), hop(t + .1, 13, 20), xL, xR);
 // Pembuka setiap jenis: nombor besar dan nama; h = saat nama disebut
 const buka = (t, n, txt, col, h) => nombor(540, 760, 2.3 * hentak(t + .1, 0) * (1 + .04 * Math.sin(t * 14)), n, col) + burst(540, 760, t, .02, YEL, 260, 26) + pas(t, .92, cheer(t, 13), cheer(t + .1, 13), 'surprised', 'surprised', 170, 910) + C(t, h, txt, col);
-const kadT = (x, y, p, i, t, k = 1) => G(x, y, p * k, kotak(318, 310, '#fff', INK, 34, 12) + `<g transform="translate(0,48) scale(${[.38, .36, .36, .4, .36, .4, .4][i]})">${TANAH[JT[i][2]]()}</g>` + `<rect x="-142" y="82" width="284" height="60" rx="18" fill="${JT[i][1]}"/>` + T(0, 126, JT[i][0], huruf(JT[i][0], 42, 262), '#fff'));
+const kadT = (x, y, p, i, t, k = 1) => G(x, y, p * k, kotak(318, 310, '#fff', INK, 34, 12) + `<g transform="translate(0,48) scale(${[.38, .36, .36, .4, .36, .4, .4, .4][i]})">${TANAH[JT[i][2]]()}</g>` + `<rect x="-142" y="82" width="284" height="60" rx="18" fill="${JT[i][1]}"/>` + T(0, 126, JT[i][0], huruf(JT[i][0], 42, 262), '#fff'));
 const geranT = (x, y, s, rot, rows) => geranB(x, y, s, rot, rows);
 const cap = (x, y, p, txt, col, rot = -10) => G(x, y, p, kotak(txt.length * 62 + 90, 150, '#fff', col, 26, 17) + T(0, 36, txt, 100, col), rot);
 const jalanM = `<path d="M-46,72 L-16,-72 H16 L46,72 Z" fill="#6B7280" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/><path d="M0,58 V-60" stroke="#fff" stroke-width="9" stroke-dasharray="26 18"/>`;
@@ -459,29 +460,42 @@ function b8(t) {                             // lot bumi
 }
 // Surat kelulusan umum, tanpa jata rasmi
 const borangL = (x, y, p, rot, c) => G(x, y, p, `<rect x="-246" y="-290" width="520" height="620" rx="26" fill="#000" opacity=".15"/>` + kotak(510, 600, '#FFFDF6', INK, 26, 13) + `<rect x="-255" y="-300" width="510" height="150" rx="26" fill="${BIRU}" stroke="${INK}" stroke-width="13"/>` + T(0, -232, 'KELULUSAN', 70, '#fff') + T(0, -176, 'Pihak Berkuasa Negeri', 42, YEL) + [-96, -36, 24].map((v, i) => `<path d="M-196,${v} H${[196, 150, 196][i]}" stroke="#D9CFB8" stroke-width="18" stroke-linecap="round"/>`).join('') + `<path d="M-196,216 q24,-56 44,0 q16,34 36,-18 q22,-34 40,14" stroke="${BLUE}" stroke-width="10" fill="none" stroke-linecap="round"/>` + (c > 0 ? cap(50, 140, c * .8, 'LULUS', GREEN) : ''), rot);
-function b9(t) {                             // satu tanah banyak label
-  const jk = K(9, 'keliru'), st = K(9, 'satu'), bn = K(9, 'banyak'), lb = K(9, 'label'), k = [K(9, 'pertanian'), K(9, 'freehold'), K(9, 'rizab')];
+function b9(t) {                             // lot non-bumi
+  const lt = K(9, 'lot#2'), lu = K(9, 'luar'), ku = K(9, 'kuota'), um = K(9, 'umumnya'), sm = K(9, 'semua'), bl = K(9, 'beli'), tm = K(9, 'termasuk'), bp = K(9, 'bumiputera#2');
+  let s = langit();
+  if (t < lt - .06) return s + buka(t, 8, 'LOT NON-BUMI', BIRU, K(9, 'non-bumi'));
+  if (t < um - .06) {
+    const m = [0, 2, 5, 7];
+    s += pelan(770, 1.04 * pop(t + .1, lt - .06, .22), Array.from({ length: 8 }, (_, i) => { const x = -400 + (i % 4) * 200, y = -165 + Math.floor(i / 4) * 175, b = m.includes(i), q = b ? 0 : pop(t, lu - .06 + i * .04, .2); return kotakP(x + 6, y, 188, 165, b ? '#C9B6E8' : q > 0 ? BIRU : '#CFE8B8', 9, 10) + (b ? T(x + 100, y + 100, 'BUMI', 48, INK, 'opacity=".45"') : G(x + 100, y + 82, q, T(0, -6, 'NON', 52, '#fff') + T(0, 50, 'BUMI', 56, YEL))); }).join('')) + burst(540, 760, t, ku, YEL, 490, 34);
+    return s + pas(t, .72, tunjuk(t), tunjuk(t, .5), 'grin', 'grin', 130, 950) + C(t, ku, 'LUAR KUOTA!', BIRU);
+  }
+  s += P_('nonbumi', 540, 1132, 1.16, t < um + .3 ? pop(t + .05, um - .06, .2) : 1 + .05 * punch(t, sm)) + (t > bl - .06 ? betul(815, 655, hentak(t, bl), 88) : '') + burst(540, 760, t, t > tm - .06 ? bp : sm, YEL, 440, 34);
+  s += [abg, kak, zul, mira].map((fn, i) => fn({ x: [115, 320, 760, 965][i], y: 1366 + hop(t + i * .11, 13, 22), s: .7, flip: i > 1, expr: 'grin', look: [.6, -.5], ...cheer(t + i * .1, 13) })).join('');
+  return s + (t > tm - .06 ? C(t, bp, 'BUMI PUN BOLEH!', UNGU, 3) : C(t, sm, 'SEMUA RAKYAT M\'SIA', BIRU));
+}
+function b10(t) {                             // satu tanah banyak label
+  const jk = K(10, 'keliru'), st = K(10, 'satu'), bn = K(10, 'banyak'), lb = K(10, 'label'), k = [K(10, 'pertanian'), K(10, 'freehold'), K(10, 'rizab')];
   let s = langit();
   if (t < st - .06) return s + merahL(.12) + amaran(540, 740, 1.5 * hentak(t, .06), Math.sin(t * 12) * 4) + burst(540, 760, t, jk, YEL, 380, 32) + pas(t, .9, pk(t), pk(t, 1), 'surprised', 'surprised', 180, 900) + C(t, jk, 'JANGAN KELIRU!', DARAH);
   s += P_('kebun', 540, 1136, 1.1, t < st + .3 ? pop(t + .05, st - .06, .2) : 1 + .04 * punch(t, lb));
   s += [0, 1, 2].map(i => { const a = [['KEGUNAAN', 'PERTANIAN', GREEN], ['TEMPOH', 'FREEHOLD', BIRU], ['SEKATAN', 'RIZAB MELAYU', UNGU]][i], on = t > k[i] - .06, y = 424 + i * 132; return G(540, y, on ? hentak(t, k[i]) : pop(t, bn + i * .09, .2), kotak(850, 120, '#fff', INK, 32, 12) + teksKiri(-385, 20, a[0], 54, INK) + `<rect x="-60" y="-42" width="466" height="84" rx="20" fill="${on ? a[2] : '#E4DED2'}"/>` + T(173, 21, on ? a[1] : '?', on ? huruf(a[1], 60, 430) : 62, on ? '#fff' : INK)) + burst(540, y, t, k[i], YEL, 440, 26); }).join('');
   return s + pas(t, .74, tunjuk(t), t > k[0] ? cheer(t, 13) : pk(t), 'confident', t > k[0] ? 'grin' : 'surprised', 125, 955) + (t > k[2] - .06 ? C(t, k[2], 'TIGA SEKALI GUS!', DARAH, 3) : C(t, lb, 'BANYAK LABEL!', DARAH));
 }
-function b10(t) {                            // semak 4 benda
-  const sm = K(10, 'semak'), a = ['kategori', 'tempoh', 'sekatan', 'jalan'].map(x => K(10, x));
+function b11(t) {                            // semak 4 benda
+  const sm = K(11, 'semak'), a = ['kategori', 'tempoh', 'sekatan', 'jalan'].map(x => K(11, x));
   let s = langit();
-  if (t < a[0] - .06) return s + borangKosong(620, 790, hentak(t + .1, .06), t) + kanta(700 + Math.sin(t * 5) * 90, 800 + Math.cos(t * 5) * 90, 1.4, 0) + burst(620, 790, t, sm, YEL, 380, 32) + saya({ x: 200, y: 1366 + hop(t, 12, 16), s: 1, expr: 'confident', ...tunjuk(t) }) + tagSaya(200, 660, pop(t, .1, .2)) + C(t, K(10, 'empat'), 'SEMAK 4 BENDA!', DARAH);
+  if (t < a[0] - .06) return s + borangKosong(620, 790, hentak(t + .1, .06), t) + kanta(700 + Math.sin(t * 5) * 90, 800 + Math.cos(t * 5) * 90, 1.4, 0) + burst(620, 790, t, sm, YEL, 380, 32) + saya({ x: 200, y: 1366 + hop(t, 12, 16), s: 1, expr: 'confident', ...tunjuk(t) }) + tagSaya(200, 660, pop(t, .1, .2)) + C(t, K(11, 'empat'), 'SEMAK 4 BENDA!', DARAH);
   s += ['Kategori tanah', 'Tempoh pegangan', 'Sekatan', 'Jalan masuk'].map((x, i) => t > a[i] - .06 ? semakan(420 + i * 152, .94 * hentak(t, a[i]), i + 1, x, pop(t, a[i] + .3, .2)) + burst(540, 420 + i * 152, t, a[i], YEL, 420, 26) : '').join('');
   const j = a.filter(x => t > x - .06).length - 1;
   return s + saya({ x: 540, y: 1366 + hop(t, 12, 16), s: .62, expr: 'confident', ...tunjuk(t) }) + pas(t, .62, tunjuk(t), tunjuk(t, 1), 'surprised', 'grin', 180, 900) + C(t, a[j], ['KATEGORI', 'TEMPOH', 'SEKATAN', 'JALAN MASUK'][j], [DARAH, BIRU, GREEN, JINGGA][j], j % 2 ? 3 : -3);
 }
 const borangKosong = (x, y, p, t) => G(x, y, p, `<rect x="-246" y="-300" width="520" height="640" rx="26" fill="#000" opacity=".15"/>` + kotak(510, 620, '#FFFDF6', INK, 30, 13) + T(0, -216, 'SENARAI SEMAK', 60, INK) + [0, 1, 2, 3].map(i => kotakP(-200, -150 + i * 105, 66, 66, '#fff', 9, 14) + `<path d="M-100,${-117 + i * 105} H190" stroke="#D9CFB8" stroke-width="22" stroke-linecap="round"/>`).join(''), Math.sin(t * 5) * 2);
-function b11(t) {                            // murah belum tentu sesuai; carian; korang nak yang mana?
-  const mr = K(11, 'murah'), ss = K(11, 'sesuai'), bt = K(11, 'buat'), cr = K(11, 'carian'), pj = K(11, 'pejabat'), kg = K(11, 'korang'), mn = K(11, 'mana');
+function b12(t) {                            // murah belum tentu sesuai; carian; korang nak yang mana?
+  const mr = K(12, 'murah'), ss = K(12, 'sesuai'), bt = K(12, 'buat'), cr = K(12, 'carian'), pj = K(12, 'pejabat'), kg = K(12, 'korang'), mn = K(12, 'mana');
   let s = langit();
   if (t < bt - .06) return s + P_('kosong', 540, 1128, 1.3, 1 + .05 * punch(t, mr)) + label(540, 560, hentak(t, mr), 'MURAH!', DARAH, 84) + (t > ss - .1 ? soal(t, [[200, 600, 150], [880, 600, 150]]) : '') + burst(540, 760, t, ss, YEL, 440, 32) + pas(t, .8, tunjuk(t), pk(t), 'confident', 'surprised', 130, 950) + C(t, ss, 'BELUM TENTU SESUAI', DARAH);
   if (t < kg - .06) return s + pejabat(540, 1120, 1.3 * (t < bt + .3 ? pop(t + .1, bt - .06, .2) + .001 : 1 + .04 * punch(t, pj))) + kanta(700 + Math.sin(t * 5) * 70, 760 + Math.cos(t * 5) * 50, 1.6) + burst(540, 780, t, pj, YEL, 440, 32) + saya({ x: 150, y: 1366 + hop(t, 12, 16), s: .9, expr: 'confident', ...tunjuk(t) }) + kak({ x: 940, y: 1366 + hop(t + .1, 13, 20), s: .82, flip: true, expr: 'grin', ...tunjuk(t, .5) }) + C(t, cr, 'BUAT CARIAN DULU!', GREEN);
-  s += JT.map((_, i) => kadT(i < 3 ? 232 + i * 308 : 168 + (i - 3) * 248, i < 3 ? 520 : 800, pop(t + .1, kg - .06 + i * .04, .2) * (1 + .04 * Math.sin(t * 12 + i)), i, t, i < 3 ? .93 : .74)).join('');
+  s += JT.map((_, i) => kadT(183 + (i % 4) * 238, i < 4 ? 505 : 765, pop(t + .1, kg - .06 + i * .04, .2) * (1 + .04 * Math.sin(t * 12 + i)), i, t, .71)).join('');
   return s + pas(t, .56, pk(t), pk(t, 1), 'surprised', 'surprised', 130, 950) + burst(540, 700, t, mn, YEL, 470, 34) + C(t, mn, 'NAK YANG MANA?', DARAH);
 }
 
@@ -516,6 +530,7 @@ const HEAD = [
   [['', 'JENIS 5', 'LEASEHOLD', BIRU], ['semak', 'SEBELUM BELI', 'SEMAK BAKI TEMPOH', DARAH]],
   [['', 'JENIS 6', 'RIZAB MELAYU', GREEN]],
   [['', 'JENIS 7', 'LOT BUMI', UNGU], ['nak', 'NAK JUAL?', 'PERLU KELULUSAN', DARAH]],
+  [['', 'JENIS 8', 'LOT NON-BUMI', BIRU], ['umumnya', 'UMUMNYA', 'SEMUA KAUM BOLEH', BIRU]],
   [['', 'TAPI AWAS', 'JANGAN KELIRU!', DARAH], ['satu', 'SATU TANAH', 'BANYAK LABEL', UNGU]],
   [['', 'SEBELUM BELI', 'SEMAK 4 BENDA', DARAH]],
   [['', 'TANAH MURAH', 'BELUM TENTU SESUAI', DARAH], ['buat', 'BUAT CARIAN', 'DI PEJABAT TANAH', GREEN], ['korang', 'KOMEN BAWAH', 'NAK YANG MANA?', DARAH]],
@@ -531,14 +546,15 @@ const CAPS = [
   'kelima:Kelima|leasehold:*LEASEHOLD!*|tanah:Tanah *PAJAKAN*|paling:paling lama|sembilan:*99 TAHUN!*|semak:Semak *BAKI*|tempoh:*BAKI TEMPOH*|sebelum:sebelum beli!',
   'keenam:Keenam|tanah:tanah|rizab:*RIZAB MELAYU!*|umumnya:Umumnya|hanya:hanya|orang:*ORANG MELAYU*|boleh:boleh beli|ikut:ikut|undang-undang:*UNDANG-UNDANG*|negeri:*NEGERI!*',
   'ketujuh:Ketujuh|lot:*LOT BUMI!*|ini:Ini *KUOTA*|untuk:untuk|bumiputera:*BUMIPUTERA!*|nak:Nak jual|kepada:kepada *BUKAN*|bumiputera#2:*BUMIPUTERA,*|biasanya:biasanya kena|dapat:dapat *KELULUSAN*|negeri:*NEGERI!*',
+  'kelapan:Kelapan|lot:*LOT NON-BUMI!*|lot#2:Lot ini|di:di *LUAR KUOTA*|bumiputera:*BUMIPUTERA!*|umumnya:Umumnya|semua:*SEMUA* rakyat|malaysia:*MALAYSIA*|boleh:boleh *BELI,*|termasuk:termasuk|bumiputera#2:*BUMIPUTERA!*',
   'tapi:Tapi|jangan:*JANGAN KELIRU!*|satu:*SATU* tanah|boleh:boleh ada|banyak:*BANYAK LABEL!*|contohnya:Contohnya|pertanian:*PERTANIAN,*|freehold:*FREEHOLD,*|dan:dan|rizab:*RIZAB MELAYU!*',
   'sebelum:Sebelum beli|semak:semak *4 BENDA!*|kategori:*KATEGORI TANAH,*|tempoh:*TEMPOH PEGANGAN,*|sekatan:*SEKATAN,*|dan:dan *JALAN MASUK!*',
   'tanah:Tanah *MURAH*|belum:belum tentu|sesuai:*SESUAI!*|buat:Buat *CARIAN* dulu|di:di *PEJABAT TANAH!*|korang:Korang nak|tanah#3:tanah *YANG MANA?*',
   'nak:Nak tahu *maklumat?*|klik:Klik *WEBSITE*|di:di *BIO!*|jangan:Jangan lupa|follow:*FOLLOW* tau!|untuk:untuk info|lebih:*lebih lanjut!*',
 ].map((s, i) => s.split('|').map(c => { const j = c.indexOf(':'); return [IDX(i, c.slice(0, j)), c.slice(j + 1).replace(/\*([^*]+)\*/g, '<b>$1</b>')]; }));
 const DISC = ['Panduan ringkas jenis tanah di Malaysia.', 'Tukar syarat tertakluk kepada kelulusan<br>Pihak Berkuasa Negeri.', 'Kegunaan dibenarkan ikut syarat nyata dalam geran.', 'Kegunaan dibenarkan ikut syarat nyata dalam geran.', 'Kategori kegunaan dan tempoh pegangan<br>ialah dua perkara berbeza.', 'Sekatan kepentingan boleh ada pada tanah freehold juga.',
-  'Contoh baki sahaja.<br>Sambung tempoh tertakluk kelulusan dan premium.', 'Takrif dan pengecualian ikut undang-undang setiap negeri.', 'Syarat dan proses pelepasan berbeza ikut negeri.', 'Contoh sahaja. Semak geran tanah sebenar.', 'Semak juga dengan pejabat tanah dan peguam.', 'Carian rasmi menunjukkan maklumat berdaftar tanah itu.', 'Maklumat umum sahaja.'];
+  'Contoh baki sahaja.<br>Sambung tempoh tertakluk kelulusan dan premium.', 'Takrif dan pengecualian ikut undang-undang setiap negeri.', 'Syarat dan proses pelepasan berbeza ikut negeri.', 'Warga asing tertakluk kepada syarat<br>dan kelulusan negeri.', 'Contoh sahaja. Semak geran tanah sebenar.', 'Semak juga dengan pejabat tanah dan peguam.', 'Carian rasmi menunjukkan maklumat berdaftar tanah itu.', 'Maklumat umum sahaja.'];
 const HITS = ['jenis-jenis pertanian bangunan freehold leasehold beza', 'pertanian kebun sawah ternakan rumah semak tukar', 'bangunan rumah kedai syarat agak', 'perusahaan kilang gudang bengkel idaman', 'kegunaan tempoh pegangan', 'freehold kekal tamat sekatan semak', 'leasehold pajakan tahun baki',
-  'rizab melayu#2 beli negeri', 'bumi kuota bumiputera bukan kelulusan negeri', 'keliru label pertanian freehold rizab', 'empat kategori tempoh sekatan jalan', 'murah sesuai carian mana', 'maklumat website bio follow info'].map((s, i) => s.split(' ').map(k => IDX(i, k)));   // hentakan kamera
-const FN = [b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, s12];
+  'rizab melayu#2 beli negeri', 'bumi kuota bumiputera bukan kelulusan negeri', 'non-bumi kuota semua beli bumiputera#2', 'keliru label pertanian freehold rizab', 'empat kategori tempoh sekatan jalan', 'murah sesuai carian mana', 'maklumat website bio follow info'].map((s, i) => s.split(' ').map(k => IDX(i, k)));   // hentakan kamera
+const FN = [b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, s12];
 if (FIT.length !== FN.length) throw new Error('Bilangan babak tak sama dengan lines.json');

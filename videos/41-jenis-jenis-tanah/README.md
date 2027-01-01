@@ -10,7 +10,7 @@ node poster.js poster.html out/COVER-jenis-jenis-tanah.png
 ```
 
 ## Isi
-Ikut kegunaan: pertanian, bangunan, perusahaan. Ikut tempoh: freehold, leasehold (pajakan maksimum 99 tahun). Ikut sekatan: rizab Melayu, lot bumi. Satu tanah boleh ada beberapa label serentak.
+Ikut kegunaan: pertanian, bangunan, perusahaan. Ikut tempoh: freehold, leasehold (pajakan maksimum 99 tahun). Ikut sekatan: rizab Melayu, lot bumi, lot non-bumi. Satu tanah boleh ada beberapa label serentak.
 
 ## Sumber
 - Tukar syarat (Seksyen 124 KTN, kelulusan Pihak Berkuasa Negeri): ptg.penang.gov.my, TukarSyaratTanah.pdf
