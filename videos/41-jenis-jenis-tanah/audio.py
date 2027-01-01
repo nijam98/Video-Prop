@@ -126,14 +126,16 @@ jenis(8, "rizab"); H(8, "melayu#2", 1); menang(W(8, "beli")); add(sfx, whoosh(.4
 jenis(9, "bumi"); [add(sfx, pop_sfx(), W(9, "kuota") + k * .09, .32) for k in range(4)]; H(9, "bumiputera bukan", 1); add(sfx, kertas(), W(9, "biasanya"), .3); H(9, "kelulusan negeri", 1); add(sfx, ding(), W(9, "negeri"), .2)
 # 10 lot non-bumi
 jenis(10, "non-bumi"); [add(sfx, pop_sfx(), W(10, "luar") + k * .05, .3) for k in range(4)]; H(10, "kuota semua", 1); menang(W(10, "beli")); H(10, "bumiputera#2", 1)
-# 11 jangan keliru
-add(sfx, scratch(.3), ST[10], .3); H(11, "keliru", 1); salah(W(11, "keliru")); H(11, "label"); H(11, "pertanian freehold rizab", 1); menang(W(11, "rizab"))
-# 12 semak 4 benda
-H(12, "semak"); [(cop(W(12, k), .9), add(sfx, tik(1500), W(12, k) + .3, .4)) for k in ("kategori", "tempoh", "sekatan", "jalan")]
-# 13 pilih
-H(13, "murah", 1); salah(W(13, "sesuai")); H(13, "sesuai carian"); menang(W(13, "pejabat")); H(13, "mana", 1)
-# 14 bio + follow
-add(sfx, whoosh(.35), ST[13], .16); add(sfx, tik(), w(14, 4) + .12, .5); menang(w(14, 4) + .15); add(sfx, tik(), w(14, 9) + .12, .5); add(sfx, pop_sfx(), w(14, 9) + .12, .3); menang(w(14, 9) + .15)
+# 11 geran kongsi
+jenis(11, "kongsi"); menang(W(11, "setuju")); H(11, "setuju", 1); add(sfx, whoosh(.4), W(11, "ukuran") - .1, .3); [add(sfx, pop_sfx(), W(11, "ukuran") + .1 + k * .12, .3) for k in range(3)]; H(11, "pelan", 1); add(sfx, scratch(.25), W(11, "tapi") - .05, .3); H(11, "pecah berkongsi", 1); salah(W(11, "berkongsi"))
+# 12 jangan keliru
+add(sfx, scratch(.3), ST[11], .3); H(12, "keliru", 1); salah(W(12, "keliru")); H(12, "label"); H(12, "pertanian freehold rizab", 1); menang(W(12, "rizab"))
+# 13 semak 4 benda
+H(13, "semak"); [(cop(W(13, k), .9), add(sfx, tik(1500), W(13, k) + .3, .4)) for k in ("kategori", "tempoh", "sekatan", "jalan")]
+# 14 pilih
+H(14, "murah", 1); salah(W(14, "sesuai")); H(14, "sesuai carian"); menang(W(14, "pejabat")); H(14, "mana", 1)
+# 15 bio + follow
+add(sfx, whoosh(.35), ST[14], .16); add(sfx, tik(), w(15, 4) + .12, .5); menang(w(15, 4) + .15); add(sfx, tik(), w(15, 9) + .12, .5); add(sfx, pop_sfx(), w(15, 9) + .12, .3); menang(w(15, 9) + .15)
 
 for i in range(len(FIT)):
     if not os.path.exists(f"{D}/fit{i+1}.wav"): continue      # versi tanpa suara
