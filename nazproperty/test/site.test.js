@@ -202,3 +202,12 @@ test('video listing: muat naik berpotong, julat bait dan padam', async () => {
   await api('padam', { id: l.id }); await api('padam', { id: bukan.id }); await Promise.all(kerja);
   assert.equal(await env.PHOTOS.get(`vid/${id}/0`), null);
 });
+
+test('dua akaun TikTok', async () => {
+  assert.ok(!(await teks('/')).includes('id="tiktok"'));
+  await api('tetapan', { tiktok: 'https://www.tiktok.com/@akaun.satu', tiktok2: 'https://www.tiktok.com/@akaun_dua' });
+  for (const x of ['/', '/hubungi', '/tentang']) { const h = await teks(x); assert.ok(h.includes('Akaun utama') && h.includes('@akaun.satu') && h.includes('Ilmu property') && h.includes('@akaun_dua'), x); }
+  await api('tetapan', { tiktok: '', tiktok2: '' });
+  env.TIKTOK = 'https://www.tiktok.com/@asal';
+  try { assert.ok((await teks('/')).includes('@asal')); } finally { delete env.TIKTOK; }
+});

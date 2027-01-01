@@ -39,7 +39,7 @@ export function rangka({ env, s, path, tajuk, ringkas = '', kata, noindex, imej,
   const nyala = (h) => h.replaceAll(`<a href="${aktif}">`, `<a href="${aktif}" class="on" aria-current="page">`);
   let bar = R.BAR; if (mesej) bar = bar.replace(/data-wa="[^"]*"/, () => `data-wa="${esc(mesej)}"`);
   const badan = isiRuang(buka(nyala(R.KEPALA.replace('{{menuAdmin}}', '')) + isi + nyala(R.MENU) + R.KAKI.replace('<p class="z">',
-    `${['tiktok', 'facebook', 'instagram'].some((k) => s[k]) ? `<nav>${[['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['instagram', 'Instagram']].filter(([k]) => s[k]).map(([k, n]) => `<a href="${esc(s[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</nav>` : ''}<p class="z">`) + nyala(bar), s), s);
+    `${['tiktok', 'tiktok2', 'facebook', 'instagram'].some((k) => s[k]) ? `<nav>${[['tiktok', 'TikTok'], ['tiktok2', 'TikTok Ilmu Property'], ['facebook', 'Facebook'], ['instagram', 'Instagram']].filter(([k]) => s[k]).map(([k, n]) => `<a href="${esc(s[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</nav>` : ''}<p class="z">`) + nyala(bar), s), s);
   return new Response(`<!DOCTYPE html>
 <html lang="ms-MY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(tajuk)}</title>
@@ -65,7 +65,7 @@ const ejenLd = (env, s) => ({
   '@type': 'RealEstateAgent', '@id': tapak(env) + '/#ejen', name: BRAND, url: tapak(env) + '/', telephone: '+' + s.tel,
   ...(s.fotoRen && { image: `${tapak(env)}/img/${s.fotoRen}-l/naz-property.jpg` }), areaServed: NEGERI.map(([n]) => n),
   employee: { '@type': 'Person', name: s.nama, jobTitle: 'Perunding hartanah', identifier: s.ren }, parentOrganization: { '@type': 'Organization', name: s.firma },
-  sameAs: [s.tiktok, s.facebook, s.instagram].filter(Boolean),
+  sameAs: [s.tiktok, s.tiktok2, s.facebook, s.instagram].filter(Boolean),
 });
 const laluan = (env, l) => ({ '@type': 'BreadcrumbList', itemListElement: l.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: tapak(env) + p })) });
 const senaraiLd = (env, P) => P.length && ({ '@type': 'ItemList', itemListElement: P.slice(0, 50).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.n, url: `${tapak(env)}/projek/${p.id}` })) });
@@ -103,6 +103,11 @@ function isiDepan(P, s) {
     vs: s.video.map((v) => `<a class="v q" href="${esc(v.u)}" target="_blank" rel="noopener"><h3>${esc(v.t)}</h3><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#c9a24b"/><path d="M17 13v18l14-9z" fill="#0b1b33"/></svg></a>`).join(''),
   };
 }
+const NOTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.2-3.67M14 3c.3 2.7 2 4.5 4.8 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function tiktok(s) {
+  const a = [[s.tiktok, 'Akaun utama', 'NAZ Property'], [s.tiktok2, 'Akaun kedua', 'Ilmu property']].filter(([u]) => u);
+  return a.length ? `<section class="pt tk0" id="tiktok"><div class="w"><h2>Ikut saya di <span class="em">TikTok</span></h2><div class="tkk">${a.map(([u, t, d]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${NOTA}<span>${t}</span><h3>${d}</h3><p>${esc(u.match(/@[\w.]+/)?.[0] || 'TikTok')}</p><b>Buka TikTok</b></a>`).join('')}</div></div></section>` : '';
+}
 const DEPAN = {
   utama: ['/', `${BRAND}, Ejen Hartanah Kedah, Perlis dan Pulau Pinang`, 'Rumah baru, rumah sub-sale dan tanah untuk dijual di Alor Setar, Sungai Petani, Jitra, Changlun, Kulim, Perlis dan Pulau Pinang. Semak kelayakan pinjaman dan cari ikut bajet.'],
   'cari-rumah': ['/cari-rumah', `Cari Rumah Ikut Bajet di Kedah, Perlis, Penang | ${BRAND}`, 'Pilih kawasan dan bajet, atau ansuran sebulan yang anda mampu. Terus nampak rumah yang sesuai dan sebabnya, tanpa perlu beri nombor telefon.'],
@@ -130,7 +135,8 @@ export function depan(env, s, P, k) {
   }).join('\n');
   if (kosong) isi = isi.replace(/<div class="wall" id="wl"[^>]*><\/div>/, '').replace('class="rk', 'class="rk tw');
   const tinggal = `<section class="pt tn0" id="tinggal-nombor"><div class="w"><div><h2>Tinggalkan nombor, <span class="em">saya hubungi</span></h2><p class="ld">Beritahu apa yang anda perlukan. Saya balas melalui WhatsApp.</p></div>${borangLead(s, { mesej: 'Salam/Hai, saya nak tanya tentang rumah.', butang: 'WhatsApp terus', umum: 1 })}</div></section>`;
-  if (v === 'hubungi' || v === 'utama') isi = isi.replace(/<section class="way/, () => tinggal + '\n<section class="way');
+  if (v === 'tentang') isi += tiktok(s);
+  if (v === 'hubungi' || v === 'utama') isi = isi.replace(/<section class="way/, () => tiktok(s) + tinggal + '\n<section class="way');
   if (v === 'data-pasaran' || v === 'cari-rumah') isi += `<section class="pt"><div class="w"><h2>Listing ikut kawasan</h2>${pautan()}</div></section>`;
   isi = isi.replace('id="hf"', 'id="hf" action="/projek"').replace('id="ha"', 'id="ha" name="a"').replace('id="ht"', 'id="ht" name="t"').replace('id="hb"', 'id="hb" name="b"');
   if (tanah) isi = isi.replace('id="mf"', 'id="mf" data-tanah="1"').replace('Cari rumah atau tanah ikut bajet anda', 'Cari tanah ikut bajet anda');

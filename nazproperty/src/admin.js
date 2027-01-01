@@ -91,7 +91,7 @@ async function simpanTetapan(env, ctx, x) {
   const lama = await db.tetapan(env), v = {}, t = (y, n) => String(y ?? '').trim().slice(0, n), https = (y) => { try { const u = new URL(t(y, 300)); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
   for (const k of db.TEKS) if (k in x) v[k] = t(x[k], 160);
   if ('tel' in v && v.tel) { v.tel = kemasTel(v.tel); if (!v.tel) return jawab({ ralat: 'Nombor WhatsApp tak lengkap. Contoh: 012-345 6789.' }, 400); }
-  for (const k of ['tiktok', 'facebook', 'instagram']) if (v[k]) { v[k] = https(v[k]); if (!v[k]) return jawab({ ralat: `Pautan ${k} mesti bermula dengan https://` }, 400); }
+  for (const k of ['tiktok', 'tiktok2', 'facebook', 'instagram']) if (v[k]) { v[k] = https(v[k]); if (!v[k]) return jawab({ ralat: `Pautan ${k} mesti bermula dengan https://` }, 400); }
   if (v.google) v.google = (v.google.match(/content="([^"]+)"/)?.[1] || v.google).replace(/[^\w-]/g, '');
   for (const k of db.FOTO) if (k in x && (x[k] === '' || /^[a-f0-9]{32}$/.test(x[k]))) { v[k] = x[k]; if (lama[k] && lama[k] !== x[k]) ctx.waitUntil(buangGambar(env, [lama[k]])); }
   if (Array.isArray(x.testimoni)) v.testimoni = JSON.stringify(x.testimoni.slice(0, 30).map((y) => ({ n: t(y.n, 80), g: y.g === 'Pemilik' ? 'Pemilik' : 'Pembeli', t: t(y.t, 800) })).filter((y) => y.n && y.t));

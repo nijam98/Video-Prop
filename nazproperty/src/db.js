@@ -22,13 +22,14 @@ export const HARI = 86400;
 export const hariMY = (t = kini()) => new Date((t + 8 * 3600) * 1000).toISOString().slice(0, 10);
 
 // ---------- Tetapan ----------
-export const TEKS = ['nama', 'panggilan', 'tel', 'ren', 'firma', 'statusRen', 'google', 'tiktok', 'facebook', 'instagram'];
+export const TEKS = ['nama', 'panggilan', 'tel', 'ren', 'firma', 'statusRen', 'google', 'tiktok', 'tiktok2', 'facebook', 'instagram'];
 export const FOTO = ['fotoDepan', 'fotoLatar', 'fotoRen', 'fotoBulat'];
 const parse = (t, lain) => { try { return JSON.parse(t); } catch { return lain; } };
 export async function tetapan(env) {
   const s = Object.fromEntries([...TEKS, ...FOTO].map((k) => [k, '']));
   for (const r of (await env.DB.prepare('SELECT kunci, nilai FROM tetapan').all()).results) s[r.kunci] = r.nilai;
   const { kunciPembantu, ...awam } = s; // cincangan kunci tidak pernah dihantar ke halaman
+  awam.tiktok ||= env.TIKTOK || ''; awam.tiktok2 ||= env.TIKTOK2 || '';
   return { ...awam, adaKunci: !!kunciPembantu, testimoni: parse(s.testimoni, []), video: parse(s.video, []) };
 }
 export const simpanTetapan = (env, v) => env.DB.batch(Object.entries(v).map(([k, x]) =>
