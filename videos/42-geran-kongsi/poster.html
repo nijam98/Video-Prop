@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster geran kongsi</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+function lukis() {
+  let s = sinar(540, 1150, '#1F4E9E', '#2A60BC') + tanah(1490, '#1E2029');
+  s += geran10(540, 1165, .9, -2) + nombor(850, 860, 1.05, 10);
+  s += abg({ x: 150, y: 1650, s: .9, expr: 'surprised', ...pegang }) + kak({ x: 930, y: 1650, s: .9, flip: true, expr: 'surprised', ...pegang });
+  s += pil(330, 'TANAH MURAH, TAPI...', 590);
+  s += tebal(440, 560, '10 NAMA', muat('10 NAMA', 185, 720), YEL) + tebal(540, 735, 'SATU GERAN', muat('SATU GERAN', 160, 900), '#fff');
+  return s + jalur('BERANI BELI?', 860) + nota('Nama dan jumlah pemilik contoh sahaja.') + logo;
+}
+</script></body></html>
