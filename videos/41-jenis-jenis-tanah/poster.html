@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Poster jenis-jenis tanah</title>
+<style>
+@font-face { font-family: 'Fredoka'; src: url(fonts/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+* { font-kerning: none; }
+body { margin: 0; } #c { display: block; width: 1080px; height: 1920px; }
+</style></head><body><svg id="c" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="rig.js"></script><script src="timing.js"></script><script src="kit.js"></script><script src="watak.js"></script><script src="alat.js"></script><script src="scenes.js"></script><script src="cover-kit.js"></script>
+<script>
+function lukis() {
+  let s = sinar(540, 1200, '#1F4E9E', '#2A60BC') + tanah(1490, '#1E2029');
+  s += [[0, 250, 1150, .5], [3, 830, 1150, .5], [1, 250, 1420, .5], [4, 830, 1428, .42]].map(([k, x, y, z], i) => P_(JT[k][2], x, y, z) + plat(x, y + 16, JT[k][0], JT[k][1], 290, i % 2 ? 2 : -2)).join('');
+  s += saya({ x: 540, y: 1650, s: .84, expr: 'grin', ...{ front: [96, -150, -1], back: [-96, -150, 1] } });
+  s += pil(345, 'WAJIB TAHU SEBELUM BELI', 620);
+  s += tebal(420, 575, 'JOM KENALI', muat('JOM KENALI', 140, 700), '#fff') + tebal(540, 735, 'JENIS-JENIS', muat('JENIS-JENIS', 170, 900), YEL) + tebal(540, 895, 'TANAH', 165, YEL);
+  return s + jalur('7 JENIS, APA BEZA DIA?') + nota('Maklumat umum. Semak geran sebelum beli.') + logo;
+}
+</script></body></html>
