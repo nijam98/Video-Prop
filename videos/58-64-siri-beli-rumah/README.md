@@ -11,7 +11,7 @@ Topik setiap part ikut siri rujukan di TikTok; skrip, contoh kiraan dan lukisan 
 
 ## Sumber fakta (disemak 2 Jan 2027)
 - 59: semakan REN di lpeph.gov.my (speedhome.com)
-- 61: deposit 2-3% dahulu, baki 7% masa SPA, akaun klien, syarat pulangan: propertyguru.com.my/property-guides/what-is-an-earnest-deposits-815. Angka 3.24% (termasuk SST) hanya daripada video rujukan
+- 61: booking dahulu, baki deposit 10% masa SPA, akaun klien, syarat pulangan: propertyguru.com.my/property-guides/what-is-an-earnest-deposits-815. Booking RM500, RM1,000 atau 3.24% ikut amalan yang pemilik akaun sahkan; 300,000 x 3.24% = 9,720, baki 20,280
 - 62: ansuran RM270,000, 35 tahun, 4% = lebih kurang RM1,195. Loan 90% atas nilaian RM280,000 = RM252,000
 - 63: duti setem rumah pertama sampai RM500,000, SPA 1 Jan 2027 hingga 31 Dis 2030 (Bajet 2027): The Star 9 Okt 2026, PropertyGuru
 - 64: tempoh 3 bulan; kes kebenaran negeri 6-9 bulan: starproperty.my
